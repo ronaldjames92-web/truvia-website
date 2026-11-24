@@ -314,6 +314,18 @@ src="https://www.facebook.com/tr?id=1937357283786150&ev=PageView&noscript=1"
     section .city-strip::-webkit-scrollbar{ display:none; }
     section .city-strip > .city-card{ flex:0 0 84%; height:100% !important; scroll-snap-align:start; }
   }
+  /* homepage: latest approvals row under the reviews */
+  .la-wrap{ max-width:1104px; margin:40px auto 0; }
+  .la-head{ display:flex; align-items:baseline; justify-content:space-between; gap:12px; margin-bottom:14px; }
+  .la-kicker{ font-family:"Inter",sans-serif; font-size:11px; font-weight:700; color:#9E8548; text-transform:uppercase; letter-spacing:0.13em; }
+  .la-head a{ font-family:"Inter",sans-serif; font-size:13.5px; font-weight:600; color:#2F486D; text-decoration:none; }
+  .la-row{ display:grid; grid-template-columns:repeat(4,1fr); gap:16px; }
+  .la-card{ display:block; background:#fff; border-radius:16px; overflow:hidden; border:1px solid rgba(47,72,109,0.08); box-shadow:0 2px 16px rgba(47,72,109,0.05); text-decoration:none; transition:transform .25s ease, box-shadow .25s ease; }
+  .la-card:hover{ transform:translateY(-4px); box-shadow:0 16px 40px rgba(30,60,120,0.12); }
+  .la-card img{ display:block; width:100%; height:auto; aspect-ratio:4/5; object-fit:cover; }
+  .la-cap{ display:block; padding:10px 12px 12px; font-family:"Inter",sans-serif; font-size:11.5px; color:#6B7A8D; line-height:1.45; }
+  .la-cap b{ display:block; font-family:"Manrope",sans-serif; font-size:13px; color:#1C2B3A; }
+  @media(max-width:860px){ .la-wrap{ margin-top:28px; } .la-row{ display:flex; overflow-x:auto; scroll-snap-type:x mandatory; gap:12px; padding-bottom:6px; scrollbar-width:none; } .la-row::-webkit-scrollbar{ display:none; } .la-card{ flex:0 0 46%; scroll-snap-align:start; } }
 </style>
 
 </head>
@@ -699,6 +711,17 @@ src="https://www.facebook.com/tr?id=1937357283786150&ev=PageView&noscript=1"
   </div>
 
   <div style="max-width:1200px;margin:0 auto;padding:0 48px;">
+  <!-- Latest approvals (posters; personal details hidden) -->
+  <div class="la-wrap">
+    <div class="la-head"><span class="la-kicker">Latest approvals</span><a href="success-stories.html#approvals">See all success stories →</a></div>
+    <div class="la-row">
+      <a class="la-card" href="success-stories.html#approvals"><img src="uploads/approvals/invitation-189-petroleum-engineer-thumb.jpg" alt="189 invitation to apply: Petroleum Engineer · 85 points" loading="lazy" width="480" height="600"><span class="la-cap"><b>189 invitation to apply</b>Petroleum Engineer · 85 points</span></a>
+      <a class="la-card" href="success-stories.html#approvals"><img src="uploads/approvals/engineers-australia-electronics-engineer-thumb.jpg" alt="Positive skills assessment: Engineers Australia · Electronics Engineer" loading="lazy" width="480" height="600"><span class="la-cap"><b>Positive skills assessment</b>Engineers Australia · Electronics Engineer</span></a>
+      <a class="la-card" href="success-stories.html#approvals"><img src="uploads/approvals/vetassess-procurement-specialist-thumb.jpg" alt="Positive skills assessment: VETASSESS · Procurement Specialist" loading="lazy" width="480" height="600"><span class="la-cap"><b>Positive skills assessment</b>VETASSESS · Procurement Specialist</span></a>
+      <a class="la-card" href="success-stories.html#approvals"><img src="uploads/approvals/nurse-ahpra-registration-thumb.jpg" alt="Ahpra registration: Registered Nurse" loading="lazy" width="480" height="600"><span class="la-cap"><b>Ahpra registration</b>Registered Nurse</span></a>
+    </div>
+  </div>
+
     <!-- CTA -->
     <div class="reveal" style="text-align:center;margin-top:48px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
       <a href="success-stories.html" class="testi-btn">View client results <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 7H11M7 3L11 7L7 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></a>

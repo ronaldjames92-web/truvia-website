@@ -177,6 +177,28 @@ src="https://www.facebook.com/tr?id=1937357283786150&ev=PageView&noscript=1"
     .ss-next{ margin-top:28px; background:linear-gradient(135deg,#060F1E,#0E2240); border-radius:20px; padding:30px 32px; display:flex; align-items:center; justify-content:space-between; gap:20px; flex-wrap:wrap; }
     @media(max-width:980px){ .ss-results{ grid-template-columns:repeat(2,1fr); } }
     @media(max-width:520px){ .ss-results{ grid-template-columns:1fr; } .ss-next{ padding:26px 22px; } .ss-next a{ width:100%; text-align:center; } }
+    /* approval letters gallery */
+    .ap-filters{ display:flex; flex-wrap:wrap; gap:8px; margin-bottom:22px; }
+    .ap-chip{ font-family:'Inter',sans-serif; font-size:13px; font-weight:600; color:#2F486D; background:#fff; border:1.5px solid rgba(47,72,109,0.18); border-radius:100px; padding:8px 16px; cursor:pointer; }
+    .ap-chip.is-on{ background:#2F486D; color:#fff; border-color:#2F486D; }
+    .ap-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:16px; }
+    .ap-card{ display:flex; flex-direction:column; padding:0; border:1px solid rgba(47,72,109,0.08); border-radius:16px; overflow:hidden; background:#fff; cursor:zoom-in; text-align:left; box-shadow:0 2px 16px rgba(47,72,109,0.05); transition:transform .25s ease, box-shadow .25s ease; }
+    .ap-card:hover{ transform:translateY(-4px); box-shadow:0 16px 40px rgba(30,60,120,0.12); }
+    .ap-card img{ width:100%; height:auto; aspect-ratio:4/5; object-fit:cover; display:block; background:#e9edf3; }
+    .ap-cap{ display:flex; flex-direction:column; gap:2px; padding:12px 14px 14px; }
+    .ap-t{ font-family:'Manrope',sans-serif; font-weight:800; font-size:14px; color:#1C2B3A; }
+    .ap-s{ font-family:'Inter',sans-serif; font-size:12px; color:#6B7A8D; }
+    .ap-card[hidden]{ display:none; }
+    .ap-box{ position:fixed; inset:0; z-index:2000; background:rgba(5,12,24,0.92); display:flex; align-items:center; justify-content:center; padding:24px; }
+    .ap-box[hidden]{ display:none; }
+    .ap-box figure{ margin:0; max-width:min(92vw,560px); text-align:center; }
+    .ap-box img{ max-width:100%; max-height:80vh; border-radius:10px; box-shadow:0 20px 60px rgba(0,0,0,0.5); }
+    .ap-box figcaption{ font-family:'Inter',sans-serif; color:rgba(255,255,255,0.85); font-size:14px; margin-top:12px; }
+    .ap-x{ position:absolute; top:14px; right:18px; width:44px; height:44px; border:none; border-radius:50%; background:rgba(255,255,255,0.12); color:#fff; font-size:28px; line-height:1; cursor:pointer; }
+    .ap-nav{ position:absolute; top:50%; transform:translateY(-50%); width:48px; height:48px; border:none; border-radius:50%; background:rgba(255,255,255,0.12); color:#fff; font-size:32px; line-height:1; cursor:pointer; }
+    .ap-prev{ left:14px; } .ap-next{ right:14px; }
+    @media(max-width:980px){ .ap-grid{ grid-template-columns:repeat(3,1fr); } }
+    @media(max-width:700px){ .ap-grid{ grid-template-columns:repeat(2,1fr); gap:12px; } .ap-nav{ top:auto; bottom:18px; transform:none; } }
 </style>
 
 </head>
@@ -277,6 +299,67 @@ src="https://www.facebook.com/tr?id=1937357283786150&ev=PageView&noscript=1"
     </div>
   </div>
 </section>
+
+<!-- APPROVAL LETTERS (client posters; personal details hidden) -->
+<section id="approvals" style="background:#F5F2EE;padding:40px 40px 40px;">
+  <div style="max-width:1200px;margin:0 auto;">
+    <div class="ss-head">
+      <div>
+        <div class="ss-kicker">Approval Letters</div>
+        <h2 class="ss-h2">Real approvals for our clients</h2>
+      </div>
+      <p class="ss-note">Personal details hidden for privacy.</p>
+    </div>
+    <div class="ap-filters" role="tablist" aria-label="Filter approvals">
+      <button type="button" class="ap-chip is-on" data-filter="all">All</button>
+      <button type="button" class="ap-chip" data-filter="assessment">Skills Assessments</button>
+      <button type="button" class="ap-chip" data-filter="invitation">Invitations</button>
+      <button type="button" class="ap-chip" data-filter="nursing">Nursing</button>
+      <button type="button" class="ap-chip" data-filter="pte">PTE</button>
+    </div>
+    <div class="ap-grid">
+      <button type="button" class="ap-card" data-cat="invitation" data-full="uploads/approvals/invitation-189-petroleum-engineer.jpg" data-title="189 invitation to apply · Petroleum Engineer · 85 points">
+        <img src="uploads/approvals/invitation-189-petroleum-engineer-thumb.jpg" alt="189 invitation to apply: Petroleum Engineer · 85 points" loading="lazy" width="480" height="600">
+        <span class="ap-cap"><span class="ap-t">189 invitation to apply</span><span class="ap-s">Petroleum Engineer · 85 points</span></span>
+      </button>
+      <button type="button" class="ap-card" data-cat="assessment" data-full="uploads/approvals/engineers-australia-electronics-engineer.jpg" data-title="Positive skills assessment · Engineers Australia · Electronics Engineer">
+        <img src="uploads/approvals/engineers-australia-electronics-engineer-thumb.jpg" alt="Positive skills assessment: Engineers Australia · Electronics Engineer" loading="lazy" width="480" height="600">
+        <span class="ap-cap"><span class="ap-t">Positive skills assessment</span><span class="ap-s">Engineers Australia · Electronics Engineer</span></span>
+      </button>
+      <button type="button" class="ap-card" data-cat="assessment" data-full="uploads/approvals/vetassess-procurement-specialist.jpg" data-title="Positive skills assessment · VETASSESS · Procurement Specialist">
+        <img src="uploads/approvals/vetassess-procurement-specialist-thumb.jpg" alt="Positive skills assessment: VETASSESS · Procurement Specialist" loading="lazy" width="480" height="600">
+        <span class="ap-cap"><span class="ap-t">Positive skills assessment</span><span class="ap-s">VETASSESS · Procurement Specialist</span></span>
+      </button>
+      <button type="button" class="ap-card" data-cat="assessment" data-full="uploads/approvals/engineers-australia-petroleum-engineer.jpg" data-title="Positive skills assessment · Engineers Australia · Petroleum Engineer">
+        <img src="uploads/approvals/engineers-australia-petroleum-engineer-thumb.jpg" alt="Positive skills assessment: Engineers Australia · Petroleum Engineer" loading="lazy" width="480" height="600">
+        <span class="ap-cap"><span class="ap-t">Positive skills assessment</span><span class="ap-s">Engineers Australia · Petroleum Engineer</span></span>
+      </button>
+      <button type="button" class="ap-card" data-cat="assessment" data-full="uploads/approvals/civil-engineer-skills-assessment.jpg" data-title="Positive skills assessment · Civil Engineer">
+        <img src="uploads/approvals/civil-engineer-skills-assessment-thumb.jpg" alt="Positive skills assessment: Civil Engineer" loading="lazy" width="480" height="600">
+        <span class="ap-cap"><span class="ap-t">Positive skills assessment</span><span class="ap-s">Civil Engineer</span></span>
+      </button>
+      <button type="button" class="ap-card" data-cat="nursing" data-full="uploads/approvals/nurse-ahpra-registration.jpg" data-title="Ahpra registration · Registered Nurse">
+        <img src="uploads/approvals/nurse-ahpra-registration-thumb.jpg" alt="Ahpra registration: Registered Nurse" loading="lazy" width="480" height="600">
+        <span class="ap-cap"><span class="ap-t">Ahpra registration</span><span class="ap-s">Registered Nurse</span></span>
+      </button>
+      <button type="button" class="ap-card" data-cat="nursing" data-full="uploads/approvals/rn-osce-eligibility.jpg" data-title="RN-OSCE eligibility · Registered Nurse · Ahpra">
+        <img src="uploads/approvals/rn-osce-eligibility-thumb.jpg" alt="RN-OSCE eligibility: Registered Nurse · Ahpra" loading="lazy" width="480" height="600">
+        <span class="ap-cap"><span class="ap-t">RN-OSCE eligibility</span><span class="ap-s">Registered Nurse · Ahpra</span></span>
+      </button>
+      <button type="button" class="ap-card" data-cat="pte" data-full="uploads/approvals/pte-83-overall.jpg" data-title="PTE Academic 83 overall · After 1-on-1 coaching">
+        <img src="uploads/approvals/pte-83-overall-thumb.jpg" alt="PTE Academic 83 overall: After 1-on-1 coaching" loading="lazy" width="480" height="600">
+        <span class="ap-cap"><span class="ap-t">PTE Academic 83 overall</span><span class="ap-s">After 1-on-1 coaching</span></span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<div id="ap-box" class="ap-box" role="dialog" aria-modal="true" aria-label="Approval letter" hidden>
+  <button type="button" class="ap-x" aria-label="Close">×</button>
+  <button type="button" class="ap-nav ap-prev" aria-label="Previous">‹</button>
+  <figure><img alt=""><figcaption></figcaption></figure>
+  <button type="button" class="ap-nav ap-next" aria-label="Next">›</button>
+</div>
 
 <!-- RECENT RESULTS (from our published client approvals; names and personal details withheld) -->
 <section style="background:#F5F2EE;padding:40px 40px 80px;">
@@ -493,5 +576,29 @@ document.addEventListener("DOMContentLoaded", function () {
 <script src="motion-engine.js" defer></script>
 <script src="mobile.js" defer></script>
 <script src="search.js" defer></script>
+<script>
+(function(){
+  var cards=[].slice.call(document.querySelectorAll('.ap-card')); if(!cards.length) return;
+  var chips=[].slice.call(document.querySelectorAll('.ap-chip'));
+  chips.forEach(function(c){ c.addEventListener('click',function(){
+    chips.forEach(function(x){ x.classList.toggle('is-on', x===c); });
+    var f=c.getAttribute('data-filter');
+    cards.forEach(function(k){ k.hidden = !(f==='all' || k.getAttribute('data-cat')===f); });
+  }); });
+  var box=document.getElementById('ap-box'), img=box.querySelector('img'), cap=box.querySelector('figcaption'), cur=0;
+  function visible(){ return cards.filter(function(k){ return !k.hidden; }); }
+  function show(i){ var v=visible(); if(!v.length) return; cur=(i+v.length)%v.length; var k=v[cur];
+    img.src=k.getAttribute('data-full'); img.alt=k.getAttribute('data-title'); cap.textContent=k.getAttribute('data-title');
+    box.hidden=false; document.body.style.overflow='hidden'; }
+  function close(){ box.hidden=true; document.body.style.overflow=''; }
+  cards.forEach(function(k){ k.addEventListener('click',function(){ show(visible().indexOf(k)); }); });
+  box.querySelector('.ap-x').addEventListener('click',close);
+  box.querySelector('.ap-prev').addEventListener('click',function(e){ e.stopPropagation(); show(cur-1); });
+  box.querySelector('.ap-next').addEventListener('click',function(e){ e.stopPropagation(); show(cur+1); });
+  box.addEventListener('click',function(e){ if(e.target===box) close(); });
+  document.addEventListener('keydown',function(e){ if(box.hidden) return;
+    if(e.key==='Escape') close(); if(e.key==='ArrowLeft') show(cur-1); if(e.key==='ArrowRight') show(cur+1); });
+})();
+</script>
 </body>
 </html>
