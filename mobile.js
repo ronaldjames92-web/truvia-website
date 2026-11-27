@@ -125,9 +125,9 @@
       ['AIP & RCIP', 'canada-immigration#aip']
     ]],
     ['Training', 'training', [
-      ['IELTS Preparation', 'training'],
-      ['PTE Academic Training', 'training#pte'],
-      ['OET Preparation', 'training#oet'],
+      ['IELTS Preparation', 'ielts-coaching-kuwait'],
+      ['PTE Academic Training', 'pte-coaching-kuwait'],
+      ['OET Preparation', 'oet-coaching-kuwait'],
       ['NCLEX Training', 'training#nclex']
     ]],
     ['Other Services', 'other-services', [
