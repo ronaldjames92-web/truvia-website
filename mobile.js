@@ -51,7 +51,7 @@
     '}',
     '@media (min-width: 861px) and (max-width: 1000px){',
     '  #navbar{ padding-left:14px !important; padding-right:14px !important; }',
-    '  #navbar .nav-link[href="index.html"]{ display:none !important; }',
+    '  #navbar .nav-link[href="/"]{ display:none !important; }',
     '  #navbar .nav-link{ padding-left:4px !important; padding-right:4px !important; font-size:12px !important; }',
     '}',
     /* ---- phone action bar (Call / WhatsApp / Free Assessment) ---- */
@@ -93,50 +93,50 @@
   ].join('\n');
 
   var MENU = [
-    ['Home', 'index.html', null],
-    ['About Us', 'about.html', [
-      ['Company Profile', 'about.html'],
-      ['Why Choose Truvia', 'about.html#why']
+    ['Home', '/', null],
+    ['About Us', 'about', [
+      ['Company Profile', 'about'],
+      ['Why Choose Truvia', 'about#why']
     ]],
-    ['Australia', 'australia-migration.html', [
-      ['Australia Overview', 'australia-migration.html'],
-      ['General Skilled Migration (GSM)', 'australia-gsm.html'],
-      ['Employer Sponsored Visas', 'australia-employer-sponsored.html'],
-      ['Visitor Visa (Subclass 600)', 'australia-visitor-visa.html'],
-      ['National Innovation Visa', 'australia-national-innovation-visa.html'],
-      ['Skills Assessment Authorities', 'australia-skills-assessment.html'],
-      ['Appeals & Reviews', 'australia-appeals.html'],
-      ['Salaries in Australia', 'australia-salaries.html'],
-      ['Cost of Living in Australia', 'australia-cost-of-living.html'],
-      ['PR Points Calculator', 'australia-pr-points-calculator.html'],
-      ['Processing Times', 'australia-processing-times.html'],
-      ['Occupations in Demand', 'australia-occupations-in-demand.html'],
-      ['— Engineers', 'australia-engineer-pr.html'],
-      ['— IT Professionals', 'australia-it-jobs.html'],
-      ['— Nurses & Medical', 'australia-nurse-salary.html'],
-      ['— Nurse Pathway to Australia', 'australia-nurse-pathway.html'],
-      ['— Trades & Welding', 'australia-trades-pr.html'],
-      ['— Accountants', 'australia-accountant-pr.html'],
-      ['— Chefs & Hospitality', 'australia-chef-hospitality-pr.html']
+    ['Australia', 'australia-migration', [
+      ['Australia Overview', 'australia-migration'],
+      ['General Skilled Migration (GSM)', 'australia-gsm'],
+      ['Employer Sponsored Visas', 'australia-employer-sponsored'],
+      ['Visitor Visa (Subclass 600)', 'australia-visitor-visa'],
+      ['National Innovation Visa', 'australia-national-innovation-visa'],
+      ['Skills Assessment Authorities', 'australia-skills-assessment'],
+      ['Appeals & Reviews', 'australia-appeals'],
+      ['Salaries in Australia', 'australia-salaries'],
+      ['Cost of Living in Australia', 'australia-cost-of-living'],
+      ['PR Points Calculator', 'australia-pr-points-calculator'],
+      ['Processing Times', 'australia-processing-times'],
+      ['Occupations in Demand', 'australia-occupations-in-demand'],
+      ['— Engineers', 'australia-engineer-pr'],
+      ['— IT Professionals', 'australia-it-jobs'],
+      ['— Nurses & Medical', 'australia-nurse-salary'],
+      ['— Nurse Pathway to Australia', 'australia-nurse-pathway'],
+      ['— Trades & Welding', 'australia-trades-pr'],
+      ['— Accountants', 'australia-accountant-pr'],
+      ['— Chefs & Hospitality', 'australia-chef-hospitality-pr']
     ]],
-    ['Canada', 'canada-immigration.html', [
-      ['Express Entry', 'canada-immigration.html'],
-      ['Provincial Nominee (PNP)', 'canada-immigration.html#pnp'],
-      ['AIP & RCIP', 'canada-immigration.html#aip']
+    ['Canada', 'canada-immigration', [
+      ['Express Entry', 'canada-immigration'],
+      ['Provincial Nominee (PNP)', 'canada-immigration#pnp'],
+      ['AIP & RCIP', 'canada-immigration#aip']
     ]],
-    ['Training', 'training.html', [
-      ['IELTS Preparation', 'training.html'],
-      ['PTE Academic Training', 'training.html#pte'],
-      ['OET Preparation', 'training.html#oet'],
-      ['NCLEX Training', 'training.html#nclex']
+    ['Training', 'training', [
+      ['IELTS Preparation', 'training'],
+      ['PTE Academic Training', 'training#pte'],
+      ['OET Preparation', 'training#oet'],
+      ['NCLEX Training', 'training#nclex']
     ]],
-    ['Other Services', 'other-services.html', [
-      ['Study Visa', 'other-services.html'],
-      ['Visitor Visas', 'other-services.html#visitor'],
-      ['Residency by Investment', 'other-services.html#investment']
+    ['Other Services', 'other-services', [
+      ['Study Visa', 'other-services'],
+      ['Visitor Visas', 'other-services#visitor'],
+      ['Residency by Investment', 'other-services#investment']
     ]],
-    ['Success Stories', 'success-stories.html', null],
-    ['Blog', 'blog.html', null]
+    ['Success Stories', 'success-stories', null],
+    ['Blog', 'blog', null]
   ];
 
   var CARET = '<svg class="mnav-caret" width="12" height="12" viewBox="0 0 9 9" fill="none"><path d="M1 3L4.5 6.5L8 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>';
@@ -165,7 +165,7 @@
   function initBar() {
     if (document.getElementById('mbar')) return;
     // the homepage has the form on the page; everywhere else goes to it
-    var book = document.getElementById('ctaForm') ? '#contact' : 'index.html#contact';
+    var book = document.getElementById('ctaForm') ? '#contact' : '/#contact';
     var bar = document.createElement('div');
     bar.id = 'mbar';
     bar.innerHTML =
@@ -204,7 +204,7 @@
       '<nav>' + buildMenu() +
         '<div class="mnav-cta">' +
           '<a class="call" href="tel:+96550610991">Call +965 5061 0991</a>' +
-          '<a class="book" href="index.html#contact">Free Consultation</a>' +
+          '<a class="book" href="/#contact">Free Consultation</a>' +
         '</div>' +
       '</nav>';
     document.body.appendChild(drawer);

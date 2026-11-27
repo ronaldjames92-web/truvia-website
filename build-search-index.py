@@ -57,7 +57,7 @@ def build():
         body = clean_text(markup)[:1500]
 
         entries.append({
-            "url": path,
+            "url": "/" if path == "index.html" else path[:-5],  # clean URL, no redirect
             "title": title,
             "section": "Blog" if path.startswith("news-") else SECTION.get(path, "Australia"),
             "description": description,
