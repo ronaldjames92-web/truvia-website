@@ -110,7 +110,7 @@ export async function onRequest(context) {
   const config = await loadConfig(context);
   if (!config) {
     log("config_missing");
-    return json({ error: "unavailable" }, 503);
+    return json({ error: "unavailable", reason: "config" }, 503);
   }
   const input = validate(body, config);
   if (!input) {
@@ -120,7 +120,7 @@ export async function onRequest(context) {
 
   if (!env.ANTHROPIC_API_KEY) {
     log("api_key_missing");
-    return json({ error: "unavailable" }, 503);
+    return json({ error: "unavailable", reason: "key" }, 503);
   }
 
   // 4) Ask Claude, check the result, retry once if needed.
@@ -201,7 +201,7 @@ async function loadConfig(context) {
   if (configCache && Date.now() - configFetchedAt < 5 * 60 * 1000) return configCache;
   try {
     const url = new URL("/review-config.json", context.request.url);
-    const res = await context.env.ASSETS.fetch(url);
+    const res = await context.env.ASSETS.fetch(new Request(url.toString(), { method: "GET" }));
     if (!res.ok) return configCache;
     const cfg = await res.json();
     if (!Array.isArray(cfg.highlights) || !Array.isArray(cfg.improvements) || !Array.isArray(cfg.services)) return configCache;
