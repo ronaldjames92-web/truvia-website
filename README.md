@@ -126,7 +126,7 @@ last item). Push to a preview branch first and check the page.
 stars, chips, staff names, service and the optional note, checks every value against
 `review-config.json`, and calls the Claude API (`claude-sonnet-5-5`) asking for
 JSON with exactly two drafts: medium and detailed. The page shows the
-detailed one first, marked "Recommended", and the shorter (medium) one below.
+shorter (medium) one first, marked "Recommended", and the detailed one below.
 
 Rules built in:
 

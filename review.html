@@ -545,8 +545,8 @@
   function renderDrafts(d) {
     var box = $('drafts');
     box.innerHTML = '';
-    // detailed first (marked Recommended), shorter one below
-    [['detailed', 'Recommended', ''], ['medium', 'Shorter', ' tag-plain']].forEach(function (pair) {
+    // shorter one first (marked Recommended), detailed one below
+    [['medium', 'Recommended', ''], ['detailed', 'More detail', ' tag-plain']].forEach(function (pair) {
       var text = typeof d[pair[0]] === 'string' ? d[pair[0]] : '';
       if (!text) return;
       var card = document.createElement('div');
