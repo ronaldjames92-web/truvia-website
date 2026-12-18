@@ -268,6 +268,33 @@ src="https://www.facebook.com/tr?id=1937357283786150&ev=PageView&noscript=1"
   ]
 }
 </script>
+<style id="faq-polish">
+/* FAQ accordion — premium polish (Dec 2026), same look as the homepage */
+.faq-item{background:#ffffff;border:1px solid rgba(47,72,109,0.12);border-radius:16px;margin-bottom:12px;overflow:hidden;box-shadow:0 1px 2px rgba(28,43,58,0.04);transition:border-color .3s,box-shadow .3s}
+.faq-item:hover{border-color:rgba(158,133,72,0.38);box-shadow:0 8px 24px rgba(28,43,58,0.06)}
+.faq-item[open]{border-color:rgba(158,133,72,0.45);box-shadow:inset 3px 0 0 #9E8548,0 14px 36px rgba(28,43,58,0.08)}
+.faq-item summary{font-family:'Manrope',sans-serif;font-weight:700;font-size:16px;color:#1C2B3A;padding:22px 24px 22px 28px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:20px;transition:color .2s}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary:hover{color:#2F486D}
+.faq-item summary:focus-visible{outline:2px solid #9E8548;outline-offset:-2px;border-radius:16px}
+.faq-icon{flex-shrink:0;width:32px;height:32px;border-radius:50%;border:1px solid rgba(158,133,72,0.4);display:flex;align-items:center;justify-content:center;color:#9E8548;transition:transform .4s cubic-bezier(.16,1,.3,1),background .3s,color .3s,border-color .3s}
+.faq-icon svg{display:block}
+.faq-item[open] .faq-icon{transform:rotate(45deg);background:#9E8548;border-color:#9E8548;color:#ffffff}
+.faq-a{padding:0 28px 24px;font-family:'Inter',sans-serif;font-size:14.5px;color:#5B6B7E;line-height:1.8}
+.faq-item[open] .faq-a{animation:faqIn .45s cubic-bezier(.16,1,.3,1)}
+@keyframes faqIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+/* FAQ on a dark navy section */
+.faq-item.faq-dark{background:rgba(255,255,255,0.04);border-color:rgba(255,255,255,0.1);box-shadow:none}
+.faq-item.faq-dark:hover{border-color:rgba(212,176,106,0.4);box-shadow:none}
+.faq-item.faq-dark[open]{background:rgba(255,255,255,0.06);border-color:rgba(212,176,106,0.45);box-shadow:inset 3px 0 0 #d4b06a,0 14px 36px rgba(0,0,0,0.25)}
+.faq-item.faq-dark summary{color:#ffffff}
+.faq-item.faq-dark summary:hover{color:#F3E3BC}
+.faq-item.faq-dark .faq-icon{border-color:rgba(212,176,106,0.45);color:#d4b06a}
+.faq-item.faq-dark[open] .faq-icon{background:#d4b06a;border-color:#d4b06a;color:#0c1d36}
+.faq-item.faq-dark .faq-a{color:rgba(255,255,255,0.65)}
+@media (max-width:640px){.faq-item summary{font-size:15px;padding:18px 18px 18px 20px;gap:14px}.faq-a{padding:0 20px 20px;font-size:14px}}
+@media (prefers-reduced-motion:reduce){.faq-item[open] .faq-a{animation:none}.faq-icon{transition:none}}
+</style>
 </head>
 <body>
 
@@ -366,10 +393,10 @@ src="https://www.facebook.com/tr?id=1937357283786150&ev=PageView&noscript=1"
   <div style="max-width:860px;margin:0 auto;">
     <div class="section-tag" style="margin-bottom:18px;">Frequently Asked</div>
     <h2 style="font-family:'Manrope',sans-serif;font-weight:800;font-size:clamp(28px,3.4vw,40px);color:#1C2B3A;line-height:1.08;letter-spacing:-1px;margin-bottom:30px;">Chef &amp; hospitality PR questions</h2>
-    <details style="background:#ffffff;border:1px solid #E2DDD9;border-radius:12px;margin-bottom:12px;overflow:hidden;"><summary style="font-family:'Manrope',sans-serif;font-weight:700;font-size:16px;color:#1C2B3A;padding:20px 24px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;">Do I need a job offer to migrate as a chef?<span style="color:#9E8548;font-size:22px;flex-shrink:0;">+</span></summary><div style="padding:0 24px 22px;font-family:'Inter',sans-serif;font-size:14px;color:#6B7A8D;line-height:1.75;">Not always. Depending on your exact role and the occupation lists in force, you may qualify for a points-tested GSM visa or need employer sponsorship (482). We check your options before you start.</div></details>
-    <details style="background:#ffffff;border:1px solid #E2DDD9;border-radius:12px;margin-bottom:12px;overflow:hidden;"><summary style="font-family:'Manrope',sans-serif;font-weight:700;font-size:16px;color:#1C2B3A;padding:20px 24px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;">Can I get PR eventually as a chef?<span style="color:#9E8548;font-size:22px;flex-shrink:0;">+</span></summary><div style="padding:0 24px 22px;font-family:'Inter',sans-serif;font-size:14px;color:#6B7A8D;line-height:1.75;">Yes — after time in a sponsored role, or through regional employer nomination, many chefs transition to permanent residence via the 186 or a regional PR pathway.</div></details>
-    <details style="background:#ffffff;border:1px solid #E2DDD9;border-radius:12px;margin-bottom:12px;overflow:hidden;"><summary style="font-family:'Manrope',sans-serif;font-weight:700;font-size:16px;color:#1C2B3A;padding:20px 24px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;">Can I apply from Kuwait?<span style="color:#9E8548;font-size:22px;flex-shrink:0;">+</span></summary><div style="padding:0 24px 22px;font-family:'Inter',sans-serif;font-size:14px;color:#6B7A8D;line-height:1.75;">Yes. Most of our clients apply while living and working in Kuwait or the GCC. The skills assessment, English test and visa application can all be done from here.</div></details>
-    <details style="background:#ffffff;border:1px solid #E2DDD9;border-radius:12px;margin-bottom:12px;overflow:hidden;"><summary style="font-family:'Manrope',sans-serif;font-weight:700;font-size:16px;color:#1C2B3A;padding:20px 24px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;">Who assesses chefs and hospitality managers?<span style="color:#9E8548;font-size:22px;flex-shrink:0;">+</span></summary><div style="padding:0 24px 22px;font-family:'Inter',sans-serif;font-size:14px;color:#6B7A8D;line-height:1.75;">Trades Recognition Australia assesses chefs, cooks, bakers and pastry cooks. VETASSESS assesses café, restaurant and hotel managers.</div></details>
+    <details class="faq-item"><summary>Do I need a job offer to migrate as a chef?<span class="faq-icon" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M6 1v10M1 6h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span></summary><div class="faq-a">Not always. Depending on your exact role and the occupation lists in force, you may qualify for a points-tested GSM visa or need employer sponsorship (482). We check your options before you start.</div></details>
+    <details class="faq-item"><summary>Can I get PR eventually as a chef?<span class="faq-icon" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M6 1v10M1 6h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span></summary><div class="faq-a">Yes — after time in a sponsored role, or through regional employer nomination, many chefs transition to permanent residence via the 186 or a regional PR pathway.</div></details>
+    <details class="faq-item"><summary>Can I apply from Kuwait?<span class="faq-icon" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M6 1v10M1 6h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span></summary><div class="faq-a">Yes. Most of our clients apply while living and working in Kuwait or the GCC. The skills assessment, English test and visa application can all be done from here.</div></details>
+    <details class="faq-item"><summary>Who assesses chefs and hospitality managers?<span class="faq-icon" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M6 1v10M1 6h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span></summary><div class="faq-a">Trades Recognition Australia assesses chefs, cooks, bakers and pastry cooks. VETASSESS assesses café, restaurant and hotel managers.</div></details>
   </div>
 </section>
 

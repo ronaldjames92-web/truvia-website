@@ -290,6 +290,33 @@ src="https://www.facebook.com/tr?id=1937357283786150&ev=PageView&noscript=1"
   ]
 }
 </script>
+<style id="faq-polish">
+/* FAQ accordion — premium polish (Dec 2026), same look as the homepage */
+.faq-item{background:#ffffff;border:1px solid rgba(47,72,109,0.12);border-radius:16px;margin-bottom:12px;overflow:hidden;box-shadow:0 1px 2px rgba(28,43,58,0.04);transition:border-color .3s,box-shadow .3s}
+.faq-item:hover{border-color:rgba(158,133,72,0.38);box-shadow:0 8px 24px rgba(28,43,58,0.06)}
+.faq-item[open]{border-color:rgba(158,133,72,0.45);box-shadow:inset 3px 0 0 #9E8548,0 14px 36px rgba(28,43,58,0.08)}
+.faq-item summary{font-family:'Manrope',sans-serif;font-weight:700;font-size:16px;color:#1C2B3A;padding:22px 24px 22px 28px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:20px;transition:color .2s}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary:hover{color:#2F486D}
+.faq-item summary:focus-visible{outline:2px solid #9E8548;outline-offset:-2px;border-radius:16px}
+.faq-icon{flex-shrink:0;width:32px;height:32px;border-radius:50%;border:1px solid rgba(158,133,72,0.4);display:flex;align-items:center;justify-content:center;color:#9E8548;transition:transform .4s cubic-bezier(.16,1,.3,1),background .3s,color .3s,border-color .3s}
+.faq-icon svg{display:block}
+.faq-item[open] .faq-icon{transform:rotate(45deg);background:#9E8548;border-color:#9E8548;color:#ffffff}
+.faq-a{padding:0 28px 24px;font-family:'Inter',sans-serif;font-size:14.5px;color:#5B6B7E;line-height:1.8}
+.faq-item[open] .faq-a{animation:faqIn .45s cubic-bezier(.16,1,.3,1)}
+@keyframes faqIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+/* FAQ on a dark navy section */
+.faq-item.faq-dark{background:rgba(255,255,255,0.04);border-color:rgba(255,255,255,0.1);box-shadow:none}
+.faq-item.faq-dark:hover{border-color:rgba(212,176,106,0.4);box-shadow:none}
+.faq-item.faq-dark[open]{background:rgba(255,255,255,0.06);border-color:rgba(212,176,106,0.45);box-shadow:inset 3px 0 0 #d4b06a,0 14px 36px rgba(0,0,0,0.25)}
+.faq-item.faq-dark summary{color:#ffffff}
+.faq-item.faq-dark summary:hover{color:#F3E3BC}
+.faq-item.faq-dark .faq-icon{border-color:rgba(212,176,106,0.45);color:#d4b06a}
+.faq-item.faq-dark[open] .faq-icon{background:#d4b06a;border-color:#d4b06a;color:#0c1d36}
+.faq-item.faq-dark .faq-a{color:rgba(255,255,255,0.65)}
+@media (max-width:640px){.faq-item summary{font-size:15px;padding:18px 18px 18px 20px;gap:14px}.faq-a{padding:0 20px 20px;font-size:14px}}
+@media (prefers-reduced-motion:reduce){.faq-item[open] .faq-a{animation:none}.faq-icon{transition:none}}
+</style>
 </head>
 <body>
 
@@ -413,11 +440,11 @@ src="https://www.facebook.com/tr?id=1937357283786150&ev=PageView&noscript=1"
   <div style="max-width:860px;margin:0 auto;">
     <div class="section-tag" style="margin-bottom:18px;">Frequently Asked</div>
     <h2 style="font-family:'Manrope',sans-serif;font-weight:800;font-size:clamp(28px,3.4vw,40px);color:#1C2B3A;line-height:1.08;letter-spacing:-1px;margin-bottom:30px;">IELTS Coaching questions</h2>
-    <details style="background:#ffffff;border:1px solid #E2DDD9;border-radius:12px;margin-bottom:12px;overflow:hidden;"><summary style="font-family:'Manrope',sans-serif;font-weight:700;font-size:16px;color:#1C2B3A;padding:20px 24px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;">Is the IELTS coaching online or in person?<span style="color:#9E8548;font-size:22px;flex-shrink:0;">+</span></summary><div style="padding:0 24px 22px;font-family:'Inter',sans-serif;font-size:14px;color:#6B7A8D;line-height:1.75;">It's live online and one-on-one, so you can join from anywhere in Kuwait or the GCC. Our office is in Salmiya if you'd like to meet the team before you start.</div></details>
-    <details style="background:#ffffff;border:1px solid #E2DDD9;border-radius:12px;margin-bottom:12px;overflow:hidden;"><summary style="font-family:'Manrope',sans-serif;font-weight:700;font-size:16px;color:#1C2B3A;padding:20px 24px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;">Do I need to be a Truvia migration client?<span style="color:#9E8548;font-size:22px;flex-shrink:0;">+</span></summary><div style="padding:0 24px 22px;font-family:'Inter',sans-serif;font-size:14px;color:#6B7A8D;line-height:1.75;">No. IELTS coaching is open to everyone, whatever you need your score for.</div></details>
-    <details style="background:#ffffff;border:1px solid #E2DDD9;border-radius:12px;margin-bottom:12px;overflow:hidden;"><summary style="font-family:'Manrope',sans-serif;font-weight:700;font-size:16px;color:#1C2B3A;padding:20px 24px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;">Academic or General Training: which one do I need?<span style="color:#9E8548;font-size:22px;flex-shrink:0;">+</span></summary><div style="padding:0 24px 22px;font-family:'Inter',sans-serif;font-size:14px;color:#6B7A8D;line-height:1.75;">Australian skilled visas accept either. Canada's economic immigration programs need General Training. Universities and most professional registration bodies ask for Academic. We confirm the right one for you.</div></details>
-    <details style="background:#ffffff;border:1px solid #E2DDD9;border-radius:12px;margin-bottom:12px;overflow:hidden;"><summary style="font-family:'Manrope',sans-serif;font-weight:700;font-size:16px;color:#1C2B3A;padding:20px 24px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;">What IELTS score do I need for Australian PR?<span style="color:#9E8548;font-size:22px;flex-shrink:0;">+</span></summary><div style="padding:0 24px 22px;font-family:'Inter',sans-serif;font-size:14px;color:#6B7A8D;line-height:1.75;">Most skilled visas need at least 6 in each band. A score of 7 in each band adds 10 points, and 8 in each band adds 20 points.</div></details>
-    <details style="background:#ffffff;border:1px solid #E2DDD9;border-radius:12px;margin-bottom:12px;overflow:hidden;"><summary style="font-family:'Manrope',sans-serif;font-weight:700;font-size:16px;color:#1C2B3A;padding:20px 24px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;">Should I take IELTS or PTE?<span style="color:#9E8548;font-size:22px;flex-shrink:0;">+</span></summary><div style="padding:0 24px 22px;font-family:'Inter',sans-serif;font-size:14px;color:#6B7A8D;line-height:1.75;">Both are accepted for Australian visas. Some people do better with IELTS's face-to-face speaking, others with PTE's computer scoring. We help you choose at your free level check.</div></details>
+    <details class="faq-item"><summary>Is the IELTS coaching online or in person?<span class="faq-icon" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M6 1v10M1 6h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span></summary><div class="faq-a">It's live online and one-on-one, so you can join from anywhere in Kuwait or the GCC. Our office is in Salmiya if you'd like to meet the team before you start.</div></details>
+    <details class="faq-item"><summary>Do I need to be a Truvia migration client?<span class="faq-icon" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M6 1v10M1 6h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span></summary><div class="faq-a">No. IELTS coaching is open to everyone, whatever you need your score for.</div></details>
+    <details class="faq-item"><summary>Academic or General Training: which one do I need?<span class="faq-icon" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M6 1v10M1 6h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span></summary><div class="faq-a">Australian skilled visas accept either. Canada's economic immigration programs need General Training. Universities and most professional registration bodies ask for Academic. We confirm the right one for you.</div></details>
+    <details class="faq-item"><summary>What IELTS score do I need for Australian PR?<span class="faq-icon" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M6 1v10M1 6h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span></summary><div class="faq-a">Most skilled visas need at least 6 in each band. A score of 7 in each band adds 10 points, and 8 in each band adds 20 points.</div></details>
+    <details class="faq-item"><summary>Should I take IELTS or PTE?<span class="faq-icon" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M6 1v10M1 6h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span></summary><div class="faq-a">Both are accepted for Australian visas. Some people do better with IELTS's face-to-face speaking, others with PTE's computer scoring. We help you choose at your free level check.</div></details>
   </div>
 </section>
 
