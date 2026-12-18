@@ -1,0 +1,14 @@
+# macOS
+.DS_Store
+
+# Local-only tool settings
+.claude/launch.json
+.claude/settings.local.json
+
+# Local secrets (Cloudflare reads ANTHROPIC_API_KEY from here when testing locally)
+.dev.vars
+.env
+
+# Tooling
+node_modules/
+.wrangler/

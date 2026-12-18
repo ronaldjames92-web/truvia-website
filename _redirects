@@ -1,0 +1,5 @@
+# Keep internal files off the public site (redirects are applied even when a file exists)
+/CLAUDE.md / 301
+/README.md / 301
+/build-search-index.py / 301
+/functions/* / 301

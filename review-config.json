@@ -1,0 +1,33 @@
+{
+  "googleReviewUrl": "https://maps.google.com/?cid=5854586339433703971",
+  "privateFeedbackEmail": "info@truviaconsultants.com",
+  "services": [
+    { "name": "Australia PR / Skilled Migration", "aliases": ["australia pr", "australia skilled migration", "skilled migration", "gsm", "australia migration"] },
+    { "name": "Australia Visitor Visa", "aliases": ["visitor visa", "tourist visa", "australia tourist visa"] },
+    { "name": "Skills Assessment", "aliases": ["australia skills assessment"] },
+    { "name": "Employer Sponsored Visa", "aliases": ["employer sponsored", "australia employer sponsored"] },
+    { "name": "Canada Express Entry", "aliases": ["canada", "express entry", "canada immigration"] },
+    { "name": "New Zealand Migration", "aliases": ["new zealand", "nz"] },
+    { "name": "PTE Coaching", "aliases": ["pte"] },
+    { "name": "IELTS Coaching", "aliases": ["ielts"] },
+    { "name": "OET Coaching", "aliases": ["oet"] },
+    { "name": "Other visa service", "aliases": ["other"] }
+  ],
+  "highlights": [
+    "Clear communication",
+    "Fast turnaround",
+    "Knowledgeable team",
+    "Kept me updated",
+    "Smooth process",
+    "Great outcome",
+    "Friendly staff"
+  ],
+  "improvements": [
+    "Slow replies",
+    "Took longer than expected",
+    "Unclear next steps",
+    "Hard to reach",
+    "Fees weren't clear",
+    "Felt rushed"
+  ]
+}

@@ -1,0 +1,133 @@
+# Truvia Consultants website
+
+Plain HTML site (no framework, no build step).
+
+**How it goes live:** push to the `main` branch on GitHub → Cloudflare Pages
+publishes it automatically within about a minute. Hostinger only holds the
+domain name; DNS is on Cloudflare.
+
+**Test copies:** push any other branch (for example `preview-something`) and
+Cloudflare builds a private test copy at
+`https://<branch-name>.truvia-website.pages.dev` (branch names longer than
+28 characters are cut short in that address).
+
+This README isn't public on the site: `_redirects` hides it, along with
+`CLAUDE.md`, `build-search-index.py` and the `functions/` folder.
+
+---
+
+## AI review page (`/review`)
+
+A page you send to clients after their case. It helps them write a Google
+review: they pick stars and a few chips, Claude writes three drafts, and they
+copy one, edit it if they like, and post it on Google **themselves**.
+
+### Link format for the CRM
+
+```
+https://www.truviaconsultants.com/review?name=Priya&service=PTE%20Coaching
+```
+
+- `name`: the client's first name. Used only for "Hi Priya," and removed
+  from the address bar as soon as the page opens. It is never sent to the AI,
+  to Google, or to analytics (the page has no analytics or Meta Pixel).
+- `service`: optional. Pre-selects the service if it matches a service
+  name or one of its `aliases` in `review-config.json`, ignoring case. Spaces
+  become `%20`. If it doesn't match, nothing is pre-selected and the client
+  can choose.
+- Both are optional: `https://www.truviaconsultants.com/review` works on its
+  own and says "Hi there,".
+
+### Where the API key goes
+
+The key lives only in Cloudflare, never in this repo:
+
+1. Cloudflare dashboard → **Workers & Pages** → **truvia-website** →
+   **Settings** → **Variables and Secrets** → **Add**.
+2. Type **Secret**, name `ANTHROPIC_API_KEY`, value = the key from
+   console.anthropic.com (API keys).
+3. Add it for both **Production** and **Preview** (switch at the top of the
+   Settings page).
+4. Changes apply to the next deployment. To apply right away, go to
+   **Deployments** and use **Retry deployment** on the latest one.
+
+To replace the key: create a new one in the Anthropic Console, update the
+secret in Cloudflare, retry the deployment, then delete the old key in the
+Console.
+
+For local testing with `wrangler pages dev`, put `ANTHROPIC_API_KEY=...` in a
+file named `.dev.vars` in the project folder. It is listed in `.gitignore` so
+it can't be committed.
+
+### Rate limit storage (KV)
+
+The server allows 10 draft requests per visitor per hour. To make that count
+reliable across Cloudflare's servers it uses a small KV store:
+
+1. Cloudflare dashboard → **Storage & Databases** → **KV** → **Create**,
+   name it `truvia-review-ratelimit`.
+2. **Workers & Pages** → **truvia-website** → **Settings** → **Bindings** →
+   **Add** → **KV namespace**. Variable name `RATE_LIMIT`, namespace
+   `truvia-review-ratelimit`. Add it for Production and Preview.
+3. Retry the latest deployment.
+
+Without the binding the page still works, but the limit is only best-effort.
+Visitor addresses are hashed before counting and the counts expire after
+about an hour.
+
+### Changing services, chips, the Google link or the feedback email
+
+Everything the client can pick is in **`review-config.json`**. The page and
+the server both read it, so you only edit it in one place:
+
+- `googleReviewUrl`: where "Use this" and "Write my own" send the client.
+  Use the short review link from Google Business Profile → **Ask for reviews**
+  (looks like `https://g.page/r/.../review`).
+- `privateFeedbackEmail`: address behind "Tell us privately what we could
+  improve" (shown for 1 to 3 stars, next to the Google option, never instead
+  of it).
+- `services`: each has a `name` (shown to the client) and `aliases`
+  (other spellings your CRM might send in `?service=`).
+- `highlights`: the "What stood out?" chips.
+- `improvements`: the "What could have been better?" chips, shown only for
+  1 to 3 stars so low-rating drafts can be honest.
+
+Keep the JSON valid (double quotes, commas between items, no comma after the
+last item). Push to a preview branch first and check the page.
+
+### How the drafts are written
+
+`functions/api/review-drafts.js` (a Cloudflare Pages Function) receives the
+stars, chips, service and the optional note, checks every value against
+`review-config.json`, and calls the Claude API (`claude-sonnet-5-5`) asking for
+JSON with exactly three drafts: short, medium and detailed.
+
+Rules built in:
+
+- Every rating gets the same flow and the Google option stays visible. No
+  review gating.
+- Drafts use only what the client selected or wrote. The server rejects
+  drafts that mention outcomes, numbers, scores, links and similar details the
+  client didn't give, and retries once.
+- Clichés and AI-sounding phrases, em dashes, emojis and hashtags are blocked
+  or cleaned up.
+- The client's note is limited to 500 characters and treated as data only.
+- Only requests from the site itself are accepted; 10 per visitor per hour.
+- The page allows 4 sets of drafts per visit (the first plus 3 "Try different
+  wording").
+- If anything fails, the client sees a friendly message and the "Write my own
+  review" link. Nothing is ever posted automatically.
+- Nothing the client sends is stored. Logs contain only event names and
+  status codes (Cloudflare → truvia-website → Functions/Logs).
+
+Cost: about 1 US cent per set of drafts. Set a monthly spend limit in the
+Anthropic Console to cap it.
+
+### Deploying changes
+
+1. Make the change on a branch named `preview-...` and push it.
+2. Open the test copy at `https://preview-....truvia-website.pages.dev/review`
+   on a phone (iPhone Safari and Android Chrome), ideally by sending the link
+   to yourself on WhatsApp. Don't post test reviews on Google.
+3. When it looks right, merge the branch into `main` and push. Cloudflare
+   publishes it within about a minute.
