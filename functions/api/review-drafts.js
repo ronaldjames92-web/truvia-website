@@ -377,6 +377,7 @@ function checkDrafts(drafts, input) {
     }
     if ((text.match(/!/g) || []).length > 1) style.push("Use at most one exclamation mark per draft.");
     if (/\b(ai|chatgpt|claude)\b/i.test(text)) style.push("Do not mention AI.");
+    if (/\b(one|two|three|four|five|[1-5])[ -]?stars?\b/i.test(text)) style.push("Do not mention the number of stars.");
 
     for (const term of OUTCOME_TERMS) {
       const hit = lower.match(term);
