@@ -13,6 +13,9 @@
     /* ---- stack every multi-column grid into a single column ---- */
     '  [style*="grid-template-columns"]{ grid-template-columns:1fr !important; }',
     '  [style*="grid-template-columns"]{ gap:28px !important; }',
+    /* ---- footer: logo/intro full width, link columns two per row (was one long column) ---- */
+    '  footer [style*="grid-template-columns"]{ grid-template-columns:1fr 1fr !important; column-gap:20px !important; row-gap:32px !important; }',
+    '  footer [style*="grid-template-columns"] > :first-child{ grid-column:1 / -1; }',
     /* ---- media never overflows ---- */
     '  img{ max-width:100% !important; }',
     /* ---- kill sticky columns (they overlap content once grids stack to 1fr) ---- */
