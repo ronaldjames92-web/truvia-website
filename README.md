@@ -61,7 +61,8 @@ it can't be committed.
 
 ### Rate limit storage (KV)
 
-The server allows 10 draft requests per visitor per hour. To make that count
+The server allows 30 draft requests per internet connection per hour (people on
+the same Wi-Fi, such as the office, share it). To make that count
 reliable across Cloudflare's servers it uses a small KV store:
 
 1. Cloudflare dashboard → **Storage & Databases** → **KV** → **Create**,
@@ -112,7 +113,7 @@ Rules built in:
 - Clichés and AI-sounding phrases, em dashes, emojis and hashtags are blocked
   or cleaned up.
 - The client's note is limited to 500 characters and treated as data only.
-- Only requests from the site itself are accepted; 10 per visitor per hour.
+- Only requests from the site itself are accepted; 30 per internet connection per hour.
 - The page allows 4 sets of drafts per visit (the first plus 3 "Try different
   wording").
 - If anything fails, the client sees a friendly message and the "Write my own

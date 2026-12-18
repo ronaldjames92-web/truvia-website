@@ -18,7 +18,7 @@ const API_URL = "https://api.anthropic.com/v1/messages";
 const API_VERSION = "2026-10-21";
 const MAX_BODY_BYTES = 4000;
 const MAX_NOTE_CHARS = 500;
-const LIMIT_PER_HOUR = 10;
+const LIMIT_PER_HOUR = 30; // per internet connection, so office Wi-Fi visitors share it
 const API_TIMEOUT_MS = 30000;
 const MAX_API_CALLS = 2; // first try + one retry (busy API or a draft that broke the rules)
 
