@@ -148,7 +148,7 @@
         <div class="star-word" id="star-word" aria-live="polite"></div>
       </div>
 
-      <div class="q">
+      <div class="q" id="stage-block">
         <span class="q-label" id="stage-label">Where are you with Truvia?</span>
         <div class="stages" id="stages" role="radiogroup" aria-labelledby="stage-label"></div>
       </div>
@@ -636,7 +636,10 @@
       setLinks(cfg);
       buildServices(cfg.services || []);
       buildStages(cfg.stages || []);
-      setStage(findStage(rawStage) || serviceStage());
+      // when the link already says the stage, don't ask again
+      var linkStage = findStage(rawStage);
+      if (linkStage) $('stage-block').hidden = true;
+      setStage(linkStage || serviceStage());
       updateWriteButton();
     })
     .catch(function () {
