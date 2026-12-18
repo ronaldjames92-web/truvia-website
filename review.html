@@ -183,8 +183,8 @@
     <!-- ===== Step 2: drafts ===== -->
     <section id="view-drafts" hidden>
       <h2 id="drafts-title">Here are three drafts</h2>
-      <p class="lead">Edit anything you like, then tap <strong>Use this</strong> on the one that sounds most like you.</p>
-      <p class="ai-note">These drafts are written by AI from your answers. Please check it says what you mean before you post.</p>
+      <p class="lead" id="drafts-lead">Edit anything you like, then tap <strong>Use this</strong> on the one that sounds most like you.</p>
+      <p class="ai-note" id="drafts-ai-note">These drafts are written by AI from your answers. Please check it says what you mean before you post.</p>
 
       <div id="drafts-loading" aria-hidden="true">
         <div class="sk"><i></i><i style="width:92%"></i><i style="width:60%"></i></div>
@@ -195,7 +195,10 @@
 
       <div id="drafts"></div>
 
-      <div id="drafts-error" class="notice notice-error" role="alert" hidden></div>
+      <div id="drafts-error" hidden>
+        <div class="notice notice-error" role="alert" id="drafts-error-text"></div>
+        <a class="btn btn-gold google-link" href="#" target="_blank" rel="noopener" style="margin-top:16px;">Write my own review on Google</a>
+      </div>
 
       <div class="regen-row">
         <button type="button" class="btn btn-ghost" id="regen-btn">Try different wording</button>
@@ -375,6 +378,7 @@
     showDraftsView();
     $('drafts').innerHTML = '';
     $('drafts-error').hidden = true;
+    setDraftsHeading('loading');
     $('drafts-loading').hidden = false;
     $('loading-msg').textContent = 'Writing your drafts…';
     $('regen-btn').disabled = true;
@@ -395,9 +399,11 @@
     }).then(function (r) {
       if (!r.res.ok || !r.data || !r.data.drafts) throw { status: r.res.status };
       renderDrafts(r.data.drafts);
+      setDraftsHeading('ok');
     }).catch(function (err) {
-      $('drafts-error').textContent = friendlyError(err && err.status);
+      $('drafts-error-text').textContent = friendlyError(err && err.status);
       $('drafts-error').hidden = false;
+      setDraftsHeading('error');
     }).then(function () {
       if (timer) clearTimeout(timer);
       state.busy = false;
@@ -408,11 +414,21 @@
     });
   }
 
+  function setDraftsHeading(mode) {
+    $('drafts-title').textContent = mode === 'loading' ? 'Writing your drafts\u2026'
+      : mode === 'error' ? 'Sorry, something went wrong' : 'Here are three drafts';
+    $('drafts-lead').hidden = mode === 'error';
+    $('drafts-ai-note').hidden = mode === 'error';
+  }
+
   function updateRegen() {
     var b = $('regen-btn');
     var left = state.generationsLeft;
+    var haveDrafts = $('drafts').children.length > 0;
     b.disabled = left <= 0 || state.busy;
-    b.textContent = left > 0 ? 'Try different wording (' + left + ' left)' : 'No more new versions, but you can edit any draft';
+    b.textContent = left <= 0
+      ? (haveDrafts ? 'No more new versions, but you can edit any draft' : 'Please write your own review on Google')
+      : (haveDrafts ? 'Try different wording (' + left + ' left)' : 'Try again (' + left + ' left)');
   }
 
   function autoGrow(ta) { ta.style.height = 'auto'; ta.style.height = (ta.scrollHeight + 2) + 'px'; }
