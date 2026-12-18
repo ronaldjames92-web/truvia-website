@@ -19,7 +19,7 @@ This README isn't public on the site: `_redirects` hides it, along with
 ## AI review page (`/review`)
 
 A page you send to clients after their case. It helps them write a Google
-review: they pick stars and a few chips, Claude writes three drafts, and they
+review: they pick stars and a few chips, Claude writes two drafts, and they
 copy one, edit it if they like, and post it on Google **themselves**.
 
 ### Link format for the CRM
@@ -125,7 +125,9 @@ last item). Push to a preview branch first and check the page.
 `functions/api/review-drafts.js` (a Cloudflare Pages Function) receives the
 stars, chips, staff names, service and the optional note, checks every value against
 `review-config.json`, and calls the Claude API (`claude-sonnet-5-5`) asking for
-JSON with exactly three drafts: short, medium and detailed.
+JSON with exactly two drafts: medium and detailed. The page shows the medium
+one first, marked "Recommended" (most people pick the top one, and a 3 to 4
+sentence review reads naturally on Google), and the detailed one second.
 
 Rules built in:
 

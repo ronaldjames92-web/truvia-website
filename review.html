@@ -94,6 +94,7 @@
   .draft{ border:1px solid var(--line); border-radius:16px; padding:16px; margin-top:16px; background:#fff; }
   .draft-head{ display:flex; align-items:center; justify-content:space-between; margin-bottom:10px; }
   .tag{ font:700 12px/1 'Inter',sans-serif; letter-spacing:.06em; text-transform:uppercase; color:var(--gold); background:var(--gold-soft); padding:6px 10px; border-radius:100px; }
+  .tag-plain{ color:var(--muted); background:#EEF2F7; }
   .edit-hint{ font-size:12px; color:var(--muted); }
   .draft textarea{ border:1px dashed rgba(47,72,109,0.18); background:#FAFCFE; min-height:0; resize:none; overflow:hidden; font-size:16px; line-height:1.55; }
   .draft .btn{ margin-top:12px; min-height:48px; }
@@ -205,12 +206,11 @@
 
     <!-- ===== Step 2: drafts ===== -->
     <section id="view-drafts" hidden>
-      <h2 id="drafts-title">Here are three drafts</h2>
+      <h2 id="drafts-title">Here are two drafts</h2>
       <p class="lead" id="drafts-lead">Edit anything you like, then tap <strong>Use this</strong> on the one that sounds most like you.</p>
       <p class="ai-note" id="drafts-ai-note">These drafts are written by AI from your answers. Please check it says what you mean before you post.</p>
 
       <div id="drafts-loading" aria-hidden="true">
-        <div class="sk"><i></i><i style="width:92%"></i><i style="width:60%"></i></div>
         <div class="sk"><i></i><i style="width:96%"></i><i style="width:88%"></i><i style="width:40%"></i></div>
         <div class="sk"><i></i><i style="width:94%"></i><i style="width:90%"></i><i style="width:85%"></i><i style="width:55%"></i></div>
       </div>
@@ -525,7 +525,7 @@
 
   function setDraftsHeading(mode) {
     $('drafts-title').textContent = mode === 'loading' ? 'Writing your drafts\u2026'
-      : mode === 'error' ? 'Sorry, something went wrong' : 'Here are three drafts';
+      : mode === 'error' ? 'Sorry, something went wrong' : 'Here are two drafts';
     $('drafts-lead').hidden = mode === 'error';
     $('drafts-ai-note').hidden = mode === 'error';
   }
@@ -545,7 +545,8 @@
   function renderDrafts(d) {
     var box = $('drafts');
     box.innerHTML = '';
-    [['short', 'Short'], ['medium', 'Medium'], ['detailed', 'Detailed']].forEach(function (pair) {
+    // medium first (most people take the top one), detailed for those who want more
+    [['medium', 'Recommended', ''], ['detailed', 'More detail', ' tag-plain']].forEach(function (pair) {
       var text = typeof d[pair[0]] === 'string' ? d[pair[0]] : '';
       if (!text) return;
       var card = document.createElement('div');
@@ -553,7 +554,7 @@
       var head = document.createElement('div');
       head.className = 'draft-head';
       var tag = document.createElement('span');
-      tag.className = 'tag';
+      tag.className = 'tag' + pair[2];
       tag.textContent = pair[1];
       var hint = document.createElement('span');
       hint.className = 'edit-hint';
