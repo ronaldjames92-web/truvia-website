@@ -1,33 +1,77 @@
 {
   "googleReviewUrl": "https://g.page/r/CSPqzLxBqz9REBE/review",
   "privateFeedbackEmail": "info@truviaconsultants.com",
+  "outcomeChip": "Happy with the result",
   "services": [
-    { "name": "Australia PR / Skilled Migration", "aliases": ["australia pr", "australia skilled migration", "skilled migration", "gsm", "australia migration"] },
-    { "name": "Australia Visitor Visa", "aliases": ["visitor visa", "tourist visa", "australia tourist visa"] },
-    { "name": "Skills Assessment", "aliases": ["australia skills assessment"] },
-    { "name": "Employer Sponsored Visa", "aliases": ["employer sponsored", "australia employer sponsored"] },
-    { "name": "Canada Express Entry", "aliases": ["canada", "express entry", "canada immigration"] },
-    { "name": "New Zealand Migration", "aliases": ["new zealand", "nz"] },
-    { "name": "PTE Coaching", "aliases": ["pte"] },
-    { "name": "IELTS Coaching", "aliases": ["ielts"] },
-    { "name": "OET Coaching", "aliases": ["oet"] },
-    { "name": "Other visa service", "aliases": ["other"] }
+    { "name": "Australia PR / Skilled Migration", "group": "visa", "aliases": ["australia pr", "australia skilled migration", "skilled migration", "gsm", "australia migration"] },
+    { "name": "Australia Visitor Visa", "group": "visa", "aliases": ["visitor visa", "tourist visa", "australia tourist visa"] },
+    { "name": "Skills Assessment", "group": "visa", "aliases": ["australia skills assessment"] },
+    { "name": "Employer Sponsored Visa", "group": "visa", "aliases": ["employer sponsored", "australia employer sponsored"] },
+    { "name": "Canada Express Entry", "group": "visa", "aliases": ["canada", "express entry", "canada immigration"] },
+    { "name": "New Zealand Migration", "group": "visa", "aliases": ["new zealand", "nz"] },
+    { "name": "PTE Coaching", "group": "coaching", "aliases": ["pte"] },
+    { "name": "IELTS Coaching", "group": "coaching", "aliases": ["ielts"] },
+    { "name": "OET Coaching", "group": "coaching", "aliases": ["oet"] },
+    { "name": "Other visa service", "group": "visa", "aliases": ["other", "visa application"] }
   ],
-  "highlights": [
-    "Clear communication",
-    "Fast turnaround",
-    "Knowledgeable team",
-    "Kept me updated",
-    "Smooth process",
-    "Great outcome",
-    "Friendly staff"
-  ],
-  "improvements": [
-    "Slow replies",
-    "Took longer than expected",
-    "Unclear next steps",
-    "Hard to reach",
-    "Fees weren't clear",
-    "Felt rushed"
-  ]
+  "chipSets": {
+    "visa": {
+      "highlights": [
+        "Honest advice on my chances",
+        "Explained every step clearly",
+        "Help with my documents",
+        "Kept me updated",
+        "Quick to reply",
+        "Clear about fees",
+        "Friendly, patient team",
+        "Happy with the result"
+      ],
+      "improvements": [
+        "Slow replies",
+        "Had to chase for updates",
+        "Steps weren't explained clearly",
+        "Took longer than expected",
+        "Fees weren't clear",
+        "Felt rushed"
+      ]
+    },
+    "coaching": {
+      "highlights": [
+        "One-on-one attention",
+        "Clear exam strategies",
+        "Useful mock tests",
+        "Feedback on my weak areas",
+        "Flexible class timings",
+        "Patient, supportive trainer",
+        "More confident for the exam",
+        "Happy with the result"
+      ],
+      "improvements": [
+        "Classes felt rushed",
+        "Not enough practice",
+        "Timings didn't suit me",
+        "Feedback wasn't detailed enough",
+        "Slow replies"
+      ]
+    },
+    "general": {
+      "highlights": [
+        "Honest advice",
+        "Explained things clearly",
+        "Kept me updated",
+        "Quick to reply",
+        "Knowledgeable team",
+        "Friendly team",
+        "Happy with the result"
+      ],
+      "improvements": [
+        "Slow replies",
+        "Had to chase for updates",
+        "Things weren't explained clearly",
+        "Took longer than expected",
+        "Fees weren't clear",
+        "Felt rushed"
+      ]
+    }
+  }
 }

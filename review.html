@@ -143,6 +143,13 @@
       </div>
 
       <div class="q">
+        <label class="q-label" for="service">Which service did you use?</label>
+        <div class="select-wrap" style="margin-top:8px;">
+          <select id="service"><option value="">Choose a service (optional)</option></select>
+        </div>
+      </div>
+
+      <div class="q">
         <span class="q-label" id="hl-label">What stood out?</span>
         <p class="q-hint">Pick any that apply.</p>
         <div class="chips" id="highlights" role="group" aria-labelledby="hl-label"></div>
@@ -155,15 +162,8 @@
       </div>
 
       <div class="q">
-        <label class="q-label" for="service">Which service did you use?</label>
-        <div class="select-wrap" style="margin-top:8px;">
-          <select id="service"><option value="">Choose a service (optional)</option></select>
-        </div>
-      </div>
-
-      <div class="q">
         <label class="q-label" for="note">Anything you'd like to mention? (optional)</label>
-        <textarea id="note" maxlength="500" rows="4" placeholder="In your own words, for example what helped most."></textarea>
+        <textarea id="note" maxlength="500" rows="4" placeholder="In your own words, for example what helped most or how it turned out."></textarea>
         <div class="counter"><span id="note-count">0</span>/500</div>
       </div>
 
@@ -312,11 +312,12 @@
   function buildChips(boxId, items, key) {
     var box = $(boxId);
     box.innerHTML = '';
+    state[key] = state[key].filter(function (l) { return items.indexOf(l) !== -1; });
     items.forEach(function (label) {
       var c = document.createElement('button');
       c.type = 'button';
       c.className = 'chip';
-      c.setAttribute('aria-pressed', 'false');
+      c.setAttribute('aria-pressed', String(state[key].indexOf(label) !== -1));
       c.innerHTML = CHECK_SVG;
       c.appendChild(document.createTextNode(label));
       c.addEventListener('click', function () {
@@ -341,6 +342,25 @@
       sel.appendChild(o);
     });
   }
+
+  /* visa clients and coaching students get different chips */
+  function chipSetFor(cfg, serviceName) {
+    var sets = cfg.chipSets;
+    if (!sets) return { highlights: cfg.highlights || [], improvements: cfg.improvements || [] };
+    var group = 'general';
+    (cfg.services || []).forEach(function (s) {
+      if (s.name === serviceName && s.group && sets[s.group]) group = s.group;
+    });
+    return sets[group] || sets.general || { highlights: [], improvements: [] };
+  }
+
+  function applyChipSet() {
+    var set = chipSetFor(state.config, $('service').value);
+    buildChips('highlights', set.highlights || [], 'highlights');
+    buildChips('improvements', set.improvements || [], 'improvements');
+  }
+
+  $('service').addEventListener('change', function () { if (state.config) applyChipSet(); });
 
   function updateWriteButton() {
     var b = $('write-btn');
@@ -544,9 +564,8 @@
     .then(function (cfg) {
       state.config = cfg;
       setLinks(cfg);
-      buildChips('highlights', cfg.highlights || [], 'highlights');
-      buildChips('improvements', cfg.improvements || [], 'improvements');
       buildServices(cfg.services || []);
+      applyChipSet();
       updateWriteButton();
     })
     .catch(function () {

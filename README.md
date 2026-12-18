@@ -87,11 +87,21 @@ the server both read it, so you only edit it in one place:
 - `privateFeedbackEmail`: address behind "Tell us privately what we could
   improve" (shown for 1 to 3 stars, next to the Google option, never instead
   of it).
-- `services`: each has a `name` (shown to the client) and `aliases`
-  (other spellings your CRM might send in `?service=`).
-- `highlights`: the "What stood out?" chips.
-- `improvements`: the "What could have been better?" chips, shown only for
-  1 to 3 stars so low-rating drafts can be honest.
+- `services`: each has a `name` (shown to the client), `aliases` (other
+  spellings your CRM might send in `?service=`) and a `group`: `visa` or
+  `coaching`. The group decides which chips the client sees.
+- `chipSets`: one set of chips per group, plus `general` for clients who
+  don't pick a service. Each set has:
+  - `highlights`: the "What stood out?" chips.
+  - `improvements`: the "What could have been better?" chips, shown only for
+    1 to 3 stars so low-rating drafts can be honest.
+  The page asks for the service first, then shows that group's chips. If the
+  client changes the service, the chips switch and any picks that don't exist
+  in the new set are cleared.
+- `outcomeChip`: the chip that lets drafts say the client was happy with the
+  result (currently "Happy with the result"). Keep this exact text in every
+  set that should offer it. Without it, drafts say nothing about how things
+  turned out unless the client describes it in their note.
 
 Keep the JSON valid (double quotes, commas between items, no comma after the
 last item). Push to a preview branch first and check the page.
@@ -109,7 +119,9 @@ Rules built in:
   review gating.
 - Drafts use only what the client selected or wrote. The server rejects
   drafts that mention outcomes, numbers, scores, links and similar details the
-  client didn't give, and retries once.
+  client didn't give, and retries once. Words like "outcome", "result",
+  "worked out" or "successful" are allowed only if the client picked the
+  outcome chip or wrote about the result in their note.
 - Clichés and AI-sounding phrases, em dashes, emojis and hashtags are blocked
   or cleaned up.
 - The client's note is limited to 500 characters and treated as data only.
