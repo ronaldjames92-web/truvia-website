@@ -1,50 +1,118 @@
 {
   "googleReviewUrl": "https://g.page/r/CSPqzLxBqz9REBE/review",
   "privateFeedbackEmail": "info@truviaconsultants.com",
-  "outcomeChip": "Happy with the result",
+  "stages": [
+    {
+      "id": "consultation",
+      "label": "I came for a consultation",
+      "aliases": ["consult", "new", "lead", "applicant"],
+      "about": "They came to Truvia for a consultation. Write as someone who had a consultation. Do not say they signed up, that Truvia is handling their case, or what their eligibility result was."
+    },
+    {
+      "id": "client",
+      "label": "My case is in progress",
+      "aliases": ["ongoing", "in progress", "inprogress", "active", "retained"],
+      "about": "They are a current client and their case is still in progress. Do not say the case is finished or describe any result."
+    },
+    {
+      "id": "result",
+      "label": "I got my result",
+      "aliases": ["outcome", "done", "complete", "completed", "approved"],
+      "about": "Their case has reached a result. Mention only the results they picked or wrote about."
+    },
+    {
+      "id": "coaching",
+      "label": "I did PTE / IELTS / OET coaching",
+      "aliases": ["training", "student", "english"],
+      "about": "They took English exam coaching with Truvia."
+    }
+  ],
+  "outcomeChips": [
+    "Positive skills assessment",
+    "Got state nomination",
+    "Received my invitation to apply",
+    "Visa granted",
+    "Achieved my target score"
+  ],
   "services": [
-    { "name": "Australia PR / Skilled Migration", "group": "visa", "aliases": ["australia pr", "australia skilled migration", "skilled migration", "gsm", "australia migration"] },
-    { "name": "Australia Visitor Visa", "group": "visa", "aliases": ["visitor visa", "tourist visa", "australia tourist visa"] },
-    { "name": "Skills Assessment", "group": "visa", "aliases": ["australia skills assessment"] },
-    { "name": "Employer Sponsored Visa", "group": "visa", "aliases": ["employer sponsored", "australia employer sponsored"] },
-    { "name": "Canada Express Entry", "group": "visa", "aliases": ["canada", "express entry", "canada immigration"] },
-    { "name": "New Zealand Migration", "group": "visa", "aliases": ["new zealand", "nz"] },
-    { "name": "PTE Coaching", "group": "coaching", "aliases": ["pte"] },
-    { "name": "IELTS Coaching", "group": "coaching", "aliases": ["ielts"] },
-    { "name": "OET Coaching", "group": "coaching", "aliases": ["oet"] },
-    { "name": "Other visa service", "group": "visa", "aliases": ["other", "visa application"] }
+    { "name": "Australia PR / Skilled Migration", "aliases": ["australia pr", "australia skilled migration", "skilled migration", "gsm", "australia migration"] },
+    { "name": "Australia Visitor Visa", "aliases": ["visitor visa", "tourist visa", "australia tourist visa"] },
+    { "name": "Skills Assessment", "aliases": ["australia skills assessment"] },
+    { "name": "Employer Sponsored Visa", "aliases": ["employer sponsored", "australia employer sponsored"] },
+    { "name": "Canada Express Entry", "aliases": ["canada", "express entry", "canada immigration"] },
+    { "name": "New Zealand Migration", "aliases": ["new zealand", "nz"] },
+    { "name": "PTE Coaching", "stage": "coaching", "aliases": ["pte"] },
+    { "name": "IELTS Coaching", "stage": "coaching", "aliases": ["ielts"] },
+    { "name": "OET Coaching", "stage": "coaching", "aliases": ["oet"] },
+    { "name": "Other visa service", "aliases": ["other", "visa application"] }
   ],
   "chipSets": {
-    "visa": {
+    "consultation": {
       "highlights": [
-        "Honest advice on my chances",
-        "Explained every step clearly",
-        "Help with my documents",
-        "Kept me updated",
-        "Quick to reply",
-        "Clear about fees",
-        "Friendly, patient team",
-        "Happy with the result"
+        "Honest advice, no false promises",
+        "Transparent about fees",
+        "Skilled, knowledgeable team",
+        "Explained my options clearly",
+        "Checked my eligibility properly",
+        "Answered all my questions",
+        "Professional and friendly"
       ],
       "improvements": [
         "Slow replies",
         "Had to chase for updates",
         "Steps weren't explained clearly",
-        "Took longer than expected",
         "Fees weren't clear",
+        "Took longer than expected",
+        "Felt rushed"
+      ]
+    },
+    "client": {
+      "highlights": [
+        "Proactive, keeps me updated",
+        "Quick responses",
+        "Helped with my documentation",
+        "Professional client handling",
+        "Clear step-by-step process",
+        "No hidden charges",
+        "Easy to reach"
+      ],
+      "improvements": [
+        "Slow replies",
+        "Had to chase for updates",
+        "Steps weren't explained clearly",
+        "Fees weren't clear",
+        "Took longer than expected",
+        "Felt rushed"
+      ]
+    },
+    "result": {
+      "highlights": [
+        "Positive skills assessment",
+        "Got state nomination",
+        "Received my invitation to apply",
+        "Visa granted",
+        "Guided me at every step",
+        "Strong documentation",
+        "Professional from start to finish"
+      ],
+      "improvements": [
+        "Slow replies",
+        "Had to chase for updates",
+        "Steps weren't explained clearly",
+        "Fees weren't clear",
+        "Took longer than expected",
         "Felt rushed"
       ]
     },
     "coaching": {
       "highlights": [
-        "One-on-one attention",
-        "Clear exam strategies",
-        "Useful mock tests",
-        "Feedback on my weak areas",
-        "Flexible class timings",
-        "Patient, supportive trainer",
-        "More confident for the exam",
-        "Happy with the result"
+        "One-on-one sessions",
+        "Useful exam strategies",
+        "Regular mock tests",
+        "Detailed feedback",
+        "Flexible timings",
+        "Supportive trainer",
+        "Achieved my target score"
       ],
       "improvements": [
         "Classes felt rushed",
@@ -56,20 +124,19 @@
     },
     "general": {
       "highlights": [
-        "Honest advice",
-        "Explained things clearly",
-        "Kept me updated",
-        "Quick to reply",
-        "Knowledgeable team",
-        "Friendly team",
-        "Happy with the result"
+        "Honest advice, no false promises",
+        "Transparent about fees",
+        "Skilled, knowledgeable team",
+        "Quick responses",
+        "Helped with my documentation",
+        "Professional client handling"
       ],
       "improvements": [
         "Slow replies",
         "Had to chase for updates",
-        "Things weren't explained clearly",
-        "Took longer than expected",
+        "Steps weren't explained clearly",
         "Fees weren't clear",
+        "Took longer than expected",
         "Felt rushed"
       ]
     }

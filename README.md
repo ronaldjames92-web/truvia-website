@@ -25,7 +25,7 @@ copy one, edit it if they like, and post it on Google **themselves**.
 ### Link format for the CRM
 
 ```
-https://www.truviaconsultants.com/review?name=Priya&service=PTE%20Coaching
+https://www.truviaconsultants.com/review?name=Priya&stage=result&service=Australia%20PR
 ```
 
 - `name`: the client's first name. Used only for "Hi Priya," and removed
@@ -35,8 +35,16 @@ https://www.truviaconsultants.com/review?name=Priya&service=PTE%20Coaching
   name or one of its `aliases` in `review-config.json`, ignoring case. Spaces
   become `%20`. If it doesn't match, nothing is pre-selected and the client
   can choose.
-- Both are optional: `https://www.truviaconsultants.com/review` works on its
-  own and says "Hi there,".
+- `stage`: optional. Pre-selects "Where are you with Truvia?", which decides
+  the chips:
+  - `consultation`: came for a consultation (new applicants)
+  - `client`: case in progress (retained clients)
+  - `result`: got a result (skills assessment, nomination, invitation, visa)
+  - `coaching`: PTE / IELTS / OET coaching
+  If `stage` is missing but `service` is PTE, IELTS or OET, the coaching stage
+  is picked automatically.
+- All are optional: `https://www.truviaconsultants.com/review` works on its
+  own, says "Hi there," and the client picks the stage themselves.
 
 ### Where the API key goes
 
@@ -87,21 +95,25 @@ the server both read it, so you only edit it in one place:
 - `privateFeedbackEmail`: address behind "Tell us privately what we could
   improve" (shown for 1 to 3 stars, next to the Google option, never instead
   of it).
-- `services`: each has a `name` (shown to the client), `aliases` (other
-  spellings your CRM might send in `?service=`) and a `group`: `visa` or
-  `coaching`. The group decides which chips the client sees.
-- `chipSets`: one set of chips per group, plus `general` for clients who
-  don't pick a service. Each set has:
+- `stages`: the answers to "Where are you with Truvia?". Each has an `id`
+  (used in `?stage=` and as the key in `chipSets`), a `label` (shown to the
+  client), `aliases` (other words the CRM might send) and `about` (a short
+  note telling the AI how to write for that stage).
+- `services`: each has a `name` (shown to the client) and `aliases` (other
+  spellings your CRM might send in `?service=`). Coaching services also have
+  `"stage": "coaching"`.
+- `chipSets`: one set of chips per stage id, plus `general` for clients who
+  don't pick a stage. Each set has:
   - `highlights`: the "What stood out?" chips.
   - `improvements`: the "What could have been better?" chips, shown only for
     1 to 3 stars so low-rating drafts can be honest.
-  The page asks for the service first, then shows that group's chips. If the
-  client changes the service, the chips switch and any picks that don't exist
-  in the new set are cleared.
-- `outcomeChip`: the chip that lets drafts say the client was happy with the
-  result (currently "Happy with the result"). Keep this exact text in every
-  set that should offer it. Without it, drafts say nothing about how things
-  turned out unless the client describes it in their note.
+  If the client changes the stage, the chips switch and any picks that don't
+  exist in the new set are cleared.
+- `outcomeChips`: the chips that are results (for example "Visa granted").
+  Only these let a draft say how things turned out. Keep the text exactly the
+  same here and in `chipSets`. If you add a new result chip, tell whoever
+  maintains the server code too, so the usual ways of saying it are allowed
+  (see `OUTCOME_SYNONYMS` in `functions/api/review-drafts.js`).
 
 Keep the JSON valid (double quotes, commas between items, no comma after the
 last item). Push to a preview branch first and check the page.
@@ -120,8 +132,11 @@ Rules built in:
 - Drafts use only what the client selected or wrote. The server rejects
   drafts that mention outcomes, numbers, scores, links and similar details the
   client didn't give, and retries once. Words like "outcome", "result",
-  "worked out" or "successful" are allowed only if the client picked the
-  outcome chip or wrote about the result in their note.
+  "granted", "approved", "invitation" or "successful" are allowed only if the
+  client picked a matching result chip or wrote about it in their note.
+  Timelines ("within a few weeks") are allowed only from the note.
+- Drafts name the client's service naturally (good for people searching for
+  it), without keyword stuffing or adding a location.
 - Clichés and AI-sounding phrases, em dashes, emojis and hashtags are blocked
   or cleaned up.
 - The client's note is limited to 500 characters and treated as data only.

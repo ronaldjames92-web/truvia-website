@@ -51,6 +51,12 @@
   .star-word{ min-height:20px; margin-top:4px; color:var(--gold); font-weight:600; font-size:14px; }
 
   /* chips */
+  .stages{ display:grid; gap:8px; margin-top:10px; }
+  .stage-opt{ display:flex; align-items:center; gap:12px; width:100%; min-height:48px; padding:12px 14px; border-radius:12px; border:1px solid var(--line); background:#fff; color:var(--ink); font:500 15px/1.3 'Inter',sans-serif; text-align:left; cursor:pointer; -webkit-tap-highlight-color:transparent; transition:background .15s, border-color .15s; }
+  .stage-opt::before{ content:''; flex:0 0 18px; height:18px; box-sizing:border-box; border-radius:50%; border:2px solid rgba(47,72,109,0.3); background:#fff; transition:border .15s; }
+  .stage-opt[aria-checked="true"]{ border-color:var(--navy); background:#EEF2F8; }
+  .stage-opt[aria-checked="true"]::before{ border:5px solid var(--navy); }
+  .stage-opt:focus-visible{ outline:2px solid var(--gold); outline-offset:2px; }
   .chips{ display:flex; flex-wrap:wrap; gap:8px; }
   .chip{ display:inline-flex; align-items:center; gap:6px; min-height:42px; padding:9px 14px; border-radius:100px; border:1px solid var(--line); background:#fff; color:var(--ink); font:500 14px/1.2 'Inter',sans-serif; cursor:pointer; -webkit-tap-highlight-color:transparent; transition:background .15s, border-color .15s, color .15s; }
   .chip svg{ width:14px; height:14px; display:none; }
@@ -140,6 +146,11 @@
         <span class="q-label" id="stars-label">How was your experience?</span>
         <div class="stars" id="stars" role="radiogroup" aria-labelledby="stars-label"></div>
         <div class="star-word" id="star-word" aria-live="polite"></div>
+      </div>
+
+      <div class="q">
+        <span class="q-label" id="stage-label">Where are you with Truvia?</span>
+        <div class="stages" id="stages" role="radiogroup" aria-labelledby="stage-label"></div>
       </div>
 
       <div class="q">
@@ -239,12 +250,13 @@
   var CHECK_SVG = '<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
   var $ = function (id) { return document.getElementById(id); };
-  var state = { rating: 0, highlights: [], improvements: [], generationsLeft: MAX_GENERATIONS, busy: false, config: null, lastFocus: null };
+  var state = { rating: 0, stage: '', highlights: [], improvements: [], generationsLeft: MAX_GENERATIONS, busy: false, config: null, lastFocus: null };
 
   /* ---- read the link, then wipe it from the address bar ---- */
   var params = new URLSearchParams(window.location.search);
   var rawName = params.get('name') || '';
   var rawService = params.get('service') || '';
+  var rawStage = params.get('stage') || '';
   if (window.location.search && window.history && history.replaceState) {
     history.replaceState(null, '', window.location.pathname);
   }
@@ -343,24 +355,81 @@
     });
   }
 
-  /* visa clients and coaching students get different chips */
-  function chipSetFor(cfg, serviceName) {
+  /* "Where are you with Truvia?" decides which chips are shown */
+  function buildStages(stages) {
+    var box = $('stages');
+    box.innerHTML = '';
+    stages.forEach(function (st, idx) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'stage-opt';
+      b.setAttribute('role', 'radio');
+      b.setAttribute('aria-checked', 'false');
+      b.tabIndex = idx === 0 ? 0 : -1;
+      b.dataset.id = st.id;
+      b.textContent = st.label;
+      b.addEventListener('click', function () { setStage(st.id); });
+      b.addEventListener('keydown', function (e) {
+        var step = (e.key === 'ArrowDown' || e.key === 'ArrowRight') ? 1 : (e.key === 'ArrowUp' || e.key === 'ArrowLeft') ? -1 : 0;
+        if (!step) return;
+        e.preventDefault();
+        var next = stages[(idx + step + stages.length) % stages.length];
+        setStage(next.id);
+        box.querySelector('[data-id="' + next.id + '"]').focus();
+      });
+      box.appendChild(b);
+    });
+  }
+
+  function findStage(text) {
+    var wanted = String(text).trim().toLowerCase();
+    if (!wanted) return '';
+    var hit = '';
+    (state.config.stages || []).forEach(function (st) {
+      var names = [st.id].concat(st.aliases || []).map(function (x) { return String(x).toLowerCase(); });
+      if (!hit && names.indexOf(wanted) !== -1) hit = st.id;
+    });
+    return hit;
+  }
+
+  function serviceStage() {
+    var name = $('service').value;
+    var hit = '';
+    (state.config.services || []).forEach(function (s) { if (s.name === name && s.stage) hit = s.stage; });
+    return findStage(hit);
+  }
+
+  function setStage(id) {
+    state.stage = id;
+    var any = false;
+    Array.prototype.forEach.call($('stages').children, function (b) {
+      var on = b.dataset.id === id;
+      if (on) any = true;
+      b.setAttribute('aria-checked', String(on));
+      b.tabIndex = on ? 0 : -1;
+    });
+    if (!any && $('stages').firstChild) $('stages').firstChild.tabIndex = 0;
+    applyChipSet();
+  }
+
+  function chipSetFor(cfg, stage) {
     var sets = cfg.chipSets;
     if (!sets) return { highlights: cfg.highlights || [], improvements: cfg.improvements || [] };
-    var group = 'general';
-    (cfg.services || []).forEach(function (s) {
-      if (s.name === serviceName && s.group && sets[s.group]) group = s.group;
-    });
-    return sets[group] || sets.general || { highlights: [], improvements: [] };
+    return sets[stage] || sets.general || { highlights: [], improvements: [] };
   }
 
   function applyChipSet() {
-    var set = chipSetFor(state.config, $('service').value);
+    var set = chipSetFor(state.config, state.stage);
     buildChips('highlights', set.highlights || [], 'highlights');
     buildChips('improvements', set.improvements || [], 'improvements');
   }
 
-  $('service').addEventListener('change', function () { if (state.config) applyChipSet(); });
+  // a coaching service (PTE, IELTS, OET) picks the coaching stage if none is chosen yet
+  $('service').addEventListener('change', function () {
+    if (!state.config || state.stage) return;
+    var st = serviceStage();
+    if (st) setStage(st);
+  });
 
   function updateWriteButton() {
     var b = $('write-btn');
@@ -380,6 +449,7 @@
       rating: state.rating,
       highlights: state.highlights.slice(),
       improvements: state.rating <= 3 ? state.improvements.slice() : [],
+      stage: state.stage,
       service: $('service').value,
       note: $('note').value.trim()
     };
@@ -565,7 +635,8 @@
       state.config = cfg;
       setLinks(cfg);
       buildServices(cfg.services || []);
-      applyChipSet();
+      buildStages(cfg.stages || []);
+      setStage(findStage(rawStage) || serviceStage());
       updateWriteButton();
     })
     .catch(function () {
