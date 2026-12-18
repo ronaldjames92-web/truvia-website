@@ -93,6 +93,9 @@ the server both read it, so you only edit it in one place:
 - `privateFeedbackEmail`: address behind "Tell us privately what we could
   improve" (shown for 1 to 3 stars, next to the Google option, never instead
   of it).
+- `staff`: first names shown under "Who helped you? (optional)". Clients can
+  tap none, one or several. Only staff who agreed to be named publicly should
+  be listed; remove people who leave. An empty list hides the question.
 - `stages`: the answers to "Where are you with Truvia?". Each has an `id`
   (used in `?stage=` and as the key in `chipSets`), a `label` (shown to the
   client), `aliases` (other words the CRM might send) and `about` (a short
@@ -120,7 +123,7 @@ last item). Push to a preview branch first and check the page.
 ### How the drafts are written
 
 `functions/api/review-drafts.js` (a Cloudflare Pages Function) receives the
-stars, chips, service and the optional note, checks every value against
+stars, chips, staff names, service and the optional note, checks every value against
 `review-config.json`, and calls the Claude API (`claude-sonnet-5-5`) asking for
 JSON with exactly three drafts: short, medium and detailed.
 
@@ -138,7 +141,12 @@ Rules built in:
   it), without keyword stuffing or adding a location.
 - Clichés and AI-sounding phrases, em dashes, emojis and hashtags are blocked
   or cleaned up.
-- The client's note is limited to 500 characters and treated as data only.
+- The client's note is hidden behind "+ Add your own words (optional)" so
+  nobody thinks they must write. It is limited to 500 characters and treated
+  as data only.
+- Staff: drafts name only the people the client tapped (spelled exactly), say
+  simply that they helped, never invent what each person did, and never blame
+  a named person, even in a low rating.
 - Only requests from the site itself are accepted; 30 per internet connection per hour.
 - The page allows 4 sets of drafts per visit (the first plus 3 "Try different
   wording").

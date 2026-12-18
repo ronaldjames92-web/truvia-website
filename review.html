@@ -72,6 +72,9 @@
   textarea{ padding:12px 14px; resize:vertical; min-height:110px; }
   select:focus, textarea:focus{ outline:none; border-color:var(--gold); box-shadow:0 0 0 3px var(--gold-soft); }
   .counter{ text-align:right; font-size:12px; color:var(--muted); margin-top:4px; }
+  .note-toggle{ display:inline-flex; align-items:center; gap:6px; padding:6px 0; background:none; border:0; color:var(--navy); font:600 15px/1.3 'Inter',sans-serif; cursor:pointer; -webkit-tap-highlight-color:transparent; }
+  .note-toggle span{ font-size:18px; line-height:1; color:var(--gold); }
+  .note-toggle:focus-visible{ outline:2px solid var(--gold); outline-offset:2px; border-radius:4px; }
 
   /* buttons */
   .btn{ display:inline-flex; align-items:center; justify-content:center; gap:8px; width:100%; min-height:52px; padding:14px 22px; border:0; border-radius:12px; font:700 16px/1.2 'Inter',sans-serif; text-decoration:none; cursor:pointer; -webkit-tap-highlight-color:transparent; transition:transform .15s, box-shadow .15s, background .15s, opacity .15s; }
@@ -172,10 +175,19 @@
         <div class="chips" id="improvements" role="group" aria-labelledby="im-label"></div>
       </div>
 
+      <div class="q" id="staff-block" hidden>
+        <span class="q-label" id="staff-label">Who helped you? (optional)</span>
+        <p class="q-hint">Tap anyone you'd like to mention.</p>
+        <div class="chips" id="staff" role="group" aria-labelledby="staff-label"></div>
+      </div>
+
       <div class="q">
-        <label class="q-label" for="note">Anything you'd like to mention? (optional)</label>
-        <textarea id="note" maxlength="500" rows="4" placeholder="In your own words, for example what helped most or how it turned out."></textarea>
-        <div class="counter"><span id="note-count">0</span>/500</div>
+        <button type="button" class="note-toggle" id="note-toggle" aria-expanded="false" aria-controls="note-wrap"><span aria-hidden="true">+</span> Add your own words (optional)</button>
+        <div id="note-wrap" hidden>
+          <label class="q-label" for="note">In your own words</label>
+          <textarea id="note" maxlength="500" rows="4" placeholder="For example what helped most or how it turned out."></textarea>
+          <div class="counter"><span id="note-count">0</span>/500</div>
+        </div>
       </div>
 
       <div class="actions">
@@ -250,7 +262,7 @@
   var CHECK_SVG = '<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
   var $ = function (id) { return document.getElementById(id); };
-  var state = { rating: 0, stage: '', highlights: [], improvements: [], generationsLeft: MAX_GENERATIONS, busy: false, config: null, lastFocus: null };
+  var state = { rating: 0, stage: '', highlights: [], improvements: [], staff: [], generationsLeft: MAX_GENERATIONS, busy: false, config: null, lastFocus: null };
 
   /* ---- read the link, then wipe it from the address bar ---- */
   var params = new URLSearchParams(window.location.search);
@@ -442,6 +454,12 @@
   }
 
   $('note').addEventListener('input', function () { $('note-count').textContent = String(this.value.length); });
+  $('note-toggle').addEventListener('click', function () {
+    $('note-wrap').hidden = false;
+    this.hidden = true;
+    this.setAttribute('aria-expanded', 'true');
+    $('note').focus();
+  });
 
   /* ---- talking to the server ---- */
   function payload() {
@@ -450,6 +468,7 @@
       highlights: state.highlights.slice(),
       improvements: state.rating <= 3 ? state.improvements.slice() : [],
       stage: state.stage,
+      staff: state.staff.slice(),
       service: $('service').value,
       note: $('note').value.trim()
     };
@@ -635,6 +654,9 @@
       state.config = cfg;
       setLinks(cfg);
       buildServices(cfg.services || []);
+      var staff = Array.isArray(cfg.staff) ? cfg.staff : [];
+      buildChips('staff', staff, 'staff');
+      $('staff-block').hidden = staff.length === 0;
       buildStages(cfg.stages || []);
       // when the link already says the stage, don't ask again
       var linkStage = findStage(rawStage);
