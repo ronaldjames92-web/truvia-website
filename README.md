@@ -35,8 +35,9 @@ https://www.truviaconsultants.com/review?name=Priya&stage=result&service=Austral
   name or one of its `aliases` in `review-config.json`, ignoring case. Spaces
   become `%20`. If it doesn't match, nothing is pre-selected and the client
   can choose.
-- `stage`: optional. Pre-selects "Where are you with Truvia?", which decides
-  the chips:
+- `stage`: optional. Sets "Where are you with Truvia?", which decides the
+  chips. When the link has a valid stage, the page doesn't show that question
+  at all:
   - `consultation`: came for a consultation (new applicants)
   - `client`: case in progress (retained clients)
   - `result`: got a result (skills assessment, nomination, invitation, visa)
