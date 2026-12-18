@@ -350,6 +350,31 @@ src="https://www.facebook.com/tr?id=1937357283786150&ev=PageView&noscript=1"
     #wa-btn.wa-hide { opacity:0 !important;transform:scale(0.85) !important;pointer-events:none; }
     #wa-btn { transition:transform 0.25s cubic-bezier(.16,1,.3,1),box-shadow 0.2s,opacity 0.3s !important; }
 
+    /* ── Mobile polish (Dec 2026): compact services strip + stats, tidy form ── */
+    @media (max-width:860px) {
+      section .svc-strip { grid-template-columns:repeat(3,1fr) !important;gap:0 !important; }
+      section .svc-strip > a { padding:20px 6px !important;gap:8px !important;border-right:1px solid rgba(255,255,255,0.06) !important; }
+      section .svc-strip > a:nth-child(3n) { border-right:none !important; }
+      section .svc-strip > a:nth-child(-n+3) { border-bottom:1px solid rgba(255,255,255,0.06); }
+      section .svc-strip > a > div { width:38px !important;height:38px !important; }
+      section .svc-strip > a > span { font-size:11.5px !important; }
+
+      #ts-grid { grid-template-columns:repeat(2,1fr) !important;gap:0 !important;border-radius:20px !important; }
+      #ts-grid .ts-card { padding:28px 10px 26px !important;border-right:1px solid rgba(255,255,255,0.06) !important;border-bottom:1px solid rgba(255,255,255,0.06); }
+      #ts-grid .ts-card:nth-child(2n) { border-right:none !important; }
+      #ts-grid .ts-card:nth-child(n+3) { border-bottom:none; }
+      #ts-grid .ts-card > div:nth-child(2) { width:44px !important;height:44px !important;border-radius:14px !important;margin-bottom:16px !important; }
+      #ts-grid .ts-card > div:nth-child(3) { font-size:38px !important;letter-spacing:-1.5px !important; }
+      #ts-grid .ts-card > div:nth-child(3) span { font-size:20px !important; }
+      #ts-grid .ts-card > div:nth-child(4) { font-size:9.5px !important;letter-spacing:0.12em !important;margin-top:10px !important; }
+
+      .ts-pill { padding:6px 14px !important; }
+      .ts-pill > span:last-child { font-size:10px !important;letter-spacing:0.07em !important; }
+
+      #ctaForm { padding:30px 22px !important; }
+      #ctaSubmitBtn { white-space:nowrap;font-size:14.5px !important;padding:16px 14px !important; }
+    }
+
     .visa-card { background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.12);border-radius:18px;padding:28px;transition:background 0.3s,border-color 0.3s,transform 0.3s,box-shadow 0.3s;cursor:pointer; }
     .visa-card:hover { background:rgba(255,255,255,0.13);border-color:rgba(255,255,255,0.25);transform:translateY(-6px);box-shadow:0 24px 56px rgba(0,0,0,0.25); }
     .service-card { background:#ffffff;border-radius:18px;padding:32px;border:1px solid #C5DAF0;transition:transform 0.3s cubic-bezier(.16,1,.3,1),box-shadow 0.3s cubic-bezier(.16,1,.3,1),border-color 0.3s; }
@@ -624,7 +649,7 @@ src="https://www.facebook.com/tr?id=1937357283786150&ev=PageView&noscript=1"
 
 <!-- ══════════ SERVICES QUICK BAR ══════════ -->
 <section style="background:linear-gradient(180deg,#0C1D36 0%,#0E2644 100%);padding:0 48px;border-top:1px solid rgba(255,255,255,0.05);">
-  <div style="max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(6,1fr);">
+  <div class="svc-strip" style="max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(6,1fr);">
     <a href="australia-migration" style="display:flex;flex-direction:column;align-items:center;gap:10px;padding:28px 16px;text-decoration:none;border-right:1px solid rgba(255,255,255,0.06);transition:background 0.3s;" onmouseover="this.style.background='rgba(158,133,72,0.07)'" onmouseout="this.style.background='transparent'">
       <div style="width:42px;height:42px;background:rgba(158,133,72,0.11);border-radius:12px;display:flex;align-items:center;justify-content:center;"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="8" stroke="#9E8548" stroke-width="1.5"/><path d="M7 10L9 12L13 8" stroke="#9E8548" stroke-width="1.5" stroke-linecap="round"/></svg></div>
       <span style="font-family:'Inter',sans-serif;font-size:12px;font-weight:600;color:rgba(255,255,255,0.65);text-align:center;line-height:1.3;">Australia Migration</span>
@@ -660,7 +685,7 @@ src="https://www.facebook.com/tr?id=1937357283786150&ev=PageView&noscript=1"
   <div style="position:absolute;bottom:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent 10%,rgba(255,255,255,0.04) 50%,transparent 90%);"></div>
   <div style="max-width:1200px;margin:0 auto;position:relative;">
     <div class="reveal" style="text-align:center;margin-bottom:80px;">
-      <div style="display:inline-flex;align-items:center;gap:8px;background:rgba(158,133,72,0.08);border:1px solid rgba(158,133,72,0.2);border-radius:100px;padding:6px 18px;margin-bottom:24px;">
+      <div class="ts-pill" style="display:inline-flex;align-items:center;gap:8px;background:rgba(158,133,72,0.08);border:1px solid rgba(158,133,72,0.2);border-radius:100px;padding:6px 18px;margin-bottom:24px;">
         <span style="width:5px;height:5px;border-radius:50%;background:#9E8548;animation:pulse 2s ease infinite;display:block;flex-shrink:0;"></span>
         <span style="font-family:'Inter',sans-serif;font-size:11px;font-weight:700;color:#9E8548;text-transform:uppercase;letter-spacing:0.12em;">Trusted by Thousands Across the GCC</span>
       </div>

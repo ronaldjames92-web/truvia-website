@@ -71,8 +71,9 @@
     '#mnav-overlay{ position:fixed; inset:0; background:rgba(7,15,28,0.5); backdrop-filter:blur(3px); -webkit-backdrop-filter:blur(3px); opacity:0; pointer-events:none; transition:opacity .35s ease; z-index:998; }',
     '#mnav-overlay.open{ opacity:1; pointer-events:auto; }',
     /* ---- drawer ---- */
-    '#mnav-drawer{ position:fixed; top:0; right:0; height:100%; width:min(86vw,360px); background:#ffffff; box-shadow:-24px 0 60px rgba(7,15,28,0.28); z-index:999; transform:translateX(100%); transition:transform .38s cubic-bezier(.16,1,.3,1); display:flex; flex-direction:column; overflow-y:auto; -webkit-overflow-scrolling:touch; }',
-    '#mnav-drawer.open{ transform:translateX(0); }',
+    '#mnav-drawer{ position:fixed; top:0; right:0; height:100%; width:min(86vw,360px); background:#ffffff; box-shadow:none; z-index:999; transform:translateX(100%); transition:transform .38s cubic-bezier(.16,1,.3,1), box-shadow .38s ease; display:flex; flex-direction:column; overflow-y:auto; -webkit-overflow-scrolling:touch; }',
+    /* shadow only while open: when closed the drawer sits just off-screen and its shadow used to tint the right edge of every page */
+    '#mnav-drawer.open{ transform:translateX(0); box-shadow:-24px 0 60px rgba(7,15,28,0.28); }',
     '#mnav-drawer .mnav-head{ display:flex; align-items:center; justify-content:space-between; padding:20px 22px; border-bottom:1px solid rgba(47,72,109,0.09); position:sticky; top:0; background:#fff; z-index:2; }',
     '#mnav-drawer .mnav-head img{ height:42px; width:auto; }',
     '#mnav-drawer .mnav-close{ width:40px; height:40px; border:none; background:rgba(47,72,109,0.06); border-radius:10px; font-size:22px; line-height:1; color:#2F486D; cursor:pointer; display:flex; align-items:center; justify-content:center; }',
