@@ -93,10 +93,10 @@ export async function onRequest(context) {
   }
 
   // 2) Rate limit per visitor (IP is hashed, never stored as-is).
-  const limited = await isRateLimited(request, env);
-  if (limited) {
-    log("rate_limited");
-    return json({ error: "rate_limited" }, 429);
+  const limit = await isRateLimited(request, env);
+  if (limit.limited) {
+    log("rate_limited", { via: limit.via });
+    return json({ error: "rate_limited", via: limit.via }, 429);
   }
 
   // 3) Read and validate the input.
@@ -223,9 +223,9 @@ async function isRateLimited(request, env) {
   if (env.RATE_LIMIT) {
     try {
       const count = parseInt((await env.RATE_LIMIT.get(key)) || "0", 10);
-      if (count >= LIMIT_PER_HOUR) return true;
+      if (count >= LIMIT_PER_HOUR) return { limited: true, via: "kv" };
       await env.RATE_LIMIT.put(key, String(count + 1), { expirationTtl: 3900 });
-      return false;
+      return { limited: false, via: "kv" };
     } catch {
       log("rate_limit_store_error");
       // fall through to the in-memory limiter
@@ -235,9 +235,9 @@ async function isRateLimited(request, env) {
   }
   for (const k of memoryHits.keys()) if (!k.endsWith(":" + hour)) memoryHits.delete(k);
   const count = memoryHits.get(key) || 0;
-  if (count >= LIMIT_PER_HOUR) return true;
+  if (count >= LIMIT_PER_HOUR) return { limited: true, via: "memory" };
   memoryHits.set(key, count + 1);
-  return false;
+  return { limited: false, via: "memory" };
 }
 
 /* ------------------------------------------------------------------ */
