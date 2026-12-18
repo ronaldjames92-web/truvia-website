@@ -19,20 +19,13 @@
       "label": "I got my result",
       "aliases": ["outcome", "done", "complete", "completed", "approved"],
       "about": "Their case has reached a result. Mention only the results they picked or wrote about."
-    },
-    {
-      "id": "coaching",
-      "label": "I did PTE / IELTS / OET coaching",
-      "aliases": ["training", "student", "english"],
-      "about": "They took English exam coaching with Truvia."
     }
   ],
   "outcomeChips": [
     "Positive skills assessment",
     "Got state nomination",
     "Received my invitation to apply",
-    "Visa granted",
-    "Achieved my target score"
+    "Visa granted"
   ],
   "services": [
     { "name": "Australia PR / Skilled Migration", "aliases": ["australia pr", "australia skilled migration", "skilled migration", "gsm", "australia migration"] },
@@ -41,9 +34,6 @@
     { "name": "Employer Sponsored Visa", "aliases": ["employer sponsored", "australia employer sponsored"] },
     { "name": "Canada Express Entry", "aliases": ["canada", "express entry", "canada immigration"] },
     { "name": "New Zealand Migration", "aliases": ["new zealand", "nz"] },
-    { "name": "PTE Coaching", "stage": "coaching", "aliases": ["pte"] },
-    { "name": "IELTS Coaching", "stage": "coaching", "aliases": ["ielts"] },
-    { "name": "OET Coaching", "stage": "coaching", "aliases": ["oet"] },
     { "name": "Other visa service", "aliases": ["other", "visa application"] }
   ],
   "chipSets": {
@@ -102,24 +92,6 @@
         "Fees weren't clear",
         "Took longer than expected",
         "Felt rushed"
-      ]
-    },
-    "coaching": {
-      "highlights": [
-        "One-on-one sessions",
-        "Useful exam strategies",
-        "Regular mock tests",
-        "Detailed feedback",
-        "Flexible timings",
-        "Supportive trainer",
-        "Achieved my target score"
-      ],
-      "improvements": [
-        "Classes felt rushed",
-        "Not enough practice",
-        "Timings didn't suit me",
-        "Feedback wasn't detailed enough",
-        "Slow replies"
       ]
     },
     "general": {

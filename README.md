@@ -41,9 +41,6 @@ https://www.truviaconsultants.com/review?name=Priya&stage=result&service=Austral
   - `consultation`: came for a consultation (new applicants)
   - `client`: case in progress (retained clients)
   - `result`: got a result (skills assessment, nomination, invitation, visa)
-  - `coaching`: PTE / IELTS / OET coaching
-  If `stage` is missing but `service` is PTE, IELTS or OET, the coaching stage
-  is picked automatically.
 - All are optional: `https://www.truviaconsultants.com/review` works on its
   own, says "Hi there," and the client picks the stage themselves.
 
@@ -101,8 +98,9 @@ the server both read it, so you only edit it in one place:
   client), `aliases` (other words the CRM might send) and `about` (a short
   note telling the AI how to write for that stage).
 - `services`: each has a `name` (shown to the client) and `aliases` (other
-  spellings your CRM might send in `?service=`). Coaching services also have
-  `"stage": "coaching"`.
+  spellings your CRM might send in `?service=`). A service can also have a
+  `"stage"` (a stage id) to pick that stage when the client chooses the
+  service and no stage is set yet.
 - `chipSets`: one set of chips per stage id, plus `general` for clients who
   don't pick a stage. Each set has:
   - `highlights`: the "What stood out?" chips.

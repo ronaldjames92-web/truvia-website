@@ -424,7 +424,7 @@
     buildChips('improvements', set.improvements || [], 'improvements');
   }
 
-  // a coaching service (PTE, IELTS, OET) picks the coaching stage if none is chosen yet
+  // a service with its own "stage" in the settings picks that stage if none is chosen yet
   $('service').addEventListener('change', function () {
     if (!state.config || state.stage) return;
     var st = serviceStage();
