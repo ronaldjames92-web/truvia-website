@@ -248,7 +248,7 @@
         defaults: { ease: 'none' },
         scrollTrigger: {
           trigger: root, start: function () { return 'top ' + navH() + 'px'; }, end: '+=95%',
-          pin: true, scrub: T.lenis ? true : 0.5, anticipatePin: 1, invalidateOnRefresh: true,
+          scrub: T.lenis ? true : 0.5, invalidateOnRefresh: true,
           onRefreshInit: setOrigins,
           onUpdate: function (self) { pushing = self.progress > 0.03; pause('push', pushing); }
         }
@@ -292,6 +292,13 @@
         { xPercent: 0, opacity: 1, duration: 1.1, ease: 'power3.out', stagger: 0.1 }, 0.45);
     startProgress();
   }
+  // computers: the distance the hero holds still for is reserved straight away, so the sections below
+  // never shift once the entrance has played (the camera move itself is attached in scrollScenes)
+  if (!still && ScrollTrigger) gsap.matchMedia().add('(min-width: 861px)', function () {
+    ScrollTrigger.create({ trigger: root, start: function () { return 'top ' + (T.navH ? T.navH() : 0) + 'px'; },
+      end: '+=95%', pin: true, anticipatePin: 1, invalidateOnRefresh: true });
+  });
+
   // the name is drawn in Anton: wait for it (briefly) so the letters do not change shape mid-rise
   var begun = false;
   function begin() { if (begun) return; begun = true; requestAnimationFrame(function () { requestAnimationFrame(start); }); }

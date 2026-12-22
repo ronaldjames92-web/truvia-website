@@ -5,6 +5,13 @@
 @font-face{font-family:'Poppins';src:url(fonts/poppins-500.woff2) format('woff2');font-weight:500;font-style:normal;font-display:swap;}
 @font-face{font-family:'Poppins';src:url(fonts/poppins-600.woff2) format('woff2');font-weight:600;font-style:normal;font-display:swap;}
 @font-face{font-family:'Poppins';src:url(fonts/poppins-700.woff2) format('woff2');font-weight:700;font-style:normal;font-display:swap;}
+/* older rules still name Manrope and Inter: both now draw in the self-hosted Poppins files */
+@font-face{font-family:'Inter';src:url(fonts/poppins-400.woff2) format('woff2');font-weight:100 449;font-style:normal;font-display:swap;}
+@font-face{font-family:'Inter';src:url(fonts/poppins-500.woff2) format('woff2');font-weight:450 549;font-style:normal;font-display:swap;}
+@font-face{font-family:'Inter';src:url(fonts/poppins-600.woff2) format('woff2');font-weight:550 900;font-style:normal;font-display:swap;}
+@font-face{font-family:'Manrope';src:url(fonts/poppins-500.woff2) format('woff2');font-weight:100 549;font-style:normal;font-display:swap;}
+@font-face{font-family:'Manrope';src:url(fonts/poppins-600.woff2) format('woff2');font-weight:550 749;font-style:normal;font-display:swap;}
+@font-face{font-family:'Manrope';src:url(fonts/poppins-700.woff2) format('woff2');font-weight:750 900;font-style:normal;font-display:swap;}
 
 :root{
   --tv-paper:#EBE8E8;          /* page background */
