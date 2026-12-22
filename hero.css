@@ -20,7 +20,7 @@
   -webkit-font-smoothing:antialiased;
 }
 .dh[data-dest="ca"]{--ink:#06262E;}
-.dh[data-dest="nz"]{--ink:#0A2A1E;}
+.dh[data-dest="nz"]{--ink:#17182B;}
 .dh *{box-sizing:border-box;}
 
 /* ───────── scenes ───────── */
@@ -29,7 +29,7 @@
 .dh-scene.is-on{opacity:1;visibility:visible;}
 .dh-scene[data-bg="au"]{--sink:#0A1A30;}
 .dh-scene[data-bg="ca"]{--sink:#06262E;}
-.dh-scene[data-bg="nz"]{--sink:#0A2A1E;}
+.dh-scene[data-bg="nz"]{--sink:#17182B;}
 
 /* the photo area: the whole section on a computer, the top block on a phone */
 .dh-view{position:absolute;inset:0;overflow:hidden;container-type:size;}
@@ -53,7 +53,9 @@
   background:linear-gradient(0deg,rgba(var(--srgb),.96) 0%,rgba(var(--srgb),.86) 16%,rgba(var(--srgb),.5) 34%,rgba(var(--srgb),0) 56%);}
 .dh-scene[data-bg="au"]{--srgb:10,26,48;}
 .dh-scene[data-bg="ca"]{--srgb:6,38,46;}
-.dh-scene[data-bg="nz"]{--srgb:10,42,30;}
+.dh-scene[data-bg="nz"]{--srgb:23,24,43;}
+/* sunset sky: darken it with a warm tone so the orange stays rich instead of going grey */
+.dh-scene[data-bg="nz"] .dh-sky{background:linear-gradient(180deg,rgba(74,26,22,.5) 0%,rgba(74,26,22,.26) 34%,rgba(74,26,22,0) 60%);}
 
 /* the country name: pinned to the top of the landmark on the photo (--wy) and
    tucked a fixed share of its own height behind it (--tuck), on every screen */
@@ -66,10 +68,6 @@
 .dh-word .l{display:inline-block;transform:translate3d(0,64%,0);opacity:0;}
 .dh-scene.is-on .dh-word .l{transform:none;opacity:1;
   transition:transform 1.25s var(--ease) calc(var(--i)*46ms + .28s),opacity .55s ease calc(var(--i)*46ms + .28s);}
-
-/* a scene that has no photo yet: plain colour and the word */
-.dh-scene.is-plain .dh-view{background:radial-gradient(70% 80% at 50% 38%,#1E6B4A 0%,#124a33 45%,#0A2A1E 100%);}
-.dh-scene.is-plain .dh-word{top:44%;transform:translate3d(-50%,-50%,0);font-size:calc(100cqw*var(--wk));color:rgba(255,255,255,.9);}
 
 /* ───────── stage: the open upper area, swipe here to change destination ───────── */
 .dh-stage{grid-area:stage;position:relative;z-index:2;touch-action:pan-y;cursor:grab;-webkit-user-select:none;user-select:none;}
