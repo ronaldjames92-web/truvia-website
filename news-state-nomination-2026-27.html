@@ -3,7 +3,9 @@
 <head>
 <meta charset="utf-8">
 <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-YQQGS0C5TH"></script>
+<script>/* tracking stays off on test links (*.pages.dev) and local previews */
+(function(){var h=location.hostname;if(/\.pages\.dev$/.test(h)||h==='localhost'||h==='127.0.0.1'){window.fbq=function(){};return;}
+var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-YQQGS0C5TH';document.head.appendChild(s);})();</script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
