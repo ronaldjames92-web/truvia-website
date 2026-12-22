@@ -126,6 +126,13 @@
 .rkd .rkd-g img{position:absolute;top:0;height:100%;width:auto;max-width:none !important;transform-origin:50% 50%;
   filter:brightness(.16) blur(5px);transition:filter .7s ease;user-select:none;-webkit-user-drag:none;}
 .rkd-g.is-lit img{filter:none;}
+/* a band of light that crosses the lit object every few seconds; it is masked to the object's own outline in rail.js */
+.rkd-shine{position:absolute;pointer-events:none;opacity:0;transform-origin:50% 50%;
+  -webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;
+  background:linear-gradient(104deg,rgba(var(--lit),0) 45.5%,rgba(var(--lit),.3) 48.6%,rgba(255,255,255,.5) 50%,rgba(var(--lit),.3) 51.4%,rgba(var(--lit),0) 54.5%) 100% 0/400% 100% no-repeat;}
+.rkd.is-live .rkd-g.is-lit .rkd-shine{opacity:1;animation:rkd-shine 6.4s cubic-bezier(.45,0,.3,1) 1.25s infinite backwards;}
+@keyframes rkd-shine{0%{background-position:100% 0;}27%,100%{background-position:0% 0;}}
+.rkd-light{transform-origin:33% 44%;}
 .rkd-copy{position:absolute;right:max(48px,calc((100vw - 1500px)/2));top:50%;transform:translateY(-50%);width:min(34vw,470px);}
 .rkd-n{margin:0 0 18px;font-size:12px;font-weight:600;letter-spacing:.16em;color:rgb(var(--lit));}
 .rkd-t{margin:0 0 20px;font-family:var(--tv-display);font-weight:400;text-transform:uppercase;line-height:.96;letter-spacing:.008em;font-size:clamp(46px,5.4vw,88px);}
@@ -201,6 +208,7 @@
     radial-gradient(ellipse 90% 12% at 50% 50%,rgba(var(--lit),.24) 0%,transparent 70%),
     linear-gradient(118deg,rgba(255,255,255,.06) 0%,transparent 30%);}
   .rkd-word{left:50%;top:27vh;top:27svh;font-size:min(34vw,26vh);}
+  .rkd-light{transform-origin:50% 25%;}
   .rkd-row{position:absolute;height:51vh;height:51svh;touch-action:pan-y;pointer-events:auto;overflow-x:clip;}
   .rkd-row::before{display:none;}
   .rkd-g{top:58px;height:calc(46vh - 20px);height:calc(46svh - 20px);}

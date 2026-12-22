@@ -284,19 +284,21 @@
             h: dq('.rkd-h'), p: dq('.rkd-p'), f: dq('.rkd-f'), fl: dq('.rkd-f dt'), fv: dq('.rkd-f dd'), act: dq('.rkd-act'), btn: dq('.rkd-btn'), x: dq('.rkd-x') };
   var gs = [], cur = 0, from = null, pushed = false, byKeys = false, dtl = null, sp = null;
 
+  function cut(el, src) { var u = 'url("' + src + '")'; el.style.webkitMaskImage = u; el.style.maskImage = u; }   // the passing light only shows on the object itself
   function buildRow() {
     data.forEach(function (d) {
       var o = originals[d.k]._rk, el = document.createElement('div'), img = document.createElement('img');
       el.className = 'rkd-g'; img.alt = ''; img.decoding = 'async'; img.draggable = false;
       img.src = o.front.currentSrc || o.front.src;
-      el.appendChild(img); D.row.appendChild(el);
+      var shine = document.createElement('span'); shine.className = 'rkd-shine'; cut(shine, img.src);
+      el.appendChild(img); el.appendChild(shine); D.row.appendChild(el);
       g.set(el, { transformOrigin: '0% 50%' });
-      gs.push({ el: el, img: img, k: d.k, rf: o.rf, big: o.front.getAttribute('data-big'), mh: +o.front.getAttribute('height') || 600, dh: 0, rel: 9, hi: false });
+      gs.push({ el: el, img: img, shine: shine, k: d.k, rf: o.rf, big: o.front.getAttribute('data-big'), mh: +o.front.getAttribute('height') || 600, dh: 0, rel: 9, hi: false, amp: 0, live: false });
     });
   }
   function sharpen(o, G) {   // swap in the large file once it has loaded
     if (o.hi || !o.big || o.dh * (window.devicePixelRatio || 1) < o.mh * 1.08) return; o.hi = true;
-    var big = new Image(), put = function () { o.img.decoding = 'sync'; o.img.src = big.src; };
+    var big = new Image(), put = function () { o.img.decoding = 'sync'; o.img.src = big.src; cut(o.shine, big.src); };
     big.onload = function () { if (big.decode) big.decode().then(put, put); else put(); };   // decoded first, so the swap never blinks
     big.src = o.big;
   }
@@ -318,7 +320,8 @@
   function sizeRow(G) {
     gs.forEach(function (o) {
       o.dh = Math.min(G.h * G.fh, G.mw / o.rf);
-      o.img.style.height = o.dh.toFixed(1) + 'px'; o.img.style.top = ((G.h - o.dh) / 2).toFixed(1) + 'px'; o.img.style.left = (-o.dh * o.rf / 2).toFixed(1) + 'px';
+      [o.img, o.shine].forEach(function (e) { e.style.height = o.dh.toFixed(1) + 'px'; e.style.top = ((G.h - o.dh) / 2).toFixed(1) + 'px'; e.style.left = (-o.dh * o.rf / 2).toFixed(1) + 'px'; });
+      o.shine.style.width = (o.dh * o.rf).toFixed(1) + 'px';
     });
   }
   // where a row object is on screen right now: its middle and its drawn height
@@ -359,6 +362,35 @@
   // nothing may shift the view sideways (the neighbours wait off screen), nor down where it does not scroll
   dlg.addEventListener('scroll', function () { if (dlg.scrollLeft) dlg.scrollLeft = 0; if (dlg.scrollTop && !roomy()) dlg.scrollTop = 0; });
 
+  // The lit object is never still: it floats, leans towards the mouse (and sways by itself when there is none,
+  // as on phones), the word behind slides the other way, and the light breathes. Written as the separate
+  // translate / rotate / scale properties, so it adds to the flights above instead of fighting them.
+  var L = { on: false, t0: 0, mx: 0, my: 0, sx: 0, sy: 0, last: -1e9 };
+  function still(o) { o.live = false; [o.img, o.shine].forEach(function (e) { e.style.translate = ''; e.style.rotate = ''; }); }
+  function lifeTo(o, v, dur, delay) { g.killTweensOf(o, 'amp'); g.to(o, { amp: v, duration: dur, delay: delay || 0, ease: v ? 'power2.out' : 'power2.in' }); }
+  function life() {
+    if (!L.on) return;
+    var now = performance.now(), t = (now - L.t0) / 1000, mouse = now - L.last < 2600, m = window.innerWidth < 861;
+    var ax = mouse ? L.mx : Math.sin(t * .62) * .55, ay = mouse ? L.my : Math.sin(t * .47 + 1.3) * .4;
+    L.sx += (ax - L.sx) * .06; L.sy += (ay - L.sy) * .06;
+    var bob = Math.sin(t * 1.15) * (m ? 6 : 10);
+    gs.forEach(function (o) {
+      if (o.amp < .002) { if (o.live) still(o); return; }
+      o.live = true;
+      var ry = L.sx * 15 * o.amp, rx = -L.sy * 9 * o.amp, a = Math.sqrt(rx * rx + ry * ry),
+          tr = (L.sx * 12 * o.amp).toFixed(2) + 'px ' + ((bob + L.sy * 8) * o.amp).toFixed(2) + 'px',
+          ro = a < .01 ? '0deg' : (rx / a).toFixed(4) + ' ' + (ry / a).toFixed(4) + ' 0 ' + a.toFixed(3) + 'deg';
+      o.img.style.translate = tr; o.img.style.rotate = ro; o.shine.style.translate = tr; o.shine.style.rotate = ro;
+    });
+    D.word.style.translate = (-L.sx * 26).toFixed(2) + 'px ' + (-L.sy * 12).toFixed(2) + 'px';
+    D.light.style.scale = (1.05 + Math.sin(t * .8) * .04).toFixed(4);
+  }
+  g.ticker.add(life);
+  dlg.addEventListener('pointermove', function (e) {
+    if (e.pointerType !== 'mouse') return;
+    L.mx = Math.max(-1, Math.min(1, e.clientX / window.innerWidth * 2 - 1)); L.my = Math.max(-1, Math.min(1, e.clientY / window.innerHeight * 2 - 1)); L.last = performance.now();
+  }, { passive: true });
+
   function open(it, keys) {
     if (isOpen) return;
     isOpen = true; opening = true; from = it; cur = it.k; byKeys = !!keys;
@@ -366,6 +398,8 @@
     dlg.hidden = false; g.set(dlg, { autoAlpha: 1 }); dlg.scrollTop = 0;
     if (!gs.length) buildRow();
     lock(true);
+    L.on = true; L.t0 = performance.now(); L.sx = L.sy = 0; L.last = -1e9; dlg.classList.add('is-live');
+    gs.forEach(function (o) { g.killTweensOf(o, 'amp'); o.amp = 0; still(o); if (o.k === cur) lifeTo(o, 1, 1.2, .95); });
     var G = geo(), d = data[cur]; sizeRow(G); fill(d);
     var sp0 = spot(it), hR = sp0.h, px = sp0.x, cy = sp0.y;
     var R = Math.sqrt(Math.pow(Math.max(px, G.vw - px), 2) + Math.pow(Math.max(cy, G.vh - cy), 2)) + 60;
@@ -406,6 +440,7 @@
       var prev = o.rel, rel = relOf(o.k), sl = slot(rel, G, o); o.rel = rel; o.el.classList.toggle('is-lit', rel === 0);
       if (Math.abs(prev) >= 2 && Math.abs(rel) >= 2) g.set(o.el, { x: sl.x, y: sl.y, scale: sl.s, rotation: 0 });
       else dtl.to(o.el, { x: sl.x, y: sl.y, scale: sl.s, duration: .95, ease: 'power3.inOut' }, 0);
+      if (rel === 0) lifeTo(o, 1, 1.1, .8); else if (o.amp) lifeTo(o, 0, .35);
       if (rel === 0) { sharpen(o, G); dtl.fromTo(o.el, { rotation: 0 }, { rotation: 4 * dir, duration: .5, ease: 'power2.inOut' }, .1).to(o.el, { rotation: 0, duration: 1.2, ease: 'elastic.out(1,0.4)' }, .6); }
     });
     dtl.to(D.copy, { autoAlpha: 0, duration: .18, ease: 'power1.in' }, 0)
@@ -426,12 +461,14 @@
     if (pushed && !fromPop) { pushed = false; try { history.back(); } catch (e) {} }
     pushed = false;
     if (dtl) dtl.progress(1).kill();
-    isOpen = false; opening = false;
+    isOpen = false; opening = false; dlg.classList.remove('is-live');
+    gs.forEach(function (x) { lifeTo(x, 0, .25); });
     var it = home(), G = geo(), o = gs.filter(function (x) { return x.k === cur; })[0];
     items.forEach(function (x) { x.el.classList.toggle('is-away', x === it); });
     if (centerMode && it) { dirty = true; render(); }
     dtl = g.timeline({ onComplete: function () {
       dlg.hidden = true; g.set(dlg, { clearProps: 'opacity,visibility' });
+      L.on = false; gs.forEach(still); D.word.style.translate = ''; D.light.style.scale = '';
       items.forEach(function (x) { x.el.classList.remove('is-away'); });
       gs.forEach(function (x) { g.set(x.img, { rotationY: 0 }); });
       lock(false);
