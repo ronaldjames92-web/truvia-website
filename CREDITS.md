@@ -22,11 +22,18 @@ of the same places.
 
 ## Generated objects (Higgsfield)
 
-Single objects only, on a transparent background. None are on the site yet.
+Single objects only: one plain work garment on a hanger, transparent background, no logos, text, people or places. Each has a front view and a side view, used in the occupation rail on the home page. Web copies are in `uploads/rail/` (`<name>-front-1400.webp`, `<name>-front-760.webp`, `<name>-side-960.webp`, `<name>-side-520.webp`).
 
-| Object | File | Status |
+| Object | Files | Used for |
 |---|---|---|
-| Hoodie, front view (test object) | not in the site yet | waiting for approval |
+| Hi-vis vest | `vest-*` | Engineers |
+| Hoodie | `hoodie-*` | IT Professionals |
+| Scrubs top | `scrubs-*` | Nurses |
+| Leather welding jacket | `welding-*` | Trades & Welders |
+| Blazer | `blazer-*` | Accountants |
+| Chef jacket | `chef-*` | Chefs & Hospitality |
+
+`near-vest.webp` and `near-blazer.webp` are blurred copies of the vest and blazer side views (the soft garment at the edge of the screen).
 
 ## Fonts (self-hosted in `assets/fonts/`)
 

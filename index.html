@@ -221,11 +221,14 @@ src="https://www.facebook.com/tr?id=1937357283786150&ev=PageView&noscript=1"
   <link rel="preload" href="assets/fonts/poppins-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/truvia.css?v=1">
   <link rel="stylesheet" href="assets/hero.css?v=5">
+  <link rel="stylesheet" href="assets/rail.css?v=1">
   <script src="assets/vendor/gsap.min.js" defer></script>
   <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
+  <script src="assets/vendor/SplitText.min.js" defer></script>
   <script src="assets/vendor/lenis.min.js" defer></script>
   <script src="assets/motion.js?v=1" defer></script>
   <script src="assets/hero.js?v=4" defer></script>
+  <script src="assets/rail.js?v=1" defer></script>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <style>
     @media(max-width:900px){.mara-chip{display:none !important;}}
@@ -506,7 +509,7 @@ src="https://www.facebook.com/tr?id=1937357283786150&ev=PageView&noscript=1"
 </nav>
 
 <!-- ══════════════════════ HERO ══════════════════════ -->
-<section id="dhero" class="dh" data-dest="au" aria-label="Where we can take you: Australia, Canada, New Zealand">
+<section data-tv id="dhero" class="dh" data-dest="au" aria-label="Where we can take you: Australia, Canada, New Zealand">
   <script>(function(h){h.classList.add('js');setTimeout(function(){h.classList.add('is-ready');},3000);})(document.getElementById('dhero'));</script>
 
   <!-- scenes, back to front: real photograph, country name, the landmark cut out of the same photograph, soft leaves near the camera -->
@@ -620,8 +623,122 @@ src="https://www.facebook.com/tr?id=1937357283786150&ev=PageView&noscript=1"
     <a class="dh-latest" href="success-stories"><span><b>Latest result</b> · Invitation to apply, Subclass 189 · Petroleum Engineer, 85 points</span></a>
   </div>
   <!-- on scroll the camera pushes through the landmark: this opens onto the next section -->
-  <div class="dh-through" aria-hidden="true" style="--dh-next:#060D1A;"></div>
+  <div class="dh-through" aria-hidden="true" style="--dh-next:#EBE8E8;"></div>
 </section>
+
+<!-- ══════════ OCCUPATION RAIL ══════════
+     Work garments on a rail, one per profession. Plain row without JavaScript; assets/rail.js makes it move. -->
+<section class="rk" id="rail" data-tv aria-labelledby="rail-h">
+  <div class="rk-top">
+    <div class="rk-head">
+      <h2 class="rk-h" id="rail-h">Find your profession's pathway to Australia.</h2>
+      <p class="rk-hint"><span class="m">Hover a garment · Click to look closer</span><span class="t">Swipe the rail · Tap to look closer</span></p>
+    </div>
+    <div class="rk-end">
+      <p>Six career groups make up the majority of our successful cases. Pick yours for a profession-specific look at skilled lists, assessing authorities, and typical salaries.</p>
+      <a class="rk-all" href="australia-occupations-in-demand">Occupations in Demand <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8H13M8 3L13 8L8 13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </div>
+  </div>
+  <div class="rk-stage">
+    <div class="rk-word" aria-hidden="true"><span class="rk-word-l">Professions</span></div>
+    <div class="rk-rail" aria-hidden="true"></div>
+    <ul class="rk-track">
+      <li class="rk-item" data-word="Engineers" data-lit="198,214,64" style="--len:.86;--rf:0.5973;--hf:0.4896;--rs:0.28;--hs:0.4991;">
+        <a class="rk-a" href="australia-engineer-pr">
+          <span class="rk-hang">
+            <img class="rk-side" src="uploads/rail/vest-side-520.webp" srcset="uploads/rail/vest-side-520.webp 146w, uploads/rail/vest-side-960.webp 269w" sizes="150px" width="146" height="520" alt="" loading="lazy" decoding="async" draggable="false">
+            <img class="rk-front" src="uploads/rail/vest-front-760.webp" width="454" height="760" alt="" loading="lazy" decoding="async" draggable="false">
+          </span>
+          <span class="rk-name">Engineers</span>
+        </a>
+        <div class="rk-more"><h3>Engineering your way to Australian PR.</h3><p>Civil, mechanical, electrical and chemical engineers are consistently in demand across every Australian state — with a well-trodden path to permanent residence.</p><dl><dt>Assessing Authority</dt><dd>Engineers Australia</dd></dl></div>
+      </li>
+      <li class="rk-item" data-word="IT Professionals" data-lit="124,138,158" style="--len:.93;--rf:0.6694;--hf:0.4929;--rs:0.2968;--hs:0.5614;">
+        <a class="rk-a" href="australia-it-jobs">
+          <span class="rk-hang">
+            <img class="rk-side" src="uploads/rail/hoodie-side-520.webp" srcset="uploads/rail/hoodie-side-520.webp 154w, uploads/rail/hoodie-side-960.webp 285w" sizes="150px" width="154" height="520" alt="" loading="lazy" decoding="async" draggable="false">
+            <img class="rk-front" src="uploads/rail/hoodie-front-760.webp" width="509" height="760" alt="" loading="lazy" decoding="async" draggable="false">
+          </span>
+          <span class="rk-name">IT Professionals</span>
+        </a>
+        <div class="rk-more"><h3>Code your way to Australian PR.</h3><p>Software developers, systems analysts and cyber-security specialists remain among the most sought-after applicants on Australia's skilled lists.</p><dl><dt>Assessing Authority</dt><dd>Australian Computer Society</dd></dl></div>
+      </li>
+      <li class="rk-item" data-word="Nurses" data-lit="46,150,186" style="--len:.9;--rf:0.8114;--hf:0.4943;--rs:0.31;--hs:0.4802;">
+        <a class="rk-a" href="australia-nurse-pathway">
+          <span class="rk-hang">
+            <img class="rk-side" src="uploads/rail/scrubs-side-520.webp" srcset="uploads/rail/scrubs-side-520.webp 161w, uploads/rail/scrubs-side-960.webp 298w" sizes="150px" width="161" height="520" alt="" loading="lazy" decoding="async" draggable="false">
+            <img class="rk-front" src="uploads/rail/scrubs-front-760.webp" width="617" height="760" alt="" loading="lazy" decoding="async" draggable="false">
+          </span>
+          <span class="rk-name">Nurses</span>
+        </a>
+        <div class="rk-more"><h3>Nurses: Your Pathway to Australia</h3><p>Australia needs registered nurses, and nurses working in Kuwait and the Gulf have a real route to permanent residence. Here is how the journey works, in brief.</p></div>
+      </li>
+      <li class="rk-item" data-word="Trades" data-lit="206,140,62" style="--len:.97;--rf:0.8024;--hf:0.4936;--rs:0.3381;--hs:0.4968;">
+        <a class="rk-a" href="australia-trades-pr">
+          <span class="rk-hang">
+            <img class="rk-side" src="uploads/rail/welding-side-520.webp" srcset="uploads/rail/welding-side-520.webp 176w, uploads/rail/welding-side-960.webp 325w" sizes="150px" width="176" height="520" alt="" loading="lazy" decoding="async" draggable="false">
+            <img class="rk-front" src="uploads/rail/welding-front-760.webp" width="610" height="760" alt="" loading="lazy" decoding="async" draggable="false">
+          </span>
+          <span class="rk-name">Trades &amp; Welders</span>
+        </a>
+        <div class="rk-more"><h3>Skilled trades, straight to PR.</h3><p>Electricians, welders, fitters and mechanics are core to Australia's regional and infrastructure workforce — and often carry a fast, well-supported migration pathway.</p><dl><dt>Assessing Authority</dt><dd>Trades Recognition Australia</dd></dl></div>
+      </li>
+      <li class="rk-item" data-word="Accountants" data-lit="70,104,170" style="--len:1;--rf:0.7511;--hf:0.4946;--rs:0.2863;--hs:0.4898;">
+        <a class="rk-a" href="australia-accountant-pr">
+          <span class="rk-hang">
+            <img class="rk-side" src="uploads/rail/blazer-side-520.webp" srcset="uploads/rail/blazer-side-520.webp 149w, uploads/rail/blazer-side-960.webp 275w" sizes="150px" width="149" height="520" alt="" loading="lazy" decoding="async" draggable="false">
+            <img class="rk-front" src="uploads/rail/blazer-front-760.webp" width="571" height="760" alt="" loading="lazy" decoding="async" draggable="false">
+          </span>
+          <span class="rk-name">Accountants</span>
+        </a>
+        <div class="rk-more"><h3>Balance the books, then your future.</h3><p>Accountants, auditors and finance professionals remain a consistently listed occupation on Australia's skilled migration lists.</p><dl><dt>Assessing Authority</dt><dd>CPA Australia / CAANZ / IPA</dd></dl></div>
+      </li>
+      <li class="rk-item" data-word="Chefs" data-lit="226,220,206" style="--len:1;--rf:0.7655;--hf:0.4945;--rs:0.2974;--hs:0.5164;">
+        <a class="rk-a" href="australia-chef-hospitality-pr">
+          <span class="rk-hang">
+            <img class="rk-side" src="uploads/rail/chef-side-520.webp" srcset="uploads/rail/chef-side-520.webp 155w, uploads/rail/chef-side-960.webp 285w" sizes="150px" width="155" height="520" alt="" loading="lazy" decoding="async" draggable="false">
+            <img class="rk-front" src="uploads/rail/chef-front-760.webp" width="582" height="760" alt="" loading="lazy" decoding="async" draggable="false">
+          </span>
+          <span class="rk-name">Chefs &amp; Hospitality</span>
+        </a>
+        <div class="rk-more"><h3>From the kitchen to permanent residence.</h3><p>Chefs and hospitality managers are in steady demand across Australia's restaurant, hotel and tourism sectors — especially in regional areas.</p><dl><dt>Assessing Authority</dt><dd>TRA / VETASSESS</dd></dl></div>
+      </li>
+    </ul>
+  </div>
+  <div class="rk-foot">
+    <div class="rk-arrows">
+      <button type="button" class="rk-arrow" data-step="-1" aria-label="Move the rail back"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M13 8H3M8 3L3 8L8 13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button type="button" class="rk-arrow" data-step="1" aria-label="Move the rail forward"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8H13M8 3L13 8L8 13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </div>
+    <div class="rk-now" aria-live="polite">
+      <p class="rk-now-n"></p>
+      <p class="rk-now-t">Six professions, six pathways</p>
+      <p class="rk-now-s"></p>
+    </div>
+  </div>
+  <div class="rk-near" aria-hidden="true"><img src="uploads/rail/near-vest.webp" width="348" height="996" alt="" loading="lazy" decoding="async"></div>
+</section>
+
+<!-- the chosen garment on a dark stage (opened by assets/rail.js) -->
+<div class="rkd" id="rail-detail" role="dialog" aria-modal="true" aria-labelledby="rail-d-t" hidden>
+  <div class="rkd-bg"></div>
+  <div class="rkd-light"></div>
+  <div class="rkd-word" aria-hidden="true"></div>
+  <div class="rkd-row" aria-hidden="true"></div>
+  <div class="rkd-copy">
+    <p class="rkd-n"></p>
+    <h3 class="rkd-t" id="rail-d-t"></h3>
+    <p class="rkd-h"></p>
+    <p class="rkd-p"></p>
+    <dl class="rkd-f"><dt></dt><dd></dd></dl>
+    <div class="rkd-act">
+      <a class="rkd-btn" href="australia-occupations-in-demand">See the full pathway <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8H13M8 3L13 8L8 13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <button type="button" class="rkd-nav rkd-prev" data-step="-1" aria-label="Previous profession"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M13 8H3M8 3L3 8L8 13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button type="button" class="rkd-nav rkd-next" data-step="1" aria-label="Next profession"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8H13M8 3L13 8L8 13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </div>
+  </div>
+  <button type="button" class="rkd-x">Close <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M1 1l10 10M11 1L1 11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+</div>
 
 <!-- ══════════ PREMIUM TRUST STRIP ══════════ -->
 <section style="background:linear-gradient(160deg,#060D1A 0%,#091424 55%,#060D1A 100%);padding:120px 48px;position:relative;overflow:hidden;">
@@ -1493,12 +1610,12 @@ document.addEventListener("DOMContentLoaded", function () {
       function tag(el,delay){ if(el.getAttribute('data-om-tagged')) return; el.setAttribute('data-om-tagged','1'); if(delay) el.setAttribute('data-om-delay',delay); hide(el); var r=el.getBoundingClientRect(); if(r.top<(window.innerHeight||800)&&r.bottom>-40){ requestAnimationFrame(function(){ requestAnimationFrame(function(){ show(el); }); }); } else { io.observe(el); } }
 
       // Stagger cards in grids
-      document.querySelectorAll('section [style*="grid-template-columns"] > *').forEach(function(el,i){ tag(el,(i%4)*95); });
+      document.querySelectorAll('section:not([data-tv]) [style*="grid-template-columns"] > *').forEach(function(el,i){ tag(el,(i%4)*95); });
       // Reveal section h2s
-      document.querySelectorAll('section h2').forEach(function(h){ tag(h,0); });
+      document.querySelectorAll('section:not([data-tv]) h2').forEach(function(h){ tag(h,0); });
 
       // Gold accent lines before h2
-      document.querySelectorAll('section h2').forEach(function(h2){
+      document.querySelectorAll('section:not([data-tv]) h2').forEach(function(h2){
         if(h2.previousElementSibling && h2.previousElementSibling.classList.contains('om-line')) return;
         var line=document.createElement('span');
         line.style.cssText='display:block;height:2px;background:linear-gradient(90deg,#9E8548,transparent);border-radius:2px;transform-origin:left;width:60px;margin-bottom:14px;transform:scaleX(0);';
