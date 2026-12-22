@@ -284,21 +284,19 @@
             h: dq('.rkd-h'), p: dq('.rkd-p'), f: dq('.rkd-f'), fl: dq('.rkd-f dt'), fv: dq('.rkd-f dd'), act: dq('.rkd-act'), btn: dq('.rkd-btn'), x: dq('.rkd-x') };
   var gs = [], cur = 0, from = null, pushed = false, byKeys = false, dtl = null, sp = null;
 
-  function cut(el, src) { var u = 'url("' + src + '")'; el.style.webkitMaskImage = u; el.style.maskImage = u; }   // the passing light only shows on the object itself
   function buildRow() {
     data.forEach(function (d) {
       var o = originals[d.k]._rk, el = document.createElement('div'), img = document.createElement('img');
       el.className = 'rkd-g'; img.alt = ''; img.decoding = 'async'; img.draggable = false;
       img.src = o.front.currentSrc || o.front.src;
-      var shine = document.createElement('span'); shine.className = 'rkd-shine'; cut(shine, img.src);
-      el.appendChild(img); el.appendChild(shine); D.row.appendChild(el);
+      el.appendChild(img); D.row.appendChild(el);
       g.set(el, { transformOrigin: '0% 50%' });
-      gs.push({ el: el, img: img, shine: shine, k: d.k, rf: o.rf, big: o.front.getAttribute('data-big'), mh: +o.front.getAttribute('height') || 600, dh: 0, rel: 9, hi: false, amp: 0, live: false });
+      gs.push({ el: el, img: img, k: d.k, rf: o.rf, big: o.front.getAttribute('data-big'), mh: +o.front.getAttribute('height') || 600, dh: 0, rel: 9, hi: false, amp: 0, live: false });
     });
   }
   function sharpen(o, G) {   // swap in the large file once it has loaded
     if (o.hi || !o.big || o.dh * (window.devicePixelRatio || 1) < o.mh * 1.08) return; o.hi = true;
-    var big = new Image(), put = function () { o.img.decoding = 'sync'; o.img.src = big.src; cut(o.shine, big.src); };
+    var big = new Image(), put = function () { o.img.decoding = 'sync'; o.img.src = big.src; };
     big.onload = function () { if (big.decode) big.decode().then(put, put); else put(); };   // decoded first, so the swap never blinks
     big.src = o.big;
   }
@@ -320,8 +318,7 @@
   function sizeRow(G) {
     gs.forEach(function (o) {
       o.dh = Math.min(G.h * G.fh, G.mw / o.rf);
-      [o.img, o.shine].forEach(function (e) { e.style.height = o.dh.toFixed(1) + 'px'; e.style.top = ((G.h - o.dh) / 2).toFixed(1) + 'px'; e.style.left = (-o.dh * o.rf / 2).toFixed(1) + 'px'; });
-      o.shine.style.width = (o.dh * o.rf).toFixed(1) + 'px';
+      o.img.style.height = o.dh.toFixed(1) + 'px'; o.img.style.top = ((G.h - o.dh) / 2).toFixed(1) + 'px'; o.img.style.left = (-o.dh * o.rf / 2).toFixed(1) + 'px';
     });
   }
   // where a row object is on screen right now: its middle and its drawn height
@@ -363,10 +360,10 @@
   dlg.addEventListener('scroll', function () { if (dlg.scrollLeft) dlg.scrollLeft = 0; if (dlg.scrollTop && !roomy()) dlg.scrollTop = 0; });
 
   // The lit object is never still: it floats, leans towards the mouse (and sways by itself when there is none,
-  // as on phones), the word behind slides the other way, and the light breathes. Written as the separate
-  // translate / rotate / scale properties, so it adds to the flights above instead of fighting them.
+  // as on phones) and the word behind slides the other way. The light itself stays steady: no flashes.
+  // Written as the separate translate / rotate properties, so it adds to the flights above instead of fighting them.
   var L = { on: false, t0: 0, mx: 0, my: 0, sx: 0, sy: 0, last: -1e9 };
-  function still(o) { o.live = false; [o.img, o.shine].forEach(function (e) { e.style.translate = ''; e.style.rotate = ''; }); }
+  function still(o) { o.live = false; o.img.style.translate = ''; o.img.style.rotate = ''; }
   function lifeTo(o, v, dur, delay) { g.killTweensOf(o, 'amp'); g.to(o, { amp: v, duration: dur, delay: delay || 0, ease: v ? 'power2.out' : 'power2.in' }); }
   function life() {
     if (!L.on) return;
@@ -380,10 +377,9 @@
       var ry = L.sx * 15 * o.amp, rx = -L.sy * 9 * o.amp, a = Math.sqrt(rx * rx + ry * ry),
           tr = (L.sx * 12 * o.amp).toFixed(2) + 'px ' + ((bob + L.sy * 8) * o.amp).toFixed(2) + 'px',
           ro = a < .01 ? '0deg' : (rx / a).toFixed(4) + ' ' + (ry / a).toFixed(4) + ' 0 ' + a.toFixed(3) + 'deg';
-      o.img.style.translate = tr; o.img.style.rotate = ro; o.shine.style.translate = tr; o.shine.style.rotate = ro;
+      o.img.style.translate = tr; o.img.style.rotate = ro;
     });
     D.word.style.translate = (-L.sx * 26).toFixed(2) + 'px ' + (-L.sy * 12).toFixed(2) + 'px';
-    D.light.style.scale = (1.05 + Math.sin(t * .8) * .04).toFixed(4);
   }
   g.ticker.add(life);
   dlg.addEventListener('pointermove', function (e) {
@@ -468,7 +464,7 @@
     if (centerMode && it) { dirty = true; render(); }
     dtl = g.timeline({ onComplete: function () {
       dlg.hidden = true; g.set(dlg, { clearProps: 'opacity,visibility' });
-      L.on = false; gs.forEach(still); D.word.style.translate = ''; D.light.style.scale = '';
+      L.on = false; gs.forEach(still); D.word.style.translate = '';
       items.forEach(function (x) { x.el.classList.remove('is-away'); });
       gs.forEach(function (x) { g.set(x.img, { rotationY: 0 }); });
       lock(false);
