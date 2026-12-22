@@ -144,7 +144,7 @@
 .dh-tab::before{content:'';position:absolute;left:0;right:0;top:0;height:2px;background:rgba(255,255,255,.3);}
 .dh-fill{position:absolute;left:0;top:0;width:100%;height:2px;background:var(--acc);transform:scaleX(0);transform-origin:left center;}
 .dh-tab[aria-current="true"]{opacity:1;}
-.dh-latest{margin-left:auto;margin-right:78px;color:rgba(255,255,255,.9);text-decoration:none;font-size:13px;font-weight:400;}
+.dh-latest{margin-left:auto;margin-right:78px;white-space:nowrap;color:rgba(255,255,255,.9);text-decoration:none;font-size:13px;font-weight:400;}
 .dh-latest b{font-weight:600;color:var(--acc);}
 .dh-arrows{display:flex;gap:8px;}
 .dh-arrow{-webkit-appearance:none;appearance:none;width:46px;height:46px;border-radius:50%;border:1.5px solid rgba(255,255,255,.55);background:transparent;color:#fff;cursor:pointer;
@@ -178,6 +178,9 @@
   .dh-bar{padding-bottom:18px;}
   .dh-zoom{--wm:60px;}
 }
+
+/* the result line needs room: drop it before it would wrap */
+@media (max-width:1400px){ .dh-latest{display:none;} }
 
 /* ───────── small laptops ───────── */
 @media (max-width:1180px) and (min-width:861px){
