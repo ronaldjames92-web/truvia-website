@@ -218,10 +218,11 @@ src="https://www.facebook.com/tr?id=1937357283786150&ev=PageView&noscript=1"
 
   <link rel="preload" href="assets/fonts/anton-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/poppins-400.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/truvia.css?v=2">
+  <link rel="preload" href="assets/fonts/instrument-serif-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/truvia.css?v=3">
   <link rel="stylesheet" href="assets/hero.css?v=5">
   <link rel="stylesheet" href="assets/rail.css?v=5">
-  <link rel="stylesheet" href="assets/scenes.css?v=2">
+  <link rel="stylesheet" href="assets/scenes.css?v=3">
   <script src="assets/vendor/gsap.min.js" defer></script>
   <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
   <script src="assets/vendor/SplitText.min.js" defer></script>
@@ -229,7 +230,7 @@ src="https://www.facebook.com/tr?id=1937357283786150&ev=PageView&noscript=1"
   <script src="assets/motion.js?v=1" defer></script>
   <script src="assets/hero.js?v=5" defer></script>
   <script src="assets/rail.js?v=5" defer></script>
-  <script src="assets/scenes.js?v=2" defer></script>
+  <script src="assets/scenes.js?v=3" defer></script>
   <style>
     @media(max-width:900px){.mara-chip{display:none !important;}}
     @media(max-width:860px){ #hero h1{ font-size:clamp(28px,9.6vw,52px) !important; letter-spacing:-1.5px !important; } }
@@ -627,7 +628,8 @@ src="https://www.facebook.com/tr?id=1937357283786150&ev=PageView&noscript=1"
 </section>
 
 <!-- ══════════ 2 · PROOF STATEMENT ══════════
-     One large paragraph that firms up as you read down, then the four numbers. Styles: assets/scenes.css -->
+     The statement rises line by line while its three photographs open from a slit; the numbers then roll
+     into place on a dark band. Styles: assets/scenes.css -->
 <section class="sc pf" id="proof" data-tv aria-labelledby="proof-h">
   <img class="pf-near" src="uploads/hero/leaf-au.webp" alt="" width="900" height="900" loading="lazy" decoding="async" aria-hidden="true">
   <div class="sc-wrap">
@@ -635,18 +637,24 @@ src="https://www.facebook.com/tr?id=1937357283786150&ev=PageView&noscript=1"
       <h2 class="sc-h pf-h" id="proof-h">Precision. Integrity. <span>Results.</span></h2>
       <p class="sc-k pf-k">Trusted by Thousands Across the GCC</p>
     </div>
-    <p class="pf-say">Truvia Consultants is Kuwait's leading immigration consultancy, founded with a single mission: to make the process of building a new life <img class="pf-pill" src="uploads/scenes/pill-au-360.webp" alt="" width="360" height="156" loading="lazy" decoding="async"> abroad <img class="pf-pill" src="uploads/scenes/pill-ca-360.webp" alt="" width="360" height="215" loading="lazy" decoding="async"> honest, clear, and achievable <img class="pf-pill" src="uploads/scenes/pill-nz-360.webp" alt="" width="360" height="223" loading="lazy" decoding="async"> for every client.</p>
-    <ul class="pf-stats">
-      <li><b data-n="20" data-s="+">20+</b><span>Global Locations</span></li>
-      <li><b data-n="12" data-s="+">12+</b><span>Years of Excellence</span></li>
-      <li><b data-n="2000" data-s="+">2,000+</b><span>GCC Clients</span></li>
-      <li><b>4.9<i aria-hidden="true">★</i></b><span>Google Rating</span></li>
-    </ul>
-    <ul class="pf-notes">
-      <li><b>MARA Registered</b><span>Australian Govt. authorised — Kuwait's only</span></li>
-      <li><b>End-to-End Service</b><span>From skills assessment to visa grant</span></li>
-      <li><b>Multilingual Team</b><span>Arabic, English, Malayalam, Tamil &amp; Hindi</span></li>
-    </ul>
+    <p class="pf-say">Truvia Consultants is Kuwait's leading immigration consultancy, founded with a single mission: to make the process of building a new life <span class="pf-pic"><img src="uploads/scenes/pill-au-360.webp" alt="" width="360" height="156" loading="lazy" decoding="async"></span> abroad <span class="pf-pic"><img src="uploads/scenes/pill-ca-360.webp" alt="" width="360" height="215" loading="lazy" decoding="async"></span> <em>honest, clear, and achievable</em> <span class="pf-pic"><img src="uploads/scenes/pill-nz-360.webp" alt="" width="360" height="223" loading="lazy" decoding="async"></span> for every client.</p>
+  </div>
+  <div class="pf-band">
+    <div class="sc-wrap">
+      <ul class="pf-stats">
+        <li><b>20+</b><span>Global Locations</span></li>
+        <li><b>12+</b><span>Years of Excellence</span></li>
+        <li><b>2,000+</b><span>GCC Clients</span></li>
+        <li><b>4.9<i aria-hidden="true">★</i></b><span>Google Rating</span></li>
+      </ul>
+      <ul class="pf-notes">
+        <li><b>MARA Registered</b><span>Australian Govt. authorised — Kuwait's only</span></li>
+        <li><b>End-to-End Service</b><span>From skills assessment to visa grant</span></li>
+        <li><b>Multilingual Team</b><span>Arabic, English, Malayalam, Tamil &amp; Hindi</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="sc-wrap">
     <nav class="pf-svc" aria-label="Our services">
       <a href="australia-migration">Australia Migration</a>
       <a href="canada-immigration">Canada Immigration</a>
@@ -659,7 +667,8 @@ src="https://www.facebook.com/tr?id=1937357283786150&ev=PageView&noscript=1"
 </section>
 
 <!-- ══════════ 3 · VISA PATHWAYS ══════════
-     Five full-screen panels; each slides over the one before. Cut-outs are real Sydney photographs (see CREDITS.md). -->
+     Five full-screen panels; each slides over the one before. Behind each one a short, silent film of a real
+     Australian place (see CREDITS.md). A still frame shows first; the film is fetched only when its panel is near. -->
 <section class="sc pw" id="pathways" data-tv aria-labelledby="pw-h">
   <div class="sc-wrap pw-head">
     <div>
@@ -670,14 +679,18 @@ src="https://www.facebook.com/tr?id=1937357283786150&ev=PageView&noscript=1"
   </div>
   <div class="pw-stack">
 
-    <article class="pw-p" style="--bg:#0A1A30;--ink:#fff;--num:#1D3D6B;">
+    <article class="pw-p" style="--c:10,26,48;--acc:#D8BE7C;">
       <div class="pw-in">
         <div class="pw-art">
-          <span class="pw-n" aria-hidden="true">189</span>
-          <img class="pw-cut is-fl" style="--cw:70%;--cr:-8%;--mw:150%;--mr:-42%;" src="uploads/scenes/pw-bridge-1000.webp" srcset="uploads/scenes/pw-bridge-1000.webp 1000w, uploads/scenes/pw-bridge-2000.webp 2000w" sizes="(max-width:860px) 150vw, 70vw" width="2000" height="731" alt="Sydney Harbour Bridge" loading="lazy" decoding="async">
-          <img class="pw-near" style="--nw:26%;--nr:-7%;--nt:-12%;--nrot:150deg;" src="uploads/hero/leaf-au.webp" alt="" width="900" height="900" loading="lazy" decoding="async" aria-hidden="true">
+          <div class="pw-vid">
+            <img class="pw-poster" src="uploads/scenes/pw-189-800.webp" srcset="uploads/scenes/pw-189-800.webp 800w, uploads/scenes/pw-189-1600.webp 1600w" sizes="100vw" width="1600" height="900" alt="Sydney Opera House and Harbour Bridge at sunset" loading="lazy" decoding="async">
+            <video class="pw-v" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" data-src="uploads/video/pw-189-1080.mp4" data-src-s="uploads/video/pw-189-720.mp4"></video>
+          </div>
+          <span class="pw-n" aria-hidden="true">189</span><span class="pw-n pw-no" aria-hidden="true">189</span>
+          <img class="pw-near" style="--nw:21%;--nr:-9%;--nt:13%;--nrot:118deg;" src="uploads/hero/leaf-au.webp" alt="" width="900" height="900" loading="lazy" decoding="async" aria-hidden="true">
         </div>
         <span class="pw-i" aria-hidden="true">01 / 05</span>
+        <p class="pw-loc">Sydney, New South Wales</p>
         <div class="pw-copy">
           <p class="sc-k">Subclass 189</p>
           <h3>Skilled Independent Visa</h3>
@@ -688,13 +701,17 @@ src="https://www.facebook.com/tr?id=1937357283786150&ev=PageView&noscript=1"
       </div>
     </article>
 
-    <article class="pw-p" style="--bg:#F1B7A6;--ink:#0A1A30;--num:#FADDD2;">
+    <article class="pw-p" style="--c:11,15,20;--acc:#F6CFC2;">
       <div class="pw-in">
         <div class="pw-art">
-          <span class="pw-n" aria-hidden="true">190</span>
-          <img class="pw-cut is-fl" style="--cw:52%;--cr:-4%;--mw:104%;--mr:-14%;" src="uploads/scenes/pw-sails-1000.webp" srcset="uploads/scenes/pw-sails-1000.webp 1000w, uploads/scenes/pw-sails-2000.webp 2000w" sizes="(max-width:860px) 104vw, 52vw" width="2000" height="1470" alt="Sails of the Sydney Opera House" loading="lazy" decoding="async">
+          <div class="pw-vid">
+            <img class="pw-poster" src="uploads/scenes/pw-190-800.webp" srcset="uploads/scenes/pw-190-800.webp 800w, uploads/scenes/pw-190-1600.webp 1600w" sizes="100vw" width="1600" height="900" alt="Melbourne skyline across Port Phillip Bay at dusk" loading="lazy" decoding="async">
+            <video class="pw-v" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" data-src="uploads/video/pw-190-1080.mp4" data-src-s="uploads/video/pw-190-720.mp4"></video>
+          </div>
+          <span class="pw-n" aria-hidden="true">190</span><span class="pw-n pw-no" aria-hidden="true">190</span>
         </div>
         <span class="pw-i" aria-hidden="true">02 / 05</span>
+        <p class="pw-loc">Melbourne, Victoria</p>
         <div class="pw-copy">
           <p class="sc-k">Subclass 190</p>
           <h3>State Nominated Visa</h3>
@@ -705,14 +722,18 @@ src="https://www.facebook.com/tr?id=1937357283786150&ev=PageView&noscript=1"
       </div>
     </article>
 
-    <article class="pw-p" style="--bg:#8F4526;--ink:#fff;--num:#AB5B37;">
+    <article class="pw-p" style="--c:112,50,25;--acc:#F0DFC6;">
       <div class="pw-in">
         <div class="pw-art">
-          <span class="pw-n" aria-hidden="true">491</span>
-          <img class="pw-cut" style="--cw:27%;--cr:11%;--mw:50%;--mr:5%;" src="uploads/scenes/kangaroo-640.webp" srcset="uploads/scenes/kangaroo-640.webp 431w, uploads/scenes/kangaroo-1160.webp 781w" sizes="(max-width:860px) 50vw, 27vw" width="781" height="1160" alt="Kangaroo with a joey" loading="lazy" decoding="async">
-          <img class="pw-near" style="--nw:30%;--nr:-9%;--nb:-16%;--nrot:-28deg;" src="uploads/hero/leaf-au.webp" alt="" width="900" height="900" loading="lazy" decoding="async" aria-hidden="true">
+          <div class="pw-vid">
+            <img class="pw-poster" src="uploads/scenes/pw-491-800.webp" srcset="uploads/scenes/pw-491-800.webp 800w, uploads/scenes/pw-491-1600.webp 1600w" sizes="100vw" width="1600" height="900" alt="Kangaroos grazing at sunset in regional Australia" loading="lazy" decoding="async">
+            <video class="pw-v" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" data-src="uploads/video/pw-491-1080.mp4" data-src-s="uploads/video/pw-491-720.mp4"></video>
+          </div>
+          <span class="pw-n" aria-hidden="true">491</span><span class="pw-n pw-no" aria-hidden="true">491</span>
+          <img class="pw-near" style="--nw:28%;--nr:-9%;--nb:-17%;--nrot:-28deg;" src="uploads/hero/leaf-au.webp" alt="" width="900" height="900" loading="lazy" decoding="async" aria-hidden="true">
         </div>
         <span class="pw-i" aria-hidden="true">03 / 05</span>
+        <p class="pw-loc">Regional Australia</p>
         <div class="pw-copy">
           <p class="sc-k">Subclass 491</p>
           <h3>Regional Skilled Visa</h3>
@@ -723,13 +744,17 @@ src="https://www.facebook.com/tr?id=1937357283786150&ev=PageView&noscript=1"
       </div>
     </article>
 
-    <article class="pw-p" style="--bg:#D9E2EE;--ink:#0A1A30;--num:#B9C9DD;">
+    <article class="pw-p" style="--c:20,36,60;--acc:#BFD0E6;">
       <div class="pw-in">
         <div class="pw-art">
-          <span class="pw-n" aria-hidden="true">482</span>
-          <img class="pw-cut" style="--cw:62%;--cr:-3%;--mw:132%;--mr:-22%;" src="uploads/scenes/pw-cbd-1000.webp" srcset="uploads/scenes/pw-cbd-1000.webp 1000w, uploads/scenes/pw-cbd-2000.webp 2000w" sizes="(max-width:860px) 132vw, 62vw" width="2000" height="989" alt="Sydney city skyline" loading="lazy" decoding="async">
+          <div class="pw-vid">
+            <img class="pw-poster" src="uploads/scenes/pw-482-800.webp" srcset="uploads/scenes/pw-482-800.webp 800w, uploads/scenes/pw-482-1600.webp 1600w" sizes="100vw" width="1600" height="900" alt="Office towers of Brisbane city beside the river" loading="lazy" decoding="async">
+            <video class="pw-v" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" data-src="uploads/video/pw-482-1080.mp4" data-src-s="uploads/video/pw-482-720.mp4"></video>
+          </div>
+          <span class="pw-n" aria-hidden="true">482</span><span class="pw-n pw-no" aria-hidden="true">482</span>
         </div>
         <span class="pw-i" aria-hidden="true">04 / 05</span>
+        <p class="pw-loc">Brisbane, Queensland</p>
         <div class="pw-copy">
           <p class="sc-k">Subclass 482</p>
           <h3>Employer Sponsored Work Visa</h3>
@@ -740,13 +765,17 @@ src="https://www.facebook.com/tr?id=1937357283786150&ev=PageView&noscript=1"
       </div>
     </article>
 
-    <article class="pw-p" style="--bg:#2F486D;--ink:#fff;--num:#45659A;">
+    <article class="pw-p" style="--c:26,52,45;--acc:#B9CBB6;">
       <div class="pw-in">
         <div class="pw-art">
-          <span class="pw-n" aria-hidden="true">186</span>
-          <img class="pw-cut" style="--cw:60%;--cr:2%;--mw:122%;--mr:-12%;" src="uploads/scenes/point-300.webp" srcset="uploads/scenes/point-300.webp 882w, uploads/scenes/point-560.webp 1444w" sizes="(max-width:860px) 122vw, 60vw" width="1444" height="491" alt="Sydney Opera House on Bennelong Point" loading="lazy" decoding="async">
+          <div class="pw-vid">
+            <img class="pw-poster" src="uploads/scenes/pw-186-800.webp" srcset="uploads/scenes/pw-186-800.webp 800w, uploads/scenes/pw-186-1600.webp 1600w" sizes="100vw" width="1600" height="900" alt="The Brisbane River and the city on a clear day" loading="lazy" decoding="async">
+            <video class="pw-v" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" data-src="uploads/video/pw-186-1080.mp4" data-src-s="uploads/video/pw-186-720.mp4"></video>
+          </div>
+          <span class="pw-n" aria-hidden="true">186</span><span class="pw-n pw-no" aria-hidden="true">186</span>
         </div>
         <span class="pw-i" aria-hidden="true">05 / 05</span>
+        <p class="pw-loc">Brisbane River, Queensland</p>
         <div class="pw-copy">
           <p class="sc-k">Subclass 186</p>
           <h3>Employer Nomination Scheme (ENS)</h3>
@@ -874,15 +903,27 @@ src="https://www.facebook.com/tr?id=1937357283786150&ev=PageView&noscript=1"
 </div>
 
 <!-- ══════════ 5 · HOW IT WORKS ══════════
-     The five stages from /australia-gsm. The folder gains one blank item per stage and closes with a gold ribbon. -->
+     The five stages from /australia-gsm as a flight route: the line draws as you scroll, the Truvia plane
+     follows it and each stage lights up as the plane passes. On phones the plane moves as you swipe the stages. -->
 <section class="sc hw" id="how" data-tv aria-labelledby="how-h">
   <div class="hw-pin">
     <div class="hw-big" aria-hidden="true"><b>01</b><b>02</b><b>03</b><b>04</b><b>05</b></div>
+    <img class="hw-near" src="uploads/hero/leaf-au.webp" alt="" width="900" height="900" loading="lazy" decoding="async" aria-hidden="true">
     <div class="sc-wrap hw-grid">
-      <div class="hw-l">
-        <p class="sc-k" style="color:var(--tv-au-acc);margin-bottom:14px;">The Migration Pathway</p>
+      <div class="hw-top">
+        <p class="sc-k hw-k">The Migration Pathway</p>
         <h2 class="sc-h hw-h" id="how-h">From assessment to permanent residence</h2>
         <p class="hw-sub">Every GSM application follows the same five-stage journey. We manage each stage end to end.</p>
+      </div>
+      <div class="hw-route" aria-hidden="true">
+        <svg viewBox="0 0 1000 300" preserveAspectRatio="none" focusable="false">
+          <path class="hw-ghost" d="M-400 294 C-328 283 -108 260 0 234 C108 208 128 155 200 150 C272 145 328 210 400 204 C472 198 528 140 600 114 C672 88 656 108 800 60 C944 12 1292 -112 1400 -150"/>
+          <path class="hw-line" d="M-400 294 C-328 283 -108 260 0 234 C108 208 128 155 200 150 C272 145 328 210 400 204 C472 198 528 140 600 114 C672 88 656 108 800 60 C944 12 1292 -112 1400 -150"/>
+        </svg>
+        <span class="hw-wp" style="--x:0%;--y:78%;"><i>01</i></span><span class="hw-wp" style="--x:20%;--y:50%;"><i>02</i></span><span class="hw-wp" style="--x:40%;--y:68%;"><i>03</i></span><span class="hw-wp" style="--x:60%;--y:38%;"><i>04</i></span><span class="hw-wp" style="--x:80%;--y:20%;"><i>05</i></span>
+        <svg class="hw-plane" viewBox="0 0 100 100" width="64" height="64" focusable="false"><path fill="currentColor" transform="rotate(90 50 50)" d="M50 3c3.6 0 6 6.6 6 14v20l39 24.5v8.2L56 58.5V80l11.500 9.2V95L50 90.2 32.500 95v-5.800L44 80V58.500L5 69.700v-8.200L44 37V17c0-7.400 2.400-14 6-14z"/></svg>
+      </div>
+      <div class="hw-bot">
         <ol class="hw-steps">
           <li><span class="hw-c">01 / 05</span><h3>Skills Assessment</h3><p>Have your qualifications and experience verified by the relevant assessing authority for your nominated occupation.</p></li>
           <li><span class="hw-c">02 / 05</span><h3>Expression of Interest</h3><p>Submit an EOI in SkillSelect with your claimed points, occupation, and preferred subclasses.</p></li>
@@ -890,14 +931,6 @@ src="https://www.facebook.com/tr?id=1937357283786150&ev=PageView&noscript=1"
           <li><span class="hw-c">04 / 05</span><h3>Visa Application</h3><p>Lodge a complete, decision-ready application within 60 days, with all supporting evidence.</p></li>
           <li><span class="hw-c">05 / 05</span><h3>Grant &amp; PR Pathway</h3><p>Receive your visa grant — permanent (189/190) or provisional with a clear PR transition (491 → 191).</p></li>
         </ol>
-        <div class="hw-prog" aria-hidden="true"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
-      </div>
-      <div class="hw-r" aria-hidden="true">
-        <div class="hw-fold">
-          <span class="hw-sh hw-s1"></span><span class="hw-sh hw-s2"></span><span class="hw-sh hw-s3"></span><span class="hw-sh hw-s4"></span>
-          <img class="hw-f" src="uploads/scenes/folder-560.webp" srcset="uploads/scenes/folder-560.webp 417w, uploads/scenes/folder-1100.webp 818w" sizes="(max-width:860px) 46vw, 30vw" width="818" height="1100" alt="" loading="lazy" decoding="async">
-          <span class="hw-band"></span>
-        </div>
       </div>
     </div>
   </div>
@@ -946,7 +979,8 @@ src="https://www.facebook.com/tr?id=1937357283786150&ev=PageView&noscript=1"
 </section>
 
 <!-- ══════════ 7 · LIFE IN AUSTRALIA ══════════
-     A real harbour photograph shows only inside the letters; scrolling opens them until it fills the screen. -->
+     A real harbour photograph shows only inside the letters; scrolling opens them until it fills the screen.
+     Five photographs of other places then drift past at different depths. -->
 <section class="sc lf" id="life" data-tv aria-labelledby="life-h">
   <div class="lf-pin">
     <div class="lf-stage">
@@ -962,10 +996,11 @@ src="https://www.facebook.com/tr?id=1937357283786150&ev=PageView&noscript=1"
         <a class="sc-link" href="australia-migration">All pathways</a>
       </div>
       <ul class="lf-cards">
-        <li style="--x:5%;--y:39%;--w:21%;--mx:5%;--my:26%;"><figure><img src="uploads/scenes/life-quay-900.webp" width="900" height="675" alt="Circular Quay, Sydney" loading="lazy" decoding="async"><figcaption><small>Sydney, NSW</small><b>Circular Quay</b><span>Harbour capital — Subclass 190</span></figcaption></figure></li>
-        <li style="--x:29.5%;--y:31%;--w:18.5%;--mx:51%;--my:29%;"><figure><img src="uploads/scenes/life-bridge-900.webp" width="900" height="675" alt="Sydney Harbour Bridge" loading="lazy" decoding="async"><figcaption><small>Sydney, NSW</small><b>Harbour Bridge</b><span>Skilled migration — Subclass 189</span></figcaption></figure></li>
-        <li style="--x:52%;--y:40%;--w:22%;--mx:5%;--my:54%;"><figure><img src="uploads/scenes/life-garden-900.webp" width="900" height="681" alt="Sydney Harbour seen from the Royal Botanic Garden" loading="lazy" decoding="async"><figcaption><small>Sydney, NSW</small><b>Royal Botanic</b><span>Garden harbour — ENS 186</span></figcaption></figure></li>
-        <li style="--x:77%;--y:25%;--w:18.5%;--mx:51%;--my:57%;"><figure><img src="uploads/scenes/life-opera-900.webp" width="900" height="675" alt="Sydney Opera House" loading="lazy" decoding="async"><figcaption><small>Sydney, NSW</small><b>Opera House</b><span>Iconic NSW — GSM stream</span></figcaption></figure></li>
+        <li style="--x:3%;--y:43%;--w:29%;--mx:5%;--my:29%;--mw:56%;--z:2;"><figure><img src="uploads/scenes/life-bondi-700.webp" srcset="uploads/scenes/life-bondi-700.webp 700w, uploads/scenes/life-bondi-1400.webp 1400w" sizes="(max-width:860px) 56vw, 28vw" width="1400" height="933" alt="Bondi Beach seen from the air" loading="lazy" decoding="async"><figcaption><b>Bondi Beach</b><span>Sydney, New South Wales</span></figcaption></figure></li>
+        <li style="--x:27.5%;--y:34%;--w:16%;--mx:55%;--my:36.5%;--mw:41%;--z:3;"><figure><img src="uploads/scenes/life-tram-560.webp" srcset="uploads/scenes/life-tram-560.webp 560w, uploads/scenes/life-tram-1000.webp 1000w" sizes="(max-width:860px) 41vw, 15vw" width="1000" height="1250" alt="A heritage tram on a Melbourne city street" loading="lazy" decoding="async"><figcaption><b>City trams</b><span>Melbourne, Victoria</span></figcaption></figure></li>
+        <li style="--x:46%;--y:47%;--w:26%;--mx:4%;--my:50%;--mw:48%;--z:2;"><figure><img src="uploads/scenes/life-coast-700.webp" srcset="uploads/scenes/life-coast-700.webp 700w, uploads/scenes/life-coast-1400.webp 1400w" sizes="(max-width:860px) 48vw, 25vw" width="1400" height="933" alt="The Twelve Apostles on the Great Ocean Road" loading="lazy" decoding="async"><figcaption><b>Twelve Apostles</b><span>Great Ocean Road, Victoria</span></figcaption></figure></li>
+        <li style="--x:68%;--y:32%;--w:18%;--mx:45%;--my:62%;--mw:50%;--z:3;"><figure><img src="uploads/scenes/life-suburb-560.webp" srcset="uploads/scenes/life-suburb-560.webp 560w, uploads/scenes/life-suburb-1000.webp 1000w" sizes="(max-width:860px) 50vw, 17vw" width="1000" height="1000" alt="Tree-lined streets and homes with the Melbourne skyline behind" loading="lazy" decoding="async"><figcaption><b>Inner suburbs</b><span>Melbourne, Victoria</span></figcaption></figure></li>
+        <li style="--x:83%;--y:57%;--w:23%;--mx:6%;--my:69%;--mw:34%;--z:1;"><figure><img src="uploads/scenes/life-perth-640.webp" srcset="uploads/scenes/life-perth-640.webp 640w, uploads/scenes/life-perth-1200.webp 1200w" sizes="(max-width:860px) 34vw, 22vw" width="1200" height="800" alt="The Perth city skyline in afternoon light" loading="lazy" decoding="async"><figcaption><b>City skyline</b><span>Perth, Western Australia</span></figcaption></figure></li>
       </ul>
       <p class="lf-foot"><span>Sydney, New South Wales · 35+ visa pathways</span><span>Where your new life begins — <b>Australia awaits.</b></span></p>
     </div>
@@ -973,7 +1008,8 @@ src="https://www.facebook.com/tr?id=1937357283786150&ev=PageView&noscript=1"
 </section>
 
 <!-- ══════════ 8 · WHY TRUVIA + MARA ══════════
-     A rounded sheet that slides up over the photograph. Rows fill with blue on hover (on phones: the row mid-screen). -->
+     A rounded sheet that slides up over the photograph. Rows fill with blue on hover and a real photograph
+     follows the cursor (on phones: the row mid-screen fills and its photograph slides in). -->
 <section class="sc wy" id="why" data-tv aria-labelledby="why-h">
   <div class="sc-wrap wy-grid">
     <div class="wy-l">
@@ -987,10 +1023,10 @@ src="https://www.facebook.com/tr?id=1937357283786150&ev=PageView&noscript=1"
       </div>
     </div>
     <ol class="wy-rows">
-      <li><i aria-hidden="true">01</i><h3>Proven Track Record</h3><p>More than 2,000 clients guided over 12+ years, built on careful case selection, meticulous preparation, and strategic guidance. Our results speak for themselves.</p></li>
-      <li><i aria-hidden="true">02</i><h3>Dedicated Case Manager</h3><p>One expert manages your file from assessment to visa grant — no handoffs. Direct WhatsApp access throughout your entire journey.</p></li>
-      <li><i aria-hidden="true">03</i><h3>100% Transparent</h3><p>Every fee, timeline, and risk disclosed upfront. We explain what we cannot guarantee so you always make fully informed decisions.</p></li>
-      <li><i aria-hidden="true">04</i><h3>Bilingual &amp; Fast</h3><p>Fully bilingual Arabic and English. Our streamlined digital process prepares applications faster and with fewer errors than any competitor.</p></li>
+      <li><i aria-hidden="true">01</i><h3>Proven Track Record</h3><p>More than 2,000 clients guided over 12+ years, built on careful case selection, meticulous preparation, and strategic guidance. Our results speak for themselves.</p><img class="wy-ph" src="uploads/scenes/why-1-720.webp" alt="" width="720" height="540" loading="lazy" decoding="async"></li>
+      <li><i aria-hidden="true">02</i><h3>Dedicated Case Manager</h3><p>One expert manages your file from assessment to visa grant — no handoffs. Direct WhatsApp access throughout your entire journey.</p><img class="wy-ph" src="uploads/scenes/why-2-720.webp" alt="" width="720" height="540" loading="lazy" decoding="async"></li>
+      <li><i aria-hidden="true">03</i><h3>100% Transparent</h3><p>Every fee, timeline, and risk disclosed upfront. We explain what we cannot guarantee so you always make fully informed decisions.</p><img class="wy-ph" src="uploads/scenes/why-3-720.webp" alt="" width="720" height="540" loading="lazy" decoding="async"></li>
+      <li><i aria-hidden="true">04</i><h3>Bilingual &amp; Fast</h3><p>Fully bilingual Arabic and English. Our streamlined digital process prepares applications faster and with fewer errors than any competitor.</p><img class="wy-ph" src="uploads/scenes/why-4-720.webp" alt="" width="720" height="540" loading="lazy" decoding="async"></li>
     </ol>
   </div>
 </section>

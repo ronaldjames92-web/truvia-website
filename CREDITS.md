@@ -13,22 +13,41 @@ from the same real photographs; nothing in this list is AI-generated.
 | Hero, Australia: eucalyptus leaves near the camera (cut out, softened) | `uploads/hero/leaf-au.webp` | Pexels, photo 6168330 — https://www.pexels.com/photo/a-branch-of-eucalyptus-plant-in-white-background-6168330/ | Pexels Licence |
 | Hero, Canada: maple leaf near the camera (cut out, softened) | `uploads/hero/leaf-ca.webp` | Pexels, photo 39585427 — https://www.pexels.com/photo/close-up-of-autumn-maple-leaf-on-white-background-39585427/ | Pexels Licence |
 | Hero, New Zealand: fern frond near the camera (cut out, softened) | `uploads/hero/leaf-nz.webp` | Pexels, photo 691043 — https://www.pexels.com/photo/green-leaf-photography-691043/ | Pexels Licence |
-| Visa pathways, 189: Sydney Harbour Bridge (cut out from its sky) | `uploads/scenes/pw-bridge-*.webp` (from `uploads/pexels-donovan-kelly-110228397-26834302.jpg`) | Pexels, photo 26834302 by Donovan Kelly — https://www.pexels.com/photo/26834302/ | Pexels Licence |
-| Visa pathways, 190: Opera House sails (cut out from their sky) | `uploads/scenes/pw-sails-*.webp` (from `uploads/pexels-2149489342-34015562.jpg`) | Pexels, photo 34015562 — https://www.pexels.com/photo/34015562/ | Pexels Licence |
-| Visa pathways, 491: kangaroo (background removed with Higgsfield) | `uploads/scenes/kangaroo-*.webp` (from `uploads/pexels-mannydream-6055702.jpg`) | Pexels, photo 6055702 by mannydream — https://www.pexels.com/photo/6055702/ | Pexels Licence |
-| Visa pathways, 482: Sydney city towers (cut out from their sky) | `uploads/scenes/pw-cbd-*.webp` (from `uploads/pexels-talharesitoglu-36983267.jpg`) | Pexels, photo 36983267 by talharesitoglu — https://www.pexels.com/photo/36983267/ | Pexels Licence |
-| Visa pathways, 186: Sydney Opera House (background removed with Higgsfield) | `uploads/scenes/point-*.webp` (crop of the same photo 36983267) | Pexels, photo 36983267 — https://www.pexels.com/photo/36983267/ | Pexels Licence |
 | Life in Australia: harbour photo inside the word SYDNEY | `uploads/scenes/life-harbour-*.webp` (crop of the same photo 36983267) | Pexels, photo 36983267 — https://www.pexels.com/photo/36983267/ | Pexels Licence |
-| Life in Australia: Circular Quay, Harbour Bridge and Opera House cards | `uploads/scenes/life-quay-900.webp`, `life-bridge-900.webp`, `life-opera-900.webp` | Pexels, photos 37930273, 37930274 and 37930279 by Parth Patel — https://www.pexels.com/photo/37930273/ , https://www.pexels.com/photo/37930274/ , https://www.pexels.com/photo/37930279/ | Pexels Licence |
-| Life in Australia: Royal Botanic card | `uploads/scenes/life-garden-900.webp` (from `uploads/pexels-line-knipst-574109081-20642052.jpg`) | Pexels, photo 20642052 by Line Knipst — https://www.pexels.com/photo/20642052/ | Pexels Licence |
+| Life in Australia: Bondi Beach from the air | `uploads/scenes/life-bondi-*.webp` | Pexels, photo 21714703 — https://www.pexels.com/photo/21714703/ | Pexels Licence |
+| Life in Australia: heritage tram, Melbourne | `uploads/scenes/life-tram-*.webp` | Pexels, photo 40375107 — https://www.pexels.com/photo/40375107/ | Pexels Licence |
+| Life in Australia: Twelve Apostles, Great Ocean Road | `uploads/scenes/life-coast-*.webp` | Pexels, photo 40233005 — https://www.pexels.com/photo/40233005/ | Pexels Licence |
+| Life in Australia: Melbourne streets and skyline | `uploads/scenes/life-suburb-*.webp` | Pexels, photo 18326531 — https://www.pexels.com/photo/18326531/ | Pexels Licence |
+| Life in Australia: Perth skyline | `uploads/scenes/life-perth-*.webp` | Pexels, photo 16229055 — https://www.pexels.com/photo/16229055/ | Pexels Licence |
+| Why Truvia: photograph shown with row 01 | `uploads/scenes/why-1-720.webp` (from `uploads/pexels-parth-patel-2161339175-37930274.jpg`) | Pexels, photo 37930274 by Parth Patel — https://www.pexels.com/photo/37930274/ | Pexels Licence |
+| Why Truvia: photograph shown with row 02 | `uploads/scenes/why-2-720.webp` (from `uploads/pexels-talharesitoglu-36877478.jpg`) | Pexels, photo 36877478 by talharesitoglu — https://www.pexels.com/photo/36877478/ | Pexels Licence |
+| Why Truvia: photograph shown with row 03 | `uploads/scenes/why-3-720.webp` (from `uploads/pexels-pat-saengcharoen-774865114-31726433.jpg`) | Pexels, photo 31726433 by Pat Saengcharoen — https://www.pexels.com/photo/31726433/ | Pexels Licence |
+| Why Truvia: photograph shown with row 04 | `uploads/scenes/why-4-720.webp` (from `uploads/pexels-dibert-1086852.jpg`) | Pexels, photo 1086852 by dibert — https://www.pexels.com/photo/1086852/ | Pexels Licence |
 | Proof statement: three small pictures inside the sentence | `uploads/scenes/pill-au-360.webp`, `pill-ca-360.webp`, `pill-nz-360.webp` | Crops of the three hero photos above (Pexels 5707602, 1868676, 38127741) | Pexels Licence |
-| Proof statement and visa panels: eucalyptus leaves near the camera | `uploads/hero/leaf-au.webp` (same file as the hero) | Pexels, photo 6168330 | Pexels Licence |
+| Proof statement, visa panels and flight route: eucalyptus leaves near the camera | `uploads/hero/leaf-au.webp` (same file as the hero) | Pexels, photo 6168330 | Pexels Licence |
 
 Pexels Licence: https://www.pexels.com/license/
 
-Home page (step 3): `uploads/Sydney, Australia-8.jpg`, whose source could not be confirmed, is no
-longer used on the home page; the Royal Botanic card now uses Pexels photo 20642052. The skyline
-photo 36983267 shows real company signs on the towers (as in any photo of the city).
+Home page: `uploads/Sydney, Australia-8.jpg`, whose source could not be confirmed, is no longer used
+on the home page. The skyline photo 36983267 shows real company signs on the towers (as in any photo
+of the city). Photographer names are missing for the five "Life in Australia" photographs and the five
+films below because the Pexels pages asked for a human check when they were collected (23 Dec 2026);
+the photo and video numbers are exact and the names can be added from those pages.
+
+## Video (real footage, no sound)
+
+Short silent loops behind the five visa panels on the home page. Each was trimmed and re-encoded from the
+Pexels download into a 1080p file for computers and a 720p file for phones (`uploads/video/`); the still
+shown before the film starts is its own first frame (`uploads/scenes/pw-<number>-*.webp`). Nothing here is
+AI-generated.
+
+| Used for | File(s) in the site | Source | Licence |
+|---|---|---|---|
+| Subclass 189: Sydney Opera House and Harbour Bridge at sunset | `uploads/video/pw-189-*.mp4` | Pexels, video 10741255 — https://www.pexels.com/video/10741255/ | Pexels Licence |
+| Subclass 190: Melbourne skyline across the bay at dusk | `uploads/video/pw-190-*.mp4` | Pexels, video 5052605 — https://www.pexels.com/video/5052605/ | Pexels Licence |
+| Subclass 491: kangaroos grazing at sunset | `uploads/video/pw-491-*.mp4` | Pexels, video 5739698 — https://www.pexels.com/video/5739698/ | Pexels Licence |
+| Subclass 482: Brisbane city towers on the river at dusk | `uploads/video/pw-482-*.mp4` | Pexels, video 19763196 — https://www.pexels.com/video/19763196/ | Pexels Licence |
+| Subclass 186: the Brisbane River and city in daylight | `uploads/video/pw-186-*.mp4` | Pexels, video 11715975 — https://www.pexels.com/video/11715975/ | Pexels Licence |
 
 Still to be checked and listed here (step 4): pictures used only on the other pages.
 Pictures whose source cannot be confirmed will be replaced with free-licence photographs
@@ -49,9 +68,9 @@ Single objects only: one tool of each profession, transparent background, no log
 
 `near-helmet.webp` is a blurred copy of the welding helmet (the soft object at the edge of the screen).
 
-A seventh object, a plain navy file folder (`uploads/scenes/folder-*.webp`), is used in the "How it works"
-scene on the home page. It is blank: no text, crest or label. The paper sheets and the gold ribbon in that
-scene are drawn with CSS, not generated.
+A seventh object, a plain navy file folder, was used in the first version of the "How it works" scene. That
+scene is now a flight route drawn in code (the plane is redrawn from the Truvia logo), and the folder picture
+has been removed from the site.
 
 The calculator keys carry their normal numerals and signs; no other object has any text. An earlier set of six work garments was replaced by these objects on 22 Dec 2026 and is no longer used.
 
@@ -61,6 +80,7 @@ The calculator keys carry their normal numerals and signs; no other object has a
 |---|---|---|
 | Anton | Giant words and section headings | SIL Open Font Licence 1.1 |
 | Poppins (400, 500, 600, 700) | Body text and interface | SIL Open Font Licence 1.1 |
+| Instrument Serif (regular, italic) | The proof statement, review quotes and lead lines | SIL Open Font Licence 1.1 — https://fonts.google.com/specimen/Instrument+Serif |
 
 ## Code libraries (self-hosted in `assets/vendor/`)
 
