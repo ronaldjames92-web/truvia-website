@@ -215,8 +215,8 @@ src="https://www.facebook.com/tr?id=1937357283786150&ev=PageView&noscript=1"
 <meta name="twitter:image" content="https://www.truviaconsultants.com/og-share.jpg">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="stylesheet" href="hero.css?v=1">
-  <script src="hero.js?v=1" defer></script>
+  <link rel="stylesheet" href="hero.css?v=2">
+  <script src="hero.js?v=2" defer></script>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <style>
     @media(max-width:900px){.mara-chip{display:none !important;}}
@@ -500,14 +500,39 @@ src="https://www.facebook.com/tr?id=1937357283786150&ev=PageView&noscript=1"
 <section id="dhero" class="dh" data-dest="au" aria-label="Where we can take you: Australia, Canada, New Zealand">
   <script>(function(h){h.classList.add('js');setTimeout(function(){h.classList.add('is-ready');},3000);})(document.getElementById('dhero'));</script>
 
-  <!-- colour scenes -->
+  <!-- scenes: a real photograph per destination, the country name behind the landmark -->
   <div class="dh-bg" aria-hidden="true">
-    <div class="dh-bg-layer is-on" data-bg="au"></div>
-    <div class="dh-bg-layer" data-bg="ca"></div>
-    <div class="dh-bg-layer" data-bg="nz"></div>
+    <div class="dh-scene is-on" data-bg="au" style="--ar:1.849;--fy:1;--fx:.4;--wy:.4;--wk:.168;">
+      <div class="dh-view">
+        <div class="dh-move"><div class="dh-zoom">
+          <img class="dh-ph" src="uploads/hero/au-bg-2400.webp" srcset="uploads/hero/au-bg-1200.webp 1200w, uploads/hero/au-bg-2400.webp 2400w" sizes="(max-width:860px) 170vw, 100vw" width="2400" height="1298" alt="" fetchpriority="high" decoding="async">
+          <div class="dh-sky"></div>
+          <div class="dh-word"><div class="dh-word-in"><span class="w">Australia</span></div></div>
+          <img class="dh-ph" src="uploads/hero/au-fg-2400.webp" srcset="uploads/hero/au-fg-1200.webp 1200w, uploads/hero/au-fg-2400.webp 2400w" sizes="(max-width:860px) 170vw, 100vw" width="2400" height="1298" alt="" decoding="async">
+        </div></div>
+        <div class="dh-shade"></div>
+      </div>
+    </div>
+    <div class="dh-scene" data-bg="ca" style="--ar:1.508;--fy:.1;--fx:.36;--wy:.285;--wk:.208;">
+      <div class="dh-view">
+        <div class="dh-move"><div class="dh-zoom">
+          <img class="dh-ph" data-src="uploads/hero/ca-bg-1600.webp" data-srcset="uploads/hero/ca-bg-1000.webp 1000w, uploads/hero/ca-bg-1600.webp 1600w" sizes="(max-width:860px) 130vw, 100vw" width="1600" height="1061" alt="" decoding="async">
+          <div class="dh-sky"></div>
+          <div class="dh-word"><div class="dh-word-in"><span class="w">Canada</span></div></div>
+          <img class="dh-ph" data-src="uploads/hero/ca-fg-1600.webp" data-srcset="uploads/hero/ca-fg-1000.webp 1000w, uploads/hero/ca-fg-1600.webp 1600w" sizes="(max-width:860px) 130vw, 100vw" width="1600" height="1061" alt="" decoding="async">
+        </div></div>
+        <div class="dh-shade"></div>
+      </div>
+    </div>
+    <div class="dh-scene is-plain" data-bg="nz" style="--ar:1.849;--fy:1;--wy:.5;--wk:.132;">
+      <div class="dh-view">
+        <div class="dh-move"><div class="dh-zoom">
+          <div class="dh-word"><div class="dh-word-in"><span class="w">New</span> <span class="w">Zealand</span></div></div>
+        </div></div>
+        <div class="dh-shade"></div>
+      </div>
+    </div>
   </div>
-  <div class="dh-shade" aria-hidden="true"></div>
-  <div class="dh-grain" aria-hidden="true"></div>
 
   <!-- left: heading and buttons -->
   <div class="dh-copy">
@@ -530,20 +555,8 @@ src="https://www.facebook.com/tr?id=1937357283786150&ev=PageView&noscript=1"
     </div>
   </div>
 
-  <!-- centre: giant word, floating pieces, destination picture -->
-  <div class="dh-stage">
-    <div class="dh-word" aria-hidden="true">
-      <div class="dh-word-item is-on" data-d="au"><span class="w">Australia</span></div>
-      <div class="dh-word-item" data-d="ca"><span class="w">Canada</span></div>
-      <div class="dh-word-item" data-d="nz"><span class="w">New</span> <span class="w">Zealand</span></div>
-    </div>
-    <div class="dh-pieces is-back" aria-hidden="true"></div>
-    <div class="dh-floor" aria-hidden="true"></div>
-    <div class="dh-item is-on" data-d="au" aria-hidden="true"><div class="dh-par"><div class="dh-bob"><div class="dh-pass"><i></i><b>PASSPORT</b><span>Australia</span></div></div></div></div>
-    <div class="dh-item" data-d="ca" aria-hidden="true"><div class="dh-par"><div class="dh-bob"><div class="dh-pass"><i></i><b>PASSPORT</b><span>Canada</span></div></div></div></div>
-    <div class="dh-item" data-d="nz" aria-hidden="true"><div class="dh-par"><div class="dh-bob"><div class="dh-pass"><i></i><b>PASSPORT</b><span>New Zealand</span></div></div></div></div>
-    <div class="dh-pieces is-front" aria-hidden="true"></div>
-  </div>
+  <!-- the open upper area: swipe here to change destination -->
+  <div class="dh-stage"></div>
 
   <!-- right: plain link rows -->
   <div class="dh-side">
@@ -553,18 +566,18 @@ src="https://www.facebook.com/tr?id=1937357283786150&ev=PageView&noscript=1"
       <a class="dh-row" href="australia-gsm#190"><b>190</b><span>State Nominated</span><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 7H11M7 3L11 7L7 11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       <a class="dh-row" href="australia-gsm#491"><b>491</b><span>Regional Skilled</span><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 7H11M7 3L11 7L7 11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       <a class="dh-row" href="australia-employer-sponsored#186"><b>186</b><span>Employer Sponsored</span><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 7H11M7 3L11 7L7 11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-      <a class="dh-row" href="australia-pr-points-calculator"><span>Free points calculator · 2 min</span><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 7H11M7 3L11 7L7 11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a class="dh-row is-wide" href="australia-pr-points-calculator"><span>Free points calculator · 2 min</span><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 7H11M7 3L11 7L7 11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     </nav>
     <nav class="dh-list" data-d="ca" aria-label="Canada programs">
       <p class="dh-list-t">Canada programs</p>
       <a class="dh-row" href="canada-immigration"><span>Express Entry</span><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 7H11M7 3L11 7L7 11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       <a class="dh-row" href="canada-immigration#pnp"><span>Provincial Nominee (PNP)</span><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 7H11M7 3L11 7L7 11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-      <a class="dh-row" href="canada-immigration#aip"><span>AIP &amp; RCIP</span><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 7H11M7 3L11 7L7 11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a class="dh-row is-wide" href="canada-immigration#aip"><span>AIP &amp; RCIP</span><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 7H11M7 3L11 7L7 11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     </nav>
     <nav class="dh-list" data-d="nz" aria-label="New Zealand">
       <p class="dh-list-t">New Zealand</p>
-      <a class="dh-row" href="#contact"><span>Free eligibility consultation</span><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 7H11M7 3L11 7L7 11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-      <a class="dh-row" href="training"><span>English test coaching: PTE, IELTS, OET</span><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 7H11M7 3L11 7L7 11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a class="dh-row is-wide" href="#contact"><span>Free eligibility consultation</span><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 7H11M7 3L11 7L7 11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a class="dh-row is-wide" href="training"><span>English test coaching: PTE, IELTS, OET</span><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 7H11M7 3L11 7L7 11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     </nav>
   </div>
 
