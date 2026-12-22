@@ -22,18 +22,20 @@ of the same places.
 
 ## Generated objects (Higgsfield)
 
-Single objects only: one plain work garment on a hanger, transparent background, no logos, text, people or places. Each has a front view and a side view, used in the occupation rail on the home page. Web copies are in `uploads/rail/` (`<name>-front-1400.webp`, `<name>-front-760.webp`, `<name>-side-960.webp`, `<name>-side-520.webp`).
+Single objects only: one tool of each profession, transparent background, no logos, people or places. Each has a front view and a turned view, used in the professions section on the home page. Web copies are in `uploads/tools/` (`<name>-front-<height>.webp`, `<name>-side-<height>.webp`; the number is the height in pixels).
 
 | Object | Files | Used for |
 |---|---|---|
-| Hi-vis vest | `vest-*` | Engineers |
-| Hoodie | `hoodie-*` | IT Professionals |
-| Scrubs top | `scrubs-*` | Nurses |
-| Leather welding jacket | `welding-*` | Trades & Welders |
-| Blazer | `blazer-*` | Accountants |
-| Chef jacket | `chef-*` | Chefs & Hospitality |
+| Hard hat (white) | `hardhat-*` | Engineers |
+| Laptop | `laptop-*` | IT Professionals |
+| Stethoscope | `steth-*` | Nurses |
+| Welding helmet | `helmet-*` | Trades & Welders |
+| Desk calculator | `calc-*` | Accountants |
+| Chef's hat | `toque-*` | Chefs & Hospitality |
 
-`near-vest.webp` and `near-blazer.webp` are blurred copies of the vest and blazer side views (the soft garment at the edge of the screen).
+`near-helmet.webp` is a blurred copy of the welding helmet (the soft object at the edge of the screen).
+
+The calculator keys carry their normal numerals and signs; no other object has any text. An earlier set of six work garments was replaced by these objects on 22 Dec 2026 and is no longer used.
 
 ## Fonts (self-hosted in `assets/fonts/`)
 
