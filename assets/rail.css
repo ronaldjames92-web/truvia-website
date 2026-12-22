@@ -12,7 +12,8 @@
   --pad:max(48px,calc((100vw - 1500px)/2));
   --gh:clamp(320px,46vh,450px);            /* height of the band the objects float in */
   --railY:30px;                            /* top of that band inside the stage */
-  --al:.5;                                 /* where an object sits in the band: .5 = middle, 1 = bottom */
+  --al:.82;                                /* where an object sits in the band: .5 = middle, 1 = bottom */
+  --wy:.36;                                /* centre of the giant word in the band: high enough that its letters read above the objects */
   position:relative;overflow:hidden;isolation:isolate;
   background:var(--tv-paper);color:var(--tv-navy);
   font-family:var(--tv-body);-webkit-font-smoothing:antialiased;
@@ -30,10 +31,10 @@
 
 /* ───────── stage ───────── */
 .rk-stage{position:relative;margin-top:6px;}
-.rk-word{position:absolute;left:50%;top:calc(var(--railY) + var(--gh)*.5);z-index:1;transform:translateX(-50%);
+.rk-word{position:absolute;left:50%;top:calc(var(--railY) + var(--gh)*var(--wy));z-index:1;transform:translateX(-50%);
   width:100%;height:0;text-align:center;white-space:nowrap;pointer-events:none;user-select:none;
   font-family:var(--tv-display);text-transform:uppercase;line-height:1;letter-spacing:.012em;color:var(--tv-blue);
-  font-size:min(21.5vw,calc(var(--gh)*.86));}
+  font-size:min(21.5vw,calc(var(--gh)*.8));}
 .rk:not(.js) .rk-word{opacity:.1;}
 .rk-word-l{display:block;position:absolute;left:0;right:0;top:0;transform:translateY(-50%);}
 .rk-word .c{display:inline-block;overflow:hidden;vertical-align:top;padding:.02em 0;}
@@ -84,7 +85,7 @@
 .rk.js .rk-hint{display:block;}
 .rk:not(.js) .rk-foot{display:none;}
 .rk.js .rk-track.is-drag{cursor:grabbing;}
-.rk.js .rk-item{position:absolute;left:0;top:var(--railY);width:0;will-change:transform;}
+.rk.js .rk-item{position:absolute;left:0;top:calc(var(--railY) + var(--gh)*var(--oy,0));width:0;will-change:transform;}
 .rk.js .rk-item.is-on{z-index:3;}
 .rk.js .rk-a{position:relative;height:var(--gh);transform-origin:0 calc(var(--gh)*(var(--al) + (.5 - var(--al))*var(--len,1)));}
 /* soft shadow on the floor under each object */
@@ -168,11 +169,11 @@
   .rk:not(.js) .rk-track{gap:18px;justify-content:space-between;overflow:visible;}
   .rk:not(.js) .rk-item{flex:1 1 0;width:auto;min-width:0;}
   .rk:not(.js) .rk-hang{height:calc(var(--gh)*.62);}
-  .rk:not(.js) .rk-hang img{height:calc(var(--gh)*var(--len,1)*.74);max-width:100% !important;object-fit:contain;}
+  .rk:not(.js) .rk-hang img{height:calc(var(--gh)*var(--len,1)*.87);max-width:100% !important;object-fit:contain;}
 }
 @media (max-width:860px){
   /* mobile.js gives every section 22px side padding on phones: text keeps it, the rail breaks out to the screen edges */
-  .rk{--pad:0px;--gh:clamp(250px,40vh,330px);--gh:clamp(250px,40svh,330px);--railY:6px;--al:.86;padding:40px 22px 32px;display:flex;flex-direction:column;}
+  .rk{--pad:0px;--gh:clamp(250px,40vh,330px);--gh:clamp(250px,40svh,330px);--railY:6px;--al:0;--oy:.25;--wy:.215;padding:40px 22px 32px;display:flex;flex-direction:column;}
   .rk.js .rk-a::after{display:none;}
   .rk .rk-hang img{filter:drop-shadow(0 1px 2px rgba(10,26,48,.34)) drop-shadow(0 12px 14px rgba(10,26,48,.2));}
   .rk-h{font-size:clamp(28px,8.4vw,40px);}
@@ -181,17 +182,17 @@
   .rk-top{display:contents;}
   .rk:not(.js) .rk-track{padding-left:22px;padding-right:22px;}
   .rk-head{order:1;}
-  .rk-stage{order:2;margin:-30px -22px 0;}
+  .rk-stage{order:2;margin:-4px -22px 0;}
   .rk-foot{order:3;}
   .rk-end{order:4;margin-top:16px;}
-  .rk.js .rk-stage{height:calc(var(--gh) + 44px);}
-  .rk-word{font-size:min(24vw,calc(var(--gh)*.3));top:calc(var(--railY) + var(--gh)*.95);}
+  .rk.js .rk-stage{height:calc(var(--gh)*1.02);}
+  .rk-word{font-size:min(24vw,calc(var(--gh)*.3));}
   .rk-foot{gap:14px;margin-top:2px;min-height:92px;}
   .rk-now{flex:1;min-width:0;}
   .rk-now-t{font-size:30px;}
   .rk-end{max-width:none;}
   .rk-arrow{width:44px;height:44px;}
-  .rk.js .rk-near{right:-25%;top:calc(var(--gh)*.08);height:calc(var(--gh)*.6);}
+  .rk.js .rk-near{right:-27%;top:calc(var(--gh)*.46);height:calc(var(--gh)*.6);}
 
   .rkd{overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;}
   .rkd-bg{position:fixed;}

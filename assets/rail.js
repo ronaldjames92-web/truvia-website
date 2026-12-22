@@ -59,7 +59,7 @@
   function fitSize(text) {
     ctx.font = "400 100px Anton";
     var w = ctx.measureText(text.toUpperCase()).width + text.length * 1.2;
-    return Math.min(gh * (W < 861 ? .3 : .86), .9 * W * 100 / Math.max(w, 1));
+    return Math.min(gh * (W < 861 ? .3 : .8), .9 * W * 100 / Math.max(w, 1));
   }
   function split(el, text) {
     el.textContent = '';
