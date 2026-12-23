@@ -50,10 +50,48 @@
     if (d.activeElement && nav.contains(d.activeElement) && d.activeElement.blur) d.activeElement.blur();
   });
 
+  var each = function (list, fn) { Array.prototype.forEach.call(list, fn); };
+  var route = nav.classList.contains('tn-route');
+  /* each section's scene: the photo, the giant word and the cut-out its own page opens with */
+  var SC = {
+    'about': { w: 'About', c: '10,26,48', bg: 'uploads/pexels-federicoabisphotography-15571947-8b41f16e.jpg', lf: 'uploads/hero/leaf-au.webp', css: '--wt:20cqh;--oy:42%;' },
+    'australia-migration': { w: 'Australia', c: '10,26,48', bg: 'uploads/hero/au-bg-1200.webp', fg: 'uploads/hero/au-fg-1200.webp', css: '--wt:19cqh;--ox:22%;' },
+    'canada-immigration': { w: 'Canada', c: '6,38,46', bg: 'uploads/hero/ca-bg-1200.webp', fg: 'uploads/hero/ca-fg-1200.webp', css: '--wt:13cqh;--ox:40%;' },
+    'training': { w: 'Training', c: '47,72,109', ob: 'uploads/tools/headphones-front-760.webp', css: '--wt:27cqh;--tr:16%;--tb:5%;--tk:1.1;' },
+    'other-services': { w: 'Services', c: '10,26,48', bg: 'uploads/pexels-donovan-kelly-110228397-26834512.jpg', lf: 'uploads/hero/leaf-au.webp', css: '--wt:20cqh;--la:10deg;--lr:8%;--lb:-44%;' }
+  };
+  /* the tool of the job: it floats into the scene while its link is pointed at (name: height as % of the scene) */
+  var TOOL = {
+    'australia-engineer-pr': 'hardhat-front-500', 'australia-it-jobs': 'laptop-front-460', 'australia-nurse-salary': 'steth-front-780',
+    'australia-nurse-pathway': 'steth-front-780', 'australia-trades-pr': 'helmet-front-620', 'australia-accountant-pr': 'calc-front-600',
+    'australia-chef-hospitality-pr': 'toque-front-620', 'australia-pr-points-calculator': 'calc-front-600', 'training#nclex': 'steth-front-780'
+  };
+  var TH = { 'hardhat-front-500': 46, 'laptop-front-460': 44, 'steth-front-780': 80, 'calc-front-600': 60, 'helmet-front-620': 60, 'toque-front-620': 62 };
+  var key = function (a) { return (a.getAttribute('href') || '').replace(/^\//, ''); };
+  var lazy = function (list) { each(list, function (i) { var s = i.getAttribute('data-src'); if (s) { i.src = s; i.removeAttribute('data-src'); } }); };
+  function scene(s, extra) {
+    var sc = d.createElement('div'), imgs = [];
+    var img = function (cls, src) { var i = d.createElement('img'); i.className = cls; i.alt = ''; i.decoding = 'async'; i.setAttribute('data-src', src); imgs.push(i); return i; };
+    sc.className = 'tn-sc' + (extra ? ' ' + extra : ''); sc.setAttribute('aria-hidden', 'true');
+    sc.style.cssText = '--n:' + s.w.length + ';--c:' + s.c + ';' + (s.css || '') + (extra && s.mcss ? s.mcss : '');
+    if (s.bg) {
+      var cam = d.createElement('div'); cam.className = 'tn-sc-cam tn-sc-bg'; cam.appendChild(img('', s.bg)); sc.appendChild(cam);
+      var sh = d.createElement('div'); sh.className = 'tn-sc-shade'; sc.appendChild(sh);
+    }
+    /* the giant word, one letter at a time */
+    var word = d.createElement('div'); word.className = 'tn-sc-w';
+    each(s.w.split(''), function (ch, k) { var sp = d.createElement('span'); sp.textContent = ch; sp.style.setProperty('--k', k); word.appendChild(sp); });
+    sc.appendChild(word);
+    if (s.fg) { var cf = d.createElement('div'); cf.className = 'tn-sc-cam tn-sc-fg'; cf.appendChild(img('', s.fg)); sc.appendChild(cf); }
+    if (s.ob) sc.appendChild(img('tn-sc-ob', s.ob));
+    if (s.lf) sc.appendChild(img('tn-sc-lf', s.lf));
+    return { el: sc, word: word, imgs: imgs, img: img };
+  }
+
   /* ── the pathway line and the scenes (bars that carry .tn-route) ── */
-  if (nav.classList.contains('tn-route')) (function () {
+  if (route) (function () {
     var box = nav.querySelector('.tn-links'); if (!box) return;
-    var each = function (list, fn) { Array.prototype.forEach.call(list, fn); };
+    each(box.children, function (el, i) { el.style.setProperty('--k', i); });
     var fine = mq('(hover: hover) and (pointer: fine)');
     var cur = box.querySelector('.nav-link[aria-current]');
     var mark = d.createElement('span'); mark.className = 'tn-mark'; mark.setAttribute('aria-hidden', 'true'); box.appendChild(mark);
@@ -65,45 +103,43 @@
       box.style.setProperty('--mx', x.toFixed(1) + 'px'); box.style.setProperty('--p', (x / b.width).toFixed(4));
       box.classList.add('is-ready');
     }
-    var openW = null;
-    var settle = function () { place(openW ? openW.querySelector('.nav-link') : null); };
+    var openW = null, drawn = false;
+    var settle = function () {
+      place(openW ? openW.querySelector('.nav-link') : null);
+      /* the first time, the line draws itself in and the stops appear one after another */
+      if (!drawn) { drawn = true; window.requestAnimationFrame(function () { box.classList.add('is-drawn'); }); }
+    };
     window.requestAnimationFrame(function () { window.requestAnimationFrame(settle); });
     if (d.fonts && d.fonts.ready) d.fonts.ready.then(settle);
     window.addEventListener('resize', settle, { passive: true });
     window.addEventListener('load', settle);
 
-    /* each section's scene: the photo, the giant word and the cut-out its own page opens with */
-    var SC = {
-      'about': { w: 'About', c: '10,26,48', bg: 'uploads/pexels-federicoabisphotography-15571947-8b41f16e.jpg', lf: 'uploads/hero/leaf-au.webp', css: '--wt:20cqh;--oy:42%' },
-      'australia-migration': { w: 'Australia', c: '10,26,48', bg: 'uploads/hero/au-bg-1200.webp', fg: 'uploads/hero/au-fg-1200.webp', css: '--wt:19cqh;--ox:22%' },
-      'canada-immigration': { w: 'Canada', c: '6,38,46', bg: 'uploads/hero/ca-bg-1200.webp', fg: 'uploads/hero/ca-fg-1200.webp', css: '--wt:13cqh;--ox:40%' },
-      'training': { w: 'Training', c: '47,72,109', ob: 'uploads/tools/headphones-front-760.webp', css: '--wt:27cqh' },
-      'other-services': { w: 'Services', c: '10,26,48', bg: 'uploads/pexels-donovan-kelly-110228397-26834512.jpg', lf: 'uploads/hero/leaf-au.webp', css: '--wt:20cqh;--la:10deg;--lr:8%;--lb:-44%' }
-    };
     var wraps = box.querySelectorAll('.dd-wrap'), pending = [];
-    var img = function (cls, src) { var i = d.createElement('img'); i.className = cls; i.alt = ''; i.decoding = 'async'; i.setAttribute('data-src', src); pending.push(i); return i; };
-    each(wraps, function (w) {
+    each(wraps, function (w, n) {
       var top = w.querySelector('.nav-link'), p = w.querySelector('.dd-panel'); if (!top || !p) return;
-      var s = SC[(top.getAttribute('href') || '').replace(/^\//, '')] || { w: (top.textContent || '').trim(), c: '10,26,48' };
+      var s = SC[key(top)] || { w: (top.textContent || '').trim(), c: '10,26,48' };
       var pl = d.createElement('div'); pl.className = 'tn-pl' + (p.classList.contains('dd-wide') ? ' is-wide' : '');
+      var at = Array.prototype.indexOf.call(box.children, w) + 1; pl.setAttribute('data-n', (at < 10 ? '0' : '') + at);
       while (p.firstChild) pl.appendChild(p.firstChild);
-      each(pl.querySelectorAll('.dd-link'), function (a, i) { a.style.setProperty('--i', i); });
-      var sc = d.createElement('div'); sc.className = 'tn-sc'; sc.setAttribute('aria-hidden', 'true');
-      sc.style.cssText = '--n:' + s.w.length + ';' + (s.css || '');
-      if (s.bg) {
-        var cam = d.createElement('div'); cam.className = 'tn-sc-cam tn-sc-bg'; cam.appendChild(img('', s.bg)); sc.appendChild(cam);
-        var sh = d.createElement('div'); sh.className = 'tn-sc-shade'; sc.appendChild(sh);
-      }
-      var word = d.createElement('div'); word.className = 'tn-sc-w'; word.textContent = s.w; sc.appendChild(word);
-      if (s.fg) { var cf = d.createElement('div'); cf.className = 'tn-sc-cam tn-sc-fg'; cf.appendChild(img('', s.fg)); sc.appendChild(cf); }
-      if (s.ob) sc.appendChild(img('tn-sc-ob', s.ob));
-      if (s.lf) sc.appendChild(img('tn-sc-lf', s.lf));
+      var S = scene(s), sc = S.el, tools = {};
+      pending = pending.concat(S.imgs.slice()); w._lazy = [];
+      each(pl.querySelectorAll('.dd-link'), function (a, i) {
+        a.style.setProperty('--i', i);
+        var name = TOOL[key(a)]; if (!name) return;
+        if (!tools[name]) { tools[name] = S.img('tn-sc-tool', 'uploads/tools/' + name + '.webp'); tools[name].style.setProperty('--th', TH[name] + '%'); sc.appendChild(tools[name]); w._lazy.push(tools[name]); }
+        var im = tools[name];
+        var on = function () { window.clearTimeout(w._tt); if (w._tool && w._tool !== im) w._tool.classList.remove('is-on'); im.classList.add('is-on'); w._tool = im; sc.classList.add('has-tool'); };
+        var off = function () { window.clearTimeout(w._tt); w._tt = window.setTimeout(function () { dropTool(w); }, 160); };
+        a.addEventListener('mouseenter', on); a.addEventListener('focus', on);
+        a.addEventListener('mouseleave', off); a.addEventListener('blur', off);
+      });
       p.style.setProperty('--c', s.c); p.appendChild(sc); p.appendChild(pl);
-      w._c = s.c; w._p = p; w._sc = sc; w._w = word;
+      w._c = s.c; w._p = p; w._sc = sc; w._w = S.word;
     });
+    function dropTool(w) { window.clearTimeout(w._tt); if (w._tool) w._tool.classList.remove('is-on'); w._tool = null; if (w._sc) w._sc.classList.remove('has-tool'); }
     nav.classList.add('tn-rt');
     var scrim = d.createElement('div'); scrim.className = 'tn-scrim'; scrim.setAttribute('aria-hidden', 'true'); d.body.appendChild(scrim);
-    function loadScenes() { if (!pending) return; each(pending, function (i) { i.src = i.getAttribute('data-src'); i.removeAttribute('data-src'); }); pending = null; }
+    function loadScenes() { if (!pending) return; lazy(pending); pending = null; }
 
     /* the giant word always fits its scene, whatever the letters */
     function fit(w) {
@@ -117,15 +153,16 @@
       window.clearTimeout(tClose);
       if (openW === w || phone()) return;
       loadScenes(); fit(w);
-      if (openW) { nav.classList.add('swap'); openW._p.classList.remove('open'); } else nav.classList.remove('swap');
+      if (w._lazy) { lazy(w._lazy); w._lazy = null; }
+      if (openW) { nav.classList.add('swap'); openW._p.classList.remove('open'); openW._sc.classList.remove('is-live'); dropTool(openW); } else nav.classList.remove('swap');
       nav.style.setProperty('--c', w._c);
-      w._p.classList.add('open'); nav.classList.add('is-open'); scrim.classList.add('is-on');
+      w._p.classList.add('open'); w._sc.classList.add('is-live'); nav.classList.add('is-open'); scrim.classList.add('is-on');
       openW = w; settle();
     }
     function close() {
       window.clearTimeout(tOpen); window.clearTimeout(tClose);
       if (!openW) return;
-      nav.classList.remove('swap'); openW._p.classList.remove('open'); nav.classList.remove('is-open'); scrim.classList.remove('is-on');
+      nav.classList.remove('swap'); openW._p.classList.remove('open'); openW._sc.classList.remove('is-live'); dropTool(openW); nav.classList.remove('is-open'); scrim.classList.remove('is-on');
       openW = null; settle();
     }
     closeScenes = close;
@@ -188,7 +225,7 @@
   var logo = nav.querySelector('.tn-logo img'), cta = nav.querySelector('.tn-cta'), tel = nav.querySelector('.tn-tel');
   var menu = d.createElement('div');
   menu.id = 'tn-menu';
-  if (nav.classList.contains('tn-route')) menu.className = 'tn-route';
+  if (route) menu.className = 'tn-route';
   menu.setAttribute('role', 'dialog'); menu.setAttribute('aria-modal', 'true'); menu.setAttribute('aria-label', 'Menu'); menu.setAttribute('aria-hidden', 'true');
   menu.innerHTML =
     '<div class="tnm-head"><img src="' + esc(logo ? logo.getAttribute('src') : 'uploads/truvia-logo.png') + '" alt="Truvia Consultants" width="480" height="312"><button type="button" class="tnm-x" aria-label="Close menu"></button></div>' +
@@ -204,6 +241,13 @@
   btn.innerHTML = '<span></span><span></span>';
   nav.appendChild(btn);
   d.body.appendChild(menu);
+
+  /* pathway menu: each section opens with its own small scene */
+  if (route) each(menu.querySelectorAll('.tnm-g'), function (g) {
+    var top = g.querySelector('.tnm-top'), sub = g.querySelector('.tnm-sub>div'), s = top && SC[key(top)];
+    if (!sub || !s) return;
+    g._S = scene(s, 'tnm-sc'); sub.insertBefore(g._S.el, sub.firstChild);
+  });
 
   var closeBtn = menu.querySelector('.tnm-x');
   function focusables() { return Array.prototype.filter.call(menu.querySelectorAll('a[href],button'), function (e) { return e.tabIndex !== -1; }); }
@@ -238,6 +282,7 @@
     t.addEventListener('click', function () {
       var g = t.parentNode.parentNode, on = !g.classList.contains('is-open');
       g.classList.toggle('is-open', on);
+      if (g._S) { lazy(g._S.imgs); g._S.el.classList.toggle('is-live', on); }
       t.setAttribute('aria-expanded', on ? 'true' : 'false');
       Array.prototype.forEach.call(g.querySelectorAll('.tnm-sub a'), function (a) { a.tabIndex = on ? 0 : -1; });
     });
