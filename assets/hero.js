@@ -87,6 +87,7 @@
     var fx = Math.max(x, b.width - x), fy = Math.max(y, b.height - y);
     sheet.style.setProperty('--lx', x.toFixed(1) + 'px');
     sheet.style.setProperty('--ly', y.toFixed(1) + 'px');
+    through._x = x; through._y = y;
     through._R = Math.ceil(Math.sqrt(fx * fx + fy * fy)) + 8;
   }
 
@@ -253,8 +254,29 @@
 
     // computers: the hero holds still for about one screen while the camera moves in
     mm.add('(min-width: 861px)', function () {
+      // the opening shows the real next section, which lies under the hero (see "under" below), so the camera
+      // arrives at the page itself and not at an empty sheet. Its centre is kept on the landmark while that section rises.
+      var o = { k: 0 }, wasOpen = null;
+      var cut = function () {
+        var nx = under;
+        if (!nx) { through.style.setProperty('--r', (o.k * (through._R || 2000)).toFixed(1) + 'px'); return; }
+        if (o.k >= 1) nx.style.clipPath = 'none';
+        else if (o.k <= 0) nx.style.clipPath = 'circle(0px at 50% 0px)';
+        else {
+          var hr = root.getBoundingClientRect(), nr = nx.getBoundingClientRect();
+          var cx = hr.left + (through._x || hr.width / 2), cy = hr.top + (through._y || hr.height * 0.4);
+          var fx = Math.max(cx, window.innerWidth - cx), fy = Math.max(cy, window.innerHeight - cy);
+          nx.style.clipPath = 'circle(' + (o.k * (Math.sqrt(fx * fx + fy * fy) + 8)).toFixed(1) + 'px at ' +
+            (cx - nr.left).toFixed(1) + 'px ' + (cy - nr.top).toFixed(1) + 'px)';
+        }
+        var open = o.k > 0.22;
+        if (open !== wasOpen) {
+          wasOpen = open; T.through = open;
+          try { window.dispatchEvent(new CustomEvent('truvia:through', { detail: open })); } catch (e) {}
+        }
+      };
       var t = gsap.timeline({
-        defaults: { ease: 'none' },
+        defaults: { ease: 'none' }, onUpdate: cut,
         scrollTrigger: {
           // the same stretch of scrolling as the hold below, given as plain numbers: a second trigger on a
           // held element that starts at the very top of the page is otherwise pushed to after the hold
@@ -271,7 +293,9 @@
         .to(leavesB, { scale: 2.8, xPercent: -70, yPercent: 10, opacity: 0, duration: 0.46, ease: 'power1.in' }, 0)
         .to(cams, { scale: 3.3, duration: 1, ease: 'power2.in' }, 0)
         .to(words, { opacity: 0, duration: 0.26 }, 0.3)
-        .fromTo(through, { '--r': '0px' }, { '--r': function () { return (through._R || 2000) + 'px'; }, duration: 0.48, ease: 'power2.in' }, 0.52);
+        .fromTo(o, { k: 0 }, { k: 1, duration: 0.48, ease: 'power2.in' }, 0.52);
+      cut();
+      return function () { if (through) through.style.removeProperty('--r'); };
     });
 
     // phones: the same thing in the photo block — the page holds for most of a screen while the camera moves in,
@@ -328,11 +352,28 @@
   }
   // computers: the distance the hero holds still for is reserved straight away, so the sections below
   // never shift once the entrance has played (the camera move itself is attached in scrollScenes)
-  var hold = null;
+  // The section after the hero is pulled up by the hero's own height, so it lies exactly under the hero when the
+  // hold ends. It stays cut to the opening until then (scrollScenes), so nothing of it shows early.
+  var hold = null, under = null;
   if (!still && ScrollTrigger) gsap.matchMedia().add('(min-width: 861px)', function () {
+    var nx = through ? root.nextElementSibling : null;
+    var setH = function () { if (nx) nx.style.setProperty('--dh-h', root.offsetHeight + 'px'); };
+    if (nx) {
+      under = nx; nx.classList.add('dh-under'); setH();
+      if ((window.pageYOffset || 0) < 10) nx.style.clipPath = 'circle(0px at 50% 0px)';
+      ScrollTrigger.addEventListener('refreshInit', setH);
+    }
     var mine = hold = ScrollTrigger.create({ trigger: root, start: function () { return 'top ' + (T.navH ? T.navH() : 0) + 'px'; },
       end: '+=95%', pin: true, anticipatePin: 1, invalidateOnRefresh: true });
-    return function () { if (hold === mine) hold = null; };
+    return function () {
+      if (hold === mine) hold = null;
+      if (nx) {
+        ScrollTrigger.removeEventListener('refreshInit', setH);
+        nx.classList.remove('dh-under'); nx.style.removeProperty('--dh-h'); nx.style.clipPath = '';
+        if (under === nx) under = null;
+        T.through = undefined;
+      }
+    };
   });
   // phones: the scene is held once all of it is on screen; the pathway list moves from under it to a sheet over it
   if (!still && ScrollTrigger && side && through) gsap.matchMedia().add(HELD, function () {

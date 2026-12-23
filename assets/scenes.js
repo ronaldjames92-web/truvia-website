@@ -16,16 +16,22 @@
   function proof() {
     var r = $('#proof'); if (!r || !on) return;
     r.classList.add('is-js');
-    var say = $('.pf-say', r), split = null, ctx = null, lastW = 0;
+    var say = $('.pf-say', r), split = null, ctx = null, lastW = 0, rise = null;
+    window.addEventListener('truvia:through', function (e) { if (rise) { if (e.detail) rise.play(); else rise.reverse(); } });
     var build = function () {
-      lastW = window.innerWidth;
+      lastW = window.innerWidth; rise = null;
       if (split) { split.revert(); split = null; }
       if (ctx) ctx.revert();
       ctx = g.context(function () {
         if (window.SplitText) {
           split = new window.SplitText(say, { type: 'lines', mask: 'lines', linesClass: 'pf-l' });
-          g.from(split.lines, { yPercent: 112, duration: 1.2, ease: 'expo.out', stagger: .09,
-            scrollTrigger: { trigger: say, start: 'top 84%', toggleActions: 'play none none reverse' } });
+          /* on a computer this section lies under the hero and is shown through its opening:
+             the lines rise as the opening spreads (hero.js says when), not at a point of the scroll */
+          var lying = r.classList.contains('dh-under'),
+              v = { yPercent: 112, duration: 1.2, ease: 'expo.out', stagger: .09 };
+          if (lying) v.paused = true; else v.scrollTrigger = { trigger: say, start: 'top 84%', toggleActions: 'play none none reverse' };
+          var tw = g.from(split.lines, v);
+          if (lying) { rise = tw; if (T.through) tw.progress(1); }
         }
         var tl = g.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: say, start: 'top 74%', end: 'bottom 52%', scrub: .6 } });
         $$('.pf-pic', say).forEach(function (p, i) {
@@ -93,8 +99,11 @@
       v.addEventListener('timeupdate', function () {
         if (v.duration) v.classList.toggle('is-fade', v.duration - v.currentTime < .8 || v.currentTime < .1);
       });
-      v.preload = 'metadata';
+      /* once this film is running, fetch the next one, so it is ready before its panel arrives */
+      v.addEventListener('playing', function () { if (i + 1 < n) load(i + 1); });
+      v.preload = 'auto';
       v.src = v.getAttribute(small ? 'data-src-s' : 'data-src');
+      v.load();
     };
     var play = function (i, yes) {
       var v = vids[i]; if (!v || save) return;
@@ -114,7 +123,7 @@
     };
     var sync = function () {
       for (var i = 0; i < n; i++) {
-        play(i, inView && pos > i - .98 && pos < i + .98);
+        play(i, inView && pos > i - .6 && pos < i + .45);        // one film runs at a time: two at once made the scroll stutter
         if (inView && pos > i - 1.4 && pos < i + 1.2) load(i);   // the film in view and the next one, never the whole set at once
         var isIn = i === 0 ? entered : pos > i - .4;
         if (ps[i].classList.contains('is-in') !== isIn) { ps[i].classList.toggle('is-in', isIn); if (isIn) count(i); }
@@ -123,7 +132,7 @@
     var rise = function (tl, p, at) {
       var vid = $('.pw-vid', p), num = $$('.pw-n', p), near = $('.pw-near', p);
       if (vid) tl.fromTo(vid, { yPercent: -6, scale: 1.14 }, { yPercent: 0, scale: 1, duration: 1 }, at);
-      if (num.length) tl.fromTo(num, { xPercent: 18 }, { xPercent: 0, duration: 1 }, at);
+      if (num.length) tl.fromTo(num, { yPercent: 16 }, { yPercent: 0, duration: 1 }, at);
       if (near) tl.fromTo(near, { yPercent: 70 }, { yPercent: -12, duration: 1 }, at);
     };
     var tl = g.timeline({ defaults: { ease: 'none' }, scrollTrigger: {
@@ -132,12 +141,24 @@
       onUpdate: function (self) { pos = self.progress * (n - 1); sync(); }
     } });
     ps.forEach(function (p, i) {
-      if (i < n - 1) { tl.to($('.pw-in', p), { scale: .93, duration: 1 }, i); tl.fromTo(p, { '--dim': 0 }, { '--dim': .55, duration: 1 }, i); }
+      if (i < n - 1) {
+        var dim = document.createElement('i'); dim.className = 'pw-dim'; dim.setAttribute('aria-hidden', 'true'); p.appendChild(dim);
+        tl.to($('.pw-in', p), { scale: .93, duration: 1 }, i); tl.fromTo(dim, { opacity: 0 }, { opacity: .55, duration: 1 }, i);
+      }
       if (i > 0) rise(tl, p, i - 1);
     });
     rise(g.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: stack, start: 'top bottom', end: 'top top+=' + NAV, scrub: .35 } }), ps[0], 0);
     ST.create({ trigger: stack, start: 'top 58%', onEnter: function () { entered = true; sync(); }, onLeaveBack: function () { entered = false; sync(); } });
     new IntersectionObserver(function (es) { inView = es[0].isIntersecting; sync(); }, { rootMargin: '30% 0px' }).observe(stack);
+    /* the first film is fetched ahead of time, so it is already running when its panel arrives:
+       on a computer shortly after the page has loaded, on a phone once the panels are two screens away */
+    if (small) {
+      var near0 = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { near0.disconnect(); load(0); } }, { rootMargin: '220% 0px' });
+      near0.observe(stack);
+    } else {
+      var first = function () { setTimeout(function () { load(0); }, 1600); };
+      if (document.readyState === 'complete') first(); else window.addEventListener('load', first);
+    }
   }
 
   /* ── 5 · how it works: the plane follows the route and each stage lights up as it passes ── */

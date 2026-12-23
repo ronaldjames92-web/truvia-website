@@ -92,18 +92,22 @@
 /* ───────── 3 · Visa pathways: full-screen panels that stack, each over a short film of a real place ───────── */
 .pw{background:var(--tv-paper);--navh:68px;}
 .pw-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;padding-top:clamp(28px,4vw,64px);padding-bottom:clamp(26px,3.4vw,48px);}
-.pw-p{position:sticky;top:var(--navh);height:calc(100vh - var(--navh));height:calc(100svh - var(--navh));min-height:540px;overflow:hidden;border-radius:30px 30px 0 0;background:rgb(var(--c));color:#fff;}
-.pw-in{position:absolute;inset:0;transform-origin:50% 0;}
-.pw-p::after{content:"";position:absolute;inset:0;background:#05080d;opacity:var(--dim,0);pointer-events:none;z-index:6;}
+.pw-p{position:sticky;top:var(--navh);height:calc(100vh - var(--navh));height:calc(100svh - var(--navh));min-height:540px;overflow:hidden;background:rgb(var(--c));color:#fff;}
+.pw-in{position:absolute;inset:0;transform-origin:50% 0;will-change:transform;}
+.pw-dim{position:absolute;inset:0;background:#05080d;opacity:0;pointer-events:none;z-index:6;will-change:opacity;}
 .pw-art{position:absolute;inset:0;}
-.pw-vid{position:absolute;inset:0;overflow:hidden;background:rgb(var(--c));}
+.pw-vid{position:absolute;inset:0;overflow:hidden;background:rgb(var(--c));will-change:transform;}
 .sc img.pw-poster,.pw-v{position:absolute;inset:0;width:100%;height:100%;max-width:none !important;object-fit:cover;}
 .pw-v{opacity:0;transition:opacity .7s ease;}
 .pw-v.is-live{opacity:1;}
 .pw-v.is-live.is-fade{opacity:0;}
 .pw-vid::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(var(--c),.92) 0%,rgba(var(--c),.7) 26%,rgba(var(--c),.16) 58%,rgba(var(--c),0) 100%),linear-gradient(0deg,rgba(var(--c),.62) 0%,rgba(var(--c),0) 40%),linear-gradient(180deg,rgba(var(--c),.62) 0%,rgba(var(--c),0) 26%);}
-.pw-n{position:absolute;z-index:2;right:clamp(14px,3vw,48px);bottom:-.07em;font-family:var(--tv-display);font-size:min(33vw,calc((100vh - 68px)*.6));line-height:.86;letter-spacing:-.008em;color:var(--acc);mix-blend-mode:overlay;pointer-events:none;user-select:none;white-space:nowrap;}
-.pw-no{color:transparent;mix-blend-mode:normal;-webkit-text-stroke:1.5px var(--acc);opacity:.7;}
+/* the subclass number: a fine outline that fills with solid white, from the bottom up, as its panel settles.
+   The whole number stays inside the panel, clear of the WhatsApp button. No blending with the film (slow, and it looked cheap). */
+.pw-n{position:absolute;z-index:2;right:clamp(24px,4vw,56px);bottom:clamp(96px,11vh,128px);font-family:var(--tv-display);font-size:min(17vw,calc((100vh - 68px)*.31));line-height:.8;letter-spacing:.004em;color:#fff;pointer-events:none;user-select:none;white-space:nowrap;will-change:transform;}
+.pw-no{color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.78);}
+.pw.is-js .pw-n:not(.pw-no){clip-path:inset(100% 0 0 0);transition:clip-path .7s var(--tv-ease);}
+.pw.is-js .pw-p.is-in .pw-n:not(.pw-no){clip-path:inset(0 0 0 0);transition:clip-path 1.5s var(--tv-ease) .25s;}
 .pw-near{position:absolute;z-index:4;pointer-events:none;width:var(--nw,30%);left:var(--nl,auto);right:var(--nr,auto);top:var(--nt,auto);bottom:var(--nb,auto);height:auto;filter:blur(4px);opacity:.92;transform:rotate(var(--nrot,0deg));}
 .pw-i{position:absolute;z-index:5;left:clamp(24px,4vw,56px);top:28px;font-size:12.5px;font-weight:600;letter-spacing:.16em;}
 .pw-loc{position:absolute;z-index:5;right:clamp(24px,4vw,56px);top:28px;font-size:12.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--acc);}
@@ -126,13 +130,11 @@
 @media(max-width:860px){
   .pw-head{flex-direction:column;align-items:flex-start;gap:16px;}
   .pw-stack{margin:0 -22px;}
-  .pw-p{height:min(calc(100svh - var(--navh)),740px);min-height:580px;border-radius:24px 24px 0 0;}
+  .pw-p{height:min(calc(100svh - var(--navh)),740px);min-height:580px;}
   .pw-in{display:flex;flex-direction:column;}
   .pw-art{position:relative;inset:auto;flex:1;min-height:0;}
   .pw-vid::after{background:linear-gradient(0deg,rgb(var(--c)) 0%,rgba(var(--c),.34) 30%,rgba(var(--c),0) 58%),linear-gradient(180deg,rgba(var(--c),.72) 0%,rgba(var(--c),0) 32%);}
-  .pw-n{font-size:45vw;right:14px;bottom:-.19em;}
-  .pw-n:not(.pw-no){display:none;}
-  .pw-no{opacity:1;}
+  .pw-n{font-size:27vw;right:18px;bottom:14px;}
   .pw-near{display:none;}
   .pw-copy{position:relative;left:auto;bottom:auto;width:auto;padding:12px 22px 92px;}
   .pw-copy h3{font-size:clamp(28px,8.4vw,38px);margin:6px 0 10px;}

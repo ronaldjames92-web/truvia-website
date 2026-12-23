@@ -89,7 +89,10 @@
 .dh-scene[data-bg="nz"] .dh-leaf-b{left:-13%;top:30%;width:min(36%,560px);}
 .dh-scene[data-bg="nz"] .dh-leaf-b img{transform:rotate(-14deg);}
 
-/* the opening the camera pushes through on scroll: the next section's paper colour */
+/* computers, hero held: the section after the hero lies under it (pulled up by the hero's height, set in hero.js)
+   and is shown through the opening, so the camera arrives at the page itself */
+.dh-under{position:relative;z-index:2;margin-top:calc(-1*var(--dh-h,0px));}
+/* the opening the camera pushes through on scroll: the next section's paper colour (used where nothing lies under) */
 .dh-through{position:absolute;inset:0;z-index:9;pointer-events:none;background:var(--dh-next,var(--tv-paper));
   clip-path:circle(var(--r,0px) at var(--lx,50%) var(--ly,60%));}
 
