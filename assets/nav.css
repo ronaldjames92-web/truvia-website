@@ -206,18 +206,27 @@ html.tn-js #navbar.tn-route .tn-links:not(.is-drawn) .nav-link::after{transform:
 @media(min-width:861px) and (max-width:1200px){#navbar.tn-route .tn-links{--np:8px;}#navbar.tn-route .nav-link{font-size:13.5px !important;letter-spacing:.04em;gap:4px;}}
 @media(min-width:861px) and (max-width:1060px){#navbar.tn-route .tn-links{--np:7px;}#navbar.tn-route .nav-link{font-size:13px !important;}#navbar.tn-route .nav-link::before{content:none;}}
 
-/* ── the masthead ──
-   One solid paper-coloured bar on every page and at every scroll position, navy labels, gold details, so it always
-   reads. Its colours are variables:
-   --bar ground, --ink labels, --acc gold details, --hair fine rules, --seal the disc behind the logo.
-   With JavaScript on a computer the logo leaves the corner and sits as a seal at the centre of the bar, hanging a
-   little below it, with five sections to its left and three to its right (nav.js adds .tn-crest when that fits). */
-#navbar.tn.tn-route{--bar:var(--tv-paper);--ink:var(--tv-navy);--acc:var(--tv-gold);--chip:var(--tv-blue);--hair:rgba(158,133,72,.62);--halo:rgba(158,133,72,.22);--seal:var(--tv-navy);--lf:none;
-  background-color:var(--bar) !important;color:var(--ink) !important;border-bottom:1px solid var(--hair) !important;-webkit-backdrop-filter:none !important;backdrop-filter:none !important;box-shadow:none !important;}
-/* a second, finer rule just above the edge */
-#navbar.tn.tn-route::after{content:"";position:absolute;left:0;right:0;bottom:3px;height:1px;background:var(--hair);opacity:.5;pointer-events:none;}
-#navbar.tn.tn-route .tn-logo img{filter:var(--lf) !important;}
-#navbar.tn.tn-route .nav-link::before{color:var(--acc) !important;}
+/* ── the bar: see-through, always white on dark ──
+   The labels are white on every page and at every scroll position, and the bar always brings its own dark ground,
+   so they can never sit on something light:
+   · at the very top of a page that opens with a photo, a soft navy shade falls from the top edge and the photo
+     shows through (::after);
+   · everywhere else, and as soon as the page moves, the bar is dark navy glass: what passes behind it shows
+     through, blurred (::before).
+   Colours are variables: --ink labels, --acc gold details, --hair the fine rule under the bar. */
+#navbar.tn.tn-route{--ink:#fff;--acc:var(--tv-gold-l);--chip:var(--tv-gold-l);--hair:rgba(216,190,124,.34);--halo:rgba(216,190,124,.24);--glass:rgba(10,26,48,.86);
+  background:none !important;color:var(--ink) !important;border-bottom:1px solid var(--hair) !important;-webkit-backdrop-filter:none !important;backdrop-filter:none !important;box-shadow:none !important;}
+#navbar.tn.tn-route::before,#navbar.tn.tn-route::after{content:"";position:absolute;left:0;right:0;top:0;z-index:-1;pointer-events:none;transition:opacity .5s ease,background-color .4s ease;}
+#navbar.tn.tn-route::before{bottom:-1px;background-color:var(--glass);-webkit-backdrop-filter:blur(18px) saturate(150%);backdrop-filter:blur(18px) saturate(150%);}
+#navbar.tn.tn-route::after{height:176%;opacity:0;background:linear-gradient(180deg,rgba(10,26,48,.78) 0%,rgba(10,26,48,.6) 34%,rgba(10,26,48,.3) 66%,rgba(10,26,48,0) 100%);}
+@supports (overflow:clip){
+  html.tn-js #navbar.tn.tn-route.tn-over:not(.is-solid):not(.is-open){border-bottom-color:transparent !important;}
+  html.tn-js #navbar.tn.tn-route.tn-over:not(.is-solid):not(.is-open)::before{opacity:0;}
+  html.tn-js #navbar.tn.tn-route.tn-over:not(.is-solid):not(.is-open)::after{opacity:1;}
+}
+#navbar.tn.tn-route .tn-logo img{filter:brightness(0) invert(1) !important;}
+#navbar.tn.tn-route .nav-link{text-shadow:0 1px 12px rgba(4,12,24,.35);}
+#navbar.tn.tn-route .nav-link::before{color:var(--acc) !important;text-shadow:none;}
 #navbar.tn.tn-route .mara-chip{color:var(--chip) !important;}
 #navbar.tn.tn-route .tn-links::after,#navbar.tn.tn-route .tn-mark{background:var(--acc) !important;}
 #navbar.tn.tn-route .tn-mark{box-shadow:0 0 0 4px var(--halo);}
@@ -232,39 +241,9 @@ html.tn-js #navbar.tn-route .tn-links:not(.is-drawn) .nav-link::after{transform:
 @media(hover:hover) and (pointer:fine){#navbar.tn.tn-route .tn-cta:hover::after{transform:translateX(4px);}}
 @media(min-width:861px) and (max-width:1500px){#navbar.tn.tn-route .tn-cta{padding:0 13px;font-size:10.5px;letter-spacing:.08em;gap:7px;}#navbar.tn.tn-route .ss-trigger{width:34px;}}
 @media(min-width:861px) and (max-width:1140px){#navbar.tn.tn-route .tn-cta{padding:0 11px;font-size:10px;letter-spacing:.06em;}#navbar.tn.tn-route .tn-cta::after{content:none;}#navbar.tn.tn-route .tn-side{gap:6px;}}
-.tn-seal-ring{display:none;}
-
-/* the seal at the centre (computers; .tn-crest is set by nav.js only when everything fits on one line) */
-@media(min-width:861px){
-  #navbar.tn-crest{--sd:96px;--gap:calc(var(--sd) + 32px);}
-  #navbar.tn.tn-crest .tn-side{gap:8px;}
-  #navbar.tn.tn-crest .tn-logo{position:absolute;left:50%;top:6px;z-index:3;width:var(--sd);height:var(--sd);margin:0 0 0 calc(var(--sd) / -2);justify-content:center;border-radius:50%;
-    background:var(--seal);border:1px solid var(--tv-gold);box-shadow:0 0 0 3px var(--bar),0 0 0 4px var(--hair),0 16px 26px -16px rgba(3,10,22,.75);
-    transition:transform .7s var(--tv-ease),box-shadow .4s ease;animation:tn-seal 1s var(--tv-ease) both;}
-  #navbar.tn.tn-route.tn-crest .tn-logo img{width:68%;height:auto;margin-top:2%;filter:none !important;}
-  #navbar.tn-crest .tn-seal-ring{display:block;position:absolute;inset:5px;width:calc(100% - 10px);height:calc(100% - 10px);color:var(--tv-gold);opacity:.75;pointer-events:none;animation:tn-orbit 80s linear infinite;}
-  #navbar.tn.tn-crest .tn-logo{transform-origin:50% 0;}
-  @media(hover:hover) and (pointer:fine){#navbar.tn.tn-crest:not(.is-open) .tn-logo:hover{transform:scale(1.045);}}
-  /* while a section is open the seal draws back into the bar, so nothing hangs over the scene */
-  #navbar.tn.tn-crest.is-open .tn-logo{transform:scale(.58);box-shadow:0 0 0 3px var(--bar),0 0 0 4px var(--hair);}
-  #navbar.tn.tn-crest .tn-logo:focus-visible{outline:2px solid var(--acc);outline-offset:6px;}
-  #navbar.tn-crest .tn-links{justify-content:center;padding-left:max(0px,var(--bal,0px));padding-right:max(0px,calc(-1 * var(--bal,0px)));}
-  #navbar.tn-crest .tn-links>:nth-child(5){margin-right:var(--gap);}
-  #navbar.tn-crest .tn-links::before,#navbar.tn-crest .tn-links::after{left:var(--l0,0px);right:var(--l1,0px);}
-  #navbar.tn-crest .tn-links::before{-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);}
-  #navbar.tn.tn-crest .mara-chip{position:absolute;left:clamp(20px,2.8vw,40px);top:50%;margin-top:-1px;transform:translateY(-50%);}
-  #navbar.tn.tn-crest.tn-nochip .mara-chip,#navbar.tn.tn-crest .tn-tel{display:none;}
-  /* very wide screens: the phone number sits beside it on the left */
-  @media(min-width:1800px){#navbar.tn.tn-crest:not(.tn-nochip) .tn-tel{display:block;position:absolute;left:calc(clamp(20px,2.8vw,40px) + 156px);top:50%;transform:translateY(-50%);}}
-}
-@media(min-width:861px) and (max-width:1420px){#navbar.tn-crest{--sd:90px;}#navbar.tn.tn-crest .nav-link{font-size:14.5px !important;letter-spacing:.05em;}#navbar.tn-crest .tn-links{--np:10px;}}
-@media(min-width:861px) and (max-width:1340px){#navbar.tn-crest{--sd:86px;--gap:calc(var(--sd) + 30px);}#navbar.tn.tn-crest .nav-link{font-size:13.5px !important;letter-spacing:.04em;gap:4px;}#navbar.tn-crest .tn-links{--np:8px;}}
-@media(min-width:861px) and (max-width:1250px){#navbar.tn-crest{--sd:80px;--gap:calc(var(--sd) + 24px);}#navbar.tn.tn-crest .nav-link{font-size:13px !important;}#navbar.tn.tn-crest .nav-link::before{content:none;}#navbar.tn-crest .tn-links{--np:7px;}}
-@keyframes tn-seal{from{opacity:0;transform:translateY(-14px) scale(.9);}}
-@keyframes tn-orbit{to{transform:rotate(360deg);}}
 
 /* a section is open: bar and scene become one navy sheet */
-#navbar.tn.tn-route.tn-rt.is-open{--bar:rgb(var(--c,10,26,48));--ink:#fff;--acc:var(--tv-gold-l);--chip:var(--tv-gold-l);--hair:rgba(255,255,255,.18);--halo:rgba(216,190,124,.24);--lf:brightness(0) invert(1);}
+#navbar.tn.tn-route.tn-rt.is-open{--glass:rgb(var(--c,10,26,48));--hair:rgba(255,255,255,.16);}
 #navbar.tn.tn-rt.is-open .tn-logo img{filter:brightness(0) invert(1);}
 #navbar.tn.tn-rt.is-open .mara-chip,#navbar.tn.tn-rt.is-open .nav-link::before{color:var(--tv-gold-l);}
 #navbar.tn.tn-rt.is-open .tn-links::after,#navbar.tn.tn-rt.is-open .tn-mark{background:var(--tv-gold-l);}
@@ -359,7 +338,7 @@ html.tn-js #navbar.tn-route .tn-links:not(.is-drawn) .nav-link::after{transform:
 
 @media(prefers-reduced-motion:reduce){
   #navbar.tn-route .tn-links::before,#navbar.tn-route .tn-links::after,#navbar.tn-route .nav-link::after,#navbar.tn-route .tn-mark,.tn-scrim,.tn-sc *,.tn-sc-cam,.tn-pl::after,.tn-pl .dd-link,.tn-pl .dd-link::after{transition:none !important;}
-  .tn-sc *,#navbar.tn-crest .tn-logo,.tn-seal-ring{animation:none !important;}
+  .tn-sc *{animation:none !important;}
   .tn-sc-w span{transform:none;}
   .tn-sc-cam,.dd-panel.open .tn-sc-cam{transform:none;}
 }
