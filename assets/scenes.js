@@ -149,7 +149,7 @@
     r.classList.add('is-js');
     /* the route as fractions of its box: off-screen left, the five waypoints, off-screen top right */
     var PX = [-.4, 0, .2, .4, .6, .8, 1.4], PY = [.98, .78, .5, .68, .38, .2, -.5];
-    var W = 0, H = 0, len = 0, L0 = 0, L1 = 1, wl = [], cur = -2, prog = 0;
+    var W = 0, H = 0, len = 0, L0 = 0, L1 = 1, wl = [], cur = -2, prog = 0, onStep = null;
     var lenAtX = function (x) {
       var a = 0, b = len;
       for (var k = 0; k < 24; k++) { var m = (a + b) / 2; if (line.getPointAtLength(m).x < x) a = m; else b = m; }
@@ -164,6 +164,7 @@
       var k = -1;
       for (var i = 0; i < n; i++) if (L >= wl[i] - 2) k = i;
       if (k === cur) return; cur = k;
+      if (onStep) onStep(k);
       steps.forEach(function (s, i) { s.classList.toggle('is-on', i === k); s.classList.toggle('is-past', i < k); });
       wps.forEach(function (w, i) { w.classList.toggle('is-on', i <= k); });
       g.to(nums, { opacity: function (i) { return i === Math.max(k, 0) ? 1 : 0; }, duration: .45, ease: 'power2.out', overwrite: true });
@@ -195,7 +196,37 @@
       ST.create({ trigger: $('.hw-pin', r), start: 'top top+=' + NAV, end: '+=230%', pin: true, scrub: .7, animation: tl, anticipatePin: 1 });
       return function () { ST.removeEventListener('refreshInit', layout); };
     });
-    mm.add('(max-width: 860px)', function () {
+    /* phones held upright: the same as on a computer — the scene is held and the plane follows the scrolling;
+       the stage cards slide along with it. Decided once, by the screen as it is when the page opens. */
+    var pinEl = $('.hw-pin', r);
+    var room = function () { var bar = document.getElementById('mbar'); return window.innerHeight - (bar ? bar.offsetHeight : 0); };
+    var fits = function () {
+      r.classList.add('is-held'); r.classList.remove('is-tight');
+      if (pinEl.offsetHeight > room() - NAV) r.classList.add('is-tight');          // closer spacing when it would not clear the menu
+      if (pinEl.offsetHeight - room() > 24) { r.classList.remove('is-held', 'is-tight'); return false; }
+      return true;
+    };
+    mm.add('(max-width: 860px) and (orientation: portrait)', function () {
+      if (!fits()) return swipe();
+      layout(); ST.addEventListener('refreshInit', layout);
+      var o = { p: 0 }, tl = g.timeline({ defaults: { ease: 'none' } });
+      tl.to(o, { p: 1, duration: 1, onUpdate: function () { draw(o.p); } }).to({}, { duration: .05 });
+      onStep = function (k) {
+        var s = steps[Math.max(k, 0)];
+        g.to(list, { scrollLeft: Math.max(0, s.offsetLeft - list.offsetLeft + s.offsetWidth / 2 - list.clientWidth / 2), duration: .7, ease: 'power3.out', overwrite: true });
+      };
+      /* held with its lower edge on the contact bar; a scene shorter than the screen sits just under the menu */
+      var from = function () {
+        var box = /pin-spacer/.test(pinEl.parentNode.className) ? pinEl.parentNode : pinEl;
+        return Math.round(box.getBoundingClientRect().top + (window.pageYOffset || 0) - Math.min(NAV, room() - pinEl.offsetHeight));
+      };
+      ST.create({ trigger: pinEl, start: from, end: function () { return from() + Math.round(window.innerHeight * 1.5); },
+        pin: true, scrub: .5, animation: tl, anticipatePin: 1, invalidateOnRefresh: true });
+      return function () { ST.removeEventListener('refreshInit', layout); onStep = null; r.classList.remove('is-held', 'is-tight'); list.scrollLeft = 0; };
+    });
+    /* a phone held sideways, or a screen too short to hold the scene: swipe the cards and the plane flies to each stage */
+    mm.add('(max-width: 860px) and (orientation: landscape)', function () { return swipe(); });
+    function swipe() {
       layout(); ST.addEventListener('refreshInit', layout);
       var o = { p: 0 }, at = -1, seen = false;
       var go = function (i) {
@@ -211,7 +242,7 @@
       list.addEventListener('scroll', pick, { passive: true });
       var st = ST.create({ trigger: route, start: 'top 72%', once: true, onEnter: function () { seen = true; pick(); } });
       return function () { ST.removeEventListener('refreshInit', layout); list.removeEventListener('scroll', pick); st.kill(); };
-    });
+    }
   }
 
   /* ── 6 · client reviews: a ring you can turn; it waits while you read ── */

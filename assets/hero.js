@@ -21,6 +21,11 @@
 
   var stage = root.querySelector('.dh-stage');
   var through = root.querySelector('.dh-through');
+  var side = root.querySelector('.dh-side');
+  var held = function () { return root.classList.contains('is-held'); };
+  // phones and small tablets held upright. Decided by shape, not height: the height changes whenever the
+  // address bar slides away, and the scene must not be rebuilt in the middle of a scroll
+  var HELD = '(max-width: 860px) and (orientation: portrait)';
   var tabs = all('.dh-tab');
   var scenes = {};
   ORDER.forEach(function (d) {
@@ -75,10 +80,14 @@
   }
   function aimThrough() {
     if (!through) return;
-    var p = point(scenes[ORDER[idx]]);
-    through.style.setProperty('--lx', p.x.toFixed(1) + 'px');
-    through.style.setProperty('--ly', p.y.toFixed(1) + 'px');
-    through._R = p.R;
+    // phones, scene held: the opening is the pathway list's own sheet, laid over the scene
+    var sheet = held() && side ? side : through;
+    var p = point(scenes[ORDER[idx]]), r = root.getBoundingClientRect(), b = sheet.getBoundingClientRect();
+    var x = p.x + r.left - b.left, y = p.y + r.top - b.top;                       // inside the sheet's own box
+    var fx = Math.max(x, b.width - x), fy = Math.max(y, b.height - y);
+    sheet.style.setProperty('--lx', x.toFixed(1) + 'px');
+    sheet.style.setProperty('--ly', y.toFixed(1) + 'px');
+    through._R = Math.ceil(Math.sqrt(fx * fx + fy * fy)) + 8;
   }
 
   /* ── switching ── */
@@ -265,8 +274,29 @@
         .fromTo(through, { '--r': '0px' }, { '--r': function () { return (through._R || 2000) + 'px'; }, duration: 0.48, ease: 'power2.in' }, 0.52);
     });
 
-    // phones: no holding still — a short push while the photo block scrolls away
-    mm.add('(max-width: 860px)', function () {
+    // phones: the same thing in the photo block — the page holds for most of a screen while the camera moves in,
+    // the words leave, and the opening spreads from the landmark to show the pathway list on paper
+    mm.add(HELD, function () {
+      var t = gsap.timeline({
+        defaults: { ease: 'none' },
+        scrollTrigger: {
+          trigger: root,
+          start: function () { return hold ? Math.max(0, hold.start) : 'top ' + navH() + 'px'; },
+          end: function () { return hold ? hold.end : '+=70%'; },
+          scrub: true, invalidateOnRefresh: true, onRefreshInit: setOrigins,
+          onUpdate: function (self) { pushing = self.progress > 0.03; pause('push', pushing); }
+        }
+      });
+      t.to(cams, { scale: 3, duration: 1, ease: 'power2.in' }, 0)
+        .to(leavesA, { scale: 2.2, xPercent: 40, yPercent: -46, opacity: 0, duration: 0.5, ease: 'power1.in' }, 0)
+        .to(leavesB, { scale: 2.4, xPercent: -50, yPercent: -30, opacity: 0, duration: 0.46, ease: 'power1.in' }, 0)
+        .to(all('.dh-head,.dh-cta,.dh-bar,.dh-place'), { opacity: 0, y: -18, duration: 0.22 }, 0.28)
+        .to(words, { opacity: 0, duration: 0.26 }, 0.3)
+        .fromTo(side, { '--r': '0px' }, { '--r': function () { return (through._R || 1200) + 'px'; }, duration: 0.48, ease: 'power2.in' }, 0.46);
+    });
+
+    // a phone held sideways: no room to hold the scene — a short push while it scrolls away
+    mm.add('(max-width: 860px) and (orientation: landscape)', function () {
       gsap.timeline({
         defaults: { ease: 'none' },
         scrollTrigger: {
@@ -300,9 +330,30 @@
   // never shift once the entrance has played (the camera move itself is attached in scrollScenes)
   var hold = null;
   if (!still && ScrollTrigger) gsap.matchMedia().add('(min-width: 861px)', function () {
-    hold = ScrollTrigger.create({ trigger: root, start: function () { return 'top ' + (T.navH ? T.navH() : 0) + 'px'; },
+    var mine = hold = ScrollTrigger.create({ trigger: root, start: function () { return 'top ' + (T.navH ? T.navH() : 0) + 'px'; },
       end: '+=95%', pin: true, anticipatePin: 1, invalidateOnRefresh: true });
-    return function () { hold = null; };
+    return function () { if (hold === mine) hold = null; };
+  });
+  // phones: the scene is held once all of it is on screen; the pathway list moves from under it to a sheet over it
+  if (!still && ScrollTrigger && side && through) gsap.matchMedia().add(HELD, function () {
+    root.classList.add('is-held');
+    var cta = root.querySelector('.dh-cta');
+    var from = function () {
+      var box = root.parentNode && /pin-spacer/.test(root.parentNode.className) ? root.parentNode : root;
+      var bar = document.getElementById('mbar'), nav = T.navH ? T.navH() : 0;
+      var seen = window.innerHeight - (bar ? bar.offsetHeight : 0);                       // screen above the contact bar
+      var top = Math.round(box.getBoundingClientRect().top + (window.pageYOffset || 0));
+      var need = cta ? Math.min(root.offsetHeight, cta.offsetTop + cta.offsetHeight) : root.offsetHeight;   // down to the buttons
+      var at = Math.max(0, top + need - seen);
+      // the list is kept inside the part of the scene that shows: clear of what is above the screen and under the bar
+      side.style.setProperty('--vt', Math.max(0, at - top + nav) + 'px');
+      side.style.setProperty('--vb', Math.max(0, top - at + root.offsetHeight - seen) + 'px');
+      return at;
+    };
+    var mine = hold = ScrollTrigger.create({ trigger: root, start: from,
+      end: function () { return from() + Math.round(window.innerHeight * 0.7); },
+      pin: true, anticipatePin: 1, invalidateOnRefresh: true });
+    return function () { if (hold === mine) hold = null; root.classList.remove('is-held'); side.style.removeProperty('--r'); side.style.removeProperty('--vt'); side.style.removeProperty('--vb'); };
   });
 
   // the name is drawn in Anton: wait for it (briefly) so the letters do not change shape mid-rise

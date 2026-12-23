@@ -194,6 +194,14 @@
   .hw.is-js .hw-steps::-webkit-scrollbar{display:none;}
   .hw.is-js .hw-steps li,.hw.is-js .hw-steps li.is-past{flex:0 0 86%;opacity:1;scroll-snap-align:center;padding:20px 20px 22px;border:0;border-radius:16px;background:rgba(255,255,255,.07);transition:background .35s ease;}
   .hw.is-js .hw-steps li.is-on{background:rgba(255,255,255,.15);}
+  /* scene held (phones upright): the cards are moved by the scrolling, not by a sideways swipe */
+  .hw.is-js.is-held .hw-steps{overflow-x:hidden;scroll-snap-type:none;}
+  .hw.is-js.is-held .hw-steps li{scroll-snap-align:none;}
+}
+@media(max-width:860px){
+  /* a shorter screen (class set once by the script, so it never changes in the middle of a scroll) */
+  .hw.is-held.is-tight .hw-pin{padding:22px 0 12px;}
+  .hw.is-held.is-tight .hw-route{height:124px;margin-top:6px;}
 }
 .sc img.pw-near,.sc img.pf-near{max-width:none !important;}
 
@@ -283,7 +291,7 @@
   .lf-cards b{font-size:15px;}
   .lf-cards span{font-size:10.5px;}
   .lf:not(.is-js) .lf-cards{grid-template-columns:1fr 1fr;padding:0 22px;}
-  .lf.is-js .lf-pin{height:calc(var(--lenm,2.5)*100vh);}
+  .lf.is-js .lf-pin{height:calc(var(--lenm,3)*100vh);}
 }
 
 /* ───────── 8 · Why Truvia and MARA: a sheet that slides over the photo ───────── */

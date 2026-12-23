@@ -56,6 +56,9 @@
 
   if (!g) return;
   ['ScrollTrigger', 'SplitText', 'Draggable', 'InertiaPlugin'].forEach(function (p) { if (window[p]) g.registerPlugin(window[p]); });
+  /* phones: the address bar sliding away changes the screen height on every scroll; held scenes must not be
+     re-measured for that, or they jump */
+  if (window.ScrollTrigger && ScrollTrigger.config) ScrollTrigger.config({ ignoreMobileResize: true });
 
   if (!T.reduce && T.fine && mq('(min-width: 861px)') && window.Lenis) {
     try {

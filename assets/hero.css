@@ -232,6 +232,21 @@
   .dh-list{align-self:start;grid-template-columns:minmax(0,1fr);}
   .dh-row{padding:13px 0;font-size:15px;}
   .dh-row b{flex:0 0 46px;font-size:23px;}
+  /* with the scene held (class set by the script): the pathway list is no longer under the scene but laid over it
+     on paper, and shown through the same opening that spreads from the landmark — so the camera arrives at the list.
+     Without the script, or with reduced motion, the list stays under the buttons as above. */
+  /* the scene reaches the bottom of the tallest screen the phone can show (address bar away), so nothing else
+     shows under it while it is held */
+  section#dhero.dh.is-held{min-height:calc(100vh - var(--tnh,68px));min-height:calc(100lvh - var(--tnh,68px));grid-template-rows:auto auto auto auto 1fr;}
+  .dh.is-held .dh-through{display:none;}
+  .dh.is-held .dh-cta{padding-bottom:18px;}
+  .dh.is-held .dh-side{position:absolute;grid-area:1/1/-1/-1;align-self:stretch;justify-self:stretch;inset:calc(-1*var(--tnh,68px)) 0 0 0;z-index:10;width:auto;
+    padding:calc(var(--vt,0px) + var(--tnh,68px) + 20px) var(--pad) calc(var(--vb,0px) + 28px);align-content:center;
+    background:var(--dh-next,var(--tv-paper));clip-path:circle(var(--r,0px) at var(--lx,50%) var(--ly,40%));}
+  .dh.is-held .dh-list-t{color:var(--tv-blue);font-size:12px;margin-bottom:14px;}
+  .dh.is-held .dh-row{color:var(--tv-navy);border-top-color:rgba(10,26,48,.16);padding:17px 0;font-size:16.5px;}
+  .dh.is-held .dh-row b{color:var(--tv-blue);flex-basis:56px;font-size:29px;}
+  .dh.is-held .dh-side a:focus-visible{outline-color:var(--tv-navy);}
 }
 @media (max-width:400px){
   .dh-btn-1 svg{display:none;}
