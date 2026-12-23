@@ -13,6 +13,47 @@
     lenis: null,
     navH: function () { var n = document.getElementById('navbar'); return n ? n.offsetHeight : 0; }
   };
+
+  /* ── pictures ──
+     A browser fetches a "lazy" picture only when it is about to scroll into view. On a slow connection, or while
+     a film is downloading, that is too late: the scene arrives and its pictures are still missing. So once the
+     page itself has loaded, the remaining pictures are fetched quietly in page order, three at a time, and a
+     picture that fails to arrive is asked for again (twice at most). Skipped when the visitor has asked the
+     browser to save data. */
+  var conn = navigator.connection || {};
+  var again = function (im) {
+    var tries = 0;
+    im.addEventListener('error', function () {
+      if (tries++ >= 2) return;
+      setTimeout(function () {
+        var ss = im.getAttribute('srcset'), s = im.getAttribute('src');
+        if (ss) { im.removeAttribute('srcset'); im.setAttribute('srcset', ss); }
+        if (s) im.setAttribute('src', s);
+      }, 1500 * tries);
+    });
+  };
+  var warm = function () {
+    var list = [].slice.call(document.querySelectorAll('img[loading="lazy"]')), i = 0, busy = 0;
+    var next = function () {
+      while (busy < 3 && i < list.length) {
+        var im = list[i++];
+        if (im.naturalWidth) continue;
+        busy++;
+        (function (im) {
+          var open = true, done = function () { if (!open) return; open = false; busy--; next(); };
+          im.addEventListener('load', done); im.addEventListener('error', done); setTimeout(done, 7000);
+          im.loading = 'eager';
+        })(im);
+      }
+    };
+    next();
+  };
+  [].forEach.call(document.querySelectorAll('img'), again);
+  if (!conn.saveData) {
+    var go = function () { setTimeout(warm, 1200); };
+    if (document.readyState === 'complete') go(); else window.addEventListener('load', go);
+  }
+
   if (!g) return;
   ['ScrollTrigger', 'SplitText', 'Draggable', 'InertiaPlugin'].forEach(function (p) { if (window[p]) g.registerPlugin(window[p]); });
 

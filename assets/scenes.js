@@ -81,7 +81,9 @@
     r.classList.add('is-js');
     var stack = $('.pw-stack', r), ps = $$('.pw-p', r), n = ps.length;
     if (!stack || n < 2) return;
-    var small = mq('(max-width: 860px)'), save = !!(navigator.connection && navigator.connection.saveData),
+    /* the lighter film on phones and on a connection the browser reports as slow */
+    var conn = navigator.connection || {}, slow = /(^|-)[23]g$/.test(conn.effectiveType || '') || (conn.downlink > 0 && conn.downlink < 4);
+    var small = mq('(max-width: 860px)') || slow, save = !!conn.saveData,
         vids = ps.map(function (p) { return $('.pw-v', p); }), ready = [], counted = [],
         inView = false, entered = false, pos = 0;
     var load = function (i) {
@@ -113,7 +115,7 @@
     var sync = function () {
       for (var i = 0; i < n; i++) {
         play(i, inView && pos > i - .98 && pos < i + .98);
-        if (inView && pos > i - 1.7 && pos < i + 1.2) load(i);
+        if (inView && pos > i - 1.4 && pos < i + 1.2) load(i);   // the film in view and the next one, never the whole set at once
         var isIn = i === 0 ? entered : pos > i - .4;
         if (ps[i].classList.contains('is-in') !== isIn) { ps[i].classList.toggle('is-in', isIn); if (isIn) count(i); }
       }
