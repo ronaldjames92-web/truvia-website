@@ -172,10 +172,10 @@ body.tn-lock{overflow:hidden !important;}
    .tn-route is in the page (bar and line, no script needed); .tn-rt is added by nav.js (scenes). */
 #navbar.tn-route .tn-links{position:relative;align-self:stretch;align-items:stretch;counter-reset:tn;--np:13px;--ly:15px;}
 #navbar.tn-route .tn-links::before,#navbar.tn-route .tn-links::after{content:"";position:absolute;left:0;right:0;bottom:var(--ly);height:1px;pointer-events:none;}
-#navbar.tn-route .tn-links::before{clip-path:inset(0 0 0 0);transition:clip-path 1.6s var(--tv-ease) .15s;background:repeating-linear-gradient(90deg,currentColor 0 5px,transparent 5px 11px);opacity:.5;-webkit-mask-image:linear-gradient(90deg,#000 70%,transparent);mask-image:linear-gradient(90deg,#000 70%,transparent);}
+#navbar.tn-route .tn-links::before{clip-path:inset(0 0 0 0);transition:clip-path 1.6s var(--tv-ease) .15s;background:repeating-linear-gradient(90deg,currentColor 0 5px,transparent 5px 11px);opacity:.6;-webkit-mask-image:linear-gradient(90deg,#000 70%,transparent);mask-image:linear-gradient(90deg,#000 70%,transparent);}
 #navbar.tn-route .tn-links::after{background:var(--tv-gold);transform-origin:0 50%;transform:scaleX(var(--p,0));transition:transform .85s var(--tv-ease);}
 #navbar.tn-route .dd-wrap{height:auto;align-items:stretch;}
-#navbar.tn-route .nav-link{height:auto;align-items:center;gap:5px;padding:0 var(--np) 9px !important;font-family:var(--tv-display);font-weight:400;font-size:15.5px !important;letter-spacing:.06em;opacity:.72;transition:opacity .3s ease,color .3s ease;}
+#navbar.tn-route .nav-link{height:auto;align-items:center;gap:5px;padding:0 var(--np) 9px !important;font-family:var(--tv-display);font-weight:400;font-size:15.5px !important;letter-spacing:.06em;opacity:.84;transition:opacity .3s ease,color .3s ease;}
 #navbar.tn-route .nav-link::before{counter-increment:tn;content:counter(tn,decimal-leading-zero);font-family:var(--tv-body);font-size:8.5px;font-weight:600;letter-spacing:.06em;color:var(--tv-gold);transform:translateY(-6px);transition:color .3s ease;}
 /* the stop on the line */
 #navbar.tn-route .nav-link::after{left:50%;right:auto;bottom:calc(var(--ly) - 2px);width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:currentColor;opacity:.45;transform:none;transition:background-color .3s ease,opacity .3s ease,transform .6s var(--tv-ease) calc(.3s + var(--k,0)*.1s);}
@@ -206,8 +206,24 @@ html.tn-js #navbar.tn-route .tn-links:not(.is-drawn) .nav-link::after{transform:
 @media(min-width:861px) and (max-width:1200px){#navbar.tn-route .tn-links{--np:8px;}#navbar.tn-route .nav-link{font-size:13.5px !important;letter-spacing:.04em;gap:4px;}}
 @media(min-width:861px) and (max-width:1060px){#navbar.tn-route .tn-links{--np:7px;}#navbar.tn-route .nav-link{font-size:13px !important;}#navbar.tn-route .nav-link::before{content:none;}}
 
+/* ── one bar everywhere: solid navy with white labels ──
+   The bar used to be see-through over a dark hero and light once the page moved, which could leave white labels on a
+   light bar. Now it is the same solid navy on every page and at every scroll position, so it always reads, and the
+   scene that opens under it is one piece with it. (The hero rules above still run the picture up behind the bar;
+   that part is simply covered now.) */
+#navbar.tn.tn-route{background-color:var(--tv-navy) !important;color:#fff !important;border-bottom-color:rgba(255,255,255,.14) !important;-webkit-backdrop-filter:none !important;backdrop-filter:none !important;box-shadow:none !important;}
+#navbar.tn.tn-route .tn-logo img{filter:brightness(0) invert(1) !important;}
+#navbar.tn.tn-route .mara-chip,#navbar.tn.tn-route .nav-link::before{color:var(--tv-gold-l) !important;}
+#navbar.tn.tn-route .tn-links::after,#navbar.tn.tn-route .tn-mark{background:var(--tv-gold-l) !important;}
+#navbar.tn.tn-route .tn-mark{box-shadow:0 0 0 4px rgba(216,190,124,.24);}
+#navbar.tn.tn-route .nav-link[aria-current]::after{background:var(--tv-gold-l) !important;}
+#navbar.tn.tn-route .ss-trigger:hover{color:var(--tv-gold-l);}
+#navbar.tn.tn-route .nav-link:focus-visible,#navbar.tn.tn-route .ss-trigger:focus-visible,#navbar.tn.tn-route #mnav-btn:focus-visible{outline-color:var(--tv-gold-l);}
+#navbar.tn.tn-route .tn-cta:focus-visible{outline-color:#fff;}
+@media(hover:hover) and (pointer:fine){#navbar.tn.tn-route .nav-link:hover::after,#navbar.tn.tn-route .dd-wrap:hover>.nav-link::after{background:var(--tv-gold-l) !important;}}
+
 /* a section is open: bar and scene become one navy sheet */
-#navbar.tn.tn-rt.is-open{background-color:rgb(var(--c,10,26,48)) !important;color:#fff;border-bottom-color:rgba(255,255,255,.14);}
+#navbar.tn.tn-route.tn-rt.is-open{background-color:rgb(var(--c,10,26,48)) !important;color:#fff;border-bottom-color:rgba(255,255,255,.14);}
 #navbar.tn.tn-rt.is-open .tn-logo img{filter:brightness(0) invert(1);}
 #navbar.tn.tn-rt.is-open .mara-chip,#navbar.tn.tn-rt.is-open .nav-link::before{color:var(--tv-gold-l);}
 #navbar.tn.tn-rt.is-open .tn-links::after,#navbar.tn.tn-rt.is-open .tn-mark{background:var(--tv-gold-l);}
