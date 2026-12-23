@@ -54,23 +54,8 @@
     if (document.readyState === 'complete') go(); else window.addEventListener('load', go);
   }
 
-  if (!g) return;
-  ['ScrollTrigger', 'SplitText', 'Draggable', 'InertiaPlugin'].forEach(function (p) { if (window[p]) g.registerPlugin(window[p]); });
-  /* phones: the address bar sliding away changes the screen height on every scroll; held scenes must not be
-     re-measured for that, or they jump */
-  if (window.ScrollTrigger && ScrollTrigger.config) ScrollTrigger.config({ ignoreMobileResize: true });
-
-  if (!T.reduce && T.fine && mq('(min-width: 861px)') && window.Lenis) {
-    try {
-      var lenis = T.lenis = new window.Lenis({ duration: 1.05, anchors: true, autoRaf: false });
-      if (window.ScrollTrigger) lenis.on('scroll', window.ScrollTrigger.update);
-      g.ticker.add(function (t) { lenis.raf(t * 1000); });
-      g.ticker.lagSmoothing(0);
-    } catch (e) { T.lenis = null; }
-  }
-
   /* ── shared by the home page and the inner pages ── */
-  var on = !!window.ScrollTrigger && !T.reduce, ST = window.ScrollTrigger;
+  var ST = window.ScrollTrigger, on = !!(g && ST) && !T.reduce;
 
   /* questions: the photograph opens under the heading and drifts; a leaf passes in front */
   T.faq = function () {
@@ -85,10 +70,10 @@
 
   /* footer: a film plays inside the letters of the giant word. The film is an ordinary video; over it lies a sheet
      in the footer's colour with the word cut out of it, redrawn only when the size changes, so nothing is
-     recomputed while the film plays. The page names its film on the word (data-film); the still behind the film
+     recomputed while the film plays. It needs no GSAP, so the reading and tool pages have it too. The page names its film on the word (data-film); the still behind the film
      is that film's own first frame, which hides the loop point. */
   T.film = function (b) {
-    if (!on || !b || !b.closest || !b.closest('.ft2') || b._film) return; b._film = true;
+    if (T.reduce || !b || !b.closest || !b.closest('.ft2') || b._film) return; b._film = true;
     if (conn.saveData) return;
     var cv = document.createElement('canvas'), cx = cv.getContext && cv.getContext('2d'); if (!cx) return;
     var word = (b.textContent || '').replace(/\s+/g, ' ').trim(); if (!word) return;
@@ -132,4 +117,19 @@
     }, { rootMargin: '500px 0px 200px 0px' }).observe(b);
     document.addEventListener('visibilitychange', function () { if (!document.hidden && seen && loaded) play(); });
   };
+
+  if (!g) return;
+  ['ScrollTrigger', 'SplitText', 'Draggable', 'InertiaPlugin'].forEach(function (p) { if (window[p]) g.registerPlugin(window[p]); });
+  /* phones: the address bar sliding away changes the screen height on every scroll; held scenes must not be
+     re-measured for that, or they jump */
+  if (window.ScrollTrigger && ScrollTrigger.config) ScrollTrigger.config({ ignoreMobileResize: true });
+
+  if (!T.reduce && T.fine && mq('(min-width: 861px)') && window.Lenis) {
+    try {
+      var lenis = T.lenis = new window.Lenis({ duration: 1.05, anchors: true, autoRaf: false });
+      if (window.ScrollTrigger) lenis.on('scroll', window.ScrollTrigger.update);
+      g.ticker.add(function (t) { lenis.raf(t * 1000); });
+      g.ticker.lagSmoothing(0);
+    } catch (e) { T.lenis = null; }
+  }
 })();
