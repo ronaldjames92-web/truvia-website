@@ -100,11 +100,37 @@
       if (!a || !a.offsetParent) { box.style.setProperty('--p', '0'); box.classList.remove('is-ready'); return; }
       var b = box.getBoundingClientRect(), r = a.getBoundingClientRect(), x = r.left + r.width / 2 - b.left;
       if (!b.width) return;
-      box.style.setProperty('--mx', x.toFixed(1) + 'px'); box.style.setProperty('--p', (x / b.width).toFixed(4));
+      var span = b.width - L0 - L1;
+      box.style.setProperty('--mx', x.toFixed(1) + 'px'); box.style.setProperty('--p', (span > 0 ? Math.max(0, Math.min(1, (x - L0) / span)) : 0).toFixed(4));
       box.classList.add('is-ready');
+    }
+    /* the masthead: on a computer the logo sits as a seal at the centre of the bar, five sections to its left and
+       three to its right. It is only used when everything fits on one line; otherwise the logo stays in its corner. */
+    var L0 = 0, L1 = 0, seal = nav.querySelector('.tn-logo'), chip = nav.querySelector('.mara-chip'), side = nav.querySelector('.tn-side');
+    if (seal) {
+      var NS = 'http://www.w3.org/2000/svg', ring = d.createElementNS(NS, 'svg'), circ = d.createElementNS(NS, 'circle');
+      ring.setAttribute('class', 'tn-seal-ring'); ring.setAttribute('viewBox', '0 0 100 100'); ring.setAttribute('aria-hidden', 'true');
+      circ.setAttribute('cx', '50'); circ.setAttribute('cy', '50'); circ.setAttribute('r', '49'); circ.setAttribute('fill', 'none');
+      circ.setAttribute('stroke', 'currentColor'); circ.setAttribute('stroke-width', '.9'); circ.setAttribute('stroke-dasharray', '2.2 3.3');
+      ring.appendChild(circ); seal.appendChild(ring);
+    }
+    function crest() {
+      var k = box.children, on = !!(seal && side && k.length > 8 && !phone());
+      var off = function () { nav.classList.remove('tn-crest', 'tn-nochip'); L0 = L1 = 0; box.style.removeProperty('--bal'); box.style.removeProperty('--l0'); box.style.removeProperty('--l1'); };
+      off(); if (!on) return;
+      nav.classList.add('tn-crest');
+      var nb = nav.getBoundingClientRect(), mid = nb.left + nb.width / 2;
+      var gapMid = function () { return (k[4].getBoundingClientRect().right + k[5].getBoundingClientRect().left) / 2; };
+      box.style.setProperty('--bal', (2 * (mid - gapMid())).toFixed(1) + 'px');
+      var bx = box.getBoundingClientRect(), f = k[0].getBoundingClientRect(), l = k[7].getBoundingClientRect(), s = side.getBoundingClientRect();
+      if (Math.abs(gapMid() - mid) > 1.5 || f.left < bx.left + 4 || l.right > s.left - 10) { off(); return; }
+      if (chip && chip.offsetParent && chip.getBoundingClientRect().right > f.left - 20) nav.classList.add('tn-nochip');
+      L0 = Math.max(0, f.left - bx.left - 8); L1 = Math.max(0, bx.right - l.right - 8);
+      box.style.setProperty('--l0', L0.toFixed(1) + 'px'); box.style.setProperty('--l1', L1.toFixed(1) + 'px');
     }
     var openW = null, drawn = false;
     var settle = function () {
+      crest();
       place(openW ? openW.querySelector('.nav-link') : null);
       /* the first time, the line draws itself in and the stops appear one after another */
       if (!drawn) { drawn = true; window.requestAnimationFrame(function () { box.classList.add('is-drawn'); }); }
