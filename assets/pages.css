@@ -189,20 +189,27 @@ body{font-family:var(--tv-body);background:var(--tv-paper);color:var(--tv-navy);
 .vp{background:var(--tv-paper);--navh:68px;}
 .vp+.vp{border-top:1.5px solid rgba(10,26,48,.14);}
 .vp-g{display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);align-items:start;}
-.vp-film{position:relative;overflow:hidden;background:rgb(var(--c));color:#fff;height:calc(100vh - var(--navh));height:calc(100svh - var(--navh));min-height:520px;max-height:900px;}
+.vp-film{position:relative;overflow:hidden;background:rgb(var(--c));color:#fff;height:calc(100vh - var(--navh));height:calc(100svh - var(--navh));min-height:520px;}
 @media(min-width:861px){.vp-film{position:sticky;top:var(--navh);}.vp-r .vp-film{order:2;}}
-.vp-film .pw-vid::after{background:linear-gradient(0deg,rgba(var(--c),.9) 0%,rgba(var(--c),.3) 42%,rgba(var(--c),0) 66%),linear-gradient(180deg,rgba(var(--c),.6) 0%,rgba(var(--c),0) 24%);}
-.vp-film .pw-n{right:auto;left:clamp(16px,2.4vw,36px);bottom:auto;top:11%;font-size:min(24vw,46vh);}
+.vp-film .pw-vid::after{background:linear-gradient(0deg,rgba(var(--c),.94) 0%,rgba(var(--c),.62) 28%,rgba(var(--c),.24) 50%,rgba(var(--c),0) 72%),linear-gradient(180deg,rgba(var(--c),.6) 0%,rgba(var(--c),0) 24%);}
 .vp-film .pw-loc{left:clamp(24px,3vw,44px);right:auto;}
 .vp-t{position:absolute;z-index:5;left:clamp(24px,3vw,44px);right:clamp(24px,3vw,44px);bottom:clamp(26px,5vh,52px);}
 .vp-t .sc-k{color:var(--acc);}
-.vp-t h2{font-family:var(--tv-display);font-weight:400;text-transform:uppercase;font-size:clamp(34px,3.9vw,62px);line-height:.98;margin-top:10px;text-wrap:balance;}
+/* the visa number sits with its title: small label, large number, then the visa's name. It never covers the film's subject. */
+.vp-k{margin:0;}
+.vp-k .sc-k{display:block;}
+.vp-n{display:block;position:relative;margin:8px 0 0 -.02em;font-family:var(--tv-display);font-weight:400;font-size:clamp(104px,min(13.5vw,25vh),250px);line-height:1;letter-spacing:.012em;color:#fff;white-space:nowrap;}
+.vp-n i{display:inline-block;overflow:hidden;font-style:normal;vertical-align:top;}
+.vp-n b{display:inline-block;font-weight:400;will-change:transform;}
+.vp-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;}
+.vp-t h2{font-family:var(--tv-display);font-weight:400;text-transform:uppercase;font-size:clamp(30px,3.2vw,52px);line-height:.98;margin-top:4px;text-wrap:balance;}
 .vp-b{padding:clamp(44px,6vw,96px) clamp(24px,4.4vw,72px);}
 .vp-b .pg-sub{margin-top:clamp(34px,4vw,54px) !important;}
 .vp-top .vp-g{grid-template-columns:1fr;}
 .vp-top .vp-film{position:relative;top:auto;height:min(70vh,640px);min-height:420px;}
-.vp-top .vp-film .pw-n{left:auto;right:clamp(14px,3vw,48px);top:auto;bottom:-.07em;font-size:min(30vw,52vh);}
 .vp-top .vp-t{max-width:760px;}
+.vp-top .vp-n{font-size:clamp(96px,min(11vw,21vh),196px);}
+@media(min-width:861px){.vp-top .vp-film .pw-vid::after{background:linear-gradient(90deg,rgba(var(--c),.86) 0%,rgba(var(--c),.6) 22%,rgba(var(--c),.18) 44%,rgba(var(--c),0) 60%),linear-gradient(0deg,rgba(var(--c),.9) 0%,rgba(var(--c),.3) 34%,rgba(var(--c),0) 60%),linear-gradient(180deg,rgba(var(--c),.6) 0%,rgba(var(--c),0) 24%);}}
 .vp-top .vp-b{max-width:1360px;margin:0 auto;padding-left:clamp(24px,4vw,56px);padding-right:clamp(24px,4vw,56px);}
 .vp-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(26px,5vw,84px);margin-top:clamp(30px,4vw,56px);}
 .vp-2 .sc-k{color:var(--tv-blue);}
@@ -358,8 +365,7 @@ body{font-family:var(--tv-body);background:var(--tv-paper);color:var(--tv-navy);
   .ppt{grid-template-columns:1fr;}
   .vp-g{grid-template-columns:1fr;}
   .vp-film,.vp-top .vp-film{height:min(62svh,520px);min-height:400px;margin-left:-22px;margin-right:-22px;}
-  .vp-film .pw-n,.vp-top .vp-film .pw-n{left:auto;right:14px;top:auto;bottom:auto;top:52px;font-size:44vw;display:block;}
-  .vp-film .pw-n:not(.pw-no){display:none;}
+  .vp-n{font-size:clamp(92px,29vw,132px);}
   .vp-film .pw-loc{left:22px;top:20px;}
   .vp-t{left:22px;right:22px;bottom:24px;}
   .vp-b,.vp-top .vp-b{padding:38px 0 52px;}

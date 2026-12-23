@@ -16,9 +16,11 @@
   var small = mq('(max-width: 860px)'), save = !!(navigator.connection && navigator.connection.saveData);
   var NAV = 68;
 
-  /* ── films: each loads shortly before it is seen and plays only while it is on screen ── */
+  /* ── films: each loads before it is seen, and only one plays at a time: the one filling most of the screen.
+        Two or three high-resolution films decoding together is what made these pages stutter. ── */
   function films() {
     var vids = $$('video[data-src]'); if (!vids.length || reduce || save || !('IntersectionObserver' in window)) return;
+    var conn = navigator.connection || {}, slow = /(^|-)[23]g$/.test(conn.effectiveType || '') || (conn.downlink > 0 && conn.downlink < 4);
     var load = function (v) {
       if (v._tv) return; v._tv = true;
       v.addEventListener('playing', function () { v.classList.add('is-live'); });
@@ -26,18 +28,30 @@
       v.addEventListener('timeupdate', function () {
         if (v.duration) v.classList.toggle('is-fade', v.duration - v.currentTime < .8 || v.currentTime < .1);
       });
-      v.preload = 'metadata';
-      v.src = v.getAttribute(small ? 'data-src-s' : 'data-src') || v.getAttribute('data-src');
+      v.preload = 'auto';
+      v.src = v.getAttribute(small || slow ? 'data-src-s' : 'data-src') || v.getAttribute('data-src');
+      v.load();
     };
-    var near = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { load(e.target); near.unobserve(e.target); } }); }, { rootMargin: '60% 0px' });
-    var seen = new IntersectionObserver(function (es) {
-      es.forEach(function (e) {
-        var v = e.target;
-        if (e.isIntersecting) { load(v); if (v.paused) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } }
+    var near = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { load(e.target); near.unobserve(e.target); } }); }, { rootMargin: '130% 0px' });
+    var area = vids.map(function () { return 0; }), cur = -1, steps = [];
+    for (var k = 0; k <= 20; k++) steps.push(k / 20);
+    var pick = function () {
+      var best = -1, top = 0;
+      area.forEach(function (a, i) { if (a > top) { top = a; best = i; } });
+      /* stay with the film that is playing until another clearly fills more of the screen */
+      if (cur > -1 && best !== cur && area[cur] > 0 && top < area[cur] * 1.12) best = cur;
+      cur = best;
+      vids.forEach(function (v, i) {
+        if (i === best) { load(v); if (v.paused) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } }
         else if (v._tv && !v.paused) v.pause();
       });
-    }, { threshold: .08 });
+    };
+    var seen = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { var r = e.intersectionRect; area[vids.indexOf(e.target)] = e.isIntersecting ? r.width * r.height : 0; });
+      pick();
+    }, { threshold: steps });
     vids.forEach(function (v) { near.observe(v); seen.observe(v); });
+    d.addEventListener('visibilitychange', function () { if (!d.hidden) pick(); });
   }
 
   /* ── rise into view: one calm entrance per block, staggered when several arrive together ── */
@@ -155,9 +169,19 @@
       g.fromTo(im, { yPercent: -6 }, { yPercent: 7, ease: 'none', scrollTrigger: { trigger: im.parentNode, start: 'top bottom', end: 'bottom top', scrub: .5 } });
     });
     $$('.vp-film').forEach(function (f) {
-      var vid = $('.pw-vid', f), num = $$('.pw-n', f), st = { trigger: f, start: 'top bottom', end: 'top top+=' + NAV, scrub: .4 };
+      var vid = $('.pw-vid', f), n = $('.vp-n', f), st = { trigger: f, start: 'top bottom', end: 'top top+=' + NAV, scrub: .4 };
       if (vid) g.fromTo(vid, { scale: 1.16 }, { scale: 1, ease: 'none', scrollTrigger: st });
-      if (num.length) g.fromTo(num, { xPercent: 14 }, { xPercent: 0, ease: 'none', scrollTrigger: st });
+      /* the visa number: each digit rolls up into place, one after the other, as the film arrives */
+      var txt = n ? (n.textContent || '').trim() : '';
+      if (txt && /^[0-9]{2,4}$/.test(txt)) {
+        var sr = d.createElement('span'); sr.className = 'vp-sr'; sr.textContent = txt;
+        n.textContent = ''; n.appendChild(sr);
+        var bs = txt.split('').map(function (c) {
+          var i = d.createElement('i'), b = d.createElement('b'); i.setAttribute('aria-hidden', 'true'); b.textContent = c; i.appendChild(b); n.appendChild(i); return b;
+        });
+        g.set(bs, { yPercent: 104 });
+        ST.create({ trigger: f, start: 'top 68%', once: true, onEnter: function () { g.to(bs, { yPercent: 0, duration: 1.15, ease: 'expo.out', stagger: .1 }); } });
+      }
     });
     $$('.pth-n').forEach(function (n) { g.fromTo(n, { yPercent: 18 }, { yPercent: 0, duration: 1.4, ease: 'expo.out' }); });
   }
