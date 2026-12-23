@@ -612,14 +612,83 @@
     if (near) g.fromTo(near, { yPercent: 40, rotate: 10 }, { yPercent: -46, rotate: 34, ease: 'none', scrollTrigger: { trigger: r, start: 'top bottom', end: 'bottom top', scrub: .6 } });
   }
 
-  /* ── 10 · footer: the giant word rises from the bottom edge ── */
+  /* ── 10 · questions: the photograph opens under the heading and drifts; a leaf passes in front ── */
+  function faq() {
+    var r = $('.fq2'); if (!r || !on) return;
+    var ph = $('.fq-ph', r), img = $('.fq-pi img', r), near = $('.fq-near', r); if (!ph) return;
+    r.classList.add('is-js');
+    ST.create({ trigger: ph, start: 'top 88%', once: true, onEnter: function () { ph.classList.add('is-in'); } });
+    var st = { trigger: r, start: 'top bottom', end: 'bottom top', scrub: .6 };
+    if (img) g.fromTo(img, { yPercent: -5 }, { yPercent: 5, ease: 'none', scrollTrigger: st });
+    if (near) g.fromTo(near, { yPercent: 46, rotate: -16 }, { yPercent: -58, rotate: 12, ease: 'none', scrollTrigger: st });
+  }
+
+  /* ── 11 · contact: the form is a sheet of paper that slides up onto the navy scene and settles ── */
+  function contact() {
+    var r = $('.ct'); if (!r || !on) return;
+    var box = $('.ct-r', r), f = $('.ct-form', r), back = $('.ct-back', r); if (!box || !f) return;
+    var ph = mq('(max-width: 860px)');
+    var st = { trigger: box, start: 'top bottom', end: ph ? 'top 52%' : 'top 24%', scrub: .5 };
+    g.fromTo(f, { y: ph ? 90 : 170, rotate: ph ? 1.4 : 2.4 }, { y: 0, rotate: 0, ease: 'none', scrollTrigger: st });
+    if (back) g.fromTo(back, { x: ph ? -3 : -12, y: ph ? 150 : 290, rotate: ph ? -5 : -8 }, { x: ph ? -3 : -12, y: ph ? 8 : 10, rotate: ph ? -1.7 : -2.4, ease: 'none', scrollTrigger: st });
+  }
+
+  /* ── 12 · footer: the giant word rises from the bottom edge, with a film of Sydney Harbour inside its letters.
+          The film is an ordinary video; over it lies a sheet in the footer's colour with the word cut out of it,
+          redrawn only when the size changes, so nothing is recomputed while the film plays. ── */
+  function film(b) {
+    if (!on || !b.closest || !b.closest('.ft2')) return;
+    var conn = navigator.connection || {}; if (conn.saveData) return;
+    var cv = document.createElement('canvas'), cx = cv.getContext && cv.getContext('2d'); if (!cx) return;
+    var word = (b.textContent || '').replace(/\s+/g, ' ').trim(); if (!word) return;
+    var small = mq('(max-width: 860px)') || /(^|-)[23]g$/.test(conn.effectiveType || '') || (conn.downlink > 0 && conn.downlink < 4);
+    var w = document.createElement('span'); w.className = 'ft-w'; w.textContent = word;
+    var v = document.createElement('video'); v.className = 'ft-v';
+    v.muted = true; v.loop = true; v.playsInline = true; v.preload = 'none'; v.tabIndex = -1;
+    v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('aria-hidden', 'true'); v.setAttribute('disablepictureinpicture', '');
+    cv.className = 'ft-cv';
+    b.textContent = ''; b.appendChild(w); b.appendChild(v); b.appendChild(cv);
+    b.classList.add('is-film');
+    var draw = function () {
+      var W = b.offsetWidth + 2, H = b.offsetHeight + 2, d = Math.min(2, window.devicePixelRatio || 1); if (W < 4 || H < 4) return;
+      cv.width = Math.round(W * d); cv.height = Math.round(H * d);
+      var cs = getComputedStyle(w), px = parseFloat(cs.fontSize);
+      cx.setTransform(d, 0, 0, d, 0, 0);
+      cx.globalCompositeOperation = 'source-over'; cx.fillStyle = '#06101f'; cx.fillRect(0, 0, W, H);
+      cx.font = '400 ' + px + 'px ' + cs.fontFamily; cx.textBaseline = 'alphabetic'; cx.textAlign = 'left';
+      var m = cx.measureText(word), asc = m.fontBoundingBoxAscent || px * .92;
+      /* the hidden word is laid out by the page; the cut-out is drawn exactly where it sits (offsets ignore the rise) */
+      cx.globalCompositeOperation = 'destination-out'; cx.fillStyle = '#000';
+      cx.fillText(word, w.offsetLeft + 1, w.offsetTop + asc + 1);
+      cx.globalCompositeOperation = 'source-over';
+    };
+    draw();
+    var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(draw, 120); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
+    window.addEventListener('load', draw);
+    v.addEventListener('playing', function () { v.classList.add('is-live'); });
+    /* the still behind the film is its own first frame, so fading out just before the end hides the loop point */
+    v.addEventListener('timeupdate', function () {
+      if (v.duration) v.classList.toggle('is-fade', v.duration - v.currentTime < .8 || v.currentTime < .1);
+    });
+    var loaded = false, seen = false;
+    var play = function () { var p = v.play(); if (p && p.catch) p.catch(function () {}); };
+    if (!('IntersectionObserver' in window)) return;
+    new IntersectionObserver(function (es) {
+      seen = es[0].isIntersecting;
+      if (seen && !loaded) { loaded = true; b.style.backgroundImage = 'url(uploads/scenes/pw-189-' + (small ? '800' : '1600') + '.webp)'; v.preload = 'auto'; v.src = 'uploads/video/pw-189-' + (small ? 'lo' : 'hi') + '.mp4'; v.load(); }
+      if (seen) play(); else if (loaded) v.pause();
+    }, { rootMargin: '500px 0px 200px 0px' }).observe(b);
+    document.addEventListener('visibilitychange', function () { if (!document.hidden && seen && loaded) play(); });
+  }
   function foot() {
     var b = $('.ft-big'); if (!b || !on || T.footDone) return; T.footDone = true;
+    try { film(b); } catch (e) { if (window.console) console.error(e); }
     g.fromTo(b, { yPercent: 58 }, { yPercent: 0, ease: 'none', scrollTrigger: { trigger: document.body, scrub: .4, invalidateOnRefresh: true,
       start: function () { return ST.maxScroll(window) - b.offsetHeight * 1.15; }, end: 'max' } });
   }
 
-  var run = [proof, pathways, how, reviews, life, why, ask, foot];
+  var run = [proof, pathways, how, reviews, life, why, ask, faq, contact, foot];
   run.forEach(function (f) { try { f(); } catch (e) { if (window.console) console.error(e); } });
   if (on) window.addEventListener('load', function () { ST.sort(); ST.refresh(); });
 })();
