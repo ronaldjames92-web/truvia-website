@@ -32,7 +32,7 @@ Pexels Licence: https://www.pexels.com/license/
 
 Home page: `uploads/Sydney, Australia-8.jpg`, whose source could not be confirmed, is no longer used
 on the home page. The skyline photo 36983267 shows real company signs on the towers (as in any photo
-of the city). Photographer names are missing for the five "Life in Australia" photographs and the three
+of the city). Photographer names are missing for the five "Life in Australia" photographs and the four
 Pexels films below because the Pexels pages asked for a human check when they were collected (23 Dec 2026);
 the photo and video numbers are exact and the names can be added from those pages.
 
@@ -48,7 +48,7 @@ computers (`-hi`, 1440p where the source is 4K, otherwise 1080p) and a 720p file
 |---|---|---|---|
 | Subclass 189: ferries crossing Sydney Harbour in front of the Opera House (4K source) | `uploads/video/pw-189-*.mp4` | Pixabay, video 13698 by pascalbeckmann — https://pixabay.com/videos/sydney-harbor-sydney-opera-house-13698/ | Pixabay Content Licence — https://pixabay.com/service/license-summary/ |
 | Subclass 190: the towers of central Melbourne from a city park (4K source) | `uploads/video/pw-190-*.mp4` | Pexels, video 20260837 — https://www.pexels.com/video/20260837/ | Pexels Licence |
-| Subclass 491: the Perth city skyline across the Swan River (4K source) | `uploads/video/pw-491-*.mp4` | Pixabay, video 301911 by tonydias7 — https://pixabay.com/videos/river-perth-australia-skyline-301911/ | Pixabay Content Licence — https://pixabay.com/service/license-summary/ |
+| Subclass 491: the towers of central Perth above Elizabeth Quay, from the air (4K source, downloaded by the owner; the file name matches Pexels video 13075004) | `uploads/video/pw-491-*.mp4` | Pexels, video 13075004 — https://www.pexels.com/video/13075004/ | Pexels Licence |
 | Subclass 482: Brisbane city towers on the river at dusk (4K source) | `uploads/video/pw-482-*.mp4` | Pexels, video 19763196 — https://www.pexels.com/video/19763196/ | Pexels Licence |
 | Subclass 186: the Brisbane River and city in daylight (1080p source) | `uploads/video/pw-186-*.mp4` | Pexels, video 11715975 — https://www.pexels.com/video/11715975/ | Pexels Licence |
 
