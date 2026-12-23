@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Phone check | Truvia test link</title>
+<!-- A test tool for the preview link only: it reports what this phone does with the home page.
+     Remove before the redesign goes live. -->
+<style>
+@font-face{font-family:'Anton';src:url(assets/fonts/anton-400.woff2) format('woff2');font-weight:400;font-display:swap;}
+@font-face{font-family:'Poppins';src:url(assets/fonts/poppins-400.woff2) format('woff2');font-weight:400;font-display:swap;}
+@font-face{font-family:'Poppins';src:url(assets/fonts/poppins-600.woff2) format('woff2');font-weight:600;font-display:swap;}
+*{box-sizing:border-box;}
+html{-webkit-text-size-adjust:100%;}
+body{margin:0;background:#0A1A30;color:#EBE8E8;font-family:'Poppins',system-ui,sans-serif;font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;}
+main{position:relative;z-index:2;max-width:560px;min-height:100vh;margin:0 auto;padding:26px 20px 40px;background:rgba(10,26,48,.975);}
+h1{margin:0 0 4px;font-family:'Anton','Poppins',sans-serif;font-weight:400;text-transform:uppercase;font-size:34px;line-height:1.05;letter-spacing:.01em;}
+.lead{margin:0 0 18px;color:rgba(235,232,232,.78);}
+#verdict{margin:0 0 18px;padding:16px 16px 15px;border-radius:14px;background:#EBE8E8;color:#0A1A30;font-weight:600;font-size:16px;line-height:1.4;}
+#verdict small{display:block;margin-top:6px;font-weight:400;font-size:14px;color:#2F486D;}
+dl{margin:0;border-top:1px solid rgba(216,190,124,.34);}
+.row{display:flex;gap:14px;justify-content:space-between;align-items:baseline;padding:11px 0;border-bottom:1px solid rgba(235,232,232,.14);}
+dt{flex:0 0 46%;color:rgba(235,232,232,.72);font-size:13.5px;}
+dd{margin:0;flex:1;text-align:right;font-weight:600;font-size:14px;word-break:break-word;}
+dd.bad{color:#F0A89A;}
+dd.ok{color:#D8BE7C;}
+.foot{margin:20px 0 0;color:rgba(235,232,232,.78);font-size:14px;}
+.foot b{color:#D8BE7C;font-weight:600;}
+a{color:#D8BE7C;}
+#probe{position:fixed;left:0;top:0;width:100%;height:100%;border:0;opacity:.01;pointer-events:none;z-index:1;}
+</style>
+</head>
+<body>
+<main>
+  <h1>Phone check</h1>
+  <p class="lead">This page looks at how this phone shows the Truvia home page. It takes about 15 seconds. Please leave it open.</p>
+  <p id="verdict">Checking…</p>
+  <dl id="rows"></dl>
+  <p class="foot"><b>When it says "Done":</b> take screenshots of this page, top and bottom, and send them to Claude.</p>
+  <p class="foot"><a href="./">Open the home page</a></p>
+</main>
+<script>
+(function () {
+  var rows = document.getElementById('rows'), verdict = document.getElementById('verdict');
+  function row(label, value, cls) {
+    var d = document.createElement('div'); d.className = 'row';
+    var a = document.createElement('dt'); a.textContent = label;
+    var b = document.createElement('dd'); b.textContent = value; if (cls) b.className = cls;
+    d.appendChild(a); d.appendChild(b); rows.appendChild(d);
+  }
+  function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+  function mq(q) { return !!(window.matchMedia && window.matchMedia(q).matches); }
+  var problems = [];
+
+  /* ── 1 · the phone itself ── */
+  var ua = navigator.userAgent || '';
+  var host = location.hostname;
+  var test = /\.pages\.dev$/.test(host) || host === 'localhost' || host === '127.0.0.1';
+  row('Link', test ? 'Test link' : 'Live site (' + host + ')', test ? 'ok' : 'bad');
+
+  var app = /Instagram/i.test(ua) ? 'Instagram in-app browser' : /FBAN|FBAV|FB_IAB/i.test(ua) ? 'Facebook in-app browser' :
+    /WhatsApp/i.test(ua) ? 'WhatsApp in-app browser' : /CriOS/i.test(ua) ? 'Chrome on iPhone' : /FxiOS/i.test(ua) ? 'Firefox on iPhone' :
+    /EdgiOS|EdgA/i.test(ua) ? 'Edge' : /SamsungBrowser/i.test(ua) ? 'Samsung Internet' : /Android/i.test(ua) && /Chrome/i.test(ua) ? 'Chrome on Android' :
+    /iPhone|iPad|iPod/i.test(ua) && /Safari/i.test(ua) ? 'Safari' : /Chrome/i.test(ua) ? 'Chrome' : /Safari/i.test(ua) ? 'Safari' : 'Other';
+  var os = (ua.match(/(?:iPhone )?OS (\d+)[_.](\d+)/) && /iPhone|iPad|iPod/.test(ua)) ? 'iOS ' + RegExp.$1 + '.' + RegExp.$2 :
+    ua.match(/Android (\d+(?:\.\d+)?)/) ? 'Android ' + RegExp.$1 : /Macintosh/.test(ua) ? 'Mac' : /Windows/.test(ua) ? 'Windows' : '';
+  row('Browser', app + (os ? ' · ' + os : ''));
+  row('Screen', window.innerWidth + ' × ' + window.innerHeight + ' · ' + (mq('(orientation: portrait)') ? 'upright' : 'sideways'));
+
+  var reduce = mq('(prefers-reduced-motion: reduce)');
+  row('"Reduce Motion" setting', reduce ? 'ON: the site stays still' : 'Off', reduce ? 'bad' : 'ok');
+  if (reduce) problems.push('This phone has "Reduce Motion" switched on, so the site is shown without animation. Switch it off in the phone settings (iPhone: Settings, Accessibility, Motion. Android: Settings, Accessibility, Remove animations) and open the home page again.');
+
+  var conn = navigator.connection || {};
+  row('Data saver', conn.saveData ? 'ON: films and pictures load lighter' : 'Off', conn.saveData ? 'bad' : 'ok');
+  if (conn.effectiveType) row('Connection', conn.effectiveType + (conn.downlink ? ' · ' + conn.downlink + ' Mbps' : ''));
+
+  /* ── 2 · the home page, opened behind this page at the full size of the screen ── */
+  var f = document.createElement('iframe'); f.id = 'probe'; f.setAttribute('aria-hidden', 'true'); f.tabIndex = -1;
+  var loaded = new Promise(function (r) { f.addEventListener('load', r); setTimeout(r, 15000); });
+  f.src = './?phonecheck=' + Date.now();
+  document.body.appendChild(f);
+
+  function versions(doc) {
+    var out = {};
+    [].forEach.call(doc.querySelectorAll('script[src],link[rel="stylesheet"]'), function (el) {
+      var m = (el.getAttribute('src') || el.getAttribute('href') || '').match(/assets\/(hero|scenes|motion|rail|nav)\.(js|css)\?v=(\d+)/);
+      if (m) out[m[1] + '.' + m[2]] = m[3];
+    });
+    return out;
+  }
+  function same(a, b) { for (var k in b) if (a[k] !== b[k]) return false; return true; }
+
+  loaded.then(function () { return wait(4500); }).then(function () {
+    var W, D;
+    try { W = f.contentWindow; D = f.contentDocument; } catch (e) {}
+    if (!W || !D || !D.body) { row('Home page', 'Could not be opened', 'bad'); problems.push('The home page could not be opened from this page.'); return finish(); }
+
+    var mine = versions(D);
+    var label = ['hero.js', 'scenes.js', 'motion.js'].map(function (k) { return k.replace('.js', '') + ' ' + (mine[k] || '?'); }).join(' · ');
+    row('Site version on this phone', label);
+
+    var fresh = window.fetch ? fetch('./?fresh=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.text(); }).then(function (t) {
+      var doc = new DOMParser().parseFromString(t, 'text/html'), newest = versions(doc), ok = same(mine, newest);
+      row('Newest copy', ok ? 'Yes' : 'No: an old saved copy', ok ? 'ok' : 'bad');
+      if (!ok) problems.push('This phone is showing an old saved copy of the site. Close the tab, open the link again, and pull down to refresh.');
+    }).catch(function () { row('Newest copy', 'Could not check'); }) : Promise.resolve();
+
+    var g = W.gsap, ST = W.ScrollTrigger, T = W.Truvia || {};
+    row('Animation engine', g && ST ? 'Loaded' : 'NOT loaded', g && ST ? 'ok' : 'bad');
+    if (!(g && ST)) problems.push('The animation files did not load on this phone.');
+    var all = ST ? ST.getAll() : [];
+    row('Scroll scenes running', String(all.length), all.length > 10 ? 'ok' : 'bad');
+    if (g && ST && !reduce && all.length <= 10) problems.push('The scroll scenes did not start on this phone.');
+
+    var hero = D.getElementById('dhero'), how = D.getElementById('how'), life = D.getElementById('life');
+    var hold = hero && all.filter(function (t) { return t.pin === hero; })[0];
+    row('Sydney scene', !hero ? 'Missing' : hold ? 'Held for ' + Math.round(hold.end - hold.start) + 'px of scrolling' : hero.classList.contains('is-ready') ? 'Started, not held' : 'Not started',
+      hold ? 'ok' : 'bad');
+    var route = how && all.filter(function (t) { return t.pin && how.contains(t.pin); })[0];
+    row('Plane route', !how ? 'Missing' : route ? 'Held, follows the scroll' : how.classList.contains('is-js') ? 'Swipe version' : 'Not started', route ? 'ok' : 'bad');
+    row('Life scene', life && life.classList.contains('is-js') ? 'Started' : 'Not started', life && life.classList.contains('is-js') ? 'ok' : 'bad');
+
+    var pics = [].filter.call(D.images, function (im) { return !im.closest('#navbar,[id^=tnm]'); });
+    var got = pics.filter(function (im) { return im.naturalWidth > 0; }).length;
+    row('Pictures loaded', got + ' of ' + pics.length, got === pics.length ? 'ok' : 'bad');
+    var vids = D.querySelectorAll('video');
+    row('Films on the page', String(vids.length));
+
+    /* does the Sydney scene answer to scrolling, and how smoothly does the phone draw it? */
+    var moving = Promise.resolve();
+    if (hold && !reduce) {
+      moving = new Promise(function (finish1) {
+        var over = false, done = function () { if (over) return; over = true; clearTimeout(guard); finish1(); };
+        // a page that is not being drawn never finishes the test below: stop waiting after 9 seconds
+        var guard = setTimeout(function () { row('Sydney scene follows the scroll', 'Not measured: keep this page on screen and reload it'); done(); }, 9000);
+        var a = Math.max(0, hold.start), b = hold.end, t0 = performance.now(), last = t0, frames = 0, worst = 0, DUR = 2600;
+        var go = function (y) { if (T.lenis) T.lenis.scrollTo(y, { immediate: true }); else W.scrollTo(0, y); };
+        (function tick(now) {
+          if (over) return;
+          var p = Math.min(1, (now - t0) / DUR);
+          if (now > t0) { frames++; worst = Math.max(worst, now - last); } last = now;
+          go(a + (b - a) * p);
+          if (p < 1) return requestAnimationFrame(tick);
+          var tries = 0;
+          (function read() {
+            if (over) return;
+            var cam = D.querySelector('.dh-scene.is-on .dh-cam'), m = cam ? W.getComputedStyle(cam).transform : '';
+            var scale = m && m.indexOf('matrix') === 0 ? parseFloat(m.split('(')[1]) : 1;
+            if (scale <= 1.5 && tries++ < 8) return setTimeout(read, 250);       // the scene eases after the scroll: give it a moment
+            var fps = Math.round(frames / (DUR / 1000));
+            // a page left in the background is not drawn at all: that says nothing about the phone
+            if (document.hidden || frames < 12 || worst > 1500) {
+              row('Sydney scene follows the scroll', 'Not measured: keep this page on screen and reload it');
+              go(0); return done();
+            }
+            var okMove = scale > 1.5;
+            row('Sydney scene follows the scroll', okMove ? 'Yes (camera moved in ' + scale.toFixed(1) + '×)' : 'NO', okMove ? 'ok' : 'bad');
+            if (!okMove) problems.push('The Sydney scene is set up but does not follow the scrolling on this phone.');
+            row('Smoothness', fps + ' pictures a second · longest pause ' + Math.round(worst) + ' ms', fps >= 50 ? 'ok' : 'bad');
+            if (fps < 40) problems.push('This phone draws the Sydney scene at only ' + fps + ' pictures a second, so it will look jerky.');
+            go(0); done();
+          })();
+        })(performance.now());
+      });
+    }
+    return Promise.all([fresh, moving]).then(finish);
+  }).catch(function (e) { row('Check stopped', String(e && e.message || e), 'bad'); finish(); });
+
+  function finish() {
+    if (f.parentNode) f.parentNode.removeChild(f);
+    verdict.textContent = '';
+    verdict.appendChild(document.createTextNode(problems.length ? 'Done. Found ' + problems.length + (problems.length === 1 ? ' thing' : ' things') + ' stopping the motion:' : 'Done. Nothing is stopping the motion on this phone.'));
+    problems.forEach(function (p) { var s = document.createElement('small'); s.textContent = p; verdict.appendChild(s); });
+    if (!problems.length) { var s = document.createElement('small'); s.textContent = 'If the home page still looks different from the laptop, send a screen recording of scrolling it.'; verdict.appendChild(s); }
+  }
+})();
+</script>
+</body>
+</html>
