@@ -96,7 +96,8 @@
   transform-origin:0 calc(var(--gh)*(var(--al) + (.5 - var(--al))*var(--len,1)));transform:rotate(calc(var(--sw,0deg)*var(--sf,1)*.55));}
 .rk.js.is-live .rk-hang{animation:rk-bob 5.6s ease-in-out infinite;animation-delay:calc(var(--bd,0)*-1s);}
 @keyframes rk-bob{0%,100%{translate:0 -5px;}50%{translate:0 6px;}}
-.rk.js .rk-hang img{position:absolute;top:calc(var(--gh)*(1 - var(--len,1))*var(--al));backface-visibility:hidden;will-change:transform;transform-origin:50% 50%;}
+/* No layer of its own for each picture: its soft shadow is then drawn once with the object, not again on every frame of scrolling. */
+.rk.js .rk-hang img{position:absolute;top:calc(var(--gh)*(1 - var(--len,1))*var(--al));transform-origin:50% 50%;}
 .rk.js .rk-side{display:block !important;left:calc(var(--gh)*var(--len,1)*var(--rs)*-.5);}
 .rk.js .rk-front{left:calc(var(--gh)*var(--len,1)*var(--rf)*-.5);opacity:0;visibility:hidden;}
 .rk.js .rk-name{display:none;}

@@ -190,7 +190,7 @@
     r.classList.add('is-js');
     /* the route as fractions of its box: off-screen left, the five waypoints, off-screen top right */
     var PX = [-.4, 0, .2, .4, .6, .8, 1.4], PY = [.98, .78, .5, .68, .38, .2, -.5];
-    var W = 0, H = 0, len = 0, L0 = 0, L1 = 1, wl = [], cur = -2, prog = 0, onStep = null;
+    var W = 0, H = 0, len = 0, L0 = 0, L1 = 1, wl = [], cur = -2, prog = 0, onStep = null, air = $('.hw-air img', r);
     var lenAtX = function (x) {
       var a = 0, b = len;
       for (var k = 0; k < 24; k++) { var m = (a + b) / 2; if (line.getPointAtLength(m).x < x) a = m; else b = m; }
@@ -202,6 +202,7 @@
           a = line.getPointAtLength(Math.max(0, L - 3)), b = line.getPointAtLength(Math.min(len, L + 3));
       plane.style.transform = 'translate3d(' + pt.x.toFixed(1) + 'px,' + pt.y.toFixed(1) + 'px,0) rotate(' + (Math.atan2(b.y - a.y, b.x - a.x) * 180 / Math.PI).toFixed(2) + 'deg)';
       line.style.strokeDashoffset = (len - L).toFixed(1);
+      if (air) air.style.transform = 'translate3d(' + (-p * 22).toFixed(3) + '%,0,0)';
       var k = -1;
       for (var i = 0; i < n; i++) if (L >= wl[i] - 2) k = i;
       if (k === cur) return; cur = k;
@@ -307,7 +308,12 @@
       var f = ((Math.round(-rot / step) % n) + n) % n;
       if (f !== front) { front = f; if (count) count.textContent = pad(f + 1) + ' / ' + pad(n); }
       if (line && lineW) line.style.transform = 'translate3d(' + (-((((drift - rot * 7) % lineW) + lineW) % lineW)).toFixed(1) + 'px,-50%,0)';
+      /* the skyline behind the ring sways very slowly with it, so it is never quite still */
+      if (bg) bg.style.transform = 'translate3d(' + (Math.sin(rot * Math.PI / 180) * 2.6).toFixed(3) + '%,0,0)';
     };
+    var bg = $('.rv-bg span', r), bgi = $('.rv-bg img', r);
+    if (bgi) g.fromTo(bgi, { yPercent: -7, scale: 1.02 }, { yPercent: 7, scale: 1.1, ease: 'none',
+      scrollTrigger: { trigger: $('.rv-stage', r), start: 'top bottom', end: 'bottom top', scrub: .6 } });
     var size = function () {
       var cw = Math.min(370, Math.round(window.innerWidth * .8)), h = 0;
       r.style.setProperty('--cw', cw + 'px');

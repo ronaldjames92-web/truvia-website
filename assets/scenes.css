@@ -177,6 +177,11 @@
 .hw{background:var(--tv-navy);color:#fff;overflow:hidden;}
 .hw-pin{position:relative;padding:clamp(64px,9vw,120px) 0;}
 .hw-grid{position:relative;z-index:2;}
+/* a real aerial photograph of Sydney Harbour, toned navy, lies under the route and slides past as the plane flies */
+.hw-air{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;}
+.sc .hw-air img{position:absolute;left:0;top:-19%;width:144%;height:122% !important;max-width:none !important;object-fit:cover;object-position:50% 50%;will-change:transform;}
+.hw-air::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,26,48,.78) 0%,rgba(10,26,48,.5) 30%,rgba(10,26,48,.36) 46%,rgba(10,26,48,.5) 60%,rgba(10,26,48,.9) 72%,rgba(10,26,48,.95) 100%);}
+.hw-air ~ .hw-big{color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.3);}
 .hw-k{color:var(--tv-gold-l);margin-bottom:14px !important;}
 .hw-h{font-size:clamp(34px,4.3vw,66px);max-width:13em;}
 .hw-sub{margin-top:16px !important;max-width:34em;font-size:16px;line-height:1.65;color:rgba(255,255,255,.78);}
@@ -237,12 +242,18 @@
 .rv{background:var(--tv-paper);padding-top:clamp(64px,8vw,120px);padding-bottom:clamp(56px,7vw,104px);overflow:hidden;}
 .rv-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;}
 .rv-rate{text-align:right;}
-.rv-rate b{font-family:var(--tv-display);font-weight:400;font-size:clamp(46px,5vw,76px);line-height:.9;color:var(--tv-navy);}
-.rv-rate b small{font-size:.42em;color:rgba(10,26,48,.55);margin-left:.18em;}
-.rv-stars{display:flex;gap:3px;justify-content:flex-end;margin:8px 0 8px;color:var(--tv-gold);}
+.rv-rate b{display:block;font-family:var(--tv-display);font-weight:400;font-size:clamp(96px,12.5vw,212px);line-height:.84;letter-spacing:-.01em;color:var(--tv-navy);}
+.rv-rate b small{font-size:.2em;letter-spacing:.02em;color:rgba(10,26,48,.55);margin-left:.5em;}
+.rv-stars{display:flex;gap:4px;justify-content:flex-end;margin:14px 0 10px;color:var(--tv-gold);}
+.rv-stars svg{width:22px;height:22px;}
 .rv-rate a{font-size:13.5px;font-weight:600;color:var(--tv-blue);border-bottom:1.5px solid currentColor;padding-bottom:2px;}
-.rv-stage{position:relative;margin-top:clamp(30px,4vw,56px);}
-.rv-line{position:absolute;left:0;top:50%;transform:translateY(-50%);white-space:nowrap;font-family:var(--tv-display);font-size:clamp(150px,25vw,400px);line-height:.8;text-transform:uppercase;color:#dcd8d6;pointer-events:none;user-select:none;will-change:transform;}
+.rv-stage{position:relative;margin-top:clamp(30px,4vw,56px);--pad:clamp(40px,4.6vw,72px);padding-top:var(--pad);}
+/* a band of real Sydney skyline at dusk lies behind the ring; the cards stand in front of it */
+.rv-bg{position:absolute;left:0;right:0;top:0;height:calc(var(--ch,432px) + 2*var(--pad));overflow:hidden;background:var(--tv-navy);}
+.rv-bg span{position:absolute;left:-5%;top:-13%;width:110%;height:126%;will-change:transform;}
+.sc .rv-bg img{display:block;width:100%;height:100% !important;max-width:none !important;object-fit:cover;object-position:50% 58%;will-change:transform;}
+.rv-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,26,48,.34) 0%,rgba(10,26,48,.06) 40%,rgba(10,26,48,.4) 100%);}
+.rv-line{position:absolute;z-index:1;left:0;top:calc(var(--pad) + var(--ch,432px)/2);transform:translateY(-50%);white-space:nowrap;font-family:var(--tv-display);font-size:clamp(150px,23vw,380px);line-height:.8;text-transform:uppercase;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.3);pointer-events:none;user-select:none;will-change:transform;}
 .rv-ring{position:relative;z-index:2;display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px clamp(24px,4vw,56px) 22px;scrollbar-width:none;}
 .rv-ring::-webkit-scrollbar{display:none;}
 .rv-c{flex:0 0 min(84vw,370px);scroll-snap-align:center;display:flex;flex-direction:column;min-height:400px;padding:26px 26px 22px;border-radius:20px;background:#fff;box-shadow:0 1px 2px rgba(10,26,48,.06),0 22px 44px -22px rgba(10,26,48,.28);}
@@ -254,7 +265,7 @@
 .rv-by b{display:block;font-size:15px;font-weight:600;color:var(--tv-navy);}
 .rv-by small{display:block;font-size:12px;color:#6d7a8c;margin-top:1px;}
 .rv-by i{font-style:normal;font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--tv-blue);}
-.rv-nav{display:none;position:relative;z-index:3;align-items:center;justify-content:center;gap:16px;margin-top:22px;}
+.rv-nav{display:none;position:relative;z-index:3;align-items:center;justify-content:center;gap:16px;margin-top:calc(var(--pad) + 26px);}
 .rv-nav button{width:52px;height:52px;border-radius:50%;border:1.5px solid rgba(10,26,48,.28);background:transparent;color:var(--tv-navy);font-size:19px;cursor:pointer;transition:background .25s ease,color .25s ease,transform .25s var(--tv-ease);font-family:var(--tv-body);}
 .rv-nav button:active{transform:scale(.94);}
 .rv-nav span{min-width:74px;text-align:center;font-size:13px;font-weight:600;letter-spacing:.14em;color:rgba(10,26,48,.7);font-variant-numeric:tabular-nums;}
@@ -264,6 +275,10 @@
 .rv.is-js .rv-ring.is-drag{cursor:grabbing;}
 .rv.is-js .rv-c{position:absolute;left:50%;top:0;width:var(--cw,370px);height:var(--ch,420px);min-height:0;margin-left:calc(var(--cw,370px)/-2);-webkit-backface-visibility:hidden;backface-visibility:hidden;will-change:transform,opacity;}
 .rv.is-js .rv-nav{display:flex;}
+/* without the moving ring (no JavaScript, or reduced motion) the skyline band simply wraps the row of cards */
+.rv:not(.is-js) .rv-stage{padding-bottom:var(--pad);}
+.rv:not(.is-js) .rv-bg{height:auto;bottom:0;}
+.rv:not(.is-js) .rv-line{top:50%;}
 @media(hover:hover) and (pointer:fine){.rv-nav button:hover{background:var(--tv-navy);color:#fff;}}
 @media(max-width:860px){
   .rv-head{flex-direction:column;align-items:flex-start;gap:18px;}
