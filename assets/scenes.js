@@ -323,47 +323,22 @@
       r.classList.add('is-touch'); if (on) r.classList.add('is-js');
       if (ST) rows.forEach(function (li) {
         ST.create({ trigger: li, start: 'top 50%', end: 'bottom 50%', toggleClass: { targets: li, className: 'is-on' } });
-        var ph = $('.wy-ph', li);
+        var ph = $('.wy-pic figure', li);
         if (ph && on) ST.create({ trigger: ph, start: 'top 86%', once: true, onEnter: function () { ph.classList.add('is-seen'); } });
       });
       return;
     }
     if (!on) return;
-    var list = $('.wy-rows', r), box = document.createElement('div'), imgs = [], made = false, shown = false, lx = 0, calm = null;
-    box.className = 'wy-float'; box.setAttribute('aria-hidden', 'true');
-    var make = function () {
-      if (made) return; made = true;
-      rows.forEach(function (li, i) { var im = $('.wy-ph', li); imgs[i] = im; if (im) { im.loading = 'eager'; box.appendChild(im); } });
-      r.appendChild(box);
-    };
-    ST.create({ trigger: r, start: 'top 130%', once: true, onEnter: make });
-    var xTo = g.quickTo(box, 'x', { duration: .6, ease: 'power3' }), yTo = g.quickTo(box, 'y', { duration: .6, ease: 'power3' }),
-        rTo = g.quickTo(box, 'rotation', { duration: .7, ease: 'power3' });
-    var place = function (e) {
-      /* the photograph keeps to the right of the rows so the headings stay readable, and leans a little with the cursor */
-      var b = list.getBoundingClientRect(), w = box.offsetWidth, h = box.offsetHeight,
-          x = b.right - w - 26 + ((e.clientX - b.left) / b.width - .5) * 90,
-          y = clamp(e.clientY - h * .5, NAV + 12, window.innerHeight - h - 12);
-      return [x, y];
-    };
+    /* mouse: one row is open at a time. The open row turns blue and its photograph unfolds below the words. The row
+       above closes by the same amount, so the list keeps its height and the pointer never slips out of the row it opened. */
+    var open = function (i) { rows.forEach(function (li, k) { li.classList.toggle('is-on', k === i); }); };
+    r.classList.add('is-acc'); open(0);
     rows.forEach(function (li, i) {
-      li.addEventListener('pointerenter', function (e) {
-        make();
-        imgs.forEach(function (im, k) { if (im) im.classList.toggle('is-on', k === i); });
-        if (!shown) { var p = place(e); shown = true; lx = e.clientX; g.set(box, { x: p[0], y: p[1], rotation: 0, scale: .8 }); xTo(p[0]); yTo(p[1]); }
-        g.to(box, { autoAlpha: 1, scale: 1, duration: .5, ease: 'power3.out', overwrite: 'auto' });
-      });
+      var im = $('.wy-pic img', li); if (im) im.loading = 'eager';
+      li.addEventListener('pointerenter', function () { open(i); });
+      li.addEventListener('click', function () { open(i); });
     });
-    list.addEventListener('pointermove', function (e) {
-      if (!shown) return;
-      var p = place(e); xTo(p[0]); yTo(p[1]);
-      rTo(clamp((e.clientX - lx) * .4, -7, 7)); lx = e.clientX;
-      if (calm) calm.kill(); calm = g.delayedCall(.14, function () { rTo(0); });
-    });
-    list.addEventListener('pointerleave', function () {
-      shown = false;
-      g.to(box, { autoAlpha: 0, scale: .86, duration: .32, ease: 'power2.in', overwrite: 'auto' });
-    });
+    requestAnimationFrame(function () { requestAnimationFrame(function () { r.classList.add('is-live'); }); });
   }
 
   /* ── 9 · the question: the plane swings on its thread and wipes one line into the other ── */
@@ -372,6 +347,7 @@
     var stage = $('.qw-stage', r), els = [$('.qw-a', r), $('.qw-b', r)], pend = $('.qw-pend', r), plane = $('.qw-pl', r);
     if (!stage || !els[0] || !els[1] || !pend || !plane) return;
     r.classList.add('is-js');
+    var wins = $$('.qw-w', r), dep = [1, -.8, .55];
     var W = 0, P = 400, L = 600, thMax = 1, thC = .75, th = 0, om = 0, omPrev = 0, cur = 0, pass = null, phi = 0,
         dragging = false, userE = false, raf = 0, last = 0, vis = false, started = false, box = [null, null], wake;
     var clip = function (i, side, a) {
@@ -382,6 +358,8 @@
     };
     var draw = function () {
       pend.style.transform = 'rotate(' + (-th).toFixed(4) + 'rad)';
+      /* the windows lean a little against the swing of the plane */
+      for (var w = 0; w < wins.length; w++) wins[w].style.transform = 'translate3d(' + (th * dep[w] * -24).toFixed(1) + 'px,0,0) rotate(' + (th * dep[w] * 3).toFixed(2) + 'deg)';
       var nx = 1 - cur;
       if (!pass) {
         els[cur].style.visibility = 'visible'; els[cur].style.clipPath = els[cur].style.webkitClipPath = 'none';
@@ -454,7 +432,14 @@
     new IntersectionObserver(function (es) { vis = es[0].isIntersecting; wake(); }).observe(r);
     ST.create({ trigger: stage, start: 'top 62%', once: true, onEnter: function () {
       started = true; th = -thMax * 1.1; om = 0; begin(1); vis = true; wake();
+      r.classList.add('is-open');
     } });
+    $$('.qw-w>span', r).forEach(function (el, i) {
+      var d = [1, .7, 1.5][i] || 1;
+      g.fromTo(el, { yPercent: 26 * d }, { yPercent: -26 * d, ease: 'none', scrollTrigger: { trigger: r, start: 'top bottom', end: 'bottom top', scrub: .6 } });
+    });
+    var near = $('.qw-near', r);
+    if (near) g.fromTo(near, { yPercent: 40, rotate: 10 }, { yPercent: -46, rotate: 34, ease: 'none', scrollTrigger: { trigger: r, start: 'top bottom', end: 'bottom top', scrub: .6 } });
   }
 
   /* ── 10 · footer: the giant word rises from the bottom edge ── */

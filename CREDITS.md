@@ -19,35 +19,38 @@ from the same real photographs; nothing in this list is AI-generated.
 | Life in Australia: Twelve Apostles, Great Ocean Road | `uploads/scenes/life-coast-*.webp` | Pexels, photo 40233005 — https://www.pexels.com/photo/40233005/ | Pexels Licence |
 | Life in Australia: Melbourne streets and skyline | `uploads/scenes/life-suburb-*.webp` | Pexels, photo 18326531 — https://www.pexels.com/photo/18326531/ | Pexels Licence |
 | Life in Australia: Perth skyline | `uploads/scenes/life-perth-*.webp` | Pexels, photo 16229055 — https://www.pexels.com/photo/16229055/ | Pexels Licence |
-| Why Truvia: photograph shown with row 01 | `uploads/scenes/why-1-720.webp` (from `uploads/pexels-parth-patel-2161339175-37930274.jpg`) | Pexels, photo 37930274 by Parth Patel — https://www.pexels.com/photo/37930274/ | Pexels Licence |
-| Why Truvia: photograph shown with row 02 | `uploads/scenes/why-2-720.webp` (from `uploads/pexels-talharesitoglu-36877478.jpg`) | Pexels, photo 36877478 by talharesitoglu — https://www.pexels.com/photo/36877478/ | Pexels Licence |
-| Why Truvia: photograph shown with row 03 | `uploads/scenes/why-3-720.webp` (from `uploads/pexels-pat-saengcharoen-774865114-31726433.jpg`) | Pexels, photo 31726433 by Pat Saengcharoen — https://www.pexels.com/photo/31726433/ | Pexels Licence |
-| Why Truvia: photograph shown with row 04 | `uploads/scenes/why-4-720.webp` (from `uploads/pexels-dibert-1086852.jpg`) | Pexels, photo 1086852 by dibert — https://www.pexels.com/photo/1086852/ | Pexels Licence |
+| Why Truvia: photograph shown with row 01 | `uploads/scenes/why-1-800.webp`, `why-1-1400.webp` (from `uploads/pexels-parth-patel-2161339175-37930274.jpg`) | Pexels, photo 37930274 by Parth Patel — https://www.pexels.com/photo/37930274/ | Pexels Licence |
+| Why Truvia: photograph shown with row 02 | `uploads/scenes/why-2-800.webp`, `why-2-1400.webp` (from `uploads/pexels-talharesitoglu-36877478.jpg`) | Pexels, photo 36877478 by talharesitoglu — https://www.pexels.com/photo/36877478/ | Pexels Licence |
+| Why Truvia: photograph shown with row 03 | `uploads/scenes/why-3-800.webp`, `why-3-1400.webp` (from `uploads/pexels-pat-saengcharoen-774865114-31726433.jpg`) | Pexels, photo 31726433 by Pat Saengcharoen — https://www.pexels.com/photo/31726433/ | Pexels Licence |
+| Why Truvia: photograph shown with row 04 | `uploads/scenes/why-4-800.webp`, `why-4-1400.webp` (from `uploads/pexels-dibert-1086852.jpg`) | Pexels, photo 1086852 by dibert — https://www.pexels.com/photo/1086852/ | Pexels Licence |
 | Proof statement: three small pictures inside the sentence | `uploads/scenes/pill-au-360.webp`, `pill-ca-360.webp`, `pill-nz-360.webp` | Crops of the three hero photos above (Pexels 5707602, 1868676, 38127741) | Pexels Licence |
+| Free assessment scene: three window-shaped pictures of Sydney, Toronto and Milford Sound | `uploads/scenes/win-au-600.webp`, `win-ca-600.webp`, `win-nz-600.webp` | Crops of the three hero photos above (Pexels 5707602, 1868676, 38127741) | Pexels Licence |
+| Free assessment scene: maple leaf near the camera | `uploads/hero/leaf-ca.webp` (same file as the hero) | Pexels, photo 39585427 | Pexels Licence |
+| Subclass 491 panel: the city centre of Perth from Kings Park (a still photograph that drifts slowly, until a film of Perth is supplied) | `uploads/scenes/pw-491-1000.webp`, `pw-491-1920.webp` | Pexels, photo 16229055 — https://www.pexels.com/photo/16229055/ | Pexels Licence |
 | Proof statement, visa panels and flight route: eucalyptus leaves near the camera | `uploads/hero/leaf-au.webp` (same file as the hero) | Pexels, photo 6168330 | Pexels Licence |
 
 Pexels Licence: https://www.pexels.com/license/
 
 Home page: `uploads/Sydney, Australia-8.jpg`, whose source could not be confirmed, is no longer used
 on the home page. The skyline photo 36983267 shows real company signs on the towers (as in any photo
-of the city). Photographer names are missing for the five "Life in Australia" photographs and the five
+of the city). Photographer names are missing for the five "Life in Australia" photographs and the four
 films below because the Pexels pages asked for a human check when they were collected (23 Dec 2026);
 the photo and video numbers are exact and the names can be added from those pages.
 
 ## Video (real footage, no sound)
 
-Short silent loops behind the five visa panels on the home page. Each was trimmed and re-encoded from the
-Pexels download into a 1080p file for computers and a 720p file for phones (`uploads/video/`); the still
-shown before the film starts is its own first frame (`uploads/scenes/pw-<number>-*.webp`). Nothing here is
-AI-generated.
+Short silent loops behind four of the five visa panels on the home page (the 491 panel uses the Perth
+photograph listed above). Each was trimmed and re-encoded from the Pexels download into a large file for
+computers (`-hi`, 1440p where the source is 4K, otherwise 1080p) and a 720p file for phones (`-lo`), both in
+`uploads/video/`; the still shown before the film starts is its own first frame
+(`uploads/scenes/pw-<number>-*.webp`). Nothing here is AI-generated.
 
 | Used for | File(s) in the site | Source | Licence |
 |---|---|---|---|
-| Subclass 189: Sydney Opera House and Harbour Bridge at sunset | `uploads/video/pw-189-*.mp4` | Pexels, video 10741255 — https://www.pexels.com/video/10741255/ | Pexels Licence |
-| Subclass 190: Melbourne skyline across the bay at dusk | `uploads/video/pw-190-*.mp4` | Pexels, video 5052605 — https://www.pexels.com/video/5052605/ | Pexels Licence |
-| Subclass 491: kangaroos grazing at sunset | `uploads/video/pw-491-*.mp4` | Pexels, video 5739698 — https://www.pexels.com/video/5739698/ | Pexels Licence |
-| Subclass 482: Brisbane city towers on the river at dusk | `uploads/video/pw-482-*.mp4` | Pexels, video 19763196 — https://www.pexels.com/video/19763196/ | Pexels Licence |
-| Subclass 186: the Brisbane River and city in daylight | `uploads/video/pw-186-*.mp4` | Pexels, video 11715975 — https://www.pexels.com/video/11715975/ | Pexels Licence |
+| Subclass 189: Sydney Opera House and the Harbour Bridge in daylight (1080p source) | `uploads/video/pw-189-*.mp4` | Pexels, video 20186336 — https://www.pexels.com/video/20186336/ | Pexels Licence |
+| Subclass 190: the towers of central Melbourne from a city park (4K source) | `uploads/video/pw-190-*.mp4` | Pexels, video 20260837 — https://www.pexels.com/video/20260837/ | Pexels Licence |
+| Subclass 482: Brisbane city towers on the river at dusk (4K source) | `uploads/video/pw-482-*.mp4` | Pexels, video 19763196 — https://www.pexels.com/video/19763196/ | Pexels Licence |
+| Subclass 186: the Brisbane River and city in daylight (1080p source) | `uploads/video/pw-186-*.mp4` | Pexels, video 11715975 — https://www.pexels.com/video/11715975/ | Pexels Licence |
 
 Still to be checked and listed here (step 4): pictures used only on the other pages.
 Pictures whose source cannot be confirmed will be replaced with free-licence photographs
@@ -80,7 +83,6 @@ The calculator keys carry their normal numerals and signs; no other object has a
 |---|---|---|
 | Anton | Giant words and section headings | SIL Open Font Licence 1.1 |
 | Poppins (400, 500, 600, 700) | Body text and interface | SIL Open Font Licence 1.1 |
-| Instrument Serif (regular, italic) | The proof statement, review quotes and lead lines | SIL Open Font Licence 1.1 — https://fonts.google.com/specimen/Instrument+Serif |
 
 ## Code libraries (self-hosted in `assets/vendor/`)
 
