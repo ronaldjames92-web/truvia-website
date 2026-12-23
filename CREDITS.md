@@ -26,29 +26,29 @@ from the same real photographs; nothing in this list is AI-generated.
 | Proof statement: three small pictures inside the sentence | `uploads/scenes/pill-au-360.webp`, `pill-ca-360.webp`, `pill-nz-360.webp` | Crops of the three hero photos above (Pexels 5707602, 1868676, 38127741) | Pexels Licence |
 | Free assessment scene: three window-shaped pictures of Sydney, Toronto and Milford Sound | `uploads/scenes/win-au-600.webp`, `win-ca-600.webp`, `win-nz-600.webp` | Crops of the three hero photos above (Pexels 5707602, 1868676, 38127741) | Pexels Licence |
 | Free assessment scene: maple leaf near the camera | `uploads/hero/leaf-ca.webp` (same file as the hero) | Pexels, photo 39585427 | Pexels Licence |
-| Subclass 491 panel: the city centre of Perth from Kings Park (a still photograph that drifts slowly, until a film of Perth is supplied) | `uploads/scenes/pw-491-1000.webp`, `pw-491-1920.webp` | Pexels, photo 16229055 — https://www.pexels.com/photo/16229055/ | Pexels Licence |
 | Proof statement, visa panels and flight route: eucalyptus leaves near the camera | `uploads/hero/leaf-au.webp` (same file as the hero) | Pexels, photo 6168330 | Pexels Licence |
 
 Pexels Licence: https://www.pexels.com/license/
 
 Home page: `uploads/Sydney, Australia-8.jpg`, whose source could not be confirmed, is no longer used
 on the home page. The skyline photo 36983267 shows real company signs on the towers (as in any photo
-of the city). Photographer names are missing for the five "Life in Australia" photographs and the four
-films below because the Pexels pages asked for a human check when they were collected (23 Dec 2026);
+of the city). Photographer names are missing for the five "Life in Australia" photographs and the three
+Pexels films below because the Pexels pages asked for a human check when they were collected (23 Dec 2026);
 the photo and video numbers are exact and the names can be added from those pages.
 
 ## Video (real footage, no sound)
 
-Short silent loops behind four of the five visa panels on the home page (the 491 panel uses the Perth
-photograph listed above). Each was trimmed and re-encoded from the Pexels download into a large file for
+Short silent loops behind the five visa panels on the home page. Each was trimmed and re-encoded from
+the Pexels or Pixabay download into a large file for
 computers (`-hi`, 1440p where the source is 4K, otherwise 1080p) and a 720p file for phones (`-lo`), both in
 `uploads/video/`; the still shown before the film starts is its own first frame
 (`uploads/scenes/pw-<number>-*.webp`). Nothing here is AI-generated.
 
 | Used for | File(s) in the site | Source | Licence |
 |---|---|---|---|
-| Subclass 189: Sydney Opera House and the Harbour Bridge in daylight (1080p source) | `uploads/video/pw-189-*.mp4` | Pexels, video 20186336 — https://www.pexels.com/video/20186336/ | Pexels Licence |
+| Subclass 189: ferries crossing Sydney Harbour in front of the Opera House (4K source) | `uploads/video/pw-189-*.mp4` | Pixabay, video 13698 by pascalbeckmann — https://pixabay.com/videos/sydney-harbor-sydney-opera-house-13698/ | Pixabay Content Licence — https://pixabay.com/service/license-summary/ |
 | Subclass 190: the towers of central Melbourne from a city park (4K source) | `uploads/video/pw-190-*.mp4` | Pexels, video 20260837 — https://www.pexels.com/video/20260837/ | Pexels Licence |
+| Subclass 491: the Perth city skyline across the Swan River (4K source) | `uploads/video/pw-491-*.mp4` | Pixabay, video 301911 by tonydias7 — https://pixabay.com/videos/river-perth-australia-skyline-301911/ | Pixabay Content Licence — https://pixabay.com/service/license-summary/ |
 | Subclass 482: Brisbane city towers on the river at dusk (4K source) | `uploads/video/pw-482-*.mp4` | Pexels, video 19763196 — https://www.pexels.com/video/19763196/ | Pexels Licence |
 | Subclass 186: the Brisbane River and city in daylight (1080p source) | `uploads/video/pw-186-*.mp4` | Pexels, video 11715975 — https://www.pexels.com/video/11715975/ | Pexels Licence |
 
