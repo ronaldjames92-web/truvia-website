@@ -68,4 +68,68 @@
       g.ticker.lagSmoothing(0);
     } catch (e) { T.lenis = null; }
   }
+
+  /* ── shared by the home page and the inner pages ── */
+  var on = !!window.ScrollTrigger && !T.reduce, ST = window.ScrollTrigger;
+
+  /* questions: the photograph opens under the heading and drifts; a leaf passes in front */
+  T.faq = function () {
+    var r = document.querySelector('.fq2'); if (!r || !on || T.faqDone) return; T.faqDone = true;
+    var ph = r.querySelector('.fq-ph'), img = r.querySelector('.fq-pi img'), near = r.querySelector('.fq-near'); if (!ph) return;
+    r.classList.add('is-js');
+    ST.create({ trigger: ph, start: 'top 88%', once: true, onEnter: function () { ph.classList.add('is-in'); } });
+    var st = { trigger: r, start: 'top bottom', end: 'bottom top', scrub: .6 };
+    if (img) g.fromTo(img, { yPercent: -5 }, { yPercent: 5, ease: 'none', scrollTrigger: st });
+    if (near) g.fromTo(near, { yPercent: 46, rotate: -16 }, { yPercent: -58, rotate: 12, ease: 'none', scrollTrigger: st });
+  };
+
+  /* footer: a film plays inside the letters of the giant word. The film is an ordinary video; over it lies a sheet
+     in the footer's colour with the word cut out of it, redrawn only when the size changes, so nothing is
+     recomputed while the film plays. The page names its film on the word (data-film); the still behind the film
+     is that film's own first frame, which hides the loop point. */
+  T.film = function (b) {
+    if (!on || !b || !b.closest || !b.closest('.ft2') || b._film) return; b._film = true;
+    if (conn.saveData) return;
+    var cv = document.createElement('canvas'), cx = cv.getContext && cv.getContext('2d'); if (!cx) return;
+    var word = (b.textContent || '').replace(/\s+/g, ' ').trim(); if (!word) return;
+    var name = b.getAttribute('data-film') || 'pw-189';
+    var small = mq('(max-width: 860px)') || /(^|-)[23]g$/.test(conn.effectiveType || '') || (conn.downlink > 0 && conn.downlink < 4);
+    var w = document.createElement('span'); w.className = 'ft-w'; w.textContent = word;
+    var v = document.createElement('video'); v.className = 'ft-v';
+    v.muted = true; v.loop = true; v.playsInline = true; v.preload = 'none'; v.tabIndex = -1;
+    v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('aria-hidden', 'true'); v.setAttribute('disablepictureinpicture', '');
+    cv.className = 'ft-cv';
+    b.textContent = ''; b.appendChild(w); b.appendChild(v); b.appendChild(cv);
+    b.classList.add('is-film');
+    var draw = function () {
+      var W = b.offsetWidth + 2, H = b.offsetHeight + 2, d = Math.min(2, window.devicePixelRatio || 1); if (W < 4 || H < 4) return;
+      cv.width = Math.round(W * d); cv.height = Math.round(H * d);
+      var cs = getComputedStyle(w), px = parseFloat(cs.fontSize);
+      cx.setTransform(d, 0, 0, d, 0, 0);
+      cx.globalCompositeOperation = 'source-over'; cx.fillStyle = '#06101f'; cx.fillRect(0, 0, W, H);
+      cx.font = '400 ' + px + 'px ' + cs.fontFamily; cx.textBaseline = 'alphabetic'; cx.textAlign = 'left';
+      var m = cx.measureText(word), asc = m.fontBoundingBoxAscent || px * .92;
+      /* the hidden word is laid out by the page; the cut-out is drawn exactly where it sits (offsets ignore the rise) */
+      cx.globalCompositeOperation = 'destination-out'; cx.fillStyle = '#000';
+      cx.fillText(word, w.offsetLeft + 1, w.offsetTop + asc + 1);
+      cx.globalCompositeOperation = 'source-over';
+    };
+    draw();
+    var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(draw, 120); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
+    window.addEventListener('load', draw);
+    v.addEventListener('playing', function () { v.classList.add('is-live'); });
+    v.addEventListener('timeupdate', function () {
+      if (v.duration) v.classList.toggle('is-fade', v.duration - v.currentTime < .8 || v.currentTime < .1);
+    });
+    var loaded = false, seen = false;
+    var play = function () { var p = v.play(); if (p && p.catch) p.catch(function () {}); };
+    if (!('IntersectionObserver' in window)) return;
+    new IntersectionObserver(function (es) {
+      seen = es[0].isIntersecting;
+      if (seen && !loaded) { loaded = true; b.style.backgroundImage = 'url(uploads/scenes/' + name + '-' + (small ? '800' : '1600') + '.webp)'; v.preload = 'auto'; v.src = 'uploads/video/' + name + '-' + (small ? 'lo' : 'hi') + '.mp4'; v.load(); }
+      if (seen) play(); else if (loaded) v.pause();
+    }, { rootMargin: '500px 0px 200px 0px' }).observe(b);
+    document.addEventListener('visibilitychange', function () { if (!document.hidden && seen && loaded) play(); });
+  };
 })();
