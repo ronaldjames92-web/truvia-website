@@ -140,7 +140,7 @@
 
   /* ── 5 · how it works: the plane follows the route and each stage lights up as it passes ── */
   function how() {
-    var r = $('#how'); if (!r || !on) return;
+    var r = $('#how') || $('.hw'); if (!r || !on) return;   /* the visa page reuses this scene under its own id */
     var route = $('.hw-route', r), svg = route && $('svg', route), ghost = $('.hw-ghost', r), line = $('.hw-line', r), plane = $('.hw-plane', r),
         wps = $$('.hw-wp', r), list = $('.hw-steps', r), steps = $$('.hw-steps li', r), nums = $$('.hw-big b', r), n = steps.length;
     if (!route || !svg || !line || !plane || wps.length !== n) return;
@@ -444,7 +444,7 @@
 
   /* ── 10 · footer: the giant word rises from the bottom edge ── */
   function foot() {
-    var b = $('.ft-big'); if (!b || !on) return;
+    var b = $('.ft-big'); if (!b || !on || T.footDone) return; T.footDone = true;
     g.fromTo(b, { yPercent: 58 }, { yPercent: 0, ease: 'none', scrollTrigger: { trigger: document.body, scrub: .4, invalidateOnRefresh: true,
       start: function () { return ST.maxScroll(window) - b.offsetHeight * 1.15; }, end: 'max' } });
   }

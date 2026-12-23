@@ -32,3 +32,9 @@ html.lenis,html.lenis body{height:auto;}
 .lenis.lenis-smooth{scroll-behavior:auto !important;}
 .lenis.lenis-smooth [data-lenis-prevent]{overscroll-behavior:contain;}
 .lenis.lenis-stopped{overflow:hidden;}
+
+/* every redesigned page cross-fades into the next; a profession's object travels from the home page to its own page */
+@media(prefers-reduced-motion:no-preference){
+  @view-transition{navigation:auto;}
+  ::view-transition-group(tv-obj){animation-duration:.75s;animation-timing-function:cubic-bezier(.16,1,.3,1);}
+}

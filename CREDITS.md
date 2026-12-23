@@ -27,6 +27,7 @@ from the same real photographs; nothing in this list is AI-generated.
 | Free assessment scene: three window-shaped pictures of Sydney, Toronto and Milford Sound | `uploads/scenes/win-au-600.webp`, `win-ca-600.webp`, `win-nz-600.webp` | Crops of the three hero photos above (Pexels 5707602, 1868676, 38127741) | Pexels Licence |
 | Free assessment scene: maple leaf near the camera | `uploads/hero/leaf-ca.webp` (same file as the hero) | Pexels, photo 39585427 | Pexels Licence |
 | Proof statement, visa panels and flight route: eucalyptus leaves near the camera | `uploads/hero/leaf-au.webp` (same file as the hero) | Pexels, photo 6168330 | Pexels Licence |
+| Skilled migration page (`australia-gsm`): kangaroos on grass at the edge of the bush | `uploads/scenes/gsm-roo-*.webp` (from `uploads/pexels-gsn-travel-30652424.jpg`, re-fetched at 2880 px) | Pexels, photo 30652424 by GSN Travel — https://www.pexels.com/photo/30652424/ | Pexels Licence |
 
 Pexels Licence: https://www.pexels.com/license/
 
@@ -38,7 +39,7 @@ the photo and video numbers are exact and the names can be added from those page
 
 ## Video (real footage, no sound)
 
-Short silent loops behind the five visa panels on the home page. Each was trimmed and re-encoded from
+Short silent loops behind the five visa panels on the home page, and behind the opening of the redesigned inner pages. Each was trimmed and re-encoded from
 the Pexels or Pixabay download into a large file for
 computers (`-hi`, 1440p where the source is 4K, otherwise 1080p) and a 720p file for phones (`-lo`), both in
 `uploads/video/`; the still shown before the film starts is its own first frame
@@ -51,6 +52,11 @@ computers (`-hi`, 1440p where the source is 4K, otherwise 1080p) and a 720p file
 | Subclass 491: the towers of central Perth above Elizabeth Quay, from the air (4K source, downloaded by the owner; the file name matches Pexels video 13075004) | `uploads/video/pw-491-*.mp4` | Pexels, video 13075004 — https://www.pexels.com/video/13075004/ | Pexels Licence |
 | Subclass 482: Brisbane city towers on the river at dusk (4K source) | `uploads/video/pw-482-*.mp4` | Pexels, video 19763196 — https://www.pexels.com/video/19763196/ | Pexels Licence |
 | Subclass 186: the Brisbane River and city in daylight (1080p source) | `uploads/video/pw-186-*.mp4` | Pexels, video 11715975 — https://www.pexels.com/video/11715975/ | Pexels Licence |
+| Skilled migration page (`australia-gsm`), opening film: central Sydney and the Opera House from the air (4K source) | `uploads/video/gsm-hero-*.mp4`, still `uploads/scenes/gsm-hero-*.webp` | Pixabay, video 214822 — https://pixabay.com/videos/id-214822/ | Pixabay Content Licence — https://pixabay.com/service/license-summary/ |
+| Engineers page (`australia-engineer-pr`), opening film: Sydney Harbour Bridge lit up at night (4K source) | `uploads/video/eng-hero-*.mp4`, still `uploads/scenes/eng-hero-*.webp` | Pixabay, video 214087 — https://pixabay.com/videos/sydney-harbour-bridge-sydney-214087/ | Pixabay Content Licence |
+
+The two Pixabay page addresses above could not be opened by the build tool (the site asks for a human check), so the
+film-makers' names are not recorded yet; the films were taken from Pixabay's own file server under those video numbers.
 
 Still to be checked and listed here (step 4): pictures used only on the other pages.
 Pictures whose source cannot be confirmed will be replaced with free-licence photographs
@@ -68,6 +74,7 @@ Single objects only: one tool of each profession, transparent background, no log
 | Welding helmet | `helmet-*` | Trades & Welders |
 | Desk calculator | `calc-*` | Accountants |
 | Chef's hat | `toque-*` | Chefs & Hospitality |
+| Studio headphones (black) | `headphones-front-*`, `near-headphones.webp` (blurred copy) | PTE coaching page (test object for the English-exam pages, 23 Dec 2026) |
 
 `near-helmet.webp` is a blurred copy of the welding helmet (the soft object at the edge of the screen).
 

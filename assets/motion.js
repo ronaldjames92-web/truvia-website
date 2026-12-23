@@ -3,6 +3,8 @@
    on computers. Phones, tablets and "reduce motion" keep the normal scroll. */
 (function () {
   'use strict';
+  /* a page-to-page cross-fade the browser decides to skip must not log an error */
+  window.addEventListener('pagereveal', function (e) { var v = e.viewTransition; if (v) { v.ready.catch(function () {}); v.finished.catch(function () {}); } });
   var g = window.gsap;
   var mq = function (q) { return !!(window.matchMedia && window.matchMedia(q).matches); };
   var T = window.Truvia = {

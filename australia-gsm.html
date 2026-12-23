@@ -142,71 +142,6 @@ src="https://www.facebook.com/tr?id=1937357283786150&ev=PageView&noscript=1"
 }
 </script>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <style>
-    @media(max-width:900px){.mara-chip{display:none !important;}}
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body { font-family: 'Inter', system-ui, sans-serif; background: #EBE8E8; color: #1C2B3A; overflow-x: hidden; }
-    .nav-link { font-family:'Inter',sans-serif; font-size:13px; font-weight:500; color:#4A5568; text-decoration:none; padding:7px 11px; border-radius:6px; transition:color 0.2s,background 0.2s; white-space:nowrap; background:none; border:none; cursor:pointer; display:inline-flex; align-items:center; gap:4px; line-height:1; }
-    .nav-link:hover { color:#2F486D; background:rgba(47,72,109,0.07); }
-    .dd-panel { position:absolute; top:calc(100% + 10px); left:0; background:#ffffff; border:1px solid #E2DDD9; border-radius:10px; padding:6px; min-width:190px; box-shadow:0 8px 28px rgba(47,72,109,0.13); opacity:0; pointer-events:none; transform:translateY(-6px); transition:opacity 0.18s,transform 0.18s; z-index:300; }
-    .dd-wrap::after { content:''; position:absolute; left:0; right:0; top:100%; height:14px; }
-    .dd-panel.open { opacity:1; pointer-events:auto; transform:translateY(0); }
-    .dd-wrap:hover .dd-panel { opacity:1; pointer-events:auto; transform:translateY(0); }
-    .dd-link { display:block; font-family:'Inter',sans-serif; font-size:13px; font-weight:500; color:#374151; text-decoration:none; padding:8px 12px; border-radius:6px; transition:color 0.15s,background 0.15s; white-space:nowrap; }
-    .dd-link:hover { color:#2F486D; background:rgba(47,72,109,0.07); }
-    .dd-sub-wrap{position:relative;} .dd-sub-parent{display:flex;align-items:center;justify-content:space-between;gap:10px;} .dd-sub-panel{position:absolute;top:-7px;left:calc(100% + 8px);background:#ffffff;border:1px solid #E2DDD9;border-radius:10px;padding:6px;min-width:210px;box-shadow:0 12px 34px rgba(47,72,109,0.16);opacity:0;pointer-events:none;transform:translateX(-6px);transition:opacity .2s cubic-bezier(.16,1,.3,1),transform .2s cubic-bezier(.16,1,.3,1);z-index:400;} .dd-sub-wrap:hover .dd-sub-panel{opacity:1;pointer-events:auto;transform:translateX(0);}
-    .section-tag { display:inline-flex; align-items:center; background:rgba(158,133,72,0.1); border:1px solid rgba(158,133,72,0.25); border-radius:100px; padding:5px 14px; font-family:'Inter',sans-serif; font-size:11px; font-weight:700; color:#9E8548; letter-spacing:0.08em; text-transform:uppercase; }
-    .btn-primary { background:#2F486D; color:#ffffff; font-family:'Inter',sans-serif; font-weight:600; font-size:14px; padding:13px 26px; border-radius:8px; text-decoration:none; border:none; cursor:pointer; display:inline-flex; align-items:center; gap:8px; transition:background 0.2s; }
-    .btn-primary:hover { background:#3d5f8f; }
-    .btn-outline { background:transparent; color:#2F486D; font-family:'Inter',sans-serif; font-weight:600; font-size:14px; padding:12px 24px; border-radius:8px; text-decoration:none; border:1.5px solid #2F486D; display:inline-flex; align-items:center; gap:8px; transition:all 0.2s; }
-    .btn-outline:hover { background:#2F486D; color:#ffffff; }
-    ::-webkit-scrollbar { width:5px; } ::-webkit-scrollbar-track { background:#EBE8E8; } ::-webkit-scrollbar-thumb { background:#C8C4C4; border-radius:3px; }
-  
-    /* ── Premium motion system ── */
-    @keyframes omFadeUp { from{opacity:0;transform:translateY(38px);} to{opacity:1;transform:translateY(0);} }
-    @keyframes omMaskUp { from{transform:translateY(110%);} to{transform:translateY(0);} }
-    @keyframes omFloat { 0%,100%{transform:translate(0,0) scale(1);} 50%{transform:translate(30px,-26px) scale(1.08);} }
-    @keyframes omFloat2 { 0%,100%{transform:translate(0,0);} 50%{transform:translate(-26px,20px);} }
-    @keyframes omPulseDot { 0%,100%{opacity:0.6;transform:scale(1);} 50%{opacity:1;transform:scale(1.35);} }
-    .om-r{opacity:0;will-change:opacity,transform;}
-    .om-r.om-in{animation:omFadeUp .9s cubic-bezier(.16,1,.3,1) forwards;}
-    .om-ml{display:block;overflow:hidden;padding-bottom:0.12em;margin-bottom:-0.12em;}
-    .om-ml > .om-ml-i{display:block;transform:translateY(110%);transition:transform 1s cubic-bezier(.16,1,.3,1);will-change:transform;}
-    .om-ml.om-in > .om-ml-i{transform:translateY(0);}
-    .om-mag{transition:transform .3s cubic-bezier(.16,1,.3,1);}
-  
-  
-    /* ── Premium upgrade CSS ── */
-    @keyframes omLineGrow { from{transform:scaleX(0);} to{transform:scaleX(1);} }
-    @keyframes omShimmer { 0%{transform:translateX(-100%) skewX(-20deg);} 100%{transform:translateX(400%) skewX(-20deg);} }
-    @keyframes omWordIn { from{opacity:0;transform:translateY(18px);filter:blur(6px);} to{opacity:1;transform:translateY(0);filter:blur(0);} }
-    @keyframes omPageIn { from{opacity:0;} to{opacity:1;} }
-    @keyframes omPulseRing { 0%{box-shadow:0 0 0 0 rgba(158,133,72,0.35);} 70%{box-shadow:0 0 0 14px rgba(158,133,72,0);} 100%{box-shadow:0 0 0 0 rgba(158,133,72,0);} }
-    @keyframes omBarFill { from{width:0%;} to{width:var(--bar-w,80%);} }
-
-    /* Page entrance */
-    body { animation: omPageIn 0.6s cubic-bezier(.16,1,.3,1) both; }
-
-    /* Gold shimmer buttons */
-    .om-btn-gold { position:relative; overflow:hidden; }
-    .om-btn-gold::after { content:''; position:absolute; top:0; left:0; width:35%; height:100%; background:linear-gradient(90deg,transparent,rgba(255,255,255,0.22),transparent); transform:translateX(-100%) skewX(-20deg); pointer-events:none; }
-    .om-btn-gold:hover::after { animation:omShimmer 0.7s ease forwards; }
-
-    /* Pulse ring on CTA */
-    .om-pulse { animation: omPulseRing 2.4s ease-out infinite; }
-
-    /* Section line accent */
-    .om-line { display:block; height:2px; background:linear-gradient(90deg,#9E8548,transparent); border-radius:2px; transform-origin:left; transform:scaleX(0); margin-bottom:16px; }
-    .om-line.om-in { animation:omLineGrow 0.9s cubic-bezier(.16,1,.3,1) forwards; }
-
-    /* Cursor spotlight */
-    #om-cursor-glow { pointer-events:none; position:fixed; width:500px; height:500px; border-radius:50%; background:radial-gradient(circle,rgba(158,133,72,0.06) 0%,transparent 60%); transform:translate(-50%,-50%); z-index:9999; transition:opacity 0.4s; opacity:0; }
-  
-  </style>
-
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -320,44 +255,20 @@ src="https://www.facebook.com/tr?id=1937357283786150&ev=PageView&noscript=1"
   ]
 }
 </script>
-<style id="faq-polish">
-/* FAQ accordion — premium polish (Dec 2026), same look as the homepage */
-.faq-item{background:#ffffff;border:1px solid rgba(47,72,109,0.12);border-radius:16px;margin-bottom:12px;overflow:hidden;box-shadow:0 1px 2px rgba(28,43,58,0.04);transition:border-color .3s,box-shadow .3s}
-.faq-item:hover{border-color:rgba(158,133,72,0.38);box-shadow:0 8px 24px rgba(28,43,58,0.06)}
-.faq-item[open]{border-color:rgba(158,133,72,0.45);box-shadow:inset 3px 0 0 #9E8548,0 14px 36px rgba(28,43,58,0.08)}
-.faq-item summary{font-family:'Manrope',sans-serif;font-weight:700;font-size:16px;color:#1C2B3A;padding:22px 24px 22px 28px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:20px;transition:color .2s}
-.faq-item summary::-webkit-details-marker{display:none}
-.faq-item summary:hover{color:#2F486D}
-.faq-item summary:focus-visible{outline:2px solid #9E8548;outline-offset:-2px;border-radius:16px}
-.faq-icon{flex-shrink:0;width:32px;height:32px;border-radius:50%;border:1px solid rgba(158,133,72,0.4);display:flex;align-items:center;justify-content:center;color:#9E8548;transition:transform .4s cubic-bezier(.16,1,.3,1),background .3s,color .3s,border-color .3s}
-.faq-icon svg{display:block}
-.faq-item[open] .faq-icon{transform:rotate(45deg);background:#9E8548;border-color:#9E8548;color:#ffffff}
-.faq-a{padding:0 28px 24px;font-family:'Inter',sans-serif;font-size:14.5px;color:#5B6B7E;line-height:1.8}
-.faq-item[open] .faq-a{animation:faqIn .45s cubic-bezier(.16,1,.3,1)}
-@keyframes faqIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
-/* FAQ on a dark navy section */
-.faq-item.faq-dark{background:rgba(255,255,255,0.04);border-color:rgba(255,255,255,0.1);box-shadow:none}
-.faq-item.faq-dark:hover{border-color:rgba(212,176,106,0.4);box-shadow:none}
-.faq-item.faq-dark[open]{background:rgba(255,255,255,0.06);border-color:rgba(212,176,106,0.45);box-shadow:inset 3px 0 0 #d4b06a,0 14px 36px rgba(0,0,0,0.25)}
-.faq-item.faq-dark summary{color:#ffffff}
-.faq-item.faq-dark summary:hover{color:#F3E3BC}
-.faq-item.faq-dark .faq-icon{border-color:rgba(212,176,106,0.45);color:#d4b06a}
-.faq-item.faq-dark[open] .faq-icon{background:#d4b06a;border-color:#d4b06a;color:#0c1d36}
-.faq-item.faq-dark .faq-a{color:rgba(255,255,255,0.65)}
-@media (max-width:640px){.faq-item summary{font-size:15px;padding:18px 18px 18px 20px;gap:14px}.faq-a{padding:0 20px 20px;font-size:14px}}
-@media (prefers-reduced-motion:reduce){.faq-item[open] .faq-a{animation:none}.faq-icon{transition:none}}
-</style>
-<style id="mobile-tiles">
-/* Phone layout (Dec 2026): short tiles sit two per row instead of one tall column */
-@media (max-width:860px){
-  div.pts-grid{ grid-template-columns:repeat(2,minmax(0,1fr)) !important; gap:10px !important; }
-  div.pts-grid > div{ padding:16px 14px !important; }
-  div.pts-grid > div > div:nth-last-child(2){ flex-direction:column; align-items:flex-start !important; gap:2px; margin-bottom:6px !important; }
-  div.pts-grid > div > div:nth-last-child(2) > div:first-child{ font-size:14px !important; }
-  div.pts-grid > div > div:nth-last-child(2) > div:last-child{ font-size:17px !important; }
-  div.pts-grid > div > div:last-child{ font-size:12.5px !important; line-height:1.5 !important; }
-}
-</style>
+
+<link rel="preload" href="assets/fonts/anton-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/poppins-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/truvia.css?v=5">
+<link rel="stylesheet" href="assets/scenes.css?v=5">
+<link rel="stylesheet" href="assets/pages.css?v=1">
+<script>if(!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))document.documentElement.className+=' tv-m';addEventListener('pagereveal',function(e){var v=e.viewTransition;if(v){v.ready.catch(function(){});v.finished.catch(function(){});}});</script>
+<script src="assets/vendor/gsap.min.js" defer></script>
+<script src="assets/vendor/ScrollTrigger.min.js" defer></script>
+<script src="assets/vendor/SplitText.min.js" defer></script>
+<script src="assets/vendor/lenis.min.js" defer></script>
+<script src="assets/motion.js?v=2" defer></script>
+<script src="assets/scenes.js?v=5" defer></script>
+<script src="assets/pages.js?v=1" defer></script>
 </head>
 <body>
 
@@ -386,153 +297,165 @@ src="https://www.facebook.com/tr?id=1937357283786150&ev=PageView&noscript=1"
   </div>
 </nav>
 
-<!-- PAGE HERO -->
-<section style="background:url('uploads/pexels-talharesitoglu-36983182.jpg') center 42%/cover no-repeat;padding:100px 40px;position:relative;overflow:hidden;">
-  <div style="position:absolute;inset:0;background:linear-gradient(105deg,rgba(8,16,32,0.85) 0%,rgba(15,28,52,0.68) 50%,rgba(8,16,32,0.58) 100%);"></div>
-  <div style="position:absolute;inset:0;background:linear-gradient(0deg,rgba(5,12,24,0.72) 0%,transparent 55%);"></div>
-  <div style="max-width:1200px;margin:0 auto;position:relative;">
-    <div style="display:flex;align-items:center;gap:8px;margin-bottom:20px;">
-      <a href="/" style="font-family:'Inter',sans-serif;font-size:13px;color:rgba(255,255,255,0.5);text-decoration:none;">Home</a><span style="color:rgba(255,255,255,0.3);">/</span>
-      <a href="australia-migration" style="font-family:'Inter',sans-serif;font-size:13px;color:rgba(255,255,255,0.5);text-decoration:none;">Australia</a><span style="color:rgba(255,255,255,0.3);">/</span>
-      <span style="font-family:'Inter',sans-serif;font-size:13px;color:rgba(255,255,255,0.9);">General Skilled Migration</span>
-    </div>
-    <div style="display:grid;grid-template-columns:1fr auto;gap:40px;align-items:center;">
-      <div>
-        <div class="section-tag" style="background:rgba(158,133,72,0.2);border-color:rgba(158,133,72,0.4);color:#d4b06a;margin-bottom:20px;">General Skilled Migration</div>
-        <h1 style="font-family:'Manrope',sans-serif;font-weight:800;font-size:clamp(34px,4.6vw,56px);color:#ffffff;line-height:1.05;letter-spacing:-1.5px;max-width:760px;margin-bottom:18px;text-shadow:0 2px 20px rgba(0,0,0,0.4);">General Skilled Migration — the points-tested route to Australian PR.</h1>
-        <p style="font-family:'Inter',sans-serif;font-size:17px;color:rgba(255,255,255,0.88);max-width:580px;line-height:1.75;text-shadow:0 1px 8px rgba(0,0,0,0.35);">GSM is the heart of Australia’s skilled program. We map your occupation, maximise your points, and steer your EOI from skill assessment to invitation.</p>
+<main>
+<section class="sc ph ph-t" style="--c:10,26,48;--ws:27vw;--wsm:41vw;" aria-labelledby="ph-h">
+  <div class="ph-bg"><img src="uploads/scenes/gsm-hero-800.webp" srcset="uploads/scenes/gsm-hero-800.webp 800w, uploads/scenes/gsm-hero-1600.webp 1600w" sizes="100vw" width="1600" height="900" alt="Central Sydney and the Opera House on the harbour, seen from the air" fetchpriority="high" decoding="async"><video muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" data-src="uploads/video/gsm-hero-hi.mp4" data-src-s="uploads/video/gsm-hero-lo.mp4"></video></div>
+  <span class="ph-word" aria-hidden="true">GSM</span><span class="ph-word ph-wo" aria-hidden="true">GSM</span>
+  <img class="ph-near" style="--nw:27%;--nwm:44%;--nr:-5%;--nb:-12%;--nrot:28deg;--nblur:3px;" src="uploads/hero/leaf-au.webp" alt="" width="900" height="900" decoding="async" aria-hidden="true">
+  <div class="ph-in">
+    <p class="ph-crumb" data-in><a href="/">Home</a><span aria-hidden="true">/</span><a href="australia-migration">Australia</a><span aria-hidden="true">/</span><span>General Skilled Migration</span></p>
+    <p class="sc-k ph-k" data-in>General Skilled Migration</p>
+    <h1 class="ph-h" id="ph-h" data-in>General Skilled Migration — the points-tested route to Australian PR.</h1>
+    <p class="ph-lead" data-in>GSM is the heart of Australia’s skilled program. We map your occupation, maximise your points, and steer your EOI from skill assessment to invitation.</p>
+    <dl class="ph-facts" data-in><div><dd>189 / 190 / 491</dd><dt>Core GSM subclasses</dt></div><div><dd>65+</dd><dt>Points to enter the pool</dt></div></dl>
+  </div>
+  <div class="ph-jump" data-in><ul><li><a href="#what">What is GSM</a></li><li><a href="#pathway">Pathway</a></li><li><a href="#points">Points Test</a></li><li><a href="australia-gsm#189">Subclass 189</a></li><li><a href="australia-gsm#190">Subclass 190</a></li><li><a href="australia-gsm#491">Subclass 491</a></li><li><a href="#compare">Compare</a></li><li><a href="#faq">FAQ</a></li></ul></div>
+</section>
+
+<section class="sc pband">
+  <div class="sc-wrap pband-g">
+    <div><p class="sc-k pg-k" data-rise>A New Life in Australia</p><h2 class="sc-h pg-h" data-rise>Permanent residence — and the freedom to build your future anywhere in Australia.</h2></div>
+    <figure data-rise><img src="uploads/scenes/gsm-roo-1200.webp" srcset="uploads/scenes/gsm-roo-1200.webp 1200w, uploads/scenes/gsm-roo-2400.webp 2400w" sizes="(max-width:860px) 100vw, 45vw" width="1200" height="800" alt="Australia — General Skilled Migration" loading="lazy" decoding="async"></figure>
+  </div>
+</section>
+
+<section class="sc pg" id="what">
+  <div class="sc-wrap pg-split">
+    <div><p class="sc-k pg-k" data-rise>The Foundation</p><h2 class="sc-h pg-h" data-rise>What is General Skilled Migration?</h2><p class="pg-p pg-lead" data-rise>General Skilled Migration (GSM) is the umbrella for Australia’s permanent and provisional visas awarded to skilled workers on the basis of merit — not an employer or family sponsor. Selection runs through a single, transparent <strong>points-tested</strong> system administered via SkillSelect.</p><p class="pg-p" data-rise>You lodge an Expression of Interest (EOI), score points against fixed criteria, and the Department of Home Affairs issues invitations to the highest-ranking candidates in periodic invitation rounds. A positive skills assessment for your nominated occupation is the gateway to the entire program.</p><p class="pg-p" data-rise>Truvia’s role is strategic: we identify the subclass and state that best fit your profile, then engineer your claim to extract every legitimate point available.</p><div class="pg-act" data-rise><a class="sc-btn" href="australia-pr-points-calculator">Calculate My Points Score</a></div></div>
+    <dl class="pnum" data-count data-rise><div><dd>65</dd><dt>Minimum points to enter the pool</dt></div><div><dd>3</dd><dt>Core GSM subclasses — 189, 190, 491</dt></div><div><dd>45</dd><dt>Age must be under 45 at invitation</dt></div><div><dd>12–18</dd><dt>Months typical processing time</dt></div></dl>
+  </div>
+</section>
+
+<section class="sc hw" id="pathway" data-tv aria-labelledby="pathway-h">
+  <div class="hw-pin">
+    <div class="hw-big" aria-hidden="true"><b>01</b><b>02</b><b>03</b><b>04</b><b>05</b></div>
+    <img class="hw-near" src="uploads/hero/leaf-au.webp" alt="" width="900" height="900" loading="lazy" decoding="async" aria-hidden="true">
+    <div class="sc-wrap hw-grid">
+      <div class="hw-top">
+        <p class="sc-k hw-k">The Migration Pathway</p>
+        <h2 class="sc-h hw-h" id="pathway-h">From assessment to permanent residence</h2>
+        <p class="hw-sub">Every GSM application follows the same five-stage journey. We manage each stage end to end.</p>
       </div>
-      <div style="display:flex;flex-direction:column;gap:12px;min-width:200px;"><div style="background:rgba(255,255,255,0.1);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border-radius:14px;padding:20px 24px;text-align:center;border:1px solid rgba(255,255,255,0.22);box-shadow:0 8px 32px rgba(0,0,0,0.25),inset 0 1px 0 rgba(255,255,255,0.25);"><div style="font-family:'Manrope',sans-serif;font-weight:800;font-size:26px;color:#f0c96a;line-height:1;text-shadow:0 2px 8px rgba(0,0,0,0.3);">189 / 190 / 491</div><div style="font-family:'Inter',sans-serif;font-size:12px;color:rgba(255,255,255,0.75);margin-top:5px;font-weight:500;">Core GSM subclasses</div></div><div style="background:rgba(255,255,255,0.1);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border-radius:14px;padding:20px 24px;text-align:center;border:1px solid rgba(255,255,255,0.22);box-shadow:0 8px 32px rgba(0,0,0,0.25),inset 0 1px 0 rgba(255,255,255,0.25);"><div style="font-family:'Manrope',sans-serif;font-weight:800;font-size:26px;color:#f0c96a;line-height:1;text-shadow:0 2px 8px rgba(0,0,0,0.3);">65+</div><div style="font-family:'Inter',sans-serif;font-size:12px;color:rgba(255,255,255,0.75);margin-top:5px;font-weight:500;">Points to enter the pool</div></div></div>
-    </div>
-    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:32px;"><a href="#what" style="background:rgba(255,255,255,0.12);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:rgba(255,255,255,0.92);font-family:'Inter',sans-serif;font-size:12px;font-weight:600;padding:8px 16px;border-radius:100px;text-decoration:none;border:1px solid rgba(255,255,255,0.28);box-shadow:0 2px 8px rgba(0,0,0,0.15);" onmouseover="this.style.background='rgba(255,255,255,0.22)'" onmouseout="this.style.background='rgba(255,255,255,0.12)'">What is GSM</a><a href="#pathway" style="background:rgba(255,255,255,0.12);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:rgba(255,255,255,0.92);font-family:'Inter',sans-serif;font-size:12px;font-weight:600;padding:8px 16px;border-radius:100px;text-decoration:none;border:1px solid rgba(255,255,255,0.28);box-shadow:0 2px 8px rgba(0,0,0,0.15);" onmouseover="this.style.background='rgba(255,255,255,0.22)'" onmouseout="this.style.background='rgba(255,255,255,0.12)'">Pathway</a><a href="#points" style="background:rgba(255,255,255,0.12);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:rgba(255,255,255,0.92);font-family:'Inter',sans-serif;font-size:12px;font-weight:600;padding:8px 16px;border-radius:100px;text-decoration:none;border:1px solid rgba(255,255,255,0.28);box-shadow:0 2px 8px rgba(0,0,0,0.15);" onmouseover="this.style.background='rgba(255,255,255,0.22)'" onmouseout="this.style.background='rgba(255,255,255,0.12)'">Points Test</a><a href="australia-gsm#189" style="background:rgba(255,255,255,0.12);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:rgba(255,255,255,0.92);font-family:'Inter',sans-serif;font-size:12px;font-weight:600;padding:8px 16px;border-radius:100px;text-decoration:none;border:1px solid rgba(255,255,255,0.28);box-shadow:0 2px 8px rgba(0,0,0,0.15);" onmouseover="this.style.background='rgba(255,255,255,0.22)'" onmouseout="this.style.background='rgba(255,255,255,0.12)'">Subclass 189</a><a href="australia-gsm#190" style="background:rgba(255,255,255,0.12);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:rgba(255,255,255,0.92);font-family:'Inter',sans-serif;font-size:12px;font-weight:600;padding:8px 16px;border-radius:100px;text-decoration:none;border:1px solid rgba(255,255,255,0.28);box-shadow:0 2px 8px rgba(0,0,0,0.15);" onmouseover="this.style.background='rgba(255,255,255,0.22)'" onmouseout="this.style.background='rgba(255,255,255,0.12)'">Subclass 190</a><a href="australia-gsm#491" style="background:rgba(255,255,255,0.12);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:rgba(255,255,255,0.92);font-family:'Inter',sans-serif;font-size:12px;font-weight:600;padding:8px 16px;border-radius:100px;text-decoration:none;border:1px solid rgba(255,255,255,0.28);box-shadow:0 2px 8px rgba(0,0,0,0.15);" onmouseover="this.style.background='rgba(255,255,255,0.22)'" onmouseout="this.style.background='rgba(255,255,255,0.12)'">Subclass 491</a><a href="#compare" style="background:rgba(255,255,255,0.12);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:rgba(255,255,255,0.92);font-family:'Inter',sans-serif;font-size:12px;font-weight:600;padding:8px 16px;border-radius:100px;text-decoration:none;border:1px solid rgba(255,255,255,0.28);box-shadow:0 2px 8px rgba(0,0,0,0.15);" onmouseover="this.style.background='rgba(255,255,255,0.22)'" onmouseout="this.style.background='rgba(255,255,255,0.12)'">Compare</a><a href="#faq" style="background:rgba(255,255,255,0.12);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:rgba(255,255,255,0.92);font-family:'Inter',sans-serif;font-size:12px;font-weight:600;padding:8px 16px;border-radius:100px;text-decoration:none;border:1px solid rgba(255,255,255,0.28);box-shadow:0 2px 8px rgba(0,0,0,0.15);" onmouseover="this.style.background='rgba(255,255,255,0.22)'" onmouseout="this.style.background='rgba(255,255,255,0.12)'">FAQ</a></div>
-  </div>
-</section><section style="position:relative;height:420px;overflow:hidden;background:#0A1828;">
-  <img src="uploads/pexels-gsn-travel-30652424.jpg" alt="Australia — General Skilled Migration" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 42%;">
-  <div style="position:absolute;inset:0;background:linear-gradient(105deg,rgba(8,16,32,0.78) 0%,rgba(10,20,38,0.32) 48%,rgba(8,16,32,0.18) 100%);"></div>
-  <div style="position:absolute;inset:0;mix-blend-mode:soft-light;background:linear-gradient(150deg,rgba(200,158,80,0.26) 0%,rgba(255,235,200,0) 46%,rgba(20,60,100,0.24) 100%);pointer-events:none;"></div>
-  <div style="position:absolute;bottom:0;left:0;right:0;height:2px;background:rgba(158,133,72,0.3);"></div>
-  <div style="position:relative;max-width:1200px;margin:0 auto;height:100%;display:flex;flex-direction:column;justify-content:center;padding:0 40px;">
-    <div class="section-tag" style="background:rgba(158,133,72,0.2);border-color:rgba(158,133,72,0.4);color:#d4b06a;margin-bottom:18px;align-self:flex-start;">A New Life in Australia</div>
-    <h2 style="font-family:'Manrope',sans-serif;font-weight:800;font-size:clamp(28px,3.8vw,46px);color:#ffffff;line-height:1.08;letter-spacing:-1.2px;max-width:640px;text-shadow:0 2px 24px rgba(0,0,0,0.45);">Permanent residence — and the freedom to build your future anywhere in Australia.</h2>
-  </div>
-</section><section id="what" style="background:#ffffff;padding:80px 40px;">
-  <div style="max-width:1200px;margin:0 auto;">
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;">
-      <div>
-        <div class="section-tag" style="margin-bottom:20px;">The Foundation</div>
-        <h2 style="font-family:'Manrope',sans-serif;font-weight:800;font-size:clamp(30px,3.6vw,42px);color:#1C2B3A;line-height:1.08;letter-spacing:-1.2px;margin-bottom:20px;">What is General Skilled Migration?</h2>
-        <p style="font-family:'Inter',sans-serif;font-size:15px;color:#6B7A8D;line-height:1.78;margin-bottom:16px;">General Skilled Migration (GSM) is the umbrella for Australia’s permanent and provisional visas awarded to skilled workers on the basis of merit — not an employer or family sponsor. Selection runs through a single, transparent <strong style="color:#2F486D;">points-tested</strong> system administered via SkillSelect.</p>
-        <p style="font-family:'Inter',sans-serif;font-size:15px;color:#6B7A8D;line-height:1.78;margin-bottom:16px;">You lodge an Expression of Interest (EOI), score points against fixed criteria, and the Department of Home Affairs issues invitations to the highest-ranking candidates in periodic invitation rounds. A positive skills assessment for your nominated occupation is the gateway to the entire program.</p>
-        <p style="font-family:'Inter',sans-serif;font-size:15px;color:#6B7A8D;line-height:1.78;margin-bottom:28px;">Truvia’s role is strategic: we identify the subclass and state that best fit your profile, then engineer your claim to extract every legitimate point available.</p>
-        <a href="australia-pr-points-calculator" class="btn-primary">Calculate My Points Score</a>
+      <div class="hw-route" aria-hidden="true">
+        <svg viewBox="0 0 1000 300" preserveAspectRatio="none" focusable="false">
+          <path class="hw-ghost" d="M-400 294 C-328 283 -108 260 0 234 C108 208 128 155 200 150 C272 145 328 210 400 204 C472 198 528 140 600 114 C672 88 656 108 800 60 C944 12 1292 -112 1400 -150"/>
+          <path class="hw-line" d="M-400 294 C-328 283 -108 260 0 234 C108 208 128 155 200 150 C272 145 328 210 400 204 C472 198 528 140 600 114 C672 88 656 108 800 60 C944 12 1292 -112 1400 -150"/>
+        </svg>
+        <span class="hw-wp" style="--x:0%;--y:78%;"><i>01</i></span><span class="hw-wp" style="--x:20%;--y:50%;"><i>02</i></span><span class="hw-wp" style="--x:40%;--y:68%;"><i>03</i></span><span class="hw-wp" style="--x:60%;--y:38%;"><i>04</i></span><span class="hw-wp" style="--x:80%;--y:20%;"><i>05</i></span>
+        <svg class="hw-plane" viewBox="0 0 100 100" width="64" height="64" focusable="false"><path fill="currentColor" transform="rotate(90 50 50)" d="M50 3c3.6 0 6 6.6 6 14v20l39 24.5v8.2L56 58.5V80l11.500 9.2V95L50 90.2 32.500 95v-5.800L44 80V58.500L5 69.700v-8.200L44 37V17c0-7.400 2.400-14 6-14z"/></svg>
       </div>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
-        <div style="background:#EBE8E8;border-radius:14px;padding:24px;border:1px solid #D8D4D4;"><div style="font-family:'Manrope',sans-serif;font-weight:800;font-size:30px;color:#2F486D;letter-spacing:-1px;line-height:1;margin-bottom:6px;">65</div><div style="font-family:'Inter',sans-serif;font-size:13px;color:#6B7A8D;font-weight:500;">Minimum points to enter the pool</div></div>
-        <div style="background:#2F486D;border-radius:14px;padding:24px;"><div style="font-family:'Manrope',sans-serif;font-weight:800;font-size:30px;color:#d4b06a;letter-spacing:-1px;line-height:1;margin-bottom:6px;">3</div><div style="font-family:'Inter',sans-serif;font-size:13px;color:rgba(255,255,255,0.65);font-weight:500;">Core GSM subclasses — 189, 190, 491</div></div>
-        <div style="background:#9E8548;border-radius:14px;padding:24px;"><div style="font-family:'Manrope',sans-serif;font-weight:800;font-size:30px;color:#ffffff;letter-spacing:-1px;line-height:1;margin-bottom:6px;">45</div><div style="font-family:'Inter',sans-serif;font-size:13px;color:rgba(255,255,255,0.78);font-weight:500;">Age must be under 45 at invitation</div></div>
-        <div style="background:#EBE8E8;border-radius:14px;padding:24px;border:1px solid #D8D4D4;"><div style="font-family:'Manrope',sans-serif;font-weight:800;font-size:30px;color:#2F486D;letter-spacing:-1px;line-height:1;margin-bottom:6px;">12–18</div><div style="font-family:'Inter',sans-serif;font-size:13px;color:#6B7A8D;font-weight:500;">Months typical processing time</div></div>
-      </div>
-    </div>
-  </div>
-</section><section id="pathway" style="background:#2F486D;padding:80px 40px;">
-  <div style="max-width:1200px;margin:0 auto;">
-    <div style="text-align:center;margin-bottom:48px;"><div class="section-tag" style="background:rgba(158,133,72,0.2);border-color:rgba(158,133,72,0.4);color:#d4b06a;margin-bottom:16px;">The Migration Pathway</div><h2 style="font-family:'Manrope',sans-serif;font-weight:800;font-size:clamp(30px,3.8vw,44px);color:#ffffff;line-height:1.05;letter-spacing:-1.2px;margin-bottom:14px;">From assessment to permanent residence</h2><p style="font-family:'Inter',sans-serif;font-size:16px;color:rgba(255,255,255,0.62);max-width:600px;margin:0 auto;line-height:1.7;">Every GSM application follows the same five-stage journey. We manage each stage end to end.</p></div>
-    <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:16px;"><div style="background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.12);border-radius:16px;padding:26px 22px;"><div style="font-family:'Manrope',sans-serif;font-weight:800;font-size:34px;color:#d4b06a;line-height:1;margin-bottom:16px;">01</div><div style="font-family:'Manrope',sans-serif;font-weight:700;font-size:16px;color:#ffffff;margin-bottom:10px;line-height:1.2;">Skills Assessment</div><div style="font-family:'Inter',sans-serif;font-size:13px;color:rgba(255,255,255,0.6);line-height:1.65;">Have your qualifications and experience verified by the relevant assessing authority for your nominated occupation.</div></div><div style="background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.12);border-radius:16px;padding:26px 22px;"><div style="font-family:'Manrope',sans-serif;font-weight:800;font-size:34px;color:#d4b06a;line-height:1;margin-bottom:16px;">02</div><div style="font-family:'Manrope',sans-serif;font-weight:700;font-size:16px;color:#ffffff;margin-bottom:10px;line-height:1.2;">Expression of Interest</div><div style="font-family:'Inter',sans-serif;font-size:13px;color:rgba(255,255,255,0.6);line-height:1.65;">Submit an EOI in SkillSelect with your claimed points, occupation, and preferred subclasses.</div></div><div style="background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.12);border-radius:16px;padding:26px 22px;"><div style="font-family:'Manrope',sans-serif;font-weight:800;font-size:34px;color:#d4b06a;line-height:1;margin-bottom:16px;">03</div><div style="font-family:'Manrope',sans-serif;font-weight:700;font-size:16px;color:#ffffff;margin-bottom:10px;line-height:1.2;">State Nomination / Invitation</div><div style="font-family:'Inter',sans-serif;font-size:13px;color:rgba(255,255,255,0.6);line-height:1.65;">Receive a state nomination (190/491) or a direct invitation to apply (189) in an invitation round.</div></div><div style="background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.12);border-radius:16px;padding:26px 22px;"><div style="font-family:'Manrope',sans-serif;font-weight:800;font-size:34px;color:#d4b06a;line-height:1;margin-bottom:16px;">04</div><div style="font-family:'Manrope',sans-serif;font-weight:700;font-size:16px;color:#ffffff;margin-bottom:10px;line-height:1.2;">Visa Application</div><div style="font-family:'Inter',sans-serif;font-size:13px;color:rgba(255,255,255,0.6);line-height:1.65;">Lodge a complete, decision-ready application within 60 days, with all supporting evidence.</div></div><div style="background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.12);border-radius:16px;padding:26px 22px;"><div style="font-family:'Manrope',sans-serif;font-weight:800;font-size:34px;color:#d4b06a;line-height:1;margin-bottom:16px;">05</div><div style="font-family:'Manrope',sans-serif;font-weight:700;font-size:16px;color:#ffffff;margin-bottom:10px;line-height:1.2;">Grant & PR Pathway</div><div style="font-family:'Inter',sans-serif;font-size:13px;color:rgba(255,255,255,0.6);line-height:1.65;">Receive your visa grant — permanent (189/190) or provisional with a clear PR transition (491 → 191).</div></div></div>
-  </div>
-</section><section id="points" style="background:#EBE8E8;padding:80px 40px;">
-  <div style="max-width:1200px;margin:0 auto;">
-    <div class="section-tag" style="margin-bottom:18px;">The Points Test</div>
-    <h2 style="font-family:'Manrope',sans-serif;font-weight:800;font-size:clamp(28px,3.4vw,40px);color:#1C2B3A;line-height:1.08;letter-spacing:-1.1px;margin-bottom:14px;max-width:640px;">How points are scored across eight factors</h2>
-    <p style="font-family:'Inter',sans-serif;font-size:15px;color:#6B7A8D;line-height:1.75;max-width:620px;margin-bottom:36px;">You must reach at least 65 points to be eligible, but competitive invitations frequently require 85–95+. Small, strategic gains — a higher English band, a partner assessment, or a regional nomination — often decide the outcome.</p>
-    <div class="pts-grid" style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px;"><div style="background:#ffffff;border:1px solid #E2DDD9;border-radius:14px;padding:24px;"><div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px;"><div style="font-family:'Manrope',sans-serif;font-weight:700;font-size:15px;color:#1C2B3A;">Age</div><div style="font-family:'Manrope',sans-serif;font-weight:800;font-size:18px;color:#9E8548;">30 pts</div></div><div style="font-family:'Inter',sans-serif;font-size:13px;color:#6B7A8D;line-height:1.6;">Maximum at 25–32 years; tapers to zero at 45.</div></div><div style="background:#ffffff;border:1px solid #E2DDD9;border-radius:14px;padding:24px;"><div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px;"><div style="font-family:'Manrope',sans-serif;font-weight:700;font-size:15px;color:#1C2B3A;">English</div><div style="font-family:'Manrope',sans-serif;font-weight:800;font-size:18px;color:#9E8548;">20 pts</div></div><div style="font-family:'Inter',sans-serif;font-size:13px;color:#6B7A8D;line-height:1.6;">Superior English earns the most.</div></div><div style="background:#ffffff;border:1px solid #E2DDD9;border-radius:14px;padding:24px;"><div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px;"><div style="font-family:'Manrope',sans-serif;font-weight:700;font-size:15px;color:#1C2B3A;">Skilled Employment</div><div style="font-family:'Manrope',sans-serif;font-weight:800;font-size:18px;color:#9E8548;">20 pts</div></div><div style="font-family:'Inter',sans-serif;font-size:13px;color:#6B7A8D;line-height:1.6;">Overseas and Australian experience counted separately.</div></div><div style="background:#ffffff;border:1px solid #E2DDD9;border-radius:14px;padding:24px;"><div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px;"><div style="font-family:'Manrope',sans-serif;font-weight:700;font-size:15px;color:#1C2B3A;">Qualifications</div><div style="font-family:'Manrope',sans-serif;font-weight:800;font-size:18px;color:#9E8548;">20 pts</div></div><div style="font-family:'Inter',sans-serif;font-size:13px;color:#6B7A8D;line-height:1.6;">Doctorate, bachelor, diploma, or trade qualification.</div></div><div style="background:#ffffff;border:1px solid #E2DDD9;border-radius:14px;padding:24px;"><div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px;"><div style="font-family:'Manrope',sans-serif;font-weight:700;font-size:15px;color:#1C2B3A;">Australian Study</div><div style="font-family:'Manrope',sans-serif;font-weight:800;font-size:18px;color:#9E8548;">5–10 pts</div></div><div style="font-family:'Inter',sans-serif;font-size:13px;color:#6B7A8D;line-height:1.6;">Study requirement, regional study, specialist education.</div></div><div style="background:#ffffff;border:1px solid #E2DDD9;border-radius:14px;padding:24px;"><div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px;"><div style="font-family:'Manrope',sans-serif;font-weight:700;font-size:15px;color:#1C2B3A;">Partner Skills</div><div style="font-family:'Manrope',sans-serif;font-weight:800;font-size:18px;color:#9E8548;">10 pts</div></div><div style="font-family:'Inter',sans-serif;font-size:13px;color:#6B7A8D;line-height:1.6;">Skilled partner, or single/PR-partner concessions.</div></div><div style="background:#ffffff;border:1px solid #E2DDD9;border-radius:14px;padding:24px;"><div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px;"><div style="font-family:'Manrope',sans-serif;font-weight:700;font-size:15px;color:#1C2B3A;">State Nomination</div><div style="font-family:'Manrope',sans-serif;font-weight:800;font-size:18px;color:#9E8548;">5–15 pts</div></div><div style="font-family:'Inter',sans-serif;font-size:13px;color:#6B7A8D;line-height:1.6;">+5 for 190, +15 for 491 regional nomination.</div></div><div style="background:#ffffff;border:1px solid #E2DDD9;border-radius:14px;padding:24px;"><div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px;"><div style="font-family:'Manrope',sans-serif;font-weight:700;font-size:15px;color:#1C2B3A;">Community Language</div><div style="font-family:'Manrope',sans-serif;font-weight:800;font-size:18px;color:#9E8548;">5 pts</div></div><div style="font-family:'Inter',sans-serif;font-size:13px;color:#6B7A8D;line-height:1.6;">NAATI credentialed translator / interpreter.</div></div></div>
-  </div>
-</section><section id="189" style="background:#ffffff;padding:80px 40px;scroll-margin-top:80px;">
-  <div style="max-width:1200px;margin:0 auto;">
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start;">
-      <div>
-        <div style="display:inline-block;background:#2F486D;color:#ffffff;font-family:'Inter',sans-serif;font-size:11px;font-weight:700;padding:5px 14px;border-radius:6px;letter-spacing:0.07em;text-transform:uppercase;margin-bottom:16px;">Subclass 189</div>
-        <h2 style="font-family:'Manrope',sans-serif;font-weight:800;font-size:clamp(28px,3.5vw,40px);color:#1C2B3A;line-height:1.1;letter-spacing:-1px;margin-bottom:16px;">Skilled Independent Visa</h2>
-        <p style="font-family:'Inter',sans-serif;font-size:15px;color:#6B7A8D;line-height:1.75;margin-bottom:24px;">Australia’s most sought-after skilled visa — a permanent residence visa granted purely on points, with no employer or state sponsorship. It offers complete freedom to live and work anywhere in the country.</p>
-        <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:28px;"><div style="display:flex;align-items:start;gap:10px;"><div style="width:6px;height:6px;background:#9E8548;border-radius:50%;margin-top:7px;flex-shrink:0;"></div><span style="font-family:'Inter',sans-serif;font-size:14px;color:#374151;line-height:1.6;">Permanent residency from day one</span></div><div style="display:flex;align-items:start;gap:10px;"><div style="width:6px;height:6px;background:#9E8548;border-radius:50%;margin-top:7px;flex-shrink:0;"></div><span style="font-family:'Inter',sans-serif;font-size:14px;color:#374151;line-height:1.6;">No state or employer sponsorship required</span></div><div style="display:flex;align-items:start;gap:10px;"><div style="width:6px;height:6px;background:#9E8548;border-radius:50%;margin-top:7px;flex-shrink:0;"></div><span style="font-family:'Inter',sans-serif;font-size:14px;color:#374151;line-height:1.6;">Live and work anywhere in Australia</span></div><div style="display:flex;align-items:start;gap:10px;"><div style="width:6px;height:6px;background:#9E8548;border-radius:50%;margin-top:7px;flex-shrink:0;"></div><span style="font-family:'Inter',sans-serif;font-size:14px;color:#374151;line-height:1.6;">Include partner and dependent children</span></div><div style="display:flex;align-items:start;gap:10px;"><div style="width:6px;height:6px;background:#9E8548;border-radius:50%;margin-top:7px;flex-shrink:0;"></div><span style="font-family:'Inter',sans-serif;font-size:14px;color:#374151;line-height:1.6;">Citizenship pathway after 4 years of residence</span></div></div>
-        <a href="/#contact" class="btn-primary">Check Subclass 189 Eligibility</a>
-      </div>
-      <div style="background:#EBE8E8;border-radius:20px;padding:32px;border:1px solid #D8D4D4;">
-        <h3 style="font-family:'Manrope',sans-serif;font-weight:700;font-size:16px;color:#1C2B3A;margin-bottom:24px;padding-bottom:16px;border-bottom:1px solid #D8D4D4;">Key Requirements</h3>
-        <div style="display:flex;flex-direction:column;gap:16px;"><div style="display:flex;justify-content:space-between;align-items:center;"><span style="font-family:'Inter',sans-serif;font-size:14px;color:#6B7A8D;">Minimum Points</span><span style="font-family:'Manrope',sans-serif;font-weight:700;font-size:15px;color:#2F486D;">65 points</span></div><div style="height:1px;background:#D8D4D4;"></div><div style="display:flex;justify-content:space-between;align-items:center;"><span style="font-family:'Inter',sans-serif;font-size:14px;color:#6B7A8D;">Age Limit</span><span style="font-family:'Manrope',sans-serif;font-weight:700;font-size:15px;color:#2F486D;">Under 45</span></div><div style="height:1px;background:#D8D4D4;"></div><div style="display:flex;justify-content:space-between;align-items:center;"><span style="font-family:'Inter',sans-serif;font-size:14px;color:#6B7A8D;">English</span><span style="font-family:'Manrope',sans-serif;font-weight:700;font-size:15px;color:#2F486D;">Competent (IELTS 6)</span></div><div style="height:1px;background:#D8D4D4;"></div><div style="display:flex;justify-content:space-between;align-items:center;"><span style="font-family:'Inter',sans-serif;font-size:14px;color:#6B7A8D;">Skills Assessment</span><span style="font-family:'Manrope',sans-serif;font-weight:700;font-size:15px;color:#2F486D;">Required</span></div><div style="height:1px;background:#D8D4D4;"></div><div style="display:flex;justify-content:space-between;align-items:center;"><span style="font-family:'Inter',sans-serif;font-size:14px;color:#6B7A8D;">Processing Time</span><span style="font-family:'Manrope',sans-serif;font-weight:700;font-size:15px;color:#2F486D;">7–9 months</span></div><div style="height:1px;background:#D8D4D4;"></div><div style="display:flex;justify-content:space-between;align-items:center;"><span style="font-family:'Inter',sans-serif;font-size:14px;color:#6B7A8D;">Visa Duration</span><span style="font-family:'Manrope',sans-serif;font-weight:700;font-size:15px;color:#2F486D;">Permanent</span></div><div style="height:1px;background:#D8D4D4;"></div></div>
-        
+      <div class="hw-bot">
+        <ol class="hw-steps">
+          <li><span class="hw-c">01 / 05</span><h3>Skills Assessment</h3><p>Have your qualifications and experience verified by the relevant assessing authority for your nominated occupation.</p></li>
+          <li><span class="hw-c">02 / 05</span><h3>Expression of Interest</h3><p>Submit an EOI in SkillSelect with your claimed points, occupation, and preferred subclasses.</p></li>
+          <li><span class="hw-c">03 / 05</span><h3>State Nomination / Invitation</h3><p>Receive a state nomination (190/491) or a direct invitation to apply (189) in an invitation round.</p></li>
+          <li><span class="hw-c">04 / 05</span><h3>Visa Application</h3><p>Lodge a complete, decision-ready application within 60 days, with all supporting evidence.</p></li>
+          <li><span class="hw-c">05 / 05</span><h3>Grant &amp; PR Pathway</h3><p>Receive your visa grant — permanent (189/190) or provisional with a clear PR transition (491 → 191).</p></li>
+        </ol>
       </div>
     </div>
   </div>
-</section><section id="190" style="background:#EBE8E8;padding:80px 40px;scroll-margin-top:80px;">
-  <div style="max-width:1200px;margin:0 auto;">
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start;">
-      <div>
-        <div style="display:inline-block;background:#2F486D;color:#ffffff;font-family:'Inter',sans-serif;font-size:11px;font-weight:700;padding:5px 14px;border-radius:6px;letter-spacing:0.07em;text-transform:uppercase;margin-bottom:16px;">Subclass 190</div>
-        <h2 style="font-family:'Manrope',sans-serif;font-weight:800;font-size:clamp(28px,3.5vw,40px);color:#1C2B3A;line-height:1.1;letter-spacing:-1px;margin-bottom:16px;">Skilled Nominated Visa</h2>
-        <p style="font-family:'Inter',sans-serif;font-size:15px;color:#6B7A8D;line-height:1.75;margin-bottom:24px;">A permanent visa for skilled workers nominated by an Australian state or territory. Nomination adds an automatic 5 points and is ideal for applicants who need a small boost to become competitive.</p>
-        <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:28px;"><div style="display:flex;align-items:start;gap:10px;"><div style="width:6px;height:6px;background:#9E8548;border-radius:50%;margin-top:7px;flex-shrink:0;"></div><span style="font-family:'Inter',sans-serif;font-size:14px;color:#374151;line-height:1.6;">+5 points from state or territory nomination</span></div><div style="display:flex;align-items:start;gap:10px;"><div style="width:6px;height:6px;background:#9E8548;border-radius:50%;margin-top:7px;flex-shrink:0;"></div><span style="font-family:'Inter',sans-serif;font-size:14px;color:#374151;line-height:1.6;">Permanent residency from grant</span></div><div style="display:flex;align-items:start;gap:10px;"><div style="width:6px;height:6px;background:#9E8548;border-radius:50%;margin-top:7px;flex-shrink:0;"></div><span style="font-family:'Inter',sans-serif;font-size:14px;color:#374151;line-height:1.6;">Commit to live in the nominating state (2 years)</span></div><div style="display:flex;align-items:start;gap:10px;"><div style="width:6px;height:6px;background:#9E8548;border-radius:50%;margin-top:7px;flex-shrink:0;"></div><span style="font-family:'Inter',sans-serif;font-size:14px;color:#374151;line-height:1.6;">Aligned to each state’s occupation demand lists</span></div><div style="display:flex;align-items:start;gap:10px;"><div style="width:6px;height:6px;background:#9E8548;border-radius:50%;margin-top:7px;flex-shrink:0;"></div><span style="font-family:'Inter',sans-serif;font-size:14px;color:#374151;line-height:1.6;">Include family on the same application</span></div></div>
-        <a href="/#contact" class="btn-primary">Check Subclass 190 Eligibility</a>
-      </div>
-      <div style="background:#ffffff;border-radius:20px;padding:32px;border:1px solid #E2DDD9;">
-        <h3 style="font-family:'Manrope',sans-serif;font-weight:700;font-size:16px;color:#1C2B3A;margin-bottom:24px;padding-bottom:16px;border-bottom:1px solid #E2DDD9;">Key Requirements</h3>
-        <div style="display:flex;flex-direction:column;gap:16px;"><div style="display:flex;justify-content:space-between;align-items:center;"><span style="font-family:'Inter',sans-serif;font-size:14px;color:#6B7A8D;">Minimum Points</span><span style="font-family:'Manrope',sans-serif;font-weight:700;font-size:15px;color:#2F486D;">65 (incl. +5)</span></div><div style="height:1px;background:#E2DDD9;"></div><div style="display:flex;justify-content:space-between;align-items:center;"><span style="font-family:'Inter',sans-serif;font-size:14px;color:#6B7A8D;">Nominated By</span><span style="font-family:'Manrope',sans-serif;font-weight:700;font-size:15px;color:#2F486D;">State / Territory</span></div><div style="height:1px;background:#E2DDD9;"></div><div style="display:flex;justify-content:space-between;align-items:center;"><span style="font-family:'Inter',sans-serif;font-size:14px;color:#6B7A8D;">Age Limit</span><span style="font-family:'Manrope',sans-serif;font-weight:700;font-size:15px;color:#2F486D;">Under 45</span></div><div style="height:1px;background:#E2DDD9;"></div><div style="display:flex;justify-content:space-between;align-items:center;"><span style="font-family:'Inter',sans-serif;font-size:14px;color:#6B7A8D;">English</span><span style="font-family:'Manrope',sans-serif;font-weight:700;font-size:15px;color:#2F486D;">Competent (IELTS 6)</span></div><div style="height:1px;background:#E2DDD9;"></div><div style="display:flex;justify-content:space-between;align-items:center;"><span style="font-family:'Inter',sans-serif;font-size:14px;color:#6B7A8D;">Processing Time</span><span style="font-family:'Manrope',sans-serif;font-weight:700;font-size:15px;color:#2F486D;">12–17 months</span></div><div style="height:1px;background:#E2DDD9;"></div><div style="display:flex;justify-content:space-between;align-items:center;"><span style="font-family:'Inter',sans-serif;font-size:14px;color:#6B7A8D;">Visa Duration</span><span style="font-family:'Manrope',sans-serif;font-weight:700;font-size:15px;color:#2F486D;">Permanent</span></div><div style="height:1px;background:#E2DDD9;"></div></div>
-        
-      </div>
+</section>
+
+<section class="sc pg pg-white" id="points">
+  <div class="sc-wrap">
+    <p class="sc-k pg-k" data-rise>The Points Test</p><h2 class="sc-h pg-h" data-rise>How points are scored across eight factors</h2><p class="pg-p pg-lead" data-rise>You must reach at least 65 points to be eligible, but competitive invitations frequently require 85–95+. Small, strategic gains — a higher English band, a partner assessment, or a regional nomination — often decide the outcome.</p>
+    <ul class="ppt"><li data-rise><strong class="t">Age</strong><b>30 pts</b><p>Maximum at 25–32 years; tapers to zero at 45.</p></li><li data-rise><strong class="t">English</strong><b>20 pts</b><p>Superior English earns the most.</p></li><li data-rise><strong class="t">Skilled Employment</strong><b>20 pts</b><p>Overseas and Australian experience counted separately.</p></li><li data-rise><strong class="t">Qualifications</strong><b>20 pts</b><p>Doctorate, bachelor, diploma, or trade qualification.</p></li><li data-rise><strong class="t">Australian Study</strong><b>5–10 pts</b><p>Study requirement, regional study, specialist education.</p></li><li data-rise><strong class="t">Partner Skills</strong><b>10 pts</b><p>Skilled partner, or single/PR-partner concessions.</p></li><li data-rise><strong class="t">State Nomination</strong><b>5–15 pts</b><p>+5 for 190, +15 for 491 regional nomination.</p></li><li data-rise><strong class="t">Community Language</strong><b>5 pts</b><p>NAATI credentialed translator / interpreter.</p></li></ul>
+  </div>
+</section>
+
+<section class="sc vp" id="189" style="--c:10,26,48;--acc:#D8BE7C;">
+  <div class="vp-g">
+    <div class="vp-film">
+      <div class="pw-vid"><img class="pw-poster" src="uploads/scenes/pw-189-800.webp" srcset="uploads/scenes/pw-189-800.webp 800w, uploads/scenes/pw-189-1600.webp 1600w" sizes="100vw" width="1600" height="900" alt="Ferries crossing Sydney Harbour in front of the Opera House" loading="lazy" decoding="async">
+            <video class="pw-v" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" data-src="uploads/video/pw-189-hi.mp4" data-src-s="uploads/video/pw-189-lo.mp4"></video></div>
+      <span class="pw-n" aria-hidden="true">189</span><span class="pw-n pw-no" aria-hidden="true">189</span>
+      <p class="pw-loc">Sydney, New South Wales</p>
+      <div class="vp-t"><p class="sc-k">Subclass 189</p><h2>Skilled Independent Visa</h2></div>
+    </div>
+    <div class="vp-b">
+      <p class="pg-p" data-rise>Australia’s most sought-after skilled visa — a permanent residence visa granted purely on points, with no employer or state sponsorship. It offers complete freedom to live and work anywhere in the country.</p>
+      <ul class="pck" data-rise><li>Permanent residency from day one</li><li>No state or employer sponsorship required</li><li>Live and work anywhere in Australia</li><li>Include partner and dependent children</li><li>Citizenship pathway after 4 years of residence</li></ul>
+      <div class="pg-act" data-rise><a class="sc-btn" href="/#contact">Check Subclass 189 Eligibility</a></div>
+      <h3 class="pg-sub" data-rise>Key Requirements</h3>
+      <dl class="pkv" data-rise><div><dt>Minimum Points</dt><dd>65 points</dd></div><div><dt>Age Limit</dt><dd>Under 45</dd></div><div><dt>English</dt><dd>Competent (IELTS 6)</dd></div><div><dt>Skills Assessment</dt><dd>Required</dd></div><div><dt>Processing Time</dt><dd>7–9 months</dd></div><div><dt>Visa Duration</dt><dd>Permanent</dd></div></dl>
     </div>
   </div>
-</section><section id="491" style="background:#ffffff;padding:80px 40px;scroll-margin-top:80px;">
-  <div style="max-width:1200px;margin:0 auto;">
-    <div style="display:inline-block;background:#9E8548;color:#ffffff;font-family:'Inter',sans-serif;font-size:11px;font-weight:700;padding:5px 14px;border-radius:6px;letter-spacing:0.07em;text-transform:uppercase;margin-bottom:16px;">Subclass 491</div>
-    <h2 style="font-family:'Manrope',sans-serif;font-weight:800;font-size:clamp(28px,3.5vw,40px);color:#1C2B3A;line-height:1.1;letter-spacing:-1px;margin-bottom:16px;max-width:700px;">Skilled Work Regional (Provisional) Visa</h2>
-    <p style="font-family:'Inter',sans-serif;font-size:15px;color:#6B7A8D;line-height:1.75;max-width:720px;margin-bottom:14px;">A 5-year provisional visa for skilled migrants willing to live and work in regional Australia. It carries the largest points bonus in the program and leads to permanent residence via the Subclass 191 after three years of regional residence and income.</p>
-    <p style="font-family:'Inter',sans-serif;font-size:15px;color:#6B7A8D;line-height:1.75;max-width:720px;margin-bottom:36px;">The 491 runs in two distinct streams — choose the one that matches who is supporting your application.</p>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:40px;">
-      <div style="background:#2F486D;border-radius:20px;padding:34px;">
-        <div style="font-family:'Inter',sans-serif;font-size:11px;font-weight:700;color:#d4b06a;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:10px;">Stream 01</div>
-        <h3 style="font-family:'Manrope',sans-serif;font-weight:800;font-size:22px;color:#ffffff;margin-bottom:14px;">Regional Sponsored Stream</h3>
-        <p style="font-family:'Inter',sans-serif;font-size:14px;color:rgba(255,255,255,0.7);line-height:1.7;margin-bottom:22px;">Nominated by a participating state or territory government to address skill shortages in designated regional areas. The most common route into the 491.</p>
-        <div style="display:flex;flex-direction:column;gap:12px;"><div style="display:flex;align-items:start;gap:10px;"><div style="width:6px;height:6px;background:#d4b06a;border-radius:50%;margin-top:7px;flex-shrink:0;"></div><span style="font-family:'Inter',sans-serif;font-size:14px;color:rgba(255,255,255,0.88);line-height:1.5;">+15 points for regional nomination</span></div><div style="display:flex;align-items:start;gap:10px;"><div style="width:6px;height:6px;background:#d4b06a;border-radius:50%;margin-top:7px;flex-shrink:0;"></div><span style="font-family:'Inter',sans-serif;font-size:14px;color:rgba(255,255,255,0.88);line-height:1.5;">Nominated by a state / territory</span></div><div style="display:flex;align-items:start;gap:10px;"><div style="width:6px;height:6px;background:#d4b06a;border-radius:50%;margin-top:7px;flex-shrink:0;"></div><span style="font-family:'Inter',sans-serif;font-size:14px;color:rgba(255,255,255,0.88);line-height:1.5;">Must live & work in a designated regional area</span></div><div style="display:flex;align-items:start;gap:10px;"><div style="width:6px;height:6px;background:#d4b06a;border-radius:50%;margin-top:7px;flex-shrink:0;"></div><span style="font-family:'Inter',sans-serif;font-size:14px;color:rgba(255,255,255,0.88);line-height:1.5;">PR via Subclass 191 after 3 years</span></div></div>
-      </div>
-      <div style="background:#EBE8E8;border-radius:20px;padding:34px;border:1px solid #D8D4D4;">
-        <div style="font-family:'Inter',sans-serif;font-size:11px;font-weight:700;color:#9E8548;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:10px;">Stream 02</div>
-        <h3 style="font-family:'Manrope',sans-serif;font-weight:800;font-size:22px;color:#1C2B3A;margin-bottom:14px;">Family Sponsored Stream</h3>
-        <p style="font-family:'Inter',sans-serif;font-size:14px;color:#6B7A8D;line-height:1.7;margin-bottom:22px;">Sponsored by an eligible relative who is an Australian citizen or permanent resident living in a designated regional area — no state nomination required.</p>
-        <div style="display:flex;flex-direction:column;gap:12px;"><div style="display:flex;align-items:start;gap:10px;"><div style="width:6px;height:6px;background:#9E8548;border-radius:50%;margin-top:7px;flex-shrink:0;"></div><span style="font-family:'Inter',sans-serif;font-size:14px;color:#374151;line-height:1.6;">+15 points for family sponsorship</span></div><div style="display:flex;align-items:start;gap:10px;"><div style="width:6px;height:6px;background:#9E8548;border-radius:50%;margin-top:7px;flex-shrink:0;"></div><span style="font-family:'Inter',sans-serif;font-size:14px;color:#374151;line-height:1.6;">Sponsor must be an eligible relative in a regional area</span></div><div style="display:flex;align-items:start;gap:10px;"><div style="width:6px;height:6px;background:#9E8548;border-radius:50%;margin-top:7px;flex-shrink:0;"></div><span style="font-family:'Inter',sans-serif;font-size:14px;color:#374151;line-height:1.6;">Same regional living & working obligations</span></div><div style="display:flex;align-items:start;gap:10px;"><div style="width:6px;height:6px;background:#9E8548;border-radius:50%;margin-top:7px;flex-shrink:0;"></div><span style="font-family:'Inter',sans-serif;font-size:14px;color:#374151;line-height:1.6;">Identical PR pathway via Subclass 191</span></div></div>
-      </div>
+</section>
+
+<section class="sc vp vp-r" id="190" style="--c:28,46,74;--acc:#F1B7A6;">
+  <div class="vp-g">
+    <div class="vp-film">
+      <div class="pw-vid"><img class="pw-poster" src="uploads/scenes/pw-190-800.webp" srcset="uploads/scenes/pw-190-800.webp 800w, uploads/scenes/pw-190-1600.webp 1600w" sizes="100vw" width="1600" height="900" alt="The towers of central Melbourne seen from a city park" loading="lazy" decoding="async">
+            <video class="pw-v" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" data-src="uploads/video/pw-190-hi.mp4" data-src-s="uploads/video/pw-190-lo.mp4"></video></div>
+      <span class="pw-n" aria-hidden="true">190</span><span class="pw-n pw-no" aria-hidden="true">190</span>
+      <p class="pw-loc">Melbourne, Victoria</p>
+      <div class="vp-t"><p class="sc-k">Subclass 190</p><h2>Skilled Nominated Visa</h2></div>
     </div>
-    <div style="background:#FBF8F2;border:1px solid #E8DEC8;border-radius:16px;padding:28px 32px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:24px;">
-      <div><div style="font-family:'Inter',sans-serif;font-size:12px;color:#9E8548;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:6px;">Regional Benefits</div><div style="font-family:'Inter',sans-serif;font-size:13px;color:#6B7A8D;line-height:1.65;">Priority processing, lower competition, dedicated occupation lists, and access to regional state nominations unavailable for 189.</div></div>
-      <div><div style="font-family:'Inter',sans-serif;font-size:12px;color:#9E8548;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:6px;">Regional Obligations</div><div style="font-family:'Inter',sans-serif;font-size:13px;color:#6B7A8D;line-height:1.65;">Live, work, and study only in a designated regional area for the duration of the provisional visa.</div></div>
-      <div><div style="font-family:'Inter',sans-serif;font-size:12px;color:#9E8548;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:6px;">PR Transition (191)</div><div style="font-family:'Inter',sans-serif;font-size:13px;color:#6B7A8D;line-height:1.65;">After 3 years holding the 491 and meeting minimum taxable income, transition to the permanent Subclass 191.</div></div>
-    </div>
-    <div style="margin-top:32px;"><a href="/#contact" class="btn-primary">Check 491 Eligibility</a></div>
-  </div>
-</section><section id="compare" style="background:#EBE8E8;padding:80px 40px;">
-  <div style="max-width:1200px;margin:0 auto;">
-    <div class="section-tag" style="margin-bottom:18px;">Side by Side</div>
-    <h2 style="font-family:'Manrope',sans-serif;font-weight:800;font-size:clamp(28px,3.4vw,40px);color:#1C2B3A;line-height:1.08;letter-spacing:-1.1px;margin-bottom:32px;">189 vs 190 vs 491 — which fits your profile?</h2>
-    <div style="background:#ffffff;border:1px solid #E2DDD9;border-radius:18px;overflow:hidden;">
-      <div style="display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;background:#2F486D;">
-        <div style="padding:18px 24px;font-family:'Inter',sans-serif;font-size:12px;font-weight:700;color:rgba(255,255,255,0.55);text-transform:uppercase;letter-spacing:0.08em;">Criterion</div>
-        <div style="padding:18px 24px;font-family:'Manrope',sans-serif;font-size:15px;font-weight:800;color:#ffffff;">Subclass 189</div>
-        <div style="padding:18px 24px;font-family:'Manrope',sans-serif;font-size:15px;font-weight:800;color:#ffffff;">Subclass 190</div>
-        <div style="padding:18px 24px;font-family:'Manrope',sans-serif;font-size:15px;font-weight:800;color:#d4b06a;">Subclass 491</div>
-      </div>
-      <div style="display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;background:#ffffff;border-top:1px solid #EBE8E8;"><div style="padding:16px 24px;font-family:'Inter',sans-serif;font-size:13px;font-weight:600;color:#1C2B3A;">Visa type</div><div style="padding:16px 24px;font-family:'Inter',sans-serif;font-size:13px;color:#6B7A8D;line-height:1.5;">Permanent</div><div style="padding:16px 24px;font-family:'Inter',sans-serif;font-size:13px;color:#6B7A8D;line-height:1.5;">Permanent</div><div style="padding:16px 24px;font-family:'Inter',sans-serif;font-size:13px;color:#6B7A8D;line-height:1.5;">Provisional (5 yrs)</div></div><div style="display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;background:#F8F9FB;border-top:1px solid #EBE8E8;"><div style="padding:16px 24px;font-family:'Inter',sans-serif;font-size:13px;font-weight:600;color:#1C2B3A;">Sponsorship</div><div style="padding:16px 24px;font-family:'Inter',sans-serif;font-size:13px;color:#6B7A8D;line-height:1.5;">None</div><div style="padding:16px 24px;font-family:'Inter',sans-serif;font-size:13px;color:#6B7A8D;line-height:1.5;">State / Territory</div><div style="padding:16px 24px;font-family:'Inter',sans-serif;font-size:13px;color:#6B7A8D;line-height:1.5;">State or eligible family</div></div><div style="display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;background:#ffffff;border-top:1px solid #EBE8E8;"><div style="padding:16px 24px;font-family:'Inter',sans-serif;font-size:13px;font-weight:600;color:#1C2B3A;">Points bonus</div><div style="padding:16px 24px;font-family:'Inter',sans-serif;font-size:13px;color:#6B7A8D;line-height:1.5;">—</div><div style="padding:16px 24px;font-family:'Inter',sans-serif;font-size:13px;color:#6B7A8D;line-height:1.5;">+5</div><div style="padding:16px 24px;font-family:'Inter',sans-serif;font-size:13px;color:#6B7A8D;line-height:1.5;">+15</div></div><div style="display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;background:#F8F9FB;border-top:1px solid #EBE8E8;"><div style="padding:16px 24px;font-family:'Inter',sans-serif;font-size:13px;font-weight:600;color:#1C2B3A;">Where you can live</div><div style="padding:16px 24px;font-family:'Inter',sans-serif;font-size:13px;color:#6B7A8D;line-height:1.5;">Anywhere</div><div style="padding:16px 24px;font-family:'Inter',sans-serif;font-size:13px;color:#6B7A8D;line-height:1.5;">Nominating state</div><div style="padding:16px 24px;font-family:'Inter',sans-serif;font-size:13px;color:#6B7A8D;line-height:1.5;">Designated regional areas</div></div><div style="display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;background:#ffffff;border-top:1px solid #EBE8E8;"><div style="padding:16px 24px;font-family:'Inter',sans-serif;font-size:13px;font-weight:600;color:#1C2B3A;">PR pathway</div><div style="padding:16px 24px;font-family:'Inter',sans-serif;font-size:13px;color:#6B7A8D;line-height:1.5;">Immediate</div><div style="padding:16px 24px;font-family:'Inter',sans-serif;font-size:13px;color:#6B7A8D;line-height:1.5;">Immediate</div><div style="padding:16px 24px;font-family:'Inter',sans-serif;font-size:13px;color:#6B7A8D;line-height:1.5;">Via Subclass 191 (3 yrs)</div></div><div style="display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;background:#F8F9FB;border-top:1px solid #EBE8E8;"><div style="padding:16px 24px;font-family:'Inter',sans-serif;font-size:13px;font-weight:600;color:#1C2B3A;">Typical applicant</div><div style="padding:16px 24px;font-family:'Inter',sans-serif;font-size:13px;color:#6B7A8D;line-height:1.5;">High-scoring, in-demand occupation</div><div style="padding:16px 24px;font-family:'Inter',sans-serif;font-size:13px;color:#6B7A8D;line-height:1.5;">Strong profile needing +5</div><div style="padding:16px 24px;font-family:'Inter',sans-serif;font-size:13px;color:#6B7A8D;line-height:1.5;">Flexible on location, wants max points</div></div><div style="display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;background:#ffffff;border-top:1px solid #EBE8E8;"><div style="padding:16px 24px;font-family:'Inter',sans-serif;font-size:13px;font-weight:600;color:#1C2B3A;">Occupation list</div><div style="padding:16px 24px;font-family:'Inter',sans-serif;font-size:13px;color:#6B7A8D;line-height:1.5;">MLTSSL</div><div style="padding:16px 24px;font-family:'Inter',sans-serif;font-size:13px;color:#6B7A8D;line-height:1.5;">State lists (MLTSSL/STSOL)</div><div style="padding:16px 24px;font-family:'Inter',sans-serif;font-size:13px;color:#6B7A8D;line-height:1.5;">Regional occupation lists</div></div><div style="display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;background:#F8F9FB;border-top:1px solid #EBE8E8;"><div style="padding:16px 24px;font-family:'Inter',sans-serif;font-size:13px;font-weight:600;color:#1C2B3A;">Best for</div><div style="padding:16px 24px;font-family:'Inter',sans-serif;font-size:13px;color:#6B7A8D;line-height:1.5;">Maximum freedom</div><div style="padding:16px 24px;font-family:'Inter',sans-serif;font-size:13px;color:#6B7A8D;line-height:1.5;">State-aligned occupations</div><div style="padding:16px 24px;font-family:'Inter',sans-serif;font-size:13px;color:#6B7A8D;line-height:1.5;">Fastest route to an invitation</div></div>
+    <div class="vp-b">
+      <p class="pg-p" data-rise>A permanent visa for skilled workers nominated by an Australian state or territory. Nomination adds an automatic 5 points and is ideal for applicants who need a small boost to become competitive.</p>
+      <ul class="pck" data-rise><li>+5 points from state or territory nomination</li><li>Permanent residency from grant</li><li>Commit to live in the nominating state (2 years)</li><li>Aligned to each state’s occupation demand lists</li><li>Include family on the same application</li></ul>
+      <div class="pg-act" data-rise><a class="sc-btn" href="/#contact">Check Subclass 190 Eligibility</a></div>
+      <h3 class="pg-sub" data-rise>Key Requirements</h3>
+      <dl class="pkv" data-rise><div><dt>Minimum Points</dt><dd>65 (incl. +5)</dd></div><div><dt>Nominated By</dt><dd>State / Territory</dd></div><div><dt>Age Limit</dt><dd>Under 45</dd></div><div><dt>English</dt><dd>Competent (IELTS 6)</dd></div><div><dt>Processing Time</dt><dd>12–17 months</dd></div><div><dt>Visa Duration</dt><dd>Permanent</dd></div></dl>
     </div>
   </div>
-</section><section id="faq" style="background:#ffffff;padding:80px 40px;">
-  <div style="max-width:860px;margin:0 auto;">
-    <div class="section-tag" style="margin-bottom:18px;">Frequently Asked</div>
-    <h2 style="font-family:'Manrope',sans-serif;font-weight:800;font-size:clamp(28px,3.4vw,40px);color:#1C2B3A;line-height:1.08;letter-spacing:-1.1px;margin-bottom:32px;">GSM questions, answered</h2>
-    <details class="faq-item"><summary>How many points do I need for GSM?<span class="faq-icon" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M6 1v10M1 6h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span></summary><div class="faq-a">You need a minimum of 65 points to submit a valid EOI, but the invitation cut-off is often considerably higher and varies by occupation. Many in-demand occupations see invitations issued at 85–95+ points, so the goal is always to maximise rather than just meet the minimum.</div></details>
-    <details class="faq-item"><summary>Do I need a skills assessment before applying?<span class="faq-icon" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M6 1v10M1 6h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span></summary><div class="faq-a">Yes. A positive skills assessment from the relevant assessing authority for your nominated occupation is mandatory for every GSM subclass and must be valid at the time of invitation. We confirm the correct authority and prepare your evidence before you lodge an EOI.</div></details>
-    <details class="faq-item"><summary>What is the difference between 189 and 491?<span class="faq-icon" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M6 1v10M1 6h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span></summary><div class="faq-a">The 189 is an immediate permanent visa with no sponsorship and full freedom of location. The 491 is a 5-year provisional regional visa that gives +15 points and transitions to permanent residence (Subclass 191) after three years of regional residence and income.</div></details>
-    <details class="faq-item"><summary>Can my partner and children be included?<span class="faq-icon" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M6 1v10M1 6h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span></summary><div class="faq-a">Yes. Your partner and dependent children can be included in a single GSM application. A skilled partner may also add points to your claim, and concessions apply if your partner is an Australian citizen/PR or you are applying as a single applicant.</div></details>
-    <details class="faq-item"><summary>How long does the process take?<span class="faq-icon" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M6 1v10M1 6h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span></summary><div class="faq-a">Timelines vary by subclass and occupation. Subclass 189 typically takes 7–9 months from invitation to grant, while 190 and 491 often run 12–18 months given current state nomination and processing volumes — plus preparation time for skills assessment, English testing, and EOI before that.</div></details>
+</section>
+
+<section class="sc vp vp-top" id="491" style="--c:10,26,48;--acc:#D8BE7C;">
+  <div class="vp-g">
+    <div class="vp-film">
+      <div class="pw-vid"><img class="pw-poster" src="uploads/scenes/pw-491-800.webp" srcset="uploads/scenes/pw-491-800.webp 800w, uploads/scenes/pw-491-1600.webp 1600w" sizes="100vw" width="1600" height="900" alt="The towers of central Perth above Elizabeth Quay, seen from the air" loading="lazy" decoding="async">
+            <video class="pw-v" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" data-src="uploads/video/pw-491-hi.mp4" data-src-s="uploads/video/pw-491-lo.mp4"></video></div>
+      <span class="pw-n" aria-hidden="true">491</span><span class="pw-n pw-no" aria-hidden="true">491</span>
+      <p class="pw-loc">Perth, Western Australia</p>
+      <div class="vp-t"><p class="sc-k">Subclass 491</p><h2>Skilled Work Regional (Provisional) Visa</h2></div>
+    </div>
+    <div class="vp-b">
+      <p class="pg-p" data-rise>A 5-year provisional visa for skilled migrants willing to live and work in regional Australia. It carries the largest points bonus in the program and leads to permanent residence via the Subclass 191 after three years of regional residence and income.</p><p class="pg-p" data-rise>The 491 runs in two distinct streams — choose the one that matches who is supporting your application.</p>
+      <div class="vp-2"><div data-rise><p class="sc-k">Stream 01</p><h3>Regional Sponsored Stream</h3><p class="pg-p">Nominated by a participating state or territory government to address skill shortages in designated regional areas. The most common route into the 491.</p><ul class="pck"><li>+15 points for regional nomination</li><li>Nominated by a state / territory</li><li>Must live & work in a designated regional area</li><li>PR via Subclass 191 after 3 years</li></ul></div><div data-rise><p class="sc-k">Stream 02</p><h3>Family Sponsored Stream</h3><p class="pg-p">Sponsored by an eligible relative who is an Australian citizen or permanent resident living in a designated regional area — no state nomination required.</p><ul class="pck"><li>+15 points for family sponsorship</li><li>Sponsor must be an eligible relative in a regional area</li><li>Same regional living & working obligations</li><li>Identical PR pathway via Subclass 191</li></ul></div></div>
+      <ol class="p3"><li data-rise><strong class="t">Regional Benefits</strong><p>Priority processing, lower competition, dedicated occupation lists, and access to regional state nominations unavailable for 189.</p></li><li data-rise><strong class="t">Regional Obligations</strong><p>Live, work, and study only in a designated regional area for the duration of the provisional visa.</p></li><li data-rise><strong class="t">PR Transition (191)</strong><p>After 3 years holding the 491 and meeting minimum taxable income, transition to the permanent Subclass 191.</p></li></ol>
+      <div class="pg-act" data-rise><a class="sc-btn" href="/#contact">Check 491 Eligibility</a></div>
+    </div>
   </div>
-</section><section style="background:#EBE8E8;padding:72px 40px;"><div style="max-width:1200px;margin:0 auto;"><div class="section-tag" style="margin-bottom:18px;">Related Visa Pathways</div><h2 style="font-family:'Manrope',sans-serif;font-weight:800;font-size:clamp(26px,3vw,34px);color:#1C2B3A;letter-spacing:-1px;margin-bottom:28px;">Explore other Australia pathways</h2><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;"><a href="australia-employer-sponsored" style="background:#ffffff;border:1px solid #E2DDD9;border-radius:16px;padding:26px;text-decoration:none;display:block;transition:transform 0.25s,box-shadow 0.25s;" onmouseover="this.style.transform='translateY(-4px)';this.style.boxShadow='0 12px 32px rgba(47,72,109,0.12)'" onmouseout="this.style.transform='';this.style.boxShadow=''"><div style="font-family:'Inter',sans-serif;font-size:11px;font-weight:700;color:#9E8548;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:10px;">Sponsored Work</div><div style="font-family:'Manrope',sans-serif;font-weight:800;font-size:18px;color:#1C2B3A;margin-bottom:8px;line-height:1.2;">Employer Sponsored Visas</div><div style="font-family:'Inter',sans-serif;font-size:13px;color:#6B7A8D;line-height:1.6;">482, 186 and 407 — work-based routes with strong PR transitions.</div><div style="font-family:'Inter',sans-serif;font-size:12px;color:#2F486D;font-weight:600;margin-top:14px;">Learn more →</div></a><a href="australia-skills-assessment" style="background:#ffffff;border:1px solid #E2DDD9;border-radius:16px;padding:26px;text-decoration:none;display:block;transition:transform 0.25s,box-shadow 0.25s;" onmouseover="this.style.transform='translateY(-4px)';this.style.boxShadow='0 12px 32px rgba(47,72,109,0.12)'" onmouseout="this.style.transform='';this.style.boxShadow=''"><div style="font-family:'Inter',sans-serif;font-size:11px;font-weight:700;color:#9E8548;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:10px;">Assessment</div><div style="font-family:'Manrope',sans-serif;font-weight:800;font-size:18px;color:#1C2B3A;margin-bottom:8px;line-height:1.2;">Skills Assessment Authorities</div><div style="font-family:'Inter',sans-serif;font-size:13px;color:#6B7A8D;line-height:1.6;">Find the right assessing body for your occupation.</div><div style="font-family:'Inter',sans-serif;font-size:12px;color:#2F486D;font-weight:600;margin-top:14px;">Learn more →</div></a><a href="australia-national-innovation-visa" style="background:#ffffff;border:1px solid #E2DDD9;border-radius:16px;padding:26px;text-decoration:none;display:block;transition:transform 0.25s,box-shadow 0.25s;" onmouseover="this.style.transform='translateY(-4px)';this.style.boxShadow='0 12px 32px rgba(47,72,109,0.12)'" onmouseout="this.style.transform='';this.style.boxShadow=''"><div style="font-family:'Inter',sans-serif;font-size:11px;font-weight:700;color:#9E8548;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:10px;">Elite Talent</div><div style="font-family:'Manrope',sans-serif;font-weight:800;font-size:18px;color:#1C2B3A;margin-bottom:8px;line-height:1.2;">National Innovation Visa</div><div style="font-family:'Inter',sans-serif;font-size:13px;color:#6B7A8D;line-height:1.6;">For exceptional founders, researchers and global talent.</div><div style="font-family:'Inter',sans-serif;font-size:12px;color:#2F486D;font-weight:600;margin-top:14px;">Learn more →</div></a></div></div></section><section id="contact" style="background:#1C2B3A;padding:80px 40px;"><div style="max-width:900px;margin:0 auto;text-align:center;"><div class="section-tag" style="background:rgba(158,133,72,0.15);border-color:rgba(158,133,72,0.3);color:#d4b06a;margin-bottom:24px;">Free Assessment</div><h2 style="font-family:'Manrope',sans-serif;font-weight:800;font-size:clamp(32px,4vw,48px);color:#ffffff;line-height:1.05;letter-spacing:-1.5px;margin-bottom:16px;">Ready to start your GSM application?</h2><p style="font-family:'Inter',sans-serif;font-size:17px;color:rgba(255,255,255,0.6);line-height:1.7;margin-bottom:40px;">Book a free consultation — we’ll calculate your points, confirm your occupation, and map the fastest route to an invitation.</p><div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap;"><a href="tel:+96550610991" class="btn-primary" style="font-size:15px;padding:15px 32px;">Call +965 5061 0991</a><a href="mailto:info@truviaconsultants.com" class="btn-outline" style="color:#ffffff;border-color:rgba(255,255,255,0.3);font-size:15px;padding:14px 32px;">Email Us</a></div></div></section><!-- FOOTER -->
-<footer style="background:#0F1C2E;padding:72px 40px 36px;">
+</section>
+
+<section class="sc pg pg-navy" id="compare">
+  <div class="sc-wrap">
+    <p class="sc-k pg-k" data-rise>Side by Side</p><h2 class="sc-h pg-h" data-rise>189 vs 190 vs 491 — which fits your profile?</h2>
+    <div class="ptb-w" data-rise><table class="ptb"><thead><tr><th scope="col">Criterion</th><th scope="col">Subclass 189</th><th scope="col">Subclass 190</th><th scope="col">Subclass 491</th></tr></thead><tbody><tr><th scope="row">Visa type</th><td>Permanent</td><td>Permanent</td><td>Provisional (5 yrs)</td></tr><tr><th scope="row">Sponsorship</th><td>None</td><td>State / Territory</td><td>State or eligible family</td></tr><tr><th scope="row">Points bonus</th><td>—</td><td>+5</td><td>+15</td></tr><tr><th scope="row">Where you can live</th><td>Anywhere</td><td>Nominating state</td><td>Designated regional areas</td></tr><tr><th scope="row">PR pathway</th><td>Immediate</td><td>Immediate</td><td>Via Subclass 191 (3 yrs)</td></tr><tr><th scope="row">Typical applicant</th><td>High-scoring, in-demand occupation</td><td>Strong profile needing +5</td><td>Flexible on location, wants max points</td></tr><tr><th scope="row">Occupation list</th><td>MLTSSL</td><td>State lists (MLTSSL/STSOL)</td><td>Regional occupation lists</td></tr><tr><th scope="row">Best for</th><td>Maximum freedom</td><td>State-aligned occupations</td><td>Fastest route to an invitation</td></tr></tbody></table></div>
+  </div>
+</section>
+
+<section class="sc fq" id="faq">
+  <div class="sc-wrap fq-grid">
+    <div class="fq-l"><p class="sc-k fq-k" data-rise>Frequently Asked</p><h2 class="sc-h pg-h" data-rise>GSM questions, answered</h2></div>
+    <div data-rise>
+      <details class="faq-item"><summary>How many points do I need for GSM?<span class="faq-icon" aria-hidden="true"><svg width="12" height="12" viewbox="0 0 12 12" fill="none"><path d="M6 1v10M1 6h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></svg></span></summary><div class="faq-a">You need a minimum of 65 points to submit a valid EOI, but the invitation cut-off is often considerably higher and varies by occupation. Many in-demand occupations see invitations issued at 85–95+ points, so the goal is always to maximise rather than just meet the minimum.</div></details>
+      <details class="faq-item"><summary>Do I need a skills assessment before applying?<span class="faq-icon" aria-hidden="true"><svg width="12" height="12" viewbox="0 0 12 12" fill="none"><path d="M6 1v10M1 6h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></svg></span></summary><div class="faq-a">Yes. A positive skills assessment from the relevant assessing authority for your nominated occupation is mandatory for every GSM subclass and must be valid at the time of invitation. We confirm the correct authority and prepare your evidence before you lodge an EOI.</div></details>
+      <details class="faq-item"><summary>What is the difference between 189 and 491?<span class="faq-icon" aria-hidden="true"><svg width="12" height="12" viewbox="0 0 12 12" fill="none"><path d="M6 1v10M1 6h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></svg></span></summary><div class="faq-a">The 189 is an immediate permanent visa with no sponsorship and full freedom of location. The 491 is a 5-year provisional regional visa that gives +15 points and transitions to permanent residence (Subclass 191) after three years of regional residence and income.</div></details>
+      <details class="faq-item"><summary>Can my partner and children be included?<span class="faq-icon" aria-hidden="true"><svg width="12" height="12" viewbox="0 0 12 12" fill="none"><path d="M6 1v10M1 6h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></svg></span></summary><div class="faq-a">Yes. Your partner and dependent children can be included in a single GSM application. A skilled partner may also add points to your claim, and concessions apply if your partner is an Australian citizen/PR or you are applying as a single applicant.</div></details>
+      <details class="faq-item"><summary>How long does the process take?<span class="faq-icon" aria-hidden="true"><svg width="12" height="12" viewbox="0 0 12 12" fill="none"><path d="M6 1v10M1 6h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></svg></span></summary><div class="faq-a">Timelines vary by subclass and occupation. Subclass 189 typically takes 7–9 months from invitation to grant, while 190 and 491 often run 12–18 months given current state nomination and processing volumes — plus preparation time for skills assessment, English testing, and EOI before that.</div></details>
+    </div>
+  </div>
+</section>
+
+<section class="sc pg pg-white">
+  <div class="sc-wrap">
+    <p class="sc-k pg-k" data-rise>Related Visa Pathways</p><h2 class="sc-h pg-h" data-rise>Explore other Australia pathways</h2>
+    <div class="plk plk-m" data-rise><a href="australia-employer-sponsored"><small>Sponsored Work</small><b>Employer Sponsored Visas</b><span>482, 186 and 407 — work-based routes with strong PR transitions.</span><em>Learn more →</em></a><a href="australia-skills-assessment"><small>Assessment</small><b>Skills Assessment Authorities</b><span>Find the right assessing body for your occupation.</span><em>Learn more →</em></a><a href="australia-national-innovation-visa"><small>Elite Talent</small><b>National Innovation Visa</b><span>For exceptional founders, researchers and global talent.</span><em>Learn more →</em></a></div>
+  </div>
+</section>
+
+<section class="sc pg pcta" id="contact">
+  <div class="sc-wrap">
+    <p class="sc-k pg-k" data-rise>Free Assessment</p><h2 class="sc-h pg-h" data-rise>Ready to start your GSM application?</h2><p class="pg-p" data-rise>Book a free consultation — we’ll calculate your points, confirm your occupation, and map the fastest route to an invitation.</p>
+    <div class="pg-act" data-rise><a class="sc-btn" href="tel:+96550610991">Call +965 5061 0991</a><a class="pg-btn2" href="mailto:info@truviaconsultants.com">Email Us</a></div>
+  </div>
+</section>
+</main>
+
+<footer class="ft" style="background:#0F1C2E;padding:72px 40px 36px;">
   <div style="max-width:1200px;margin:0 auto;">
     <div style="display:grid;grid-template-columns:1.8fr 1fr 1.2fr 1fr 1fr;gap:40px;margin-bottom:56px;">
       <div>
@@ -550,242 +473,11 @@ src="https://www.facebook.com/tr?id=1937357283786150&ev=PageView&noscript=1"
       <a href="/" style="font-family:'Inter',sans-serif;font-size:13px;color:rgba(255,255,255,0.4);text-decoration:none;" onmouseover="this.style.color='#9E8548'" onmouseout="this.style.color='rgba(255,255,255,0.4)'">← Back to Home</a>
     </div>
   </div>
+  <div class="ft-big" aria-hidden="true">TRUVIA</div>
 </footer>
+
 <a href="https://wa.me/96550610991" target="_blank" style="position:fixed;bottom:28px;right:28px;z-index:1000;width:54px;height:54px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 16px rgba(37,211,102,0.4);text-decoration:none;transition:transform 0.2s;" onmouseover="this.style.transform='scale(1.1)'" onmouseout="this.style.transform='scale(1)'"><svg width="26" height="26" viewBox="0 0 26 26" fill="white"><path d="M13 2C7 2 2 7 2 13c0 2 .6 3.9 1.6 5.5L2 24l5.7-1.5C9.2 23.4 11 24 13 24c6 0 11-5 11-11S19 2 13 2zm5.8 15.2c-.3.7-1.4 1.3-2 1.4-.5.1-1.1.1-1.7-.1s-1.3-.5-2.1-.9c-3.4-1.7-5.6-5.1-5.8-5.4-.2-.3-1.2-1.6-1.2-3s.7-2.2 1-2.5c.3-.3.6-.4.9-.4h.6c.2 0 .4 0 .6.5l1.1 2.7c.1.2.1.4 0 .6l-.6.9c-.1.1-.2.3-.1.5.5.9 1.2 1.7 2 2.4.7.6 1.6 1.1 2.4 1.3.2.1.3 0 .5-.1l.8-.9c.2-.2.4-.3.6-.2l2.7 1.3c.2.1.4.3.4.5v.8z"/></svg></a>
 
-
-<script>
-document.addEventListener("DOMContentLoaded", function () {
-
-    window.openDD = (wrap) => { const p = wrap.querySelector('.dd-panel'); if (p) p.classList.add('open'); };
-    window.closeDD = (wrap) => { const p = wrap.querySelector('.dd-panel'); if (p) p.classList.remove('open'); };
-
-    // ── Premium motion engine ──
-    setTimeout(function(){
-      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if(reduce) return;
-      function hide(el){
-        var d = el.getAttribute('data-om-delay') || 0;
-        el.style.opacity = '0';
-        el.style.transform = 'translateY(34px)';
-        el.style.transition = 'opacity .85s cubic-bezier(.16,1,.3,1) '+d+'ms, transform .85s cubic-bezier(.16,1,.3,1) '+d+'ms';
-      }
-      function show(el){ el.style.opacity='1'; el.style.transform='translateY(0)'; el.setAttribute('data-om-shown','1'); setTimeout(function(){ el.style.transition=''; if(!/reveal/.test(el.className)){ el.style.transform=''; el.style.opacity=''; } },900); }
-      var io = new IntersectionObserver(function(es){
-        es.forEach(function(e){ if(e.isIntersecting){ show(e.target); io.unobserve(e.target); } });
-      }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
-      function tag(el, delay){
-        if(el.getAttribute('data-om-tagged')) return;
-        el.setAttribute('data-om-tagged','1');
-        if(delay) el.setAttribute('data-om-delay', delay);
-        hide(el);
-        var r = el.getBoundingClientRect();
-        if(r.top < (window.innerHeight||800) && r.bottom > -40){ requestAnimationFrame(function(){ requestAnimationFrame(function(){ show(el); }); }); }
-        else { io.observe(el); }
-      }
-
-      // 1) Headings
-      document.querySelectorAll('section h1, section h2').forEach(function(h){ tag(h, 0); });
-      // 2) Grid cards — staggered
-      document.querySelectorAll('section [style*="grid-template-columns"] > *').forEach(function(el,i){ tag(el, (i%4)*95); });
-      // 3) Subheads + standalone paragraphs
-      document.querySelectorAll('section h3, section > div > p').forEach(function(el){ if(!el.closest('[style*="grid-template-columns"]')) tag(el, 0); });
-
-      // 4) Magnetic buttons
-      document.querySelectorAll('.btn-primary, a[class*="btn"]').forEach(function(btn){
-        var base = btn.style.transition || '';
-        btn.style.transition = (base ? base + ',' : '') + 'transform .3s cubic-bezier(.16,1,.3,1)';
-        btn.addEventListener('mousemove', function(e){ var r=btn.getBoundingClientRect(); btn.style.transform='translate('+((e.clientX-r.left-r.width/2)*0.22)+'px,'+((e.clientY-r.top-r.height/2)*0.34)+'px)'; });
-        btn.addEventListener('mouseleave', function(){ btn.style.transform='translate(0,0)'; });
-      });
-
-      // 5) Hero parallax
-      var heroBg = document.querySelector('section [style*="cover"]');
-      if(heroBg){ heroBg.style.transform='scale(1.06)'; heroBg.style.willChange='transform'; window.addEventListener('scroll', function(){ var y=window.scrollY; if(y<800) heroBg.style.transform='translateY('+(y*0.16)+'px) scale(1.06)'; }, {passive:true}); }
-
-      // 6) Floating ambient orbs
-      var hero = document.querySelector('section');
-      if(hero){
-        if(getComputedStyle(hero).position==='static') hero.style.position='relative';
-        var o1=document.createElement('div'); o1.style.cssText='position:absolute;top:-120px;left:8%;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(47,72,109,0.16) 0%,transparent 65%);animation:omFloat 22s ease-in-out infinite;pointer-events:none;z-index:1;';
-        var o2=document.createElement('div'); o2.style.cssText='position:absolute;bottom:-80px;right:14%;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,rgba(158,133,72,0.12) 0%,transparent 65%);animation:omFloat2 18s ease-in-out infinite;pointer-events:none;z-index:1;';
-        hero.appendChild(o1); hero.appendChild(o2);
-      }
-
-
-
-      // ── Premium cursor-reactive interactions ──
-      (function(){
-        function addCursorGlow(cards, gc) {
-          cards.forEach(function(card) {
-            var gl=document.createElement('div');
-            gl.style.cssText='position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity 0.4s;z-index:1;';
-            if(getComputedStyle(card).position==='static') card.style.position='relative';
-            card.insertBefore(gl,card.firstChild);
-            card.addEventListener('mousemove',function(e){
-              var r=card.getBoundingClientRect();
-              var cx=((e.clientX-r.left)/r.width*100).toFixed(1)+'%';
-              var cy=((e.clientY-r.top)/r.height*100).toFixed(1)+'%';
-              gl.style.background='radial-gradient(circle at '+cx+' '+cy+','+(gc||'rgba(158,133,72,0.14)')+' 0%,transparent 55%)';
-              gl.style.opacity='1';
-            },{passive:true});
-            card.addEventListener('mouseleave',function(){gl.style.opacity='0';});
-          });
-        }
-        function addCardTilt(cards,opts) {
-          opts=opts||{};
-          cards.forEach(function(card) {
-            var mo=card.getAttribute('onmouseover')||'';
-            if(mo.indexOf('translateY')!==-1){card.removeAttribute('onmouseover');card.removeAttribute('onmouseout');}
-            var gl=document.createElement('div');
-            gl.style.cssText='position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity 0.4s;z-index:1;';
-            if(getComputedStyle(card).position==='static') card.style.position='relative';
-            card.insertBefore(gl,card.firstChild);
-            var t=opts.maxTilt||7; var gc=opts.glow||'rgba(158,133,72,0.14)';
-            card.addEventListener('mousemove',function(e){
-              var r=card.getBoundingClientRect();
-              var cx=(e.clientX-r.left)/r.width; var cy=(e.clientY-r.top)/r.height;
-              var rx=(cy-0.5)*-t; var ry=(cx-0.5)*t;
-              card.style.transition='transform 0.1s linear,box-shadow 0.1s linear';
-              card.style.transform='perspective(900px) rotateX('+rx+'deg) rotateY('+ry+'deg) translateZ(10px)';
-              card.style.boxShadow='0 24px 56px rgba(0,0,0,0.2),0 8px 20px rgba(0,0,0,0.1)';
-              gl.style.background='radial-gradient(circle at '+(cx*100).toFixed(1)+'% '+(cy*100).toFixed(1)+'%,'+gc+' 0%,transparent 55%)';
-              gl.style.opacity='1';
-            },{passive:true});
-            card.addEventListener('mouseleave',function(){
-              card.style.transition='transform 0.7s cubic-bezier(.16,1,.3,1),box-shadow 0.7s cubic-bezier(.16,1,.3,1)';
-              card.style.transform='perspective(900px) rotateX(0) rotateY(0) translateZ(0)';
-              card.style.boxShadow=''; gl.style.opacity='0';
-            });
-          });
-        }
-        function upgradeCTA() {
-          var cta=document.getElementById('contact');
-          if(!cta) return;
-          cta.style.background='#07111F'; cta.style.padding='110px 48px';
-          cta.style.position='relative'; cta.style.overflow='hidden';
-          ['position:absolute;inset:0;background:radial-gradient(ellipse 85% 60% at 50% 110%,rgba(47,72,109,0.62) 0%,transparent 60%);pointer-events:none;',
-           'position:absolute;inset:0;background:radial-gradient(ellipse 55% 55% at 76% 48%,rgba(158,133,72,0.1) 0%,transparent 56%);pointer-events:none;',
-           'position:absolute;inset:0;background:radial-gradient(ellipse 40% 40% at 18% 28%,rgba(47,72,109,0.25) 0%,transparent 52%);pointer-events:none;',
-           'position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent 5%,rgba(158,133,72,0.3) 28%,rgba(232,200,112,0.55) 50%,rgba(158,133,72,0.3) 72%,transparent 95%);'
-          ].forEach(function(css){var d=document.createElement('div');d.style.cssText=css;cta.insertBefore(d,cta.firstChild);});
-          cta.querySelectorAll('a.btn-primary').forEach(function(btn){
-            btn.style.background='linear-gradient(135deg,#2F486D,#3d5f8f)';
-            btn.style.fontSize='15px'; btn.style.padding='18px 38px'; btn.style.borderRadius='13px';
-            btn.style.boxShadow='0 8px 32px rgba(47,72,109,0.38)';
-            btn.style.transition='transform 0.25s cubic-bezier(.16,1,.3,1),box-shadow 0.25s';
-            btn.addEventListener('mouseover',function(){btn.style.transform='translateY(-4px)';btn.style.boxShadow='0 18px 56px rgba(47,72,109,0.5)';});
-            btn.addEventListener('mouseout',function(){btn.style.transform='translateY(0)';btn.style.boxShadow='0 8px 32px rgba(47,72,109,0.38)';});
-          });
-          cta.querySelectorAll('a.btn-outline').forEach(function(btn){
-            btn.style.fontSize='15px'; btn.style.padding='18px 38px'; btn.style.borderRadius='13px';
-            btn.style.transition='transform 0.25s cubic-bezier(.16,1,.3,1),box-shadow 0.25s';
-            btn.addEventListener('mouseover',function(){btn.style.transform='translateY(-4px)';btn.style.boxShadow='0 8px 28px rgba(47,72,109,0.2)';});
-            btn.addEventListener('mouseout',function(){btn.style.transform='translateY(0)';btn.style.boxShadow='';});
-          });
-        }
-        // Process step cards — full 3D tilt
-        addCardTilt(Array.from(document.querySelectorAll('#pathway [style*="border-radius:16px"]')),{maxTilt:6,glow:'rgba(212,176,106,0.12)'});
-        // Points factor cards — full 3D tilt
-        addCardTilt(Array.from(document.querySelectorAll('#points [style*="border-radius:14px"]')),{maxTilt:5,glow:'rgba(158,133,72,0.1)'});
-        // Foundation section mini-stat cards
-        addCardTilt(Array.from(document.querySelectorAll('#what [style*="border-radius:14px"][style*="padding:24px"]')),{maxTilt:5,glow:'rgba(47,72,109,0.12)'});
-        // 491 stream cards
-        addCursorGlow(Array.from(document.querySelectorAll('[id="491"] [style*="border-radius:20px"][style*="padding:34px"]')),'rgba(158,133,72,0.12)');
-        // 189/190 requirement boxes
-        addCursorGlow(Array.from(document.querySelectorAll('[id="189"] [style*="border-radius:20px"], [id="190"] [style*="border-radius:20px"]')),'rgba(47,72,109,0.1)');
-        upgradeCTA();
-      })();
-      // ── Premium upgrades ──
-
-      // A) Cursor spotlight
-      var glow = document.getElementById('om-cursor-glow');
-      if(!glow){ glow = document.createElement('div'); glow.id='om-cursor-glow'; document.body.appendChild(glow); }
-      document.addEventListener('mousemove', function(e){
-        glow.style.left = e.clientX + 'px';
-        glow.style.top = e.clientY + 'px';
-        var el = document.elementFromPoint(e.clientX, e.clientY);
-        var dark = el && el.closest('section,nav,footer');
-        glow.style.opacity = dark ? '1' : '0';
-      });
-
-      // B) Gold shimmer on CTAs
-      document.querySelectorAll('a[style*="background:#9E8548"], a[style*="background:#2F486D"], a[style*="background: #9E8548"], a[style*="background: #2F486D"], a[style*="background:linear-gradient"][style*="9E8548"], a[style*="background:linear-gradient"][style*="2F486D"]').forEach(function(btn){
-        btn.classList.add('om-btn-gold');
-      });
-      // Also catch any a/button with inline background set by hover handlers
-      document.querySelectorAll('section a, section button').forEach(function(btn){
-        var s = btn.getAttribute('style') || '';
-        if(s.includes('#9E8548') || s.includes('#2F486D') || s.includes('background:#C09040')) btn.classList.add('om-btn-gold');
-      });
-
-      // C) Accent lines before every h2
-      document.querySelectorAll('section h2').forEach(function(h2){
-        if(h2.previousElementSibling && h2.previousElementSibling.classList.contains('om-line')) return;
-        var line = document.createElement('span');
-        line.className = 'om-line';
-        line.style.cssText = 'display:block;height:2px;background:linear-gradient(90deg,#9E8548,transparent);border-radius:2px;transform-origin:left;width:60px;margin-bottom:14px;';
-        h2.parentNode.insertBefore(line, h2);
-        var lio = new IntersectionObserver(function(es){
-          es.forEach(function(e){
-            if(e.isIntersecting){
-              e.target.style.animation = 'omLineGrow 0.9s cubic-bezier(.16,1,.3,1) forwards';
-              lio.unobserve(e.target);
-            }
-          });
-        },{threshold:0.5});
-        lio.observe(line);
-      });
-
-      // D) Word-by-word hero h1
-      var heroH1 = document.querySelector('section:first-of-type h1');
-      if(heroH1 && !heroH1.getAttribute('data-words-done')){
-        heroH1.setAttribute('data-words-done','1');
-        var words = heroH1.textContent.trim().split(/\s+/);
-        heroH1.innerHTML = words.map(function(w,i){
-          return '<span style="display:inline-block;opacity:0;animation:omWordIn 0.7s cubic-bezier(.16,1,.3,1) '+(180+i*90)+'ms both;">'+w+'<\/span>';
-        }).join(' ');
-      }
-
-      // E) Counter animations
-      function omCount(el){
-        var target = parseFloat(el.getAttribute('data-count'));
-        var suffix = el.getAttribute('data-suffix') || '';
-        var dur = 1800;
-        var start = Date.now();
-        var tick = function(){
-          var p = Math.min((Date.now()-start)/dur,1);
-          var ease = 1-Math.pow(1-p,3);
-          el.textContent = (target>=1000 ? Math.round(ease*target).toLocaleString() : (Number.isInteger(target) ? Math.round(ease*target) : (ease*target).toFixed(1))) + suffix;
-          if(p<1) requestAnimationFrame(tick);
-        };
-        tick();
-      }
-      var cio = new IntersectionObserver(function(es){
-        es.forEach(function(e){ if(e.isIntersecting){ omCount(e.target); cio.unobserve(e.target); } });
-      },{threshold:0.6});
-      document.querySelectorAll('[data-count]').forEach(function(el){ cio.observe(el); });
-
-      // F) Page transition
-      document.querySelectorAll('a[href$=".dc.html"]').forEach(function(a){
-        a.addEventListener('click', function(e){
-          var href = a.getAttribute('href');
-          if(!href || href.startsWith('#') || href.startsWith('http')) return;
-          e.preventDefault();
-          document.body.style.transition = 'opacity 0.3s ease';
-          document.body.style.opacity = '0';
-          setTimeout(function(){ window.location.href = href; }, 300);
-        });
-      });
-
-      // 7) Hard safety net — guarantee everything visible
-      setTimeout(function(){ document.querySelectorAll('[data-om-tagged]:not([data-om-shown])').forEach(function(el){ show(el); }); }, 2600);
-    }, 120);
-
-  
-});
-</script>
-<script src="motion-engine.js" defer></script>
 <script src="mobile.js" defer></script>
 <script src="search.js" defer></script>
 </body>

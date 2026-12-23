@@ -1,0 +1,169 @@
+/* Truvia — motion for every page after the home page (styles in pages.css).
+   Each page is plain readable HTML first. Motion is only added here, when "reduce motion" is off.
+   Tool and reading pages load this file without GSAP: they get the gentle "rise into view" and nothing else. */
+(function () {
+  'use strict';
+  var d = document, root = d.documentElement, g = window.gsap, ST = window.ScrollTrigger, T = window.Truvia || {};
+  var mq = function (q) { return !!(window.matchMedia && window.matchMedia(q).matches); };
+  var reduce = T.reduce != null ? T.reduce : mq('(prefers-reduced-motion: reduce)');
+  var on = !!(g && ST) && !reduce;
+  var $ = function (s, r) { return (r || d).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || d).querySelectorAll(s)); };
+  var small = mq('(max-width: 860px)'), save = !!(navigator.connection && navigator.connection.saveData);
+  var NAV = 68;
+
+  /* ── films: each loads shortly before it is seen and plays only while it is on screen ── */
+  function films() {
+    var vids = $$('video[data-src]'); if (!vids.length || reduce || save || !('IntersectionObserver' in window)) return;
+    var load = function (v) {
+      if (v._tv) return; v._tv = true;
+      v.addEventListener('playing', function () { v.classList.add('is-live'); });
+      /* the still behind the film is its own first frame, so fading out just before the end hides the loop point */
+      v.addEventListener('timeupdate', function () {
+        if (v.duration) v.classList.toggle('is-fade', v.duration - v.currentTime < .8 || v.currentTime < .1);
+      });
+      v.preload = 'metadata';
+      v.src = v.getAttribute(small ? 'data-src-s' : 'data-src') || v.getAttribute('data-src');
+    };
+    var near = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { load(e.target); near.unobserve(e.target); } }); }, { rootMargin: '60% 0px' });
+    var seen = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        var v = e.target;
+        if (e.isIntersecting) { load(v); if (v.paused) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } }
+        else if (v._tv && !v.paused) v.pause();
+      });
+    }, { threshold: .08 });
+    vids.forEach(function (v) { near.observe(v); seen.observe(v); });
+  }
+
+  /* ── rise into view: one calm entrance per block, staggered when several arrive together ── */
+  function rise() {
+    var els = $$('[data-rise]'); if (!els.length) return;
+    if (reduce || !('IntersectionObserver' in window)) return;
+    root.classList.add('is-js');
+    var io = new IntersectionObserver(function (es) {
+      var k = 0;
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        e.target.style.setProperty('--i', k++); e.target.classList.add('is-in'); io.unobserve(e.target);
+      });
+    }, { rootMargin: '0px 0px -9% 0px', threshold: .06 });
+    els.forEach(function (el) { io.observe(el); });
+    /* safety: nothing may stay hidden if the observer never fires */
+    window.addEventListener('load', function () { setTimeout(function () { els.forEach(function (el) { var r = el.getBoundingClientRect(); if (r.top < innerHeight && r.bottom > 0) el.classList.add('is-in'); }); }, 1200); });
+  }
+
+  /* ── numbers count up once ── */
+  function counts() {
+    if (!on) return;
+    $$('[data-count]').forEach(function (box) {
+      var dds = $$('dd', box);
+      ST.create({ trigger: box, start: 'top 82%', once: true, onEnter: function () {
+        dds.forEach(function (dd, k) {
+          var txt = dd.textContent, parts = txt.split(/(\d[\d,]*)/), o = { v: 0 };
+          if (parts.length < 2) return;
+          dd.style.minWidth = dd.offsetWidth + 'px';
+          g.to(o, { v: 1, duration: 1.5, delay: .1 + k * .12, ease: 'power2.out',
+            onUpdate: function () {
+              dd.textContent = parts.map(function (s, j) {
+                if (!(j % 2)) return s;
+                var n = Math.round(+s.replace(/,/g, '') * o.v);
+                return s.indexOf(',') > -1 ? n.toLocaleString('en-US') : String(n);
+              }).join('');
+            },
+            onComplete: function () { dd.textContent = txt; dd.style.minWidth = ''; } });
+        });
+      } });
+    });
+  }
+
+  /* ── hero: the word arrives letter by letter, the heading line by line; the layers part as you scroll ── */
+  function hero() {
+    var h = $('.ph'); if (!h) return;
+    var word = $$('.ph-word', h), obj = $('.ph-obj img', h), nears = $$('.ph-near', h), bg = $('.ph-bg', h),
+        h1 = $('.ph-h', h), soft = $$('[data-in]', h), isObj = h.classList.contains('ph-o');
+    var done = function () { root.classList.add('tv-in'); };
+    if (!on) { done(); return; }
+    /* arriving from the home page's professions row, the object has just flown across: it must not enter twice */
+    var flown = false;
+    try { flown = !!obj && !!d.startViewTransition && d.referrer && new URL(d.referrer).origin === location.origin && /^\/(index(\.html)?)?$/.test(new URL(d.referrer).pathname); } catch (e) {}
+    var chars = [];
+    word.forEach(function (w) {
+      var t = w.textContent; w.textContent = '';
+      t.split('').forEach(function (ch) { var s = d.createElement('span'); s.textContent = ch === ' ' ? '\u00a0' : ch; w.appendChild(s); chars.push(s); });
+    });
+    var tl = g.timeline({ defaults: { ease: 'expo.out' }, onComplete: function () { g.set(soft, { clearProps: 'transform' }); } });
+    g.set(soft, { autoAlpha: 0, y: 24 });
+    done();
+    if (bg && !isObj) tl.fromTo(bg, { scale: 1.12 }, { scale: 1, duration: 2.2, ease: 'power3.out' }, 0);
+    if (chars.length) tl.fromTo(chars, { yPercent: 70, autoAlpha: 0 }, { yPercent: 0, autoAlpha: 1, duration: .6, stagger: word.length > 1 ? .015 : .03, ease: 'power4.out' }, .1);
+    if (obj) { g.set(obj, { x: 0, y: 0, xPercent: -50, yPercent: -50 }); if (!flown) tl.fromTo(obj, { scale: .88, y: 34 }, { scale: 1, y: 0, duration: 1.3 }, .1); }
+    nears.forEach(function (n, i) { tl.fromTo(n, { autoAlpha: 0, x: i % 2 ? -90 : 90, y: 60 }, { autoAlpha: .94, x: 0, y: 0, duration: 1.4 }, .25 + i * .1); });
+    var split = null;
+    var lines = function () {
+      if (!h1 || !window.SplitText) return null;
+      try { split = new window.SplitText(h1, { type: 'lines', mask: 'lines' }); return split.lines; } catch (e) { return null; }
+    };
+    var go = function () {
+      var ls = lines();
+      if (ls && ls.length) { g.set(h1, { autoAlpha: 1, y: 0 }); tl.fromTo(ls, { yPercent: 112 }, { yPercent: 0, duration: 1, stagger: .08, onComplete: function () { try { split.revert(); } catch (e) {} } }, .3); }
+      tl.to(soft.filter(function (el) { return !(ls && ls.length && el === h1); }), { autoAlpha: 1, y: 0, duration: .9, stagger: .07, ease: 'power3.out' }, .42);
+    };
+    if (d.fonts && d.fonts.ready) { var w8 = false, run = function () { if (!w8) { w8 = true; go(); } }; d.fonts.ready.then(run); setTimeout(run, 900); } else go();
+
+    /* scroll: the back moves least, the near cut-out most */
+    var sc = { trigger: h, start: 'top top+=' + NAV, end: 'bottom top', scrub: .5 };
+    if (bg) g.fromTo(bg, { yPercent: 0 }, { yPercent: 10, ease: 'none', scrollTrigger: sc });
+    word.forEach(function (w) { g.fromTo(w, { x: 0 }, { x: isObj ? 0 : -60, y: isObj ? 70 : 0, ease: 'none', scrollTrigger: sc }); });
+    nears.forEach(function (n, i) { g.fromTo(n, { yPercent: 0 }, { yPercent: i % 2 ? -46 : -70, ease: 'none', scrollTrigger: sc, immediateRender: false }); });
+    var holder = $('.ph-obj', h);
+    if (holder) g.fromTo(holder, { y: 0 }, { y: -90, ease: 'none', scrollTrigger: sc });
+
+    /* the object is never still: it floats, and leans toward the mouse (it sways by itself on phones). No flashes. */
+    if (obj) {
+      var L = { t0: performance.now(), mx: 0, my: 0, sx: 0, sy: 0, last: -1e9, vis: true, amp: 0 };
+      g.to(L, { amp: 1, duration: 1.4, delay: flown ? .3 : 1.1, ease: 'power2.out' });
+      h.addEventListener('pointermove', function (e) {
+        if (e.pointerType !== 'mouse') return;
+        var r = h.getBoundingClientRect();
+        L.mx = Math.max(-1, Math.min(1, (e.clientX - r.left) / r.width * 2 - 1)); L.my = Math.max(-1, Math.min(1, (e.clientY - r.top) / r.height * 2 - 1)); L.last = performance.now();
+      }, { passive: true });
+      if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { L.vis = es[0].isIntersecting; }).observe(h);
+      var w0 = word[0];
+      g.ticker.add(function () {
+        if (!L.vis || L.amp < .002) return;
+        var now = performance.now(), t = (now - L.t0) / 1000, mouse = now - L.last < 2600;
+        var ax = mouse ? L.mx : Math.sin(t * .62) * .55, ay = mouse ? L.my : Math.sin(t * .47 + 1.3) * .4;
+        L.sx += (ax - L.sx) * .06; L.sy += (ay - L.sy) * .06;
+        var bob = Math.sin(t * 1.15) * (small ? 6 : 10), ry = L.sx * 15 * L.amp, rx = -L.sy * 9 * L.amp, a = Math.sqrt(rx * rx + ry * ry);
+        obj.style.translate = (L.sx * 12 * L.amp).toFixed(2) + 'px ' + ((bob + L.sy * 8) * L.amp).toFixed(2) + 'px';
+        obj.style.rotate = a < .01 ? '0deg' : (rx / a).toFixed(4) + ' ' + (ry / a).toFixed(4) + ' 0 ' + a.toFixed(3) + 'deg';
+        if (w0) w0.style.translate = (-L.sx * 26 * L.amp).toFixed(2) + 'px ' + (-L.sy * 12 * L.amp).toFixed(2) + 'px';
+      });
+    }
+  }
+
+  /* ── scroll parallax for the photograph window and the visa films ── */
+  function drift() {
+    if (!on) return;
+    $$('.pband figure img').forEach(function (im) {
+      g.fromTo(im, { yPercent: -6 }, { yPercent: 7, ease: 'none', scrollTrigger: { trigger: im.parentNode, start: 'top bottom', end: 'bottom top', scrub: .5 } });
+    });
+    $$('.vp-film').forEach(function (f) {
+      var vid = $('.pw-vid', f), num = $$('.pw-n', f), st = { trigger: f, start: 'top bottom', end: 'top top+=' + NAV, scrub: .4 };
+      if (vid) g.fromTo(vid, { scale: 1.16 }, { scale: 1, ease: 'none', scrollTrigger: st });
+      if (num.length) g.fromTo(num, { xPercent: 14 }, { xPercent: 0, ease: 'none', scrollTrigger: st });
+    });
+    $$('.pth-n').forEach(function (n) { g.fromTo(n, { yPercent: 18 }, { yPercent: 0, duration: 1.4, ease: 'expo.out' }); });
+  }
+
+  /* ── footer: the giant word rises from the bottom edge (scenes.js does this where it is loaded) ── */
+  function foot() {
+    var b = $('.ft-big'); if (!b || !on || T.footDone) return; T.footDone = true;
+    g.fromTo(b, { yPercent: 58 }, { yPercent: 0, ease: 'none', scrollTrigger: { trigger: d.body, scrub: .4, invalidateOnRefresh: true,
+      start: function () { return ST.maxScroll(window) - b.offsetHeight * 1.15; }, end: 'max' } });
+  }
+
+  [films, rise, hero, counts, drift, foot].forEach(function (f) { try { f(); } catch (e) { root.classList.add('tv-in'); if (window.console) console.error(e); } });
+  if (on) window.addEventListener('load', function () { ST.sort(); ST.refresh(); });
+})();

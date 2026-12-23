@@ -513,4 +513,14 @@
     if (Math.abs(dx) > 46 && Math.abs(dx) > Math.abs(dy) * 1.3) go(dx < 0 ? 1 : -1);
   });
   D.row.addEventListener('pointercancel', function () { sx = null; });
+
+  // "See the full pathway": the lit object travels to its own page (browsers with cross-page view transitions; others load normally)
+  window.addEventListener('pageswap', function (e) {
+    if (!e.viewTransition || !isOpen) return;
+    var im = dlg.querySelector('.rkd-g.is-lit img'), to = (e.activation && e.activation.entry && e.activation.entry.url) || '';
+    if (!im || to.indexOf(D.btn.getAttribute('href')) < 0) return;
+    im.style.viewTransitionName = 'tv-obj';
+    e.viewTransition.finished.catch(function () {});
+  });
+  window.addEventListener('pageshow', function () { var im = dlg.querySelector('[style*="view-transition-name"]'); if (im) im.style.viewTransitionName = ''; });
 })();
