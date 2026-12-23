@@ -247,7 +247,11 @@
       var t = gsap.timeline({
         defaults: { ease: 'none' },
         scrollTrigger: {
-          trigger: root, start: function () { return 'top ' + navH() + 'px'; }, end: '+=95%',
+          // the same stretch of scrolling as the hold below, given as plain numbers: a second trigger on a
+          // held element that starts at the very top of the page is otherwise pushed to after the hold
+          trigger: root,
+          start: function () { return hold ? Math.max(0, hold.start) : 'top ' + navH() + 'px'; },
+          end: function () { return hold ? hold.end : '+=95%'; },
           scrub: T.lenis ? true : 0.5, invalidateOnRefresh: true,
           onRefreshInit: setOrigins,
           onUpdate: function (self) { pushing = self.progress > 0.03; pause('push', pushing); }
@@ -294,9 +298,11 @@
   }
   // computers: the distance the hero holds still for is reserved straight away, so the sections below
   // never shift once the entrance has played (the camera move itself is attached in scrollScenes)
+  var hold = null;
   if (!still && ScrollTrigger) gsap.matchMedia().add('(min-width: 861px)', function () {
-    ScrollTrigger.create({ trigger: root, start: function () { return 'top ' + (T.navH ? T.navH() : 0) + 'px'; },
+    hold = ScrollTrigger.create({ trigger: root, start: function () { return 'top ' + (T.navH ? T.navH() : 0) + 'px'; },
       end: '+=95%', pin: true, anticipatePin: 1, invalidateOnRefresh: true });
+    return function () { hold = null; };
   });
 
   // the name is drawn in Anton: wait for it (briefly) so the letters do not change shape mid-rise
