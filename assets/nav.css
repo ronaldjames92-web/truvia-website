@@ -216,10 +216,12 @@ html.tn-js #navbar.tn-route .tn-links:not(.is-drawn) .nav-link::after{transform:
 
 /* the scene */
 #navbar.tn-rt .dd-wrap{position:static;}
-#navbar.tn-rt .dd-panel{position:fixed;left:0;right:0;top:var(--tnh);height:min(440px,calc(100vh - var(--tnh) - 24px));min-width:0;margin:0;padding:0;border:0;display:grid;grid-template-columns:minmax(0,46fr) minmax(0,54fr);overflow:hidden;
+#navbar.tn-rt .dd-panel{position:fixed;left:0;right:0;top:var(--tnh);height:min(440px,calc(100vh - var(--tnh) - 24px));min-width:0;margin:0;padding:0;border:0;display:grid;--sw:46%;grid-template-columns:var(--sw) minmax(0,1fr);overflow:hidden;
   background:rgb(var(--c,10,26,48));color:#fff;opacity:1;visibility:visible;pointer-events:auto;transform:none;clip-path:inset(0 0 0 0);
   transition:clip-path .75s var(--tv-ease),opacity 0s,visibility 0s;}
 #navbar.tn.tn-rt .tn-links .dd-wrap>.dd-panel:not(.open){opacity:0;visibility:hidden;pointer-events:none;transform:none;clip-path:inset(0 0 100% 0);transition:clip-path .45s cubic-bezier(.4,0,.2,1),opacity 0s linear .45s,visibility 0s linear .45s;}
+/* a plain strip of the sheet's colour over the seam between scene and links: some browsers draw a hairline where the moving picture is cut off */
+#navbar.tn-rt .dd-panel::after{content:"";position:absolute;top:0;bottom:0;left:calc(var(--sw) - 3px);width:6px;z-index:5;background:rgb(var(--c,10,26,48));pointer-events:none;}
 /* moving from one open section to the next: the new scene fades in over the old one */
 #navbar.tn.tn-rt.swap .tn-links .dd-wrap>.dd-panel{clip-path:inset(0 0 0 0) !important;z-index:1;transition:opacity 0s linear .35s,visibility 0s linear .35s !important;}
 #navbar.tn.tn-rt.swap .tn-links .dd-wrap>.dd-panel.open{z-index:2;transition:opacity .35s ease,visibility 0s !important;}
@@ -275,7 +277,7 @@ html.tn-js #navbar.tn-route .tn-links:not(.is-drawn) .nav-link::after{transform:
 #navbar.tn-rt .tn-pl .dd-col .dd-link:hover{transform:translateX(5px);}
 #navbar.tn-rt .tn-pl .dd-col .dd-head{font-size:19px;padding:2px 0 10px;}
 @media(max-width:1180px){
-  #navbar.tn-rt .dd-panel{grid-template-columns:minmax(0,38fr) minmax(0,62fr);}
+  #navbar.tn-rt .dd-panel{--sw:38%;}
   #navbar.tn-rt .tn-pl .dd-col .dd-link{font-size:13px;}
   #navbar.tn-rt .tn-sc-tool{height:calc(var(--th,50%) * var(--tk,1) * .74);}
 }
