@@ -142,29 +142,6 @@ src="https://www.facebook.com/tr?id=1937357283786150&ev=PageView&noscript=1"
 }
 </script>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <style>
-    @media(max-width:900px){.mara-chip{display:none !important;}}
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body { font-family: 'Inter', system-ui, sans-serif; background: #EBE8E8; color: #1C2B3A; overflow-x: hidden; }
-    .nav-link { font-family:'Inter',sans-serif; font-size:13px; font-weight:500; color:#4A5568; text-decoration:none; padding:7px 11px; border-radius:6px; transition:color 0.2s,background 0.2s; white-space:nowrap; background:none; border:none; cursor:pointer; display:inline-flex; align-items:center; gap:4px; line-height:1; }
-    .nav-link:hover { color:#2F486D; background:rgba(47,72,109,0.07); }
-    .dd-panel { position:absolute; top:calc(100% + 10px); left:0; background:#ffffff; border:1px solid #E2DDD9; border-radius:10px; padding:6px; min-width:190px; box-shadow:0 8px 28px rgba(47,72,109,0.13); opacity:0; pointer-events:none; transform:translateY(-6px); transition:opacity 0.18s,transform 0.18s; z-index:300; }
-    .dd-wrap::after { content:''; position:absolute; left:0; right:0; top:100%; height:14px; }
-    .dd-panel.open { opacity:1; pointer-events:auto; transform:translateY(0); }
-    .dd-wrap:hover .dd-panel { opacity:1; pointer-events:auto; transform:translateY(0); }
-    .dd-link { display:block; font-family:'Inter',sans-serif; font-size:13px; font-weight:500; color:#374151; text-decoration:none; padding:8px 12px; border-radius:6px; transition:color 0.15s,background 0.15s; white-space:nowrap; }
-    .dd-link:hover { color:#2F486D; background:rgba(47,72,109,0.07); }
-    .dd-sub-wrap{position:relative;} .dd-sub-parent{display:flex;align-items:center;justify-content:space-between;gap:10px;} .dd-sub-panel{position:absolute;top:-7px;left:calc(100% + 8px);background:#ffffff;border:1px solid #E2DDD9;border-radius:10px;padding:6px;min-width:210px;box-shadow:0 12px 34px rgba(47,72,109,0.16);opacity:0;pointer-events:none;transform:translateX(-6px);transition:opacity .2s cubic-bezier(.16,1,.3,1),transform .2s cubic-bezier(.16,1,.3,1);z-index:400;} .dd-sub-wrap:hover .dd-sub-panel{opacity:1;pointer-events:auto;transform:translateX(0);}
-    .section-tag { display:inline-flex; align-items:center; background:rgba(158,133,72,0.1); border:1px solid rgba(158,133,72,0.25); border-radius:100px; padding:5px 14px; font-family:'Inter',sans-serif; font-size:11px; font-weight:700; color:#9E8548; letter-spacing:0.08em; text-transform:uppercase; }
-    .btn-primary { background:#2F486D; color:#ffffff; font-family:'Inter',sans-serif; font-weight:600; font-size:14px; padding:13px 26px; border-radius:8px; text-decoration:none; border:none; cursor:pointer; display:inline-flex; align-items:center; gap:8px; transition:background 0.2s; }
-    .btn-primary:hover { background:#3d5f8f; }
-    ::-webkit-scrollbar { width:5px; } ::-webkit-scrollbar-track { background:#EBE8E8; } ::-webkit-scrollbar-thumb { background:#C8C4C4; border-radius:3px; }
-    .fact { background:#ffffff; border:1px solid #E2DDD9; border-radius:14px; padding:20px 22px; }
-  </style>
-
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -270,33 +247,19 @@ src="https://www.facebook.com/tr?id=1937357283786150&ev=PageView&noscript=1"
   ]
 }
 </script>
-<style id="faq-polish">
-/* FAQ accordion — premium polish (Dec 2026), same look as the homepage */
-.faq-item{background:#ffffff;border:1px solid rgba(47,72,109,0.12);border-radius:16px;margin-bottom:12px;overflow:hidden;box-shadow:0 1px 2px rgba(28,43,58,0.04);transition:border-color .3s,box-shadow .3s}
-.faq-item:hover{border-color:rgba(158,133,72,0.38);box-shadow:0 8px 24px rgba(28,43,58,0.06)}
-.faq-item[open]{border-color:rgba(158,133,72,0.45);box-shadow:inset 3px 0 0 #9E8548,0 14px 36px rgba(28,43,58,0.08)}
-.faq-item summary{font-family:'Manrope',sans-serif;font-weight:700;font-size:16px;color:#1C2B3A;padding:22px 24px 22px 28px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:20px;transition:color .2s}
-.faq-item summary::-webkit-details-marker{display:none}
-.faq-item summary:hover{color:#2F486D}
-.faq-item summary:focus-visible{outline:2px solid #9E8548;outline-offset:-2px;border-radius:16px}
-.faq-icon{flex-shrink:0;width:32px;height:32px;border-radius:50%;border:1px solid rgba(158,133,72,0.4);display:flex;align-items:center;justify-content:center;color:#9E8548;transition:transform .4s cubic-bezier(.16,1,.3,1),background .3s,color .3s,border-color .3s}
-.faq-icon svg{display:block}
-.faq-item[open] .faq-icon{transform:rotate(45deg);background:#9E8548;border-color:#9E8548;color:#ffffff}
-.faq-a{padding:0 28px 24px;font-family:'Inter',sans-serif;font-size:14.5px;color:#5B6B7E;line-height:1.8}
-.faq-item[open] .faq-a{animation:faqIn .45s cubic-bezier(.16,1,.3,1)}
-@keyframes faqIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
-/* FAQ on a dark navy section */
-.faq-item.faq-dark{background:rgba(255,255,255,0.04);border-color:rgba(255,255,255,0.1);box-shadow:none}
-.faq-item.faq-dark:hover{border-color:rgba(212,176,106,0.4);box-shadow:none}
-.faq-item.faq-dark[open]{background:rgba(255,255,255,0.06);border-color:rgba(212,176,106,0.45);box-shadow:inset 3px 0 0 #d4b06a,0 14px 36px rgba(0,0,0,0.25)}
-.faq-item.faq-dark summary{color:#ffffff}
-.faq-item.faq-dark summary:hover{color:#F3E3BC}
-.faq-item.faq-dark .faq-icon{border-color:rgba(212,176,106,0.45);color:#d4b06a}
-.faq-item.faq-dark[open] .faq-icon{background:#d4b06a;border-color:#d4b06a;color:#0c1d36}
-.faq-item.faq-dark .faq-a{color:rgba(255,255,255,0.65)}
-@media (max-width:640px){.faq-item summary{font-size:15px;padding:18px 18px 18px 20px;gap:14px}.faq-a{padding:0 20px 20px;font-size:14px}}
-@media (prefers-reduced-motion:reduce){.faq-item[open] .faq-a{animation:none}.faq-icon{transition:none}}
-</style>
+
+<link rel="preload" href="assets/fonts/anton-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/poppins-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/truvia.css?v=5">
+<link rel="stylesheet" href="assets/scenes.css?v=5">
+<link rel="stylesheet" href="assets/pages.css?v=2">
+<script>if(!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))document.documentElement.className+=' tv-m';addEventListener('pagereveal',function(e){var v=e.viewTransition;if(v){v.ready.catch(function(){});v.finished.catch(function(){});}});</script>
+<script src="assets/vendor/gsap.min.js" defer></script>
+<script src="assets/vendor/ScrollTrigger.min.js" defer></script>
+<script src="assets/vendor/SplitText.min.js" defer></script>
+<script src="assets/vendor/lenis.min.js" defer></script>
+<script src="assets/motion.js?v=2" defer></script>
+<script src="assets/pages.js?v=3" defer></script>
 </head>
 <body>
 
@@ -324,87 +287,77 @@ src="https://www.facebook.com/tr?id=1937357283786150&ev=PageView&noscript=1"
   </div>
 </nav>
 
-<!-- HERO -->
-<section style="background:url('uploads/pexels-shak-15824080.jpg') center 42%/cover no-repeat;padding:100px 40px;position:relative;overflow:hidden;">
-  <div style="position:absolute;inset:0;background:linear-gradient(105deg,rgba(8,16,32,0.85) 0%,rgba(15,28,52,0.68) 50%,rgba(8,16,32,0.58) 100%);"></div>
-  <div style="position:absolute;inset:0;background:linear-gradient(0deg,rgba(5,12,24,0.72) 0%,transparent 55%);"></div>
-  <div style="max-width:1200px;margin:0 auto;position:relative;">
-    <div style="display:flex;align-items:center;gap:8px;margin-bottom:20px;"><a href="/" style="font-family:'Inter',sans-serif;font-size:13px;color:rgba(255,255,255,0.5);text-decoration:none;">Home</a><span style="color:rgba(255,255,255,0.3);">/</span><a href="australia-occupations-in-demand" style="font-family:'Inter',sans-serif;font-size:13px;color:rgba(255,255,255,0.5);text-decoration:none;">Occupations</a><span style="color:rgba(255,255,255,0.3);">/</span><span style="font-family:'Inter',sans-serif;font-size:13px;color:rgba(255,255,255,0.9);">Chefs &amp; Hospitality</span></div>
-    <div class="section-tag" style="background:rgba(158,133,72,0.2);border-color:rgba(158,133,72,0.4);color:#d4b06a;margin-bottom:20px;">Chefs &amp; Hospitality</div>
-    <h1 style="font-family:'Manrope',sans-serif;font-weight:800;font-size:clamp(34px,4.6vw,56px);color:#ffffff;line-height:1.05;letter-spacing:-1.5px;max-width:780px;margin-bottom:18px;text-shadow:0 2px 20px rgba(0,0,0,0.4);">From the kitchen to permanent residence.</h1>
-    <p style="font-family:'Inter',sans-serif;font-size:17px;color:rgba(255,255,255,0.88);max-width:620px;line-height:1.75;text-shadow:0 1px 8px rgba(0,0,0,0.35);">Chefs and hospitality managers are in steady demand across Australia's restaurant, hotel and tourism sectors — especially in regional areas.</p>
-  </div>
-</section>
-
-<!-- KEY FACTS -->
-<section style="background:#EBE8E8;padding:64px 40px;">
-  <div style="max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:16px;">
-    <div class="fact"><div style="font-family:'Inter',sans-serif;font-size:11px;font-weight:700;color:#9E8548;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:8px;">Assessing Authority</div><div style="font-family:'Manrope',sans-serif;font-weight:800;font-size:18px;color:#1C2B3A;">TRA / VETASSESS</div></div>
-    <div class="fact"><div style="font-family:'Inter',sans-serif;font-size:11px;font-weight:700;color:#9E8548;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:8px;">Visa List</div><div style="font-family:'Manrope',sans-serif;font-weight:800;font-size:18px;color:#1C2B3A;">Depends on role</div></div>
-    <div class="fact"><div style="font-family:'Inter',sans-serif;font-size:11px;font-weight:700;color:#9E8548;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:8px;">Median Salary</div><div style="font-family:'Manrope',sans-serif;font-weight:800;font-size:18px;color:#1C2B3A;">$65,000</div></div>
-    <div class="fact"><div style="font-family:'Inter',sans-serif;font-size:11px;font-weight:700;color:#9E8548;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:8px;">Typical Range</div><div style="font-family:'Manrope',sans-serif;font-weight:800;font-size:18px;color:#1C2B3A;">$55k – $85k</div></div>
-  </div>
-</section>
-
-<!-- PATHWAY -->
-<section style="background:#ffffff;padding:80px 40px;">
-  <div style="max-width:1100px;margin:0 auto;">
-    <div style="display:grid;grid-template-columns:1.1fr 1fr;gap:56px;align-items:center;">
-      <div>
-        <div class="section-tag" style="margin-bottom:18px;">Your Pathway</div>
-        <h2 style="font-family:'Manrope',sans-serif;font-weight:800;font-size:clamp(28px,3.4vw,40px);color:#1C2B3A;line-height:1.1;letter-spacing:-1px;margin-bottom:18px;">From the pass to PR.</h2>
-        <p style="font-family:'Inter',sans-serif;font-size:15px;color:#6B7A8D;line-height:1.78;margin-bottom:16px;">Depending on your exact role, the best route can be points-tested GSM (189, 190, 491) or employer sponsorship (482), with a path to PR via the 186 or regional visas.</p>
-        <p style="font-family:'Inter',sans-serif;font-size:15px;color:#6B7A8D;line-height:1.78;margin-bottom:28px;">Regional restaurants and hotels often carry additional incentives and a faster route to permanent residence.</p>
-        <a href="/#contact" class="btn-primary">Start My Hospitality PR Case</a>
-      </div>
-      <div style="display:flex;flex-direction:column;gap:14px;">
-        <div style="background:#2F486D;border-radius:14px;padding:22px;"><div style="font-family:'Manrope',sans-serif;font-weight:700;font-size:15px;color:#ffffff;margin-bottom:6px;">Skills Assessment</div><div style="font-family:'Inter',sans-serif;font-size:12.5px;color:rgba(255,255,255,0.65);line-height:1.6;">TRA for chefs and cooks, VETASSESS for managers.</div></div>
-        <div style="background:#EBE8E8;border:1px solid #D8D4D4;border-radius:14px;padding:22px;"><div style="font-family:'Manrope',sans-serif;font-weight:700;font-size:15px;color:#1C2B3A;margin-bottom:6px;">Regional Advantage</div><div style="font-family:'Inter',sans-serif;font-size:12.5px;color:#6B7A8D;line-height:1.6;">Regional hospitality roles often move faster.</div></div>
-        <div style="background:#EBE8E8;border:1px solid #D8D4D4;border-radius:14px;padding:22px;"><div style="font-family:'Manrope',sans-serif;font-weight:700;font-size:15px;color:#1C2B3A;margin-bottom:6px;">Visa Pathways</div><div style="font-family:'Inter',sans-serif;font-size:12.5px;color:#6B7A8D;line-height:1.6;">482 sponsorship, then 186 or regional PR.</div></div>
-      </div>
+<main>
+<section class="sc ph ph-o" style="--c:6,11,20;--lit:236,188,84;--ws:23.3vw;--wsm:40vw;--oh:min(56vh,32vw);--ohm:min(32svh,262px);" aria-labelledby="ph-h">
+  <div class="ph-bg"><img src="uploads/scenes/pw-186-800.webp" srcset="uploads/scenes/pw-186-800.webp 800w, uploads/scenes/pw-186-1600.webp 1600w" sizes="100vw" width="1600" height="900" alt="The Brisbane River and the city in daylight" fetchpriority="high" decoding="async"><video muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" data-src="uploads/video/pw-186-hi.mp4" data-src-s="uploads/video/pw-186-lo.mp4"></video></div>
+  <div class="ph-light"></div>
+  <span class="ph-word" aria-hidden="true">Chefs</span>
+  <img class="ph-near" style="--nw:26%;--nwm:46%;--nl:-9%;--nb:-22%;--nrot:-14deg;--nblur:8px;" src="uploads/tools/toque-side-620.webp" alt="" loading="lazy" decoding="async" aria-hidden="true">
+  <div class="ph-obj"><img src="uploads/tools/toque-front-620.webp" srcset="uploads/tools/toque-front-620.webp 505w, uploads/tools/toque-front-1400.webp 1141w" sizes="(max-width:860px) 80vw, 42vw" width="505" height="620" alt="" fetchpriority="high" decoding="async"></div>
+  <div class="ph-in">
+    <div class="ph-copy">
+      <p class="ph-crumb" data-in><a href="/">Home</a><span aria-hidden="true">/</span><a href="australia-occupations-in-demand">Occupations</a><span aria-hidden="true">/</span><span>Chefs &amp; Hospitality</span></p>
+      <p class="sc-k ph-k" data-in>Chefs &amp; Hospitality</p>
+      <h1 class="ph-h" id="ph-h" data-in>From the kitchen to permanent residence.</h1>
+      <p class="ph-lead" data-in>Chefs and hospitality managers are in steady demand across Australia's restaurant, hotel and tourism sectors — especially in regional areas.</p>
     </div>
   </div>
 </section>
 
-<!-- ROLES -->
-<section style="background:#EBE8E8;padding:80px 40px;">
-  <div style="max-width:1100px;margin:0 auto;">
-<div class="section-tag" style="margin-bottom:18px;">Roles We Help With</div><h2 style="font-family:'Manrope',sans-serif;font-weight:800;font-size:clamp(28px,3.4vw,40px);color:#1C2B3A;line-height:1.1;letter-spacing:-1px;margin-bottom:18px;">Hospitality roles we help with</h2><p style="font-family:'Inter',sans-serif;font-size:15px;color:#6B7A8D;line-height:1.78;margin-bottom:26px;">Chefs, cooks, bakers and pastry cooks are assessed by Trades Recognition Australia, and hospitality managers by VETASSESS. We confirm the right occupation and authority for your experience.</p><div style="display:flex;flex-wrap:wrap;gap:10px;">
-<span style="background:#ffffff;border:1px solid #D8D4D4;border-radius:100px;padding:9px 16px;font-family:'Inter',sans-serif;font-size:13.5px;font-weight:600;color:#1C2B3A;">Chef</span>
-<span style="background:#ffffff;border:1px solid #D8D4D4;border-radius:100px;padding:9px 16px;font-family:'Inter',sans-serif;font-size:13.5px;font-weight:600;color:#1C2B3A;">Cook</span>
-<span style="background:#ffffff;border:1px solid #D8D4D4;border-radius:100px;padding:9px 16px;font-family:'Inter',sans-serif;font-size:13.5px;font-weight:600;color:#1C2B3A;">Pastry Cook</span>
-<span style="background:#ffffff;border:1px solid #D8D4D4;border-radius:100px;padding:9px 16px;font-family:'Inter',sans-serif;font-size:13.5px;font-weight:600;color:#1C2B3A;">Baker</span>
-<span style="background:#ffffff;border:1px solid #D8D4D4;border-radius:100px;padding:9px 16px;font-family:'Inter',sans-serif;font-size:13.5px;font-weight:600;color:#1C2B3A;">Café or Restaurant Manager</span>
-<span style="background:#ffffff;border:1px solid #D8D4D4;border-radius:100px;padding:9px 16px;font-family:'Inter',sans-serif;font-size:13.5px;font-weight:600;color:#1C2B3A;">Hotel or Motel Manager</span>
-</div>
-  </div>
-</section>
-<!-- WHY AUSTRALIA -->
-<section style="background:#ffffff;padding:80px 40px;">
-  <div style="max-width:1100px;margin:0 auto;">
-<div class="section-tag" style="margin-bottom:18px;">Why Australia</div><h2 style="font-family:'Manrope',sans-serif;font-weight:800;font-size:clamp(28px,3.4vw,40px);color:#1C2B3A;line-height:1.1;letter-spacing:-1px;margin-bottom:30px;">Why Gulf hospitality professionals choose Australia</h2><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;">
-<div style="background:#EBE8E8;border:1px solid #D8D4D4;border-radius:16px;padding:26px;"><div style="font-family:'Manrope',sans-serif;font-weight:700;font-size:17px;color:#1C2B3A;margin-bottom:8px;line-height:1.3;">Your Gulf experience counts</div><div style="font-family:'Inter',sans-serif;font-size:14px;color:#6B7A8D;line-height:1.7;">Experience in hotels and restaurants in Kuwait and the GCC can support your skills assessment.</div></div>
-<div style="background:#EBE8E8;border:1px solid #D8D4D4;border-radius:16px;padding:26px;"><div style="font-family:'Manrope',sans-serif;font-weight:700;font-size:17px;color:#1C2B3A;margin-bottom:8px;line-height:1.3;">Regional opportunities</div><div style="font-family:'Inter',sans-serif;font-size:14px;color:#6B7A8D;line-height:1.7;">Regional restaurants and hotels often look for skilled staff, and regional visas can add points.</div></div>
-<div style="background:#EBE8E8;border:1px solid #D8D4D4;border-radius:16px;padding:26px;"><div style="font-family:'Manrope',sans-serif;font-weight:700;font-size:17px;color:#1C2B3A;margin-bottom:8px;line-height:1.3;">Permanent residence for your family</div><div style="font-family:'Inter',sans-serif;font-size:14px;color:#6B7A8D;line-height:1.7;">Skilled visas let your partner and children come with you, with access to Medicare and public schooling.</div></div>
-</div>
+<section class="sc pfx">
+  <div class="sc-wrap">
+    <dl><div data-rise><dt>Assessing Authority</dt><dd>TRA / VETASSESS</dd></div><div data-rise><dt>Visa List</dt><dd>Depends on role</dd></div><div data-rise><dt>Median Salary</dt><dd>$65,000</dd></div><div data-rise><dt>Typical Range</dt><dd>$55k – $85k</dd></div></dl>
   </div>
 </section>
 
-<!-- FAQ -->
-<section style="background:#EBE8E8;padding:80px 40px;">
-  <div style="max-width:860px;margin:0 auto;">
-    <div class="section-tag" style="margin-bottom:18px;">Frequently Asked</div>
-    <h2 style="font-family:'Manrope',sans-serif;font-weight:800;font-size:clamp(28px,3.4vw,40px);color:#1C2B3A;line-height:1.08;letter-spacing:-1px;margin-bottom:30px;">Chef &amp; hospitality PR questions</h2>
-    <details class="faq-item"><summary>Do I need a job offer to migrate as a chef?<span class="faq-icon" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M6 1v10M1 6h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span></summary><div class="faq-a">Not always. Depending on your exact role and the occupation lists in force, you may qualify for a points-tested GSM visa or need employer sponsorship (482). We check your options before you start.</div></details>
-    <details class="faq-item"><summary>Can I get PR eventually as a chef?<span class="faq-icon" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M6 1v10M1 6h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span></summary><div class="faq-a">Yes — after time in a sponsored role, or through regional employer nomination, many chefs transition to permanent residence via the 186 or a regional PR pathway.</div></details>
-    <details class="faq-item"><summary>Can I apply from Kuwait?<span class="faq-icon" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M6 1v10M1 6h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span></summary><div class="faq-a">Yes. Most of our clients apply while living and working in Kuwait or the GCC. The skills assessment, English test and visa application can all be done from here.</div></details>
-    <details class="faq-item"><summary>Who assesses chefs and hospitality managers?<span class="faq-icon" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M6 1v10M1 6h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span></summary><div class="faq-a">Trades Recognition Australia assesses chefs, cooks, bakers and pastry cooks. VETASSESS assesses café, restaurant and hotel managers.</div></details>
+<section class="sc pg">
+  <div class="sc-wrap pg-split">
+    <div>
+<p class="sc-k pg-k" data-rise>Your Pathway</p>
+<h2 class="sc-h pg-h" data-rise>From the pass to PR.</h2>
+<p class="pg-p pg-lead" data-rise>Depending on your exact role, the best route can be points-tested GSM (189, 190, 491) or employer sponsorship (482), with a path to PR via the 186 or regional visas.</p>
+<p class="pg-p" data-rise>Regional restaurants and hotels often carry additional incentives and a faster route to permanent residence.</p>
+<div class="pg-act" data-rise><a class="sc-btn" href="/#contact">Start My Hospitality PR Case</a></div>
+    </div>
+    <ol class="prw"><li data-rise><strong class="t">Skills Assessment</strong><p>TRA for chefs and cooks, VETASSESS for managers.</p></li><li data-rise><strong class="t">Regional Advantage</strong><p>Regional hospitality roles often move faster.</p></li><li data-rise><strong class="t">Visa Pathways</strong><p>482 sponsorship, then 186 or regional PR.</p></li></ol>
   </div>
 </section>
 
-<section style="background:#2F486D;padding:72px 40px;"><div style="max-width:1200px;margin:0 auto;"><div class="section-tag" style="background:rgba(158,133,72,0.2);border-color:rgba(158,133,72,0.4);color:#d4b06a;margin-bottom:18px;">Related Resources</div><h2 style="font-family:'Manrope',sans-serif;font-weight:800;font-size:clamp(26px,3vw,34px);color:#ffffff;letter-spacing:-1px;margin-bottom:28px;">Other pathways to explore</h2><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;"><a href="australia-employer-sponsored" style="background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:16px;padding:26px;text-decoration:none;display:block;"><div style="font-family:'Manrope',sans-serif;font-weight:800;font-size:18px;color:#ffffff;margin-bottom:8px;">Employer Sponsored Visas</div><div style="font-family:'Inter',sans-serif;font-size:13px;color:rgba(255,255,255,0.6);line-height:1.6;">482, 186 and 407 — sponsored work-to-PR.</div></a><a href="australia-cost-of-living" style="background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:16px;padding:26px;text-decoration:none;display:block;"><div style="font-family:'Manrope',sans-serif;font-weight:800;font-size:18px;color:#ffffff;margin-bottom:8px;">Cost of Living</div><div style="font-family:'Inter',sans-serif;font-size:13px;color:rgba(255,255,255,0.6);line-height:1.6;">Budget for your move across Australia's cities.</div></a><a href="australia-occupations-in-demand" style="background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:16px;padding:26px;text-decoration:none;display:block;"><div style="font-family:'Manrope',sans-serif;font-weight:800;font-size:18px;color:#ffffff;margin-bottom:8px;">All Occupations</div><div style="font-family:'Inter',sans-serif;font-size:13px;color:rgba(255,255,255,0.6);line-height:1.6;">Browse every profession we place.</div></a></div></div></section>
+<section class="sc pg pg-blue">
+  <div class="sc-wrap">
+    <p class="sc-k pg-k" data-rise>Roles We Help With</p><h2 class="sc-h pg-h" data-rise>Hospitality roles we help with</h2><p class="pg-p pg-lead" data-rise>Chefs, cooks, bakers and pastry cooks are assessed by Trades Recognition Australia, and hospitality managers by VETASSESS. We confirm the right occupation and authority for your experience.</p>
+    <ul class="pwd"><li data-rise>Chef</li><li data-rise>Cook</li><li data-rise>Pastry Cook</li><li data-rise>Baker</li><li data-rise>Café or Restaurant Manager</li><li data-rise>Hotel or Motel Manager</li></ul>
+  </div>
+</section>
 
-<footer style="background:#0F1C2E;padding:72px 40px 36px;">
+<section class="sc pg">
+  <div class="sc-wrap">
+    <p class="sc-k pg-k" data-rise>Why Australia</p><h2 class="sc-h pg-h" data-rise>Why Gulf hospitality professionals choose Australia</h2>
+    <ol class="p3"><li data-rise><strong class="t">Your Gulf experience counts</strong><p>Experience in hotels and restaurants in Kuwait and the GCC can support your skills assessment.</p></li><li data-rise><strong class="t">Regional opportunities</strong><p>Regional restaurants and hotels often look for skilled staff, and regional visas can add points.</p></li><li data-rise><strong class="t">Permanent residence for your family</strong><p>Skilled visas let your partner and children come with you, with access to Medicare and public schooling.</p></li></ol>
+  </div>
+</section>
+
+<section class="sc fq">
+  <div class="sc-wrap fq-grid">
+    <div class="fq-l"><p class="sc-k fq-k" data-rise>Frequently Asked</p><h2 class="sc-h pg-h" data-rise>Chef &amp; hospitality PR questions</h2></div>
+    <div data-rise>
+      <details class="faq-item"><summary>Do I need a job offer to migrate as a chef?<span class="faq-icon" aria-hidden="true"><svg width="12" height="12" viewbox="0 0 12 12" fill="none"><path d="M6 1v10M1 6h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></svg></span></summary><div class="faq-a">Not always. Depending on your exact role and the occupation lists in force, you may qualify for a points-tested GSM visa or need employer sponsorship (482). We check your options before you start.</div></details>
+      <details class="faq-item"><summary>Can I get PR eventually as a chef?<span class="faq-icon" aria-hidden="true"><svg width="12" height="12" viewbox="0 0 12 12" fill="none"><path d="M6 1v10M1 6h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></svg></span></summary><div class="faq-a">Yes — after time in a sponsored role, or through regional employer nomination, many chefs transition to permanent residence via the 186 or a regional PR pathway.</div></details>
+      <details class="faq-item"><summary>Can I apply from Kuwait?<span class="faq-icon" aria-hidden="true"><svg width="12" height="12" viewbox="0 0 12 12" fill="none"><path d="M6 1v10M1 6h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></svg></span></summary><div class="faq-a">Yes. Most of our clients apply while living and working in Kuwait or the GCC. The skills assessment, English test and visa application can all be done from here.</div></details>
+      <details class="faq-item"><summary>Who assesses chefs and hospitality managers?<span class="faq-icon" aria-hidden="true"><svg width="12" height="12" viewbox="0 0 12 12" fill="none"><path d="M6 1v10M1 6h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></svg></span></summary><div class="faq-a">Trades Recognition Australia assesses chefs, cooks, bakers and pastry cooks. VETASSESS assesses café, restaurant and hotel managers.</div></details>
+    </div>
+  </div>
+</section>
+
+<section class="sc pg pg-white">
+  <div class="sc-wrap">
+    <p class="sc-k pg-k" data-rise>Related Resources</p><h2 class="sc-h pg-h" data-rise>Other pathways to explore</h2>
+    <div class="plk" data-rise><a href="australia-employer-sponsored"><b>Employer Sponsored Visas</b><span>482, 186 and 407 — sponsored work-to-PR.</span></a><a href="australia-cost-of-living"><b>Cost of Living</b><span>Budget for your move across Australia's cities.</span></a><a href="australia-occupations-in-demand"><b>All Occupations</b><span>Browse every profession we place.</span></a></div>
+  </div>
+</section>
+</main>
+
+<footer class="ft" style="background:#0F1C2E;padding:72px 40px 36px;">
   <div style="max-width:1200px;margin:0 auto;">
     <div style="display:grid;grid-template-columns:1.8fr 1fr 1.2fr 1fr 1fr;gap:40px;margin-bottom:56px;">
       <div>
@@ -422,19 +375,11 @@ src="https://www.facebook.com/tr?id=1937357283786150&ev=PageView&noscript=1"
       <a href="/" style="font-family:'Inter',sans-serif;font-size:13px;color:rgba(255,255,255,0.4);text-decoration:none;">← Back to Home</a>
     </div>
   </div>
+  <div class="ft-big" aria-hidden="true">TRUVIA</div>
 </footer>
+
 <a href="https://wa.me/96550610991" target="_blank" style="position:fixed;bottom:28px;right:28px;z-index:1000;width:54px;height:54px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 16px rgba(37,211,102,0.4);text-decoration:none;"><svg width="26" height="26" viewBox="0 0 26 26" fill="white"><path d="M13 2C7 2 2 7 2 13c0 2 .6 3.9 1.6 5.5L2 24l5.7-1.5C9.2 23.4 11 24 13 24c6 0 11-5 11-11S19 2 13 2zm5.8 15.2c-.3.7-1.4 1.3-2 1.4-.5.1-1.1.1-1.7-.1s-1.3-.5-2.1-.9c-3.4-1.7-5.6-5.1-5.8-5.4-.2-.3-1.2-1.6-1.2-3s.7-2.2 1-2.5c.3-.3.6-.4.9-.4h.6c.2 0 .4 0 .6.5l1.1 2.7c.1.2.1.4 0 .6l-.6.9c-.1.1-.2.3-.1.5.5.9 1.2 1.7 2 2.4.7.6 1.6 1.1 2.4 1.3.2.1.3 0 .5-.1l.8-.9c.2-.2.4-.3.6-.2l2.7 1.3c.2.1.4.3.4.5v.8z"/></svg></a>
 
-
-<script>
-document.addEventListener("DOMContentLoaded", function () {
-
-    window.openDD = (wrap) => { const p = wrap.querySelector('.dd-panel'); if (p) p.classList.add('open'); };
-    window.closeDD = (wrap) => { const p = wrap.querySelector('.dd-panel'); if (p) p.classList.remove('open'); };
-  
-});
-</script>
-<script src="motion-engine.js" defer></script>
 <script src="mobile.js" defer></script>
 <script src="search.js" defer></script>
 </body>

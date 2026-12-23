@@ -142,71 +142,6 @@ src="https://www.facebook.com/tr?id=1937357283786150&ev=PageView&noscript=1"
 }
 </script>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <style>
-    @media(max-width:900px){.mara-chip{display:none !important;}}
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body { font-family: 'Inter', system-ui, sans-serif; background: #EBE8E8; color: #1C2B3A; overflow-x: hidden; }
-    .nav-link { font-family:'Inter',sans-serif; font-size:13px; font-weight:500; color:#4A5568; text-decoration:none; padding:7px 11px; border-radius:6px; transition:color 0.2s,background 0.2s; white-space:nowrap; background:none; border:none; cursor:pointer; display:inline-flex; align-items:center; gap:4px; line-height:1; }
-    .nav-link:hover { color:#2F486D; background:rgba(47,72,109,0.07); }
-    .dd-panel { position:absolute; top:calc(100% + 10px); left:0; background:#ffffff; border:1px solid #E2DDD9; border-radius:10px; padding:6px; min-width:190px; box-shadow:0 8px 28px rgba(47,72,109,0.13); opacity:0; pointer-events:none; transform:translateY(-6px); transition:opacity 0.18s,transform 0.18s; z-index:300; }
-    .dd-wrap::after { content:''; position:absolute; left:0; right:0; top:100%; height:14px; }
-    .dd-panel.open { opacity:1; pointer-events:auto; transform:translateY(0); }
-    .dd-wrap:hover .dd-panel { opacity:1; pointer-events:auto; transform:translateY(0); }
-    .dd-link { display:block; font-family:'Inter',sans-serif; font-size:13px; font-weight:500; color:#374151; text-decoration:none; padding:8px 12px; border-radius:6px; transition:color 0.15s,background 0.15s; white-space:nowrap; }
-    .dd-link:hover { color:#2F486D; background:rgba(47,72,109,0.07); }
-    .dd-sub-wrap{position:relative;} .dd-sub-parent{display:flex;align-items:center;justify-content:space-between;gap:10px;} .dd-sub-panel{position:absolute;top:-7px;left:calc(100% + 8px);background:#ffffff;border:1px solid #E2DDD9;border-radius:10px;padding:6px;min-width:210px;box-shadow:0 12px 34px rgba(47,72,109,0.16);opacity:0;pointer-events:none;transform:translateX(-6px);transition:opacity .2s cubic-bezier(.16,1,.3,1),transform .2s cubic-bezier(.16,1,.3,1);z-index:400;} .dd-sub-wrap:hover .dd-sub-panel{opacity:1;pointer-events:auto;transform:translateX(0);}
-    .section-tag { display:inline-flex; align-items:center; background:rgba(158,133,72,0.1); border:1px solid rgba(158,133,72,0.25); border-radius:100px; padding:5px 14px; font-family:'Inter',sans-serif; font-size:11px; font-weight:700; color:#9E8548; letter-spacing:0.08em; text-transform:uppercase; }
-    .btn-primary { background:#2F486D; color:#ffffff; font-family:'Inter',sans-serif; font-weight:600; font-size:14px; padding:13px 26px; border-radius:8px; text-decoration:none; border:none; cursor:pointer; display:inline-flex; align-items:center; gap:8px; transition:background 0.2s; }
-    .btn-primary:hover { background:#3d5f8f; }
-    .btn-outline { background:transparent; color:#2F486D; font-family:'Inter',sans-serif; font-weight:600; font-size:14px; padding:12px 24px; border-radius:8px; text-decoration:none; border:1.5px solid #2F486D; display:inline-flex; align-items:center; gap:8px; transition:all 0.2s; }
-    .btn-outline:hover { background:#2F486D; color:#ffffff; }
-    ::-webkit-scrollbar { width:5px; } ::-webkit-scrollbar-track { background:#EBE8E8; } ::-webkit-scrollbar-thumb { background:#C8C4C4; border-radius:3px; }
-  
-    /* ── Premium motion system ── */
-    @keyframes omFadeUp { from{opacity:0;transform:translateY(38px);} to{opacity:1;transform:translateY(0);} }
-    @keyframes omMaskUp { from{transform:translateY(110%);} to{transform:translateY(0);} }
-    @keyframes omFloat { 0%,100%{transform:translate(0,0) scale(1);} 50%{transform:translate(30px,-26px) scale(1.08);} }
-    @keyframes omFloat2 { 0%,100%{transform:translate(0,0);} 50%{transform:translate(-26px,20px);} }
-    @keyframes omPulseDot { 0%,100%{opacity:0.6;transform:scale(1);} 50%{opacity:1;transform:scale(1.35);} }
-    .om-r{opacity:0;will-change:opacity,transform;}
-    .om-r.om-in{animation:omFadeUp .9s cubic-bezier(.16,1,.3,1) forwards;}
-    .om-ml{display:block;overflow:hidden;padding-bottom:0.12em;margin-bottom:-0.12em;}
-    .om-ml > .om-ml-i{display:block;transform:translateY(110%);transition:transform 1s cubic-bezier(.16,1,.3,1);will-change:transform;}
-    .om-ml.om-in > .om-ml-i{transform:translateY(0);}
-    .om-mag{transition:transform .3s cubic-bezier(.16,1,.3,1);}
-  
-  
-    /* ── Premium upgrade CSS ── */
-    @keyframes omLineGrow { from{transform:scaleX(0);} to{transform:scaleX(1);} }
-    @keyframes omShimmer { 0%{transform:translateX(-100%) skewX(-20deg);} 100%{transform:translateX(400%) skewX(-20deg);} }
-    @keyframes omWordIn { from{opacity:0;transform:translateY(18px);filter:blur(6px);} to{opacity:1;transform:translateY(0);filter:blur(0);} }
-    @keyframes omPageIn { from{opacity:0;} to{opacity:1;} }
-    @keyframes omPulseRing { 0%{box-shadow:0 0 0 0 rgba(158,133,72,0.35);} 70%{box-shadow:0 0 0 14px rgba(158,133,72,0);} 100%{box-shadow:0 0 0 0 rgba(158,133,72,0);} }
-    @keyframes omBarFill { from{width:0%;} to{width:var(--bar-w,80%);} }
-
-    /* Page entrance */
-    body { animation: omPageIn 0.6s cubic-bezier(.16,1,.3,1) both; }
-
-    /* Gold shimmer buttons */
-    .om-btn-gold { position:relative; overflow:hidden; }
-    .om-btn-gold::after { content:''; position:absolute; top:0; left:0; width:35%; height:100%; background:linear-gradient(90deg,transparent,rgba(255,255,255,0.22),transparent); transform:translateX(-100%) skewX(-20deg); pointer-events:none; }
-    .om-btn-gold:hover::after { animation:omShimmer 0.7s ease forwards; }
-
-    /* Pulse ring on CTA */
-    .om-pulse { animation: omPulseRing 2.4s ease-out infinite; }
-
-    /* Section line accent */
-    .om-line { display:block; height:2px; background:linear-gradient(90deg,#9E8548,transparent); border-radius:2px; transform-origin:left; transform:scaleX(0); margin-bottom:16px; }
-    .om-line.om-in { animation:omLineGrow 0.9s cubic-bezier(.16,1,.3,1) forwards; }
-
-    /* Cursor spotlight */
-    #om-cursor-glow { pointer-events:none; position:fixed; width:500px; height:500px; border-radius:50%; background:radial-gradient(circle,rgba(158,133,72,0.06) 0%,transparent 60%); transform:translate(-50%,-50%); z-index:9999; transition:opacity 0.4s; opacity:0; }
-  
-  </style>
-
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -312,33 +247,19 @@ src="https://www.facebook.com/tr?id=1937357283786150&ev=PageView&noscript=1"
   ]
 }
 </script>
-<style id="faq-polish">
-/* FAQ accordion — premium polish (Dec 2026), same look as the homepage */
-.faq-item{background:#ffffff;border:1px solid rgba(47,72,109,0.12);border-radius:16px;margin-bottom:12px;overflow:hidden;box-shadow:0 1px 2px rgba(28,43,58,0.04);transition:border-color .3s,box-shadow .3s}
-.faq-item:hover{border-color:rgba(158,133,72,0.38);box-shadow:0 8px 24px rgba(28,43,58,0.06)}
-.faq-item[open]{border-color:rgba(158,133,72,0.45);box-shadow:inset 3px 0 0 #9E8548,0 14px 36px rgba(28,43,58,0.08)}
-.faq-item summary{font-family:'Manrope',sans-serif;font-weight:700;font-size:16px;color:#1C2B3A;padding:22px 24px 22px 28px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:20px;transition:color .2s}
-.faq-item summary::-webkit-details-marker{display:none}
-.faq-item summary:hover{color:#2F486D}
-.faq-item summary:focus-visible{outline:2px solid #9E8548;outline-offset:-2px;border-radius:16px}
-.faq-icon{flex-shrink:0;width:32px;height:32px;border-radius:50%;border:1px solid rgba(158,133,72,0.4);display:flex;align-items:center;justify-content:center;color:#9E8548;transition:transform .4s cubic-bezier(.16,1,.3,1),background .3s,color .3s,border-color .3s}
-.faq-icon svg{display:block}
-.faq-item[open] .faq-icon{transform:rotate(45deg);background:#9E8548;border-color:#9E8548;color:#ffffff}
-.faq-a{padding:0 28px 24px;font-family:'Inter',sans-serif;font-size:14.5px;color:#5B6B7E;line-height:1.8}
-.faq-item[open] .faq-a{animation:faqIn .45s cubic-bezier(.16,1,.3,1)}
-@keyframes faqIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
-/* FAQ on a dark navy section */
-.faq-item.faq-dark{background:rgba(255,255,255,0.04);border-color:rgba(255,255,255,0.1);box-shadow:none}
-.faq-item.faq-dark:hover{border-color:rgba(212,176,106,0.4);box-shadow:none}
-.faq-item.faq-dark[open]{background:rgba(255,255,255,0.06);border-color:rgba(212,176,106,0.45);box-shadow:inset 3px 0 0 #d4b06a,0 14px 36px rgba(0,0,0,0.25)}
-.faq-item.faq-dark summary{color:#ffffff}
-.faq-item.faq-dark summary:hover{color:#F3E3BC}
-.faq-item.faq-dark .faq-icon{border-color:rgba(212,176,106,0.45);color:#d4b06a}
-.faq-item.faq-dark[open] .faq-icon{background:#d4b06a;border-color:#d4b06a;color:#0c1d36}
-.faq-item.faq-dark .faq-a{color:rgba(255,255,255,0.65)}
-@media (max-width:640px){.faq-item summary{font-size:15px;padding:18px 18px 18px 20px;gap:14px}.faq-a{padding:0 20px 20px;font-size:14px}}
-@media (prefers-reduced-motion:reduce){.faq-item[open] .faq-a{animation:none}.faq-icon{transition:none}}
-</style>
+
+<link rel="preload" href="assets/fonts/anton-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/poppins-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/truvia.css?v=5">
+<link rel="stylesheet" href="assets/scenes.css?v=5">
+<link rel="stylesheet" href="assets/pages.css?v=2">
+<script>if(!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))document.documentElement.className+=' tv-m';addEventListener('pagereveal',function(e){var v=e.viewTransition;if(v){v.ready.catch(function(){});v.finished.catch(function(){});}});</script>
+<script src="assets/vendor/gsap.min.js" defer></script>
+<script src="assets/vendor/ScrollTrigger.min.js" defer></script>
+<script src="assets/vendor/SplitText.min.js" defer></script>
+<script src="assets/vendor/lenis.min.js" defer></script>
+<script src="assets/motion.js?v=2" defer></script>
+<script src="assets/pages.js?v=3" defer></script>
 </head>
 <body>
 
@@ -367,88 +288,99 @@ src="https://www.facebook.com/tr?id=1937357283786150&ev=PageView&noscript=1"
   </div>
 </nav>
 
-<!-- PAGE HERO -->
-<section style="background:linear-gradient(105deg,rgba(10,22,44,0.9) 0%,rgba(12,29,54,0.78) 48%,rgba(7,15,31,0.86) 100%),url('uploads/pexels-donovan-kelly-110228397-26834305.jpg') center 45%/cover no-repeat;padding:108px 40px;position:relative;overflow:hidden;">
-  <div style="position:absolute;top:-160px;right:-120px;width:560px;height:560px;border-radius:50%;background:radial-gradient(circle,rgba(212,176,106,0.16) 0%,transparent 60%);pointer-events:none;"></div>
-  <div style="position:absolute;bottom:-140px;left:-100px;width:480px;height:480px;border-radius:50%;background:radial-gradient(circle,rgba(47,100,180,0.18) 0%,transparent 62%);pointer-events:none;"></div>
-  <div style="position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,0.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.025) 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(120% 80% at 50% 0%,black,transparent 75%);-webkit-mask-image:radial-gradient(120% 80% at 50% 0%,black,transparent 75%);pointer-events:none;"></div>
-  <div style="max-width:1100px;margin:0 auto;position:relative;text-align:center;">
-    <div style="display:flex;align-items:center;gap:8px;margin-bottom:24px;justify-content:center;">
-      <a href="/" style="font-family:'Inter',sans-serif;font-size:13px;color:rgba(255,255,255,0.45);text-decoration:none;">Home</a><span style="color:rgba(255,255,255,0.3);">/</span>
-      <a href="australia-migration" style="font-family:'Inter',sans-serif;font-size:13px;color:rgba(255,255,255,0.45);text-decoration:none;">Australia</a><span style="color:rgba(255,255,255,0.3);">/</span>
-      <span style="font-family:'Inter',sans-serif;font-size:13px;color:rgba(255,255,255,0.85);">National Innovation Visa</span>
-    </div>
-    <div style="display:inline-flex;align-items:center;gap:8px;background:rgba(212,176,106,0.12);border:1px solid rgba(212,176,106,0.4);border-radius:100px;padding:7px 18px;margin-bottom:28px;"><div style="width:6px;height:6px;border-radius:50%;background:#d4b06a;"></div><span style="font-family:'Inter',sans-serif;font-size:11px;font-weight:700;color:#e3c179;text-transform:uppercase;letter-spacing:0.16em;">Australia’s Global Talent Pathway</span></div>
-    <h1 style="font-family:'Manrope',sans-serif;font-weight:800;font-size:clamp(38px,5.4vw,68px);color:#ffffff;line-height:1.02;letter-spacing:-2px;max-width:880px;margin:0 auto 22px;"><span style="display:block;">The National </span><span style="display:block;background:linear-gradient(95deg,#f0d290,#d4b06a 60%,#b8923f);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;">Innovation Visa</span></h1>
-    <p style="font-family:'Inter',sans-serif;font-size:18px;color:rgba(255,255,255,0.72);max-width:620px;margin:0 auto 36px;line-height:1.75;">Australia’s premier route for exceptional, internationally recognised talent — founders, researchers, investors and global leaders shaping the industries of tomorrow.</p>
-    <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;"><a href="#about" style="background:rgba(255,255,255,0.08);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:rgba(255,255,255,0.9);font-family:'Inter',sans-serif;font-size:12px;font-weight:600;padding:8px 16px;border-radius:100px;text-decoration:none;border:1px solid rgba(212,176,106,0.35);box-shadow:0 2px 8px rgba(0,0,0,0.25);" onmouseover="this.style.background='rgba(212,176,106,0.18)'" onmouseout="this.style.background='rgba(255,255,255,0.08)'">Overview</a><a href="#who" style="background:rgba(255,255,255,0.08);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:rgba(255,255,255,0.9);font-family:'Inter',sans-serif;font-size:12px;font-weight:600;padding:8px 16px;border-radius:100px;text-decoration:none;border:1px solid rgba(212,176,106,0.35);box-shadow:0 2px 8px rgba(0,0,0,0.25);" onmouseover="this.style.background='rgba(212,176,106,0.18)'" onmouseout="this.style.background='rgba(255,255,255,0.08)'">Who Is Suitable</a><a href="#indicators" style="background:rgba(255,255,255,0.08);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:rgba(255,255,255,0.9);font-family:'Inter',sans-serif;font-size:12px;font-weight:600;padding:8px 16px;border-radius:100px;text-decoration:none;border:1px solid rgba(212,176,106,0.35);box-shadow:0 2px 8px rgba(0,0,0,0.25);" onmouseover="this.style.background='rgba(212,176,106,0.18)'" onmouseout="this.style.background='rgba(255,255,255,0.08)'">Indicators</a><a href="#profile" style="background:rgba(255,255,255,0.08);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:rgba(255,255,255,0.9);font-family:'Inter',sans-serif;font-size:12px;font-weight:600;padding:8px 16px;border-radius:100px;text-decoration:none;border:1px solid rgba(212,176,106,0.35);box-shadow:0 2px 8px rgba(0,0,0,0.25);" onmouseover="this.style.background='rgba(212,176,106,0.18)'" onmouseout="this.style.background='rgba(255,255,255,0.08)'">Build a Profile</a><a href="#faq" style="background:rgba(255,255,255,0.08);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:rgba(255,255,255,0.9);font-family:'Inter',sans-serif;font-size:12px;font-weight:600;padding:8px 16px;border-radius:100px;text-decoration:none;border:1px solid rgba(212,176,106,0.35);box-shadow:0 2px 8px rgba(0,0,0,0.25);" onmouseover="this.style.background='rgba(212,176,106,0.18)'" onmouseout="this.style.background='rgba(255,255,255,0.08)'">FAQ</a></div>
+<main>
+<section class="sc ph ph-t" style="--c:10,26,48;--ws:9.8vw;--wsm:21.4vw;--jb:50px;" aria-labelledby="ph-h">
+  <div class="ph-bg"><img src="uploads/pexels-donovan-kelly-110228397-26834305.jpg" width="1600" height="1067" alt="Yachts moored below the Sydney Harbour Bridge, the city behind" fetchpriority="high" decoding="async"></div>
+  <span class="ph-word" aria-hidden="true">Innovation</span><span class="ph-word ph-wo" aria-hidden="true">Innovation</span>
+  <img class="ph-near" style="--nw:27%;--nwm:44%;--nr:-5%;--nb:-12%;--nrot:28deg;--nblur:3px;" src="uploads/hero/leaf-au.webp" alt="" width="900" height="900" decoding="async" aria-hidden="true">
+  <div class="ph-in">
+    <p class="ph-crumb" data-in><a href="/">Home</a><span aria-hidden="true">/</span><a href="australia-migration">Australia</a><span aria-hidden="true">/</span><span>National Innovation Visa</span></p>
+    <p class="sc-k ph-k" data-in>Australia’s Global Talent Pathway</p>
+    <h1 class="ph-h" id="ph-h" data-in>The National Innovation Visa</h1>
+    <p class="ph-lead" data-in>Australia’s premier route for exceptional, internationally recognised talent — founders, researchers, investors and global leaders shaping the industries of tomorrow.</p>
   </div>
-</section><section id="about" style="background:radial-gradient(120% 120% at 80% 0%,#16335c 0%,#0c1d36 45%,#070f1f 100%);padding:0 40px 84px;position:relative;">
-  <div style="max-width:1100px;margin:0 auto;">
-    <div style="display:grid;grid-template-columns:1.15fr 1fr;gap:56px;align-items:center;border-top:1px solid rgba(255,255,255,0.08);padding-top:64px;">
-      <div>
-        <div style="font-family:'Inter',sans-serif;font-size:11px;font-weight:700;color:#d4b06a;text-transform:uppercase;letter-spacing:0.16em;margin-bottom:18px;">The Visa</div>
-        <h2 style="font-family:'Manrope',sans-serif;font-weight:800;font-size:clamp(28px,3.6vw,42px);color:#ffffff;line-height:1.08;letter-spacing:-1.2px;margin-bottom:20px;">A permanent home for the world’s exceptional talent.</h2>
-        <p style="font-family:'Inter',sans-serif;font-size:15px;color:rgba(255,255,255,0.66);line-height:1.8;margin-bottom:16px;">The National Innovation Visa is a permanent residence pathway reserved for individuals with an internationally recognised record of exceptional and outstanding achievement. It targets people whose work elevates Australia’s standing in priority sectors — from advanced technology and research to entrepreneurship and investment.</p>
-        <p style="font-family:'Inter',sans-serif;font-size:15px;color:rgba(255,255,255,0.66);line-height:1.8;">This is not a points-tested visa. Selection is evidence-led: it rewards demonstrable impact, recognition by peers, and the capacity to contribute at the highest level. Truvia positions your achievements with the rigour and narrative such a profile demands.</p>
-      </div>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
-        <div style="background:rgba(255,255,255,0.04);border:1px solid rgba(212,176,106,0.3);border-radius:16px;padding:24px;"><div style="font-family:'Manrope',sans-serif;font-weight:800;font-size:22px;color:#d4b06a;letter-spacing:-0.5px;line-height:1;margin-bottom:8px;">PR</div><div style="font-family:'Inter',sans-serif;font-size:12px;color:rgba(255,255,255,0.6);line-height:1.5;">Permanent residence from grant</div></div><div style="background:rgba(255,255,255,0.04);border:1px solid rgba(212,176,106,0.12);border-radius:16px;padding:24px;"><div style="font-family:'Manrope',sans-serif;font-weight:800;font-size:22px;color:#d4b06a;letter-spacing:-0.5px;line-height:1;margin-bottom:8px;">Global</div><div style="font-family:'Inter',sans-serif;font-size:12px;color:rgba(255,255,255,0.6);line-height:1.5;">For internationally recognised talent</div></div><div style="background:rgba(255,255,255,0.04);border:1px solid rgba(212,176,106,0.12);border-radius:16px;padding:24px;"><div style="font-family:'Manrope',sans-serif;font-weight:800;font-size:22px;color:#d4b06a;letter-spacing:-0.5px;line-height:1;margin-bottom:8px;">Priority</div><div style="font-family:'Inter',sans-serif;font-size:12px;color:rgba(255,255,255,0.6);line-height:1.5;">Aligned to Australia’s key sectors</div></div><div style="background:rgba(255,255,255,0.04);border:1px solid rgba(212,176,106,0.3);border-radius:16px;padding:24px;"><div style="font-family:'Manrope',sans-serif;font-weight:800;font-size:22px;color:#d4b06a;letter-spacing:-0.5px;line-height:1;margin-bottom:8px;">Family</div><div style="font-family:'Inter',sans-serif;font-size:12px;color:rgba(255,255,255,0.6);line-height:1.5;">Include partner & children</div></div>
-      </div>
+  <div class="ph-jump" data-in><ul><li><a href="#about">Overview</a></li><li><a href="#who">Who Is Suitable</a></li><li><a href="#indicators">Indicators</a></li><li><a href="#profile">Build a Profile</a></li><li><a href="#faq">FAQ</a></li></ul></div>
+</section>
+
+<section class="sc pg" id="about">
+  <div class="sc-wrap pg-split">
+    <div>
+<p class="sc-k pg-k" data-rise>The Visa</p>
+<h2 class="sc-h pg-h" data-rise>A permanent home for the world’s exceptional talent.</h2>
+<p class="pg-p pg-lead" data-rise>The National Innovation Visa is a permanent residence pathway reserved for individuals with an internationally recognised record of exceptional and outstanding achievement. It targets people whose work elevates Australia’s standing in priority sectors — from advanced technology and research to entrepreneurship and investment.</p>
+<p class="pg-p" data-rise>This is not a points-tested visa. Selection is evidence-led: it rewards demonstrable impact, recognition by peers, and the capacity to contribute at the highest level. Truvia positions your achievements with the rigour and narrative such a profile demands.</p>
+    </div>
+    <div>
+<ul class="pit pit-rows pit-num"><li data-rise><strong class="t">PR</strong><p>Permanent residence from grant</p></li><li data-rise><strong class="t">Global</strong><p>For internationally recognised talent</p></li><li data-rise><strong class="t">Priority</strong><p>Aligned to Australia’s key sectors</p></li><li data-rise><strong class="t">Family</strong><p>Include partner & children</p></li></ul>
     </div>
   </div>
-</section><section id="who" style="background:#0c1d36;padding:84px 40px;">
-  <div style="max-width:1200px;margin:0 auto;">
-    <div style="text-align:center;margin-bottom:48px;">
-      <div style="font-family:'Inter',sans-serif;font-size:11px;font-weight:700;color:#d4b06a;text-transform:uppercase;letter-spacing:0.16em;margin-bottom:14px;">Who Is Suitable</div>
-      <h2 style="font-family:'Manrope',sans-serif;font-weight:800;font-size:clamp(28px,3.6vw,42px);color:#ffffff;line-height:1.06;letter-spacing:-1.2px;">Profiles the Innovation Visa is built for</h2>
-    </div>
-    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;">
-      <div style="background:linear-gradient(160deg,rgba(255,255,255,0.06),rgba(255,255,255,0.02));border:1px solid rgba(255,255,255,0.1);border-radius:18px;padding:30px 28px;position:relative;overflow:hidden;"><div style="position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,#d4b06a,transparent);"></div><div style="font-family:'Manrope',sans-serif;font-weight:800;font-size:19px;color:#ffffff;margin-bottom:12px;">Tech Founders</div><div style="font-family:'Inter',sans-serif;font-size:13px;color:rgba(255,255,255,0.6);line-height:1.72;">Entrepreneurs scaling high-growth ventures, with traction, funding or exits that signal global impact.</div></div><div style="background:linear-gradient(160deg,rgba(255,255,255,0.06),rgba(255,255,255,0.02));border:1px solid rgba(255,255,255,0.1);border-radius:18px;padding:30px 28px;position:relative;overflow:hidden;"><div style="position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,#d4b06a,transparent);"></div><div style="font-family:'Manrope',sans-serif;font-weight:800;font-size:19px;color:#ffffff;margin-bottom:12px;">Researchers & Academics</div><div style="font-family:'Inter',sans-serif;font-size:13px;color:rgba(255,255,255,0.6);line-height:1.72;">Scientists and scholars with significant publications, citations and recognition in their field.</div></div><div style="background:linear-gradient(160deg,rgba(255,255,255,0.06),rgba(255,255,255,0.02));border:1px solid rgba(255,255,255,0.1);border-radius:18px;padding:30px 28px;position:relative;overflow:hidden;"><div style="position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,#d4b06a,transparent);"></div><div style="font-family:'Manrope',sans-serif;font-weight:800;font-size:19px;color:#ffffff;margin-bottom:12px;">Investors</div><div style="font-family:'Inter',sans-serif;font-size:13px;color:rgba(255,255,255,0.6);line-height:1.72;">Individuals deploying capital into Australian innovation, ventures and priority industries.</div></div><div style="background:linear-gradient(160deg,rgba(255,255,255,0.06),rgba(255,255,255,0.02));border:1px solid rgba(255,255,255,0.1);border-radius:18px;padding:30px 28px;position:relative;overflow:hidden;"><div style="position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,#d4b06a,transparent);"></div><div style="font-family:'Manrope',sans-serif;font-weight:800;font-size:19px;color:#ffffff;margin-bottom:12px;">Global Talent</div><div style="font-family:'Inter',sans-serif;font-size:13px;color:rgba(255,255,255,0.6);line-height:1.72;">Leaders with international awards, senior appointments and a record of shaping their sector.</div></div><div style="background:linear-gradient(160deg,rgba(255,255,255,0.06),rgba(255,255,255,0.02));border:1px solid rgba(255,255,255,0.1);border-radius:18px;padding:30px 28px;position:relative;overflow:hidden;"><div style="position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,#d4b06a,transparent);"></div><div style="font-family:'Manrope',sans-serif;font-weight:800;font-size:19px;color:#ffffff;margin-bottom:12px;">Entrepreneurs</div><div style="font-family:'Inter',sans-serif;font-size:13px;color:rgba(255,255,255,0.6);line-height:1.72;">Builders of products and companies with demonstrable market influence and reach.</div></div><div style="background:linear-gradient(160deg,rgba(255,255,255,0.06),rgba(255,255,255,0.02));border:1px solid rgba(255,255,255,0.1);border-radius:18px;padding:30px 28px;position:relative;overflow:hidden;"><div style="position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,#d4b06a,transparent);"></div><div style="font-family:'Manrope',sans-serif;font-weight:800;font-size:19px;color:#ffffff;margin-bottom:12px;">Innovators</div><div style="font-family:'Inter',sans-serif;font-size:13px;color:rgba(255,255,255,0.6);line-height:1.72;">Inventors and creators driving advances recognised by industry, peers and institutions.</div></div>
-    </div>
+</section>
+
+<section class="sc pg pg-white" id="who">
+  <div class="sc-wrap">
+<p class="sc-k pg-k" data-rise>Who Is Suitable</p>
+<h2 class="sc-h pg-h" data-rise>Profiles the Innovation Visa is built for</h2>
+<ul class="pit pit-g3 pit-num"><li data-rise><strong class="t">Tech Founders</strong><p>Entrepreneurs scaling high-growth ventures, with traction, funding or exits that signal global impact.</p></li><li data-rise><strong class="t">Researchers & Academics</strong><p>Scientists and scholars with significant publications, citations and recognition in their field.</p></li><li data-rise><strong class="t">Investors</strong><p>Individuals deploying capital into Australian innovation, ventures and priority industries.</p></li><li data-rise><strong class="t">Global Talent</strong><p>Leaders with international awards, senior appointments and a record of shaping their sector.</p></li><li data-rise><strong class="t">Entrepreneurs</strong><p>Builders of products and companies with demonstrable market influence and reach.</p></li><li data-rise><strong class="t">Innovators</strong><p>Inventors and creators driving advances recognised by industry, peers and institutions.</p></li></ul>
   </div>
-</section><section style="position:relative;height:400px;overflow:hidden;background:#070f1f;">
-  <img src="uploads/pexels-maotuizhutuzi-4810613.jpg" alt="Sydney skyline" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 40%;">
-  <div style="position:absolute;inset:0;background:linear-gradient(105deg,rgba(7,15,31,0.82) 0%,rgba(12,29,54,0.4) 50%,rgba(7,15,31,0.24) 100%);"></div>
-  <div style="position:absolute;inset:0;mix-blend-mode:soft-light;background:linear-gradient(150deg,rgba(200,158,80,0.22) 0%,rgba(255,235,200,0) 46%,rgba(20,60,100,0.26) 100%);pointer-events:none;"></div>
-  <div style="position:absolute;bottom:0;left:0;right:0;height:2px;background:rgba(158,133,72,0.3);"></div>
-  <div style="position:relative;max-width:1100px;margin:0 auto;height:100%;display:flex;flex-direction:column;justify-content:center;padding:0 40px;">
-    <div style="font-family:'Inter',sans-serif;font-size:11px;font-weight:700;color:#d4b06a;text-transform:uppercase;letter-spacing:0.16em;margin-bottom:14px;">For the Exceptional Few</div>
-    <h2 style="font-family:'Manrope',sans-serif;font-weight:800;font-size:clamp(28px,3.8vw,46px);color:#ffffff;line-height:1.08;letter-spacing:-1.2px;max-width:680px;text-shadow:0 2px 24px rgba(0,0,0,0.45);">Australia's most exclusive visa — reserved for globally outstanding talent.</h2>
+</section>
+
+<section class="sc pband">
+  <div class="sc-wrap pband-g">
+    <div><p class="sc-k pg-k" data-rise>For the Exceptional Few</p><h2 class="sc-h pg-h" data-rise>Australia's most exclusive visa — reserved for globally outstanding talent.</h2></div>
+    <figure data-rise><img src="uploads/pexels-maotuizhutuzi-4810613.jpg" alt="Sydney skyline" loading="lazy" decoding="async"></figure>
   </div>
-</section><section id="indicators" style="background:radial-gradient(120% 120% at 80% 0%,#16335c 0%,#0c1d36 45%,#070f1f 100%);padding:84px 40px;">
-  <div style="max-width:1100px;margin:0 auto;">
-    <div style="display:grid;grid-template-columns:1fr 1.1fr;gap:56px;align-items:start;">
-      <div>
-        <div style="font-family:'Inter',sans-serif;font-size:11px;font-weight:700;color:#d4b06a;text-transform:uppercase;letter-spacing:0.16em;margin-bottom:16px;">Indicators of High Achievement</div>
-        <h2 style="font-family:'Manrope',sans-serif;font-weight:800;font-size:clamp(28px,3.4vw,40px);color:#ffffff;line-height:1.08;letter-spacing:-1.2px;margin-bottom:20px;">What “exceptional” looks like in evidence.</h2>
-        <p style="font-family:'Inter',sans-serif;font-size:15px;color:rgba(255,255,255,0.64);line-height:1.8;">No single factor defines eligibility. The department weighs a body of evidence demonstrating sustained, internationally recognised achievement and the prospect of continued contribution in Australia.</p>
-      </div>
-      <div style="display:flex;flex-direction:column;gap:12px;">
-        <div style="display:flex;gap:18px;align-items:start;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.09);border-radius:14px;padding:20px 22px;"><div style="font-family:'Manrope',sans-serif;font-weight:800;font-size:16px;color:#d4b06a;flex-shrink:0;width:28px;">01</div><div><div style="font-family:'Manrope',sans-serif;font-weight:700;font-size:15px;color:#ffffff;margin-bottom:4px;">International Recognition</div><div style="font-family:'Inter',sans-serif;font-size:13px;color:rgba(255,255,255,0.58);line-height:1.6;">Awards, honours and distinctions acknowledged beyond your home country.</div></div></div><div style="display:flex;gap:18px;align-items:start;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.09);border-radius:14px;padding:20px 22px;"><div style="font-family:'Manrope',sans-serif;font-weight:800;font-size:16px;color:#d4b06a;flex-shrink:0;width:28px;">02</div><div><div style="font-family:'Manrope',sans-serif;font-weight:700;font-size:15px;color:#ffffff;margin-bottom:4px;">Industry Impact</div><div style="font-family:'Inter',sans-serif;font-size:13px;color:rgba(255,255,255,0.58);line-height:1.6;">Measurable influence — revenue, adoption, citations, or sector-shaping outcomes.</div></div></div><div style="display:flex;gap:18px;align-items:start;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.09);border-radius:14px;padding:20px 22px;"><div style="font-family:'Manrope',sans-serif;font-weight:800;font-size:16px;color:#d4b06a;flex-shrink:0;width:28px;">03</div><div><div style="font-family:'Manrope',sans-serif;font-weight:700;font-size:15px;color:#ffffff;margin-bottom:4px;">Peer Standing</div><div style="font-family:'Inter',sans-serif;font-size:13px;color:rgba(255,255,255,0.58);line-height:1.6;">Endorsement from leaders, institutions and recognised bodies in your field.</div></div></div><div style="display:flex;gap:18px;align-items:start;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.09);border-radius:14px;padding:20px 22px;"><div style="font-family:'Manrope',sans-serif;font-weight:800;font-size:16px;color:#d4b06a;flex-shrink:0;width:28px;">04</div><div><div style="font-family:'Manrope',sans-serif;font-weight:700;font-size:15px;color:#ffffff;margin-bottom:4px;">Innovation Contributions</div><div style="font-family:'Inter',sans-serif;font-size:13px;color:rgba(255,255,255,0.58);line-height:1.6;">Patents, products, publications or ventures that advance the state of the art.</div></div></div><div style="display:flex;gap:18px;align-items:start;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.09);border-radius:14px;padding:20px 22px;"><div style="font-family:'Manrope',sans-serif;font-weight:800;font-size:16px;color:#d4b06a;flex-shrink:0;width:28px;">05</div><div><div style="font-family:'Manrope',sans-serif;font-weight:700;font-size:15px;color:#ffffff;margin-bottom:4px;">Leadership</div><div style="font-family:'Inter',sans-serif;font-size:13px;color:rgba(255,255,255,0.58);line-height:1.6;">Senior roles, board positions, and a track record of guiding teams or organisations.</div></div></div>
-      </div>
+</section>
+
+<section class="sc pg pg-navy" id="indicators">
+  <div class="sc-wrap pg-split">
+    <div>
+<p class="sc-k pg-k" data-rise>Indicators of High Achievement</p>
+<h2 class="sc-h pg-h" data-rise>What “exceptional” looks like in evidence.</h2>
+<p class="pg-p pg-lead" data-rise>No single factor defines eligibility. The department weighs a body of evidence demonstrating sustained, internationally recognised achievement and the prospect of continued contribution in Australia.</p>
+    </div>
+    <div>
+<ul class="pit pit-rows"><li data-rise><b class="n">01</b><strong class="t">International Recognition</strong><p>Awards, honours and distinctions acknowledged beyond your home country.</p></li><li data-rise><b class="n">02</b><strong class="t">Industry Impact</strong><p>Measurable influence — revenue, adoption, citations, or sector-shaping outcomes.</p></li><li data-rise><b class="n">03</b><strong class="t">Peer Standing</strong><p>Endorsement from leaders, institutions and recognised bodies in your field.</p></li><li data-rise><b class="n">04</b><strong class="t">Innovation Contributions</strong><p>Patents, products, publications or ventures that advance the state of the art.</p></li><li data-rise><b class="n">05</b><strong class="t">Leadership</strong><p>Senior roles, board positions, and a track record of guiding teams or organisations.</p></li></ul>
     </div>
   </div>
-</section><section id="profile" style="background:#0c1d36;padding:84px 40px;">
-  <div style="max-width:1100px;margin:0 auto;text-align:center;">
-    <div style="font-family:'Inter',sans-serif;font-size:11px;font-weight:700;color:#d4b06a;text-transform:uppercase;letter-spacing:0.16em;margin-bottom:14px;">Building a Strong Profile</div>
-    <h2 style="font-family:'Manrope',sans-serif;font-weight:800;font-size:clamp(28px,3.6vw,42px);color:#ffffff;line-height:1.06;letter-spacing:-1.2px;margin-bottom:18px;max-width:760px;margin-left:auto;margin-right:auto;">A nomination is a story told through evidence.</h2>
-    <p style="font-family:'Inter',sans-serif;font-size:16px;color:rgba(255,255,255,0.62);line-height:1.75;max-width:640px;margin:0 auto 44px;">We work with you to identify, structure and present the proof points that establish exceptional standing — then assemble a compelling, coherent case.</p>
-    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px;text-align:left;">
-      <div style="background:linear-gradient(160deg,rgba(255,255,255,0.06),rgba(255,255,255,0.02));border:1px solid rgba(255,255,255,0.1);border-radius:16px;padding:26px 24px;"><div style="font-family:'Manrope',sans-serif;font-weight:800;font-size:30px;color:#d4b06a;line-height:1;margin-bottom:14px;">1</div><div style="font-family:'Manrope',sans-serif;font-weight:700;font-size:16px;color:#ffffff;margin-bottom:8px;">Map</div><div style="font-family:'Inter',sans-serif;font-size:13px;color:rgba(255,255,255,0.58);line-height:1.65;">Identify your strongest achievements and where the evidence lives.</div></div><div style="background:linear-gradient(160deg,rgba(255,255,255,0.06),rgba(255,255,255,0.02));border:1px solid rgba(255,255,255,0.1);border-radius:16px;padding:26px 24px;"><div style="font-family:'Manrope',sans-serif;font-weight:800;font-size:30px;color:#d4b06a;line-height:1;margin-bottom:14px;">2</div><div style="font-family:'Manrope',sans-serif;font-weight:700;font-size:16px;color:#ffffff;margin-bottom:8px;">Curate</div><div style="font-family:'Inter',sans-serif;font-size:13px;color:rgba(255,255,255,0.58);line-height:1.65;">Gather awards, references, metrics and recognition into a structured dossier.</div></div><div style="background:linear-gradient(160deg,rgba(255,255,255,0.06),rgba(255,255,255,0.02));border:1px solid rgba(255,255,255,0.1);border-radius:16px;padding:26px 24px;"><div style="font-family:'Manrope',sans-serif;font-weight:800;font-size:30px;color:#d4b06a;line-height:1;margin-bottom:14px;">3</div><div style="font-family:'Manrope',sans-serif;font-weight:700;font-size:16px;color:#ffffff;margin-bottom:8px;">Position</div><div style="font-family:'Inter',sans-serif;font-size:13px;color:rgba(255,255,255,0.58);line-height:1.65;">Frame your impact against Australia’s priority sectors and selection criteria.</div></div><div style="background:linear-gradient(160deg,rgba(255,255,255,0.06),rgba(255,255,255,0.02));border:1px solid rgba(255,255,255,0.1);border-radius:16px;padding:26px 24px;"><div style="font-family:'Manrope',sans-serif;font-weight:800;font-size:30px;color:#d4b06a;line-height:1;margin-bottom:14px;">4</div><div style="font-family:'Manrope',sans-serif;font-weight:700;font-size:16px;color:#ffffff;margin-bottom:8px;">Present</div><div style="font-family:'Inter',sans-serif;font-size:13px;color:rgba(255,255,255,0.58);line-height:1.65;">Submit a polished, persuasive case that reads as exceptional from the first line.</div></div>
+</section>
+
+<section class="sc pg" id="profile">
+  <div class="sc-wrap">
+<p class="sc-k pg-k" data-rise>Building a Strong Profile</p>
+<h2 class="sc-h pg-h" data-rise>A nomination is a story told through evidence.</h2>
+<p class="pg-p pg-lead" data-rise>We work with you to identify, structure and present the proof points that establish exceptional standing — then assemble a compelling, coherent case.</p>
+<ul class="pit pit-steps pit-g4"><li data-rise><b class="n">1</b><strong class="t">Map</strong><p>Identify your strongest achievements and where the evidence lives.</p></li><li data-rise><b class="n">2</b><strong class="t">Curate</strong><p>Gather awards, references, metrics and recognition into a structured dossier.</p></li><li data-rise><b class="n">3</b><strong class="t">Position</strong><p>Frame your impact against Australia’s priority sectors and selection criteria.</p></li><li data-rise><b class="n">4</b><strong class="t">Present</strong><p>Submit a polished, persuasive case that reads as exceptional from the first line.</p></li></ul>
+  </div>
+</section>
+
+<section class="sc fq" id="faq">
+  <div class="sc-wrap fq-grid">
+    <div class="fq-l"><p class="sc-k fq-k" data-rise>Frequently Asked</p><h2 class="sc-h pg-h" data-rise>Innovation Visa questions</h2></div>
+    <div data-rise>
+      <details class="faq-item"><summary>Is the National Innovation Visa points-tested?<span class="faq-icon" aria-hidden="true"><svg width="12" height="12" viewbox="0 0 12 12" fill="none"><path d="M6 1v10M1 6h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></svg></span></summary><div class="faq-a">No. Unlike General Skilled Migration, this visa is assessed on the strength of your evidence — your record of exceptional, internationally recognised achievement and your potential to keep contributing in Australia, rather than a points score.</div></details>
+      <details class="faq-item"><summary>What sectors are prioritised?<span class="faq-icon" aria-hidden="true"><svg width="12" height="12" viewbox="0 0 12 12" fill="none"><path d="M6 1v10M1 6h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></svg></span></summary><div class="faq-a">Australia focuses on areas of national strategic interest — advanced technology, research and innovation, entrepreneurship and investment among them. Aligning your profile with a priority sector strengthens your case.</div></details>
+      <details class="faq-item"><summary>Do I need a job offer or sponsor?<span class="faq-icon" aria-hidden="true"><svg width="12" height="12" viewbox="0 0 12 12" fill="none"><path d="M6 1v10M1 6h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></svg></span></summary><div class="faq-a">A formal employer sponsor is not the basis of this visa. Instead, the focus is on your standing and impact. Recognition and endorsement from credible individuals and institutions in your field play an important supporting role.</div></details>
+      <details class="faq-item"><summary>How does Truvia help with such an application?<span class="faq-icon" aria-hidden="true"><svg width="12" height="12" viewbox="0 0 12 12" fill="none"><path d="M6 1v10M1 6h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></svg></span></summary><div class="faq-a">We specialise in turning a complex career into a clear, evidence-led narrative — identifying your strongest achievements, curating supporting documentation, and presenting a coherent case that meets the high bar this visa sets. Every profile is assessed individually.</div></details>
     </div>
   </div>
-</section><section id="faq" style="background:radial-gradient(120% 120% at 80% 0%,#16335c 0%,#0c1d36 45%,#070f1f 100%);padding:84px 40px;">
-  <div style="max-width:860px;margin:0 auto;">
-    <div style="font-family:'Inter',sans-serif;font-size:11px;font-weight:700;color:#d4b06a;text-transform:uppercase;letter-spacing:0.16em;margin-bottom:14px;">Frequently Asked</div>
-    <h2 style="font-family:'Manrope',sans-serif;font-weight:800;font-size:clamp(28px,3.6vw,42px);color:#ffffff;line-height:1.06;letter-spacing:-1.2px;margin-bottom:30px;">Innovation Visa questions</h2>
-    <details class="faq-item faq-dark"><summary>Is the National Innovation Visa points-tested?<span class="faq-icon" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M6 1v10M1 6h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span></summary><div class="faq-a">No. Unlike General Skilled Migration, this visa is assessed on the strength of your evidence — your record of exceptional, internationally recognised achievement and your potential to keep contributing in Australia, rather than a points score.</div></details>
-    <details class="faq-item faq-dark"><summary>What sectors are prioritised?<span class="faq-icon" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M6 1v10M1 6h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span></summary><div class="faq-a">Australia focuses on areas of national strategic interest — advanced technology, research and innovation, entrepreneurship and investment among them. Aligning your profile with a priority sector strengthens your case.</div></details>
-    <details class="faq-item faq-dark"><summary>Do I need a job offer or sponsor?<span class="faq-icon" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M6 1v10M1 6h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span></summary><div class="faq-a">A formal employer sponsor is not the basis of this visa. Instead, the focus is on your standing and impact. Recognition and endorsement from credible individuals and institutions in your field play an important supporting role.</div></details>
-    <details class="faq-item faq-dark"><summary>How does Truvia help with such an application?<span class="faq-icon" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M6 1v10M1 6h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span></summary><div class="faq-a">We specialise in turning a complex career into a clear, evidence-led narrative — identifying your strongest achievements, curating supporting documentation, and presenting a coherent case that meets the high bar this visa sets. Every profile is assessed individually.</div></details>
+</section>
+
+<section class="sc pg pg-white">
+  <div class="sc-wrap">
+    <p class="sc-k pg-k" data-rise>Related Visa Pathways</p><h2 class="sc-h pg-h" data-rise>Explore other Australia pathways</h2>
+    <div class="plk plk-m" data-rise><a href="australia-gsm"><small>Skilled PR</small><b>General Skilled Migration</b><span>Points-tested permanent residence pathways.</span><em>Learn more →</em></a><a href="australia-employer-sponsored"><small>Sponsored</small><b>Employer Sponsored Visas</b><span>Work-based routes with PR transitions.</span><em>Learn more →</em></a><a href="australia-appeals"><small>Review</small><b>Appeals & Reviews</b><span>Options and strategy following a refusal.</span><em>Learn more →</em></a></div>
   </div>
-</section><section style="background:#EBE8E8;padding:72px 40px;"><div style="max-width:1200px;margin:0 auto;"><div class="section-tag" style="margin-bottom:18px;">Related Visa Pathways</div><h2 style="font-family:'Manrope',sans-serif;font-weight:800;font-size:clamp(26px,3vw,34px);color:#1C2B3A;letter-spacing:-1px;margin-bottom:28px;">Explore other Australia pathways</h2><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;"><a href="australia-gsm" style="background:#ffffff;border:1px solid #E2DDD9;border-radius:16px;padding:26px;text-decoration:none;display:block;transition:transform 0.25s,box-shadow 0.25s;" onmouseover="this.style.transform='translateY(-4px)';this.style.boxShadow='0 12px 32px rgba(47,72,109,0.12)'" onmouseout="this.style.transform='';this.style.boxShadow=''"><div style="font-family:'Inter',sans-serif;font-size:11px;font-weight:700;color:#9E8548;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:10px;">Skilled PR</div><div style="font-family:'Manrope',sans-serif;font-weight:800;font-size:18px;color:#1C2B3A;margin-bottom:8px;line-height:1.2;">General Skilled Migration</div><div style="font-family:'Inter',sans-serif;font-size:13px;color:#6B7A8D;line-height:1.6;">Points-tested permanent residence pathways.</div><div style="font-family:'Inter',sans-serif;font-size:12px;color:#2F486D;font-weight:600;margin-top:14px;">Learn more →</div></a><a href="australia-employer-sponsored" style="background:#ffffff;border:1px solid #E2DDD9;border-radius:16px;padding:26px;text-decoration:none;display:block;transition:transform 0.25s,box-shadow 0.25s;" onmouseover="this.style.transform='translateY(-4px)';this.style.boxShadow='0 12px 32px rgba(47,72,109,0.12)'" onmouseout="this.style.transform='';this.style.boxShadow=''"><div style="font-family:'Inter',sans-serif;font-size:11px;font-weight:700;color:#9E8548;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:10px;">Sponsored</div><div style="font-family:'Manrope',sans-serif;font-weight:800;font-size:18px;color:#1C2B3A;margin-bottom:8px;line-height:1.2;">Employer Sponsored Visas</div><div style="font-family:'Inter',sans-serif;font-size:13px;color:#6B7A8D;line-height:1.6;">Work-based routes with PR transitions.</div><div style="font-family:'Inter',sans-serif;font-size:12px;color:#2F486D;font-weight:600;margin-top:14px;">Learn more →</div></a><a href="australia-appeals" style="background:#ffffff;border:1px solid #E2DDD9;border-radius:16px;padding:26px;text-decoration:none;display:block;transition:transform 0.25s,box-shadow 0.25s;" onmouseover="this.style.transform='translateY(-4px)';this.style.boxShadow='0 12px 32px rgba(47,72,109,0.12)'" onmouseout="this.style.transform='';this.style.boxShadow=''"><div style="font-family:'Inter',sans-serif;font-size:11px;font-weight:700;color:#9E8548;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:10px;">Review</div><div style="font-family:'Manrope',sans-serif;font-weight:800;font-size:18px;color:#1C2B3A;margin-bottom:8px;line-height:1.2;">Appeals & Reviews</div><div style="font-family:'Inter',sans-serif;font-size:13px;color:#6B7A8D;line-height:1.6;">Options and strategy following a refusal.</div><div style="font-family:'Inter',sans-serif;font-size:12px;color:#2F486D;font-weight:600;margin-top:14px;">Learn more →</div></a></div></div></section><section id="contact" style="background:radial-gradient(120% 120% at 80% 0%,#16335c 0%,#0c1d36 45%,#070f1f 100%);padding:84px 40px;border-top:1px solid rgba(255,255,255,0.08);"><div style="max-width:900px;margin:0 auto;text-align:center;"><div style="display:inline-flex;align-items:center;gap:8px;background:rgba(212,176,106,0.12);border:1px solid rgba(212,176,106,0.4);border-radius:100px;padding:7px 18px;margin-bottom:24px;"><span style="font-family:'Inter',sans-serif;font-size:11px;font-weight:700;color:#e3c179;text-transform:uppercase;letter-spacing:0.16em;">Confidential Assessment</span></div><h2 style="font-family:'Manrope',sans-serif;font-weight:800;font-size:clamp(32px,4.2vw,50px);color:#ffffff;line-height:1.04;letter-spacing:-1.5px;margin-bottom:18px;">Does your profile qualify as exceptional?</h2><p style="font-family:'Inter',sans-serif;font-size:17px;color:rgba(255,255,255,0.6);line-height:1.7;margin-bottom:38px;">Arrange a private consultation. We’ll assess your achievements against the Innovation Visa benchmark and advise on the strongest path forward.</p><div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap;"><a href="tel:+96550610991" class="btn-primary" style="background:#9E8548;font-size:15px;padding:15px 32px;">Call +965 5061 0991</a><a href="mailto:info@truviaconsultants.com" class="btn-outline" style="color:#ffffff;border-color:rgba(255,255,255,0.3);font-size:15px;padding:14px 32px;">Request a Confidential Review</a></div></div></section><!-- FOOTER -->
-<footer style="background:#0F1C2E;padding:72px 40px 36px;">
+</section>
+
+<section class="sc pg pcta" id="contact">
+  <div class="sc-wrap">
+    <p class="sc-k pg-k" data-rise>Confidential Assessment</p><h2 class="sc-h pg-h" data-rise>Does your profile qualify as exceptional?</h2><p class="pg-p" data-rise>Arrange a private consultation. We’ll assess your achievements against the Innovation Visa benchmark and advise on the strongest path forward.</p>
+    <div class="pg-act" data-rise><a class="sc-btn" href="tel:+96550610991">Call +965 5061 0991</a><a class="pg-btn2" href="mailto:info@truviaconsultants.com">Request a Confidential Review</a></div>
+  </div>
+</section>
+</main>
+
+<footer class="ft" style="background:#0F1C2E;padding:72px 40px 36px;">
   <div style="max-width:1200px;margin:0 auto;">
     <div style="display:grid;grid-template-columns:1.8fr 1fr 1.2fr 1fr 1fr;gap:40px;margin-bottom:56px;">
       <div>
@@ -466,159 +398,11 @@ src="https://www.facebook.com/tr?id=1937357283786150&ev=PageView&noscript=1"
       <a href="/" style="font-family:'Inter',sans-serif;font-size:13px;color:rgba(255,255,255,0.4);text-decoration:none;" onmouseover="this.style.color='#9E8548'" onmouseout="this.style.color='rgba(255,255,255,0.4)'">← Back to Home</a>
     </div>
   </div>
+  <div class="ft-big" aria-hidden="true">TRUVIA</div>
 </footer>
+
 <a href="https://wa.me/96550610991" target="_blank" style="position:fixed;bottom:28px;right:28px;z-index:1000;width:54px;height:54px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 16px rgba(37,211,102,0.4);text-decoration:none;transition:transform 0.2s;" onmouseover="this.style.transform='scale(1.1)'" onmouseout="this.style.transform='scale(1)'"><svg width="26" height="26" viewBox="0 0 26 26" fill="white"><path d="M13 2C7 2 2 7 2 13c0 2 .6 3.9 1.6 5.5L2 24l5.7-1.5C9.2 23.4 11 24 13 24c6 0 11-5 11-11S19 2 13 2zm5.8 15.2c-.3.7-1.4 1.3-2 1.4-.5.1-1.1.1-1.7-.1s-1.3-.5-2.1-.9c-3.4-1.7-5.6-5.1-5.8-5.4-.2-.3-1.2-1.6-1.2-3s.7-2.2 1-2.5c.3-.3.6-.4.9-.4h.6c.2 0 .4 0 .6.5l1.1 2.7c.1.2.1.4 0 .6l-.6.9c-.1.1-.2.3-.1.5.5.9 1.2 1.7 2 2.4.7.6 1.6 1.1 2.4 1.3.2.1.3 0 .5-.1l.8-.9c.2-.2.4-.3.6-.2l2.7 1.3c.2.1.4.3.4.5v.8z"/></svg></a>
 
-
-<script>
-document.addEventListener("DOMContentLoaded", function () {
-
-    window.openDD = (wrap) => { const p = wrap.querySelector('.dd-panel'); if (p) p.classList.add('open'); };
-    window.closeDD = (wrap) => { const p = wrap.querySelector('.dd-panel'); if (p) p.classList.remove('open'); };
-
-    // ── Premium motion engine ──
-    setTimeout(function(){
-      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if(reduce) return;
-      function hide(el){
-        var d = el.getAttribute('data-om-delay') || 0;
-        el.style.opacity = '0';
-        el.style.transform = 'translateY(34px)';
-        el.style.transition = 'opacity .85s cubic-bezier(.16,1,.3,1) '+d+'ms, transform .85s cubic-bezier(.16,1,.3,1) '+d+'ms';
-      }
-      function show(el){ el.style.opacity='1'; el.style.transform='translateY(0)'; el.setAttribute('data-om-shown','1'); setTimeout(function(){ el.style.transition=''; if(!/reveal/.test(el.className)){ el.style.transform=''; el.style.opacity=''; } },900); }
-      var io = new IntersectionObserver(function(es){
-        es.forEach(function(e){ if(e.isIntersecting){ show(e.target); io.unobserve(e.target); } });
-      }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
-      function tag(el, delay){
-        if(el.getAttribute('data-om-tagged')) return;
-        el.setAttribute('data-om-tagged','1');
-        if(delay) el.setAttribute('data-om-delay', delay);
-        hide(el);
-        var r = el.getBoundingClientRect();
-        if(r.top < (window.innerHeight||800) && r.bottom > -40){ requestAnimationFrame(function(){ requestAnimationFrame(function(){ show(el); }); }); }
-        else { io.observe(el); }
-      }
-
-      // 1) Headings
-      document.querySelectorAll('section h1, section h2').forEach(function(h){ tag(h, 0); });
-      // 2) Grid cards — staggered
-      document.querySelectorAll('section [style*="grid-template-columns"] > *').forEach(function(el,i){ tag(el, (i%4)*95); });
-      // 3) Subheads + standalone paragraphs
-      document.querySelectorAll('section h3, section > div > p').forEach(function(el){ if(!el.closest('[style*="grid-template-columns"]')) tag(el, 0); });
-
-      // 4) Magnetic buttons
-      document.querySelectorAll('.btn-primary, a[class*="btn"]').forEach(function(btn){
-        var base = btn.style.transition || '';
-        btn.style.transition = (base ? base + ',' : '') + 'transform .3s cubic-bezier(.16,1,.3,1)';
-        btn.addEventListener('mousemove', function(e){ var r=btn.getBoundingClientRect(); btn.style.transform='translate('+((e.clientX-r.left-r.width/2)*0.22)+'px,'+((e.clientY-r.top-r.height/2)*0.34)+'px)'; });
-        btn.addEventListener('mouseleave', function(){ btn.style.transform='translate(0,0)'; });
-      });
-
-      // 5) Hero parallax
-      var heroBg = document.querySelector('section [style*="cover"]');
-      if(heroBg){ heroBg.style.transform='scale(1.06)'; heroBg.style.willChange='transform'; window.addEventListener('scroll', function(){ var y=window.scrollY; if(y<800) heroBg.style.transform='translateY('+(y*0.16)+'px) scale(1.06)'; }, {passive:true}); }
-
-      // 6) Floating ambient orbs
-      var hero = document.querySelector('section');
-      if(hero){
-        if(getComputedStyle(hero).position==='static') hero.style.position='relative';
-        var o1=document.createElement('div'); o1.style.cssText='position:absolute;top:-120px;left:8%;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(47,72,109,0.16) 0%,transparent 65%);animation:omFloat 22s ease-in-out infinite;pointer-events:none;z-index:1;';
-        var o2=document.createElement('div'); o2.style.cssText='position:absolute;bottom:-80px;right:14%;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,rgba(158,133,72,0.12) 0%,transparent 65%);animation:omFloat2 18s ease-in-out infinite;pointer-events:none;z-index:1;';
-        hero.appendChild(o1); hero.appendChild(o2);
-      }
-
-
-      // ── Premium upgrades ──
-
-      // A) Cursor spotlight
-      var glow = document.getElementById('om-cursor-glow');
-      if(!glow){ glow = document.createElement('div'); glow.id='om-cursor-glow'; document.body.appendChild(glow); }
-      document.addEventListener('mousemove', function(e){
-        glow.style.left = e.clientX + 'px';
-        glow.style.top = e.clientY + 'px';
-        var el = document.elementFromPoint(e.clientX, e.clientY);
-        var dark = el && el.closest('section,nav,footer');
-        glow.style.opacity = dark ? '1' : '0';
-      });
-
-      // B) Gold shimmer on CTAs
-      document.querySelectorAll('a[style*="background:#9E8548"], a[style*="background:#2F486D"], a[style*="background: #9E8548"], a[style*="background: #2F486D"], a[style*="background:linear-gradient"][style*="9E8548"], a[style*="background:linear-gradient"][style*="2F486D"]').forEach(function(btn){
-        btn.classList.add('om-btn-gold');
-      });
-      // Also catch any a/button with inline background set by hover handlers
-      document.querySelectorAll('section a, section button').forEach(function(btn){
-        var s = btn.getAttribute('style') || '';
-        if(s.includes('#9E8548') || s.includes('#2F486D') || s.includes('background:#C09040')) btn.classList.add('om-btn-gold');
-      });
-
-      // C) Accent lines before every h2
-      document.querySelectorAll('section h2').forEach(function(h2){
-        if(h2.previousElementSibling && h2.previousElementSibling.classList.contains('om-line')) return;
-        var line = document.createElement('span');
-        line.className = 'om-line';
-        line.style.cssText = 'display:block;height:2px;background:linear-gradient(90deg,#9E8548,transparent);border-radius:2px;transform-origin:left;width:60px;margin-bottom:14px;';
-        h2.parentNode.insertBefore(line, h2);
-        var lio = new IntersectionObserver(function(es){
-          es.forEach(function(e){
-            if(e.isIntersecting){
-              e.target.style.animation = 'omLineGrow 0.9s cubic-bezier(.16,1,.3,1) forwards';
-              lio.unobserve(e.target);
-            }
-          });
-        },{threshold:0.5});
-        lio.observe(line);
-      });
-
-      // D) Word-by-word hero h1
-      var heroH1 = document.querySelector('section:first-of-type h1');
-      if(heroH1 && !heroH1.getAttribute('data-words-done')){
-        heroH1.setAttribute('data-words-done','1');
-        var words = heroH1.textContent.trim().split(/\s+/);
-        heroH1.innerHTML = words.map(function(w,i){
-          return '<span style="display:inline-block;opacity:0;animation:omWordIn 0.7s cubic-bezier(.16,1,.3,1) '+(180+i*90)+'ms both;">'+w+'<\/span>';
-        }).join(' ');
-      }
-
-      // E) Counter animations
-      function omCount(el){
-        var target = parseFloat(el.getAttribute('data-count'));
-        var suffix = el.getAttribute('data-suffix') || '';
-        var dur = 1800;
-        var start = Date.now();
-        var tick = function(){
-          var p = Math.min((Date.now()-start)/dur,1);
-          var ease = 1-Math.pow(1-p,3);
-          el.textContent = (target>=1000 ? Math.round(ease*target).toLocaleString() : (Number.isInteger(target) ? Math.round(ease*target) : (ease*target).toFixed(1))) + suffix;
-          if(p<1) requestAnimationFrame(tick);
-        };
-        tick();
-      }
-      var cio = new IntersectionObserver(function(es){
-        es.forEach(function(e){ if(e.isIntersecting){ omCount(e.target); cio.unobserve(e.target); } });
-      },{threshold:0.6});
-      document.querySelectorAll('[data-count]').forEach(function(el){ cio.observe(el); });
-
-      // F) Page transition
-      document.querySelectorAll('a[href$=".dc.html"]').forEach(function(a){
-        a.addEventListener('click', function(e){
-          var href = a.getAttribute('href');
-          if(!href || href.startsWith('#') || href.startsWith('http')) return;
-          e.preventDefault();
-          document.body.style.transition = 'opacity 0.3s ease';
-          document.body.style.opacity = '0';
-          setTimeout(function(){ window.location.href = href; }, 300);
-        });
-      });
-
-      // 7) Hard safety net — guarantee everything visible
-      setTimeout(function(){ document.querySelectorAll('[data-om-tagged]:not([data-om-shown])').forEach(function(el){ show(el); }); }, 2600);
-    }, 120);
-
-  
-});
-</script>
-<script src="motion-engine.js" defer></script>
 <script src="mobile.js" defer></script>
 <script src="search.js" defer></script>
 </body>

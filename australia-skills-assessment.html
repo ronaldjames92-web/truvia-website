@@ -142,71 +142,6 @@ src="https://www.facebook.com/tr?id=1937357283786150&ev=PageView&noscript=1"
 }
 </script>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <style>
-    @media(max-width:900px){.mara-chip{display:none !important;}}
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body { font-family: 'Inter', system-ui, sans-serif; background: #EBE8E8; color: #1C2B3A; overflow-x: hidden; }
-    .nav-link { font-family:'Inter',sans-serif; font-size:13px; font-weight:500; color:#4A5568; text-decoration:none; padding:7px 11px; border-radius:6px; transition:color 0.2s,background 0.2s; white-space:nowrap; background:none; border:none; cursor:pointer; display:inline-flex; align-items:center; gap:4px; line-height:1; }
-    .nav-link:hover { color:#2F486D; background:rgba(47,72,109,0.07); }
-    .dd-panel { position:absolute; top:calc(100% + 10px); left:0; background:#ffffff; border:1px solid #E2DDD9; border-radius:10px; padding:6px; min-width:190px; box-shadow:0 8px 28px rgba(47,72,109,0.13); opacity:0; pointer-events:none; transform:translateY(-6px); transition:opacity 0.18s,transform 0.18s; z-index:300; }
-    .dd-wrap::after { content:''; position:absolute; left:0; right:0; top:100%; height:14px; }
-    .dd-panel.open { opacity:1; pointer-events:auto; transform:translateY(0); }
-    .dd-wrap:hover .dd-panel { opacity:1; pointer-events:auto; transform:translateY(0); }
-    .dd-link { display:block; font-family:'Inter',sans-serif; font-size:13px; font-weight:500; color:#374151; text-decoration:none; padding:8px 12px; border-radius:6px; transition:color 0.15s,background 0.15s; white-space:nowrap; }
-    .dd-link:hover { color:#2F486D; background:rgba(47,72,109,0.07); }
-    .dd-sub-wrap{position:relative;} .dd-sub-parent{display:flex;align-items:center;justify-content:space-between;gap:10px;} .dd-sub-panel{position:absolute;top:-7px;left:calc(100% + 8px);background:#ffffff;border:1px solid #E2DDD9;border-radius:10px;padding:6px;min-width:210px;box-shadow:0 12px 34px rgba(47,72,109,0.16);opacity:0;pointer-events:none;transform:translateX(-6px);transition:opacity .2s cubic-bezier(.16,1,.3,1),transform .2s cubic-bezier(.16,1,.3,1);z-index:400;} .dd-sub-wrap:hover .dd-sub-panel{opacity:1;pointer-events:auto;transform:translateX(0);}
-    .section-tag { display:inline-flex; align-items:center; background:rgba(158,133,72,0.1); border:1px solid rgba(158,133,72,0.25); border-radius:100px; padding:5px 14px; font-family:'Inter',sans-serif; font-size:11px; font-weight:700; color:#9E8548; letter-spacing:0.08em; text-transform:uppercase; }
-    .btn-primary { background:#2F486D; color:#ffffff; font-family:'Inter',sans-serif; font-weight:600; font-size:14px; padding:13px 26px; border-radius:8px; text-decoration:none; border:none; cursor:pointer; display:inline-flex; align-items:center; gap:8px; transition:background 0.2s; }
-    .btn-primary:hover { background:#3d5f8f; }
-    .btn-outline { background:transparent; color:#2F486D; font-family:'Inter',sans-serif; font-weight:600; font-size:14px; padding:12px 24px; border-radius:8px; text-decoration:none; border:1.5px solid #2F486D; display:inline-flex; align-items:center; gap:8px; transition:all 0.2s; }
-    .btn-outline:hover { background:#2F486D; color:#ffffff; }
-    ::-webkit-scrollbar { width:5px; } ::-webkit-scrollbar-track { background:#EBE8E8; } ::-webkit-scrollbar-thumb { background:#C8C4C4; border-radius:3px; }
-  
-    /* ── Premium motion system ── */
-    @keyframes omFadeUp { from{opacity:0;transform:translateY(38px);} to{opacity:1;transform:translateY(0);} }
-    @keyframes omMaskUp { from{transform:translateY(110%);} to{transform:translateY(0);} }
-    @keyframes omFloat { 0%,100%{transform:translate(0,0) scale(1);} 50%{transform:translate(30px,-26px) scale(1.08);} }
-    @keyframes omFloat2 { 0%,100%{transform:translate(0,0);} 50%{transform:translate(-26px,20px);} }
-    @keyframes omPulseDot { 0%,100%{opacity:0.6;transform:scale(1);} 50%{opacity:1;transform:scale(1.35);} }
-    .om-r{opacity:0;will-change:opacity,transform;}
-    .om-r.om-in{animation:omFadeUp .9s cubic-bezier(.16,1,.3,1) forwards;}
-    .om-ml{display:block;overflow:hidden;padding-bottom:0.12em;margin-bottom:-0.12em;}
-    .om-ml > .om-ml-i{display:block;transform:translateY(110%);transition:transform 1s cubic-bezier(.16,1,.3,1);will-change:transform;}
-    .om-ml.om-in > .om-ml-i{transform:translateY(0);}
-    .om-mag{transition:transform .3s cubic-bezier(.16,1,.3,1);}
-  
-  
-    /* ── Premium upgrade CSS ── */
-    @keyframes omLineGrow { from{transform:scaleX(0);} to{transform:scaleX(1);} }
-    @keyframes omShimmer { 0%{transform:translateX(-100%) skewX(-20deg);} 100%{transform:translateX(400%) skewX(-20deg);} }
-    @keyframes omWordIn { from{opacity:0;transform:translateY(18px);filter:blur(6px);} to{opacity:1;transform:translateY(0);filter:blur(0);} }
-    @keyframes omPageIn { from{opacity:0;} to{opacity:1;} }
-    @keyframes omPulseRing { 0%{box-shadow:0 0 0 0 rgba(158,133,72,0.35);} 70%{box-shadow:0 0 0 14px rgba(158,133,72,0);} 100%{box-shadow:0 0 0 0 rgba(158,133,72,0);} }
-    @keyframes omBarFill { from{width:0%;} to{width:var(--bar-w,80%);} }
-
-    /* Page entrance */
-    body { animation: omPageIn 0.6s cubic-bezier(.16,1,.3,1) both; }
-
-    /* Gold shimmer buttons */
-    .om-btn-gold { position:relative; overflow:hidden; }
-    .om-btn-gold::after { content:''; position:absolute; top:0; left:0; width:35%; height:100%; background:linear-gradient(90deg,transparent,rgba(255,255,255,0.22),transparent); transform:translateX(-100%) skewX(-20deg); pointer-events:none; }
-    .om-btn-gold:hover::after { animation:omShimmer 0.7s ease forwards; }
-
-    /* Pulse ring on CTA */
-    .om-pulse { animation: omPulseRing 2.4s ease-out infinite; }
-
-    /* Section line accent */
-    .om-line { display:block; height:2px; background:linear-gradient(90deg,#9E8548,transparent); border-radius:2px; transform-origin:left; transform:scaleX(0); margin-bottom:16px; }
-    .om-line.om-in { animation:omLineGrow 0.9s cubic-bezier(.16,1,.3,1) forwards; }
-
-    /* Cursor spotlight */
-    #om-cursor-glow { pointer-events:none; position:fixed; width:500px; height:500px; border-radius:50%; background:radial-gradient(circle,rgba(158,133,72,0.06) 0%,transparent 60%); transform:translate(-50%,-50%); z-index:9999; transition:opacity 0.4s; opacity:0; }
-  
-  </style>
-
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -312,42 +247,19 @@ src="https://www.facebook.com/tr?id=1937357283786150&ev=PageView&noscript=1"
   ]
 }
 </script>
-<style id="faq-polish">
-/* FAQ accordion — premium polish (Dec 2026), same look as the homepage */
-.faq-item{background:#ffffff;border:1px solid rgba(47,72,109,0.12);border-radius:16px;margin-bottom:12px;overflow:hidden;box-shadow:0 1px 2px rgba(28,43,58,0.04);transition:border-color .3s,box-shadow .3s}
-.faq-item:hover{border-color:rgba(158,133,72,0.38);box-shadow:0 8px 24px rgba(28,43,58,0.06)}
-.faq-item[open]{border-color:rgba(158,133,72,0.45);box-shadow:inset 3px 0 0 #9E8548,0 14px 36px rgba(28,43,58,0.08)}
-.faq-item summary{font-family:'Manrope',sans-serif;font-weight:700;font-size:16px;color:#1C2B3A;padding:22px 24px 22px 28px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:20px;transition:color .2s}
-.faq-item summary::-webkit-details-marker{display:none}
-.faq-item summary:hover{color:#2F486D}
-.faq-item summary:focus-visible{outline:2px solid #9E8548;outline-offset:-2px;border-radius:16px}
-.faq-icon{flex-shrink:0;width:32px;height:32px;border-radius:50%;border:1px solid rgba(158,133,72,0.4);display:flex;align-items:center;justify-content:center;color:#9E8548;transition:transform .4s cubic-bezier(.16,1,.3,1),background .3s,color .3s,border-color .3s}
-.faq-icon svg{display:block}
-.faq-item[open] .faq-icon{transform:rotate(45deg);background:#9E8548;border-color:#9E8548;color:#ffffff}
-.faq-a{padding:0 28px 24px;font-family:'Inter',sans-serif;font-size:14.5px;color:#5B6B7E;line-height:1.8}
-.faq-item[open] .faq-a{animation:faqIn .45s cubic-bezier(.16,1,.3,1)}
-@keyframes faqIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
-/* FAQ on a dark navy section */
-.faq-item.faq-dark{background:rgba(255,255,255,0.04);border-color:rgba(255,255,255,0.1);box-shadow:none}
-.faq-item.faq-dark:hover{border-color:rgba(212,176,106,0.4);box-shadow:none}
-.faq-item.faq-dark[open]{background:rgba(255,255,255,0.06);border-color:rgba(212,176,106,0.45);box-shadow:inset 3px 0 0 #d4b06a,0 14px 36px rgba(0,0,0,0.25)}
-.faq-item.faq-dark summary{color:#ffffff}
-.faq-item.faq-dark summary:hover{color:#F3E3BC}
-.faq-item.faq-dark .faq-icon{border-color:rgba(212,176,106,0.45);color:#d4b06a}
-.faq-item.faq-dark[open] .faq-icon{background:#d4b06a;border-color:#d4b06a;color:#0c1d36}
-.faq-item.faq-dark .faq-a{color:rgba(255,255,255,0.65)}
-@media (max-width:640px){.faq-item summary{font-size:15px;padding:18px 18px 18px 20px;gap:14px}.faq-a{padding:0 20px 20px;font-size:14px}}
-@media (prefers-reduced-motion:reduce){.faq-item[open] .faq-a{animation:none}.faq-icon{transition:none}}
-</style>
-<style id="mobile-tiles">
-/* Phone layout (Dec 2026): short tiles sit two per row instead of one tall column */
-@media (max-width:860px){
-  div.cat-card{ padding:22px 18px !important; }
-  div.cat-grid{ grid-template-columns:repeat(2,minmax(0,1fr)) !important; gap:8px !important; }
-  div.cat-grid > div{ padding:12px 12px 12px 14px !important; gap:8px !important; }
-  div.cat-grid > div > span:first-of-type{ font-size:12.5px !important; line-height:1.3; }
-}
-</style>
+
+<link rel="preload" href="assets/fonts/anton-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/poppins-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/truvia.css?v=5">
+<link rel="stylesheet" href="assets/scenes.css?v=5">
+<link rel="stylesheet" href="assets/pages.css?v=2">
+<script>if(!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))document.documentElement.className+=' tv-m';addEventListener('pagereveal',function(e){var v=e.viewTransition;if(v){v.ready.catch(function(){});v.finished.catch(function(){});}});</script>
+<script src="assets/vendor/gsap.min.js" defer></script>
+<script src="assets/vendor/ScrollTrigger.min.js" defer></script>
+<script src="assets/vendor/SplitText.min.js" defer></script>
+<script src="assets/vendor/lenis.min.js" defer></script>
+<script src="assets/motion.js?v=2" defer></script>
+<script src="assets/pages.js?v=3" defer></script>
 </head>
 <body>
 
@@ -376,199 +288,75 @@ src="https://www.facebook.com/tr?id=1937357283786150&ev=PageView&noscript=1"
   </div>
 </nav>
 
-<!-- PAGE HERO -->
-<section style="background:url('uploads/pexels-debitirarmorefotos-33977175.jpg') center 42%/cover no-repeat;padding:100px 40px;position:relative;overflow:hidden;">
-  <div style="position:absolute;inset:0;background:linear-gradient(105deg,rgba(8,16,32,0.85) 0%,rgba(15,28,52,0.68) 50%,rgba(8,16,32,0.58) 100%);"></div>
-  <div style="position:absolute;inset:0;background:linear-gradient(0deg,rgba(5,12,24,0.72) 0%,transparent 55%);"></div>
-  <div style="max-width:1200px;margin:0 auto;position:relative;">
-    <div style="display:flex;align-items:center;gap:8px;margin-bottom:20px;"><a href="/" style="font-family:'Inter',sans-serif;font-size:13px;color:rgba(255,255,255,0.5);text-decoration:none;">Home</a><span style="color:rgba(255,255,255,0.3);">/</span><a href="australia-migration" style="font-family:'Inter',sans-serif;font-size:13px;color:rgba(255,255,255,0.5);text-decoration:none;">Australia</a><span style="color:rgba(255,255,255,0.3);">/</span><span style="font-family:'Inter',sans-serif;font-size:13px;color:rgba(255,255,255,0.9);">Skills Assessment</span></div>
-    <div class="section-tag" style="background:rgba(158,133,72,0.2);border-color:rgba(158,133,72,0.4);color:#d4b06a;margin-bottom:20px;">Skills Assessment Authorities</div>
-    <h1 style="font-family:'Manrope',sans-serif;font-weight:800;font-size:clamp(34px,4.6vw,56px);color:#ffffff;line-height:1.05;letter-spacing:-1.5px;max-width:780px;margin-bottom:18px;text-shadow:0 2px 20px rgba(0,0,0,0.4);">Every assessing authority, mapped to your profession.</h1>
-    <p style="font-family:'Inter',sans-serif;font-size:17px;color:rgba(255,255,255,0.88);max-width:620px;line-height:1.75;text-shadow:0 1px 8px rgba(0,0,0,0.35);">A positive skills assessment is mandatory for skilled migration. Filter by profession to find the right body — then let us prepare a confident, complete submission.</p>
-    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:30px;"><a href="#authorities" style="background:rgba(255,255,255,0.12);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:rgba(255,255,255,0.92);font-family:'Inter',sans-serif;font-size:12px;font-weight:600;padding:8px 16px;border-radius:100px;text-decoration:none;border:1px solid rgba(255,255,255,0.28);box-shadow:0 2px 8px rgba(0,0,0,0.15);" onmouseover="this.style.background='rgba(255,255,255,0.22)'" onmouseout="this.style.background='rgba(255,255,255,0.12)'">Browse Authorities</a><a href="#why" style="background:rgba(255,255,255,0.12);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:rgba(255,255,255,0.92);font-family:'Inter',sans-serif;font-size:12px;font-weight:600;padding:8px 16px;border-radius:100px;text-decoration:none;border:1px solid rgba(255,255,255,0.28);box-shadow:0 2px 8px rgba(0,0,0,0.15);" onmouseover="this.style.background='rgba(255,255,255,0.22)'" onmouseout="this.style.background='rgba(255,255,255,0.12)'">Why It Matters</a><a href="#faq" style="background:rgba(255,255,255,0.12);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:rgba(255,255,255,0.92);font-family:'Inter',sans-serif;font-size:12px;font-weight:600;padding:8px 16px;border-radius:100px;text-decoration:none;border:1px solid rgba(255,255,255,0.28);box-shadow:0 2px 8px rgba(0,0,0,0.15);" onmouseover="this.style.background='rgba(255,255,255,0.22)'" onmouseout="this.style.background='rgba(255,255,255,0.12)'">FAQ</a></div>
+<main>
+<section class="sc ph ph-t" style="--c:10,26,48;--ws:16.3vw;--wsm:35.7vw;--jb:50px;" aria-labelledby="ph-h">
+  <div class="ph-bg"><img src="uploads/pexels-debitirarmorefotos-33977175.jpg" width="1600" height="1049" alt="Sydney Opera House across the harbour on a clear day" fetchpriority="high" decoding="async"></div>
+  <span class="ph-word" aria-hidden="true">Skills</span><span class="ph-word ph-wo" aria-hidden="true">Skills</span>
+  <img class="ph-near" style="--nw:27%;--nwm:44%;--nr:-5%;--nb:-12%;--nrot:28deg;--nblur:3px;" src="uploads/hero/leaf-au.webp" alt="" width="900" height="900" decoding="async" aria-hidden="true">
+  <div class="ph-in">
+    <p class="ph-crumb" data-in><a href="/">Home</a><span aria-hidden="true">/</span><a href="australia-migration">Australia</a><span aria-hidden="true">/</span><span>Skills Assessment</span></p>
+    <p class="sc-k ph-k" data-in>Skills Assessment Authorities</p>
+    <h1 class="ph-h" id="ph-h" data-in>Every assessing authority, mapped to your profession.</h1>
+    <p class="ph-lead" data-in>A positive skills assessment is mandatory for skilled migration. Filter by profession to find the right body — then let us prepare a confident, complete submission.</p>
   </div>
-</section><section id="authorities" style="background:#EBE8E8;padding:80px 40px;">
-  <div style="max-width:1200px;margin:0 auto;">
-    <div class="section-tag" style="margin-bottom:18px;">Migration Resource Hub</div>
-    <h2 style="font-family:'Manrope',sans-serif;font-weight:800;font-size:clamp(28px,3.4vw,40px);color:#1C2B3A;line-height:1.08;letter-spacing:-1px;margin-bottom:14px;">Find your assessing authority</h2>
-    <p style="font-family:'Inter',sans-serif;font-size:15px;color:#6B7A8D;line-height:1.7;max-width:640px;margin-bottom:28px;">Each occupation is assessed by a designated authority. Filter the directory by profession to identify the right body for your nominated occupation.</p>
-    <div style="display:flex;gap:9px;flex-wrap:wrap;margin-bottom:32px;"><button data-filterbtn type="button" data-cat="All" onclick="var c=this.getAttribute('data-cat');document.querySelectorAll('[data-auth]').forEach(function(el){el.style.display=(c==='All'||el.getAttribute('data-cat')===c)?'':'none'});document.querySelectorAll('[data-filterbtn]').forEach(function(b){b.style.background='#ffffff';b.style.color='#2F486D';b.style.borderColor='#D8D4D4'});this.style.background='#2F486D';this.style.color='#ffffff';this.style.borderColor='#2F486D'" style="font-family:'Inter',sans-serif;font-size:13px;font-weight:600;padding:9px 18px;border-radius:100px;cursor:pointer;border:1.5px solid #2F486D;background:#2F486D;color:#ffffff;transition:all 0.18s;">All</button><button data-filterbtn type="button" data-cat="Engineering" onclick="var c=this.getAttribute('data-cat');document.querySelectorAll('[data-auth]').forEach(function(el){el.style.display=(c==='All'||el.getAttribute('data-cat')===c)?'':'none'});document.querySelectorAll('[data-filterbtn]').forEach(function(b){b.style.background='#ffffff';b.style.color='#2F486D';b.style.borderColor='#D8D4D4'});this.style.background='#2F486D';this.style.color='#ffffff';this.style.borderColor='#2F486D'" style="font-family:'Inter',sans-serif;font-size:13px;font-weight:600;padding:9px 18px;border-radius:100px;cursor:pointer;border:1.5px solid #D8D4D4;background:#ffffff;color:#2F486D;transition:all 0.18s;">Engineering</button><button data-filterbtn type="button" data-cat="Healthcare" onclick="var c=this.getAttribute('data-cat');document.querySelectorAll('[data-auth]').forEach(function(el){el.style.display=(c==='All'||el.getAttribute('data-cat')===c)?'':'none'});document.querySelectorAll('[data-filterbtn]').forEach(function(b){b.style.background='#ffffff';b.style.color='#2F486D';b.style.borderColor='#D8D4D4'});this.style.background='#2F486D';this.style.color='#ffffff';this.style.borderColor='#2F486D'" style="font-family:'Inter',sans-serif;font-size:13px;font-weight:600;padding:9px 18px;border-radius:100px;cursor:pointer;border:1.5px solid #D8D4D4;background:#ffffff;color:#2F486D;transition:all 0.18s;">Healthcare</button><button data-filterbtn type="button" data-cat="Medical & Allied Health" onclick="var c=this.getAttribute('data-cat');document.querySelectorAll('[data-auth]').forEach(function(el){el.style.display=(c==='All'||el.getAttribute('data-cat')===c)?'':'none'});document.querySelectorAll('[data-filterbtn]').forEach(function(b){b.style.background='#ffffff';b.style.color='#2F486D';b.style.borderColor='#D8D4D4'});this.style.background='#2F486D';this.style.color='#ffffff';this.style.borderColor='#2F486D'" style="font-family:'Inter',sans-serif;font-size:13px;font-weight:600;padding:9px 18px;border-radius:100px;cursor:pointer;border:1.5px solid #D8D4D4;background:#ffffff;color:#2F486D;transition:all 0.18s;">Medical & Allied Health</button><button data-filterbtn type="button" data-cat="ICT" onclick="var c=this.getAttribute('data-cat');document.querySelectorAll('[data-auth]').forEach(function(el){el.style.display=(c==='All'||el.getAttribute('data-cat')===c)?'':'none'});document.querySelectorAll('[data-filterbtn]').forEach(function(b){b.style.background='#ffffff';b.style.color='#2F486D';b.style.borderColor='#D8D4D4'});this.style.background='#2F486D';this.style.color='#ffffff';this.style.borderColor='#2F486D'" style="font-family:'Inter',sans-serif;font-size:13px;font-weight:600;padding:9px 18px;border-radius:100px;cursor:pointer;border:1.5px solid #D8D4D4;background:#ffffff;color:#2F486D;transition:all 0.18s;">ICT</button><button data-filterbtn type="button" data-cat="Trades" onclick="var c=this.getAttribute('data-cat');document.querySelectorAll('[data-auth]').forEach(function(el){el.style.display=(c==='All'||el.getAttribute('data-cat')===c)?'':'none'});document.querySelectorAll('[data-filterbtn]').forEach(function(b){b.style.background='#ffffff';b.style.color='#2F486D';b.style.borderColor='#D8D4D4'});this.style.background='#2F486D';this.style.color='#ffffff';this.style.borderColor='#2F486D'" style="font-family:'Inter',sans-serif;font-size:13px;font-weight:600;padding:9px 18px;border-radius:100px;cursor:pointer;border:1.5px solid #D8D4D4;background:#ffffff;color:#2F486D;transition:all 0.18s;">Trades</button><button data-filterbtn type="button" data-cat="Accounting" onclick="var c=this.getAttribute('data-cat');document.querySelectorAll('[data-auth]').forEach(function(el){el.style.display=(c==='All'||el.getAttribute('data-cat')===c)?'':'none'});document.querySelectorAll('[data-filterbtn]').forEach(function(b){b.style.background='#ffffff';b.style.color='#2F486D';b.style.borderColor='#D8D4D4'});this.style.background='#2F486D';this.style.color='#ffffff';this.style.borderColor='#2F486D'" style="font-family:'Inter',sans-serif;font-size:13px;font-weight:600;padding:9px 18px;border-radius:100px;cursor:pointer;border:1.5px solid #D8D4D4;background:#ffffff;color:#2F486D;transition:all 0.18s;">Accounting</button><button data-filterbtn type="button" data-cat="Management" onclick="var c=this.getAttribute('data-cat');document.querySelectorAll('[data-auth]').forEach(function(el){el.style.display=(c==='All'||el.getAttribute('data-cat')===c)?'':'none'});document.querySelectorAll('[data-filterbtn]').forEach(function(b){b.style.background='#ffffff';b.style.color='#2F486D';b.style.borderColor='#D8D4D4'});this.style.background='#2F486D';this.style.color='#ffffff';this.style.borderColor='#2F486D'" style="font-family:'Inter',sans-serif;font-size:13px;font-weight:600;padding:9px 18px;border-radius:100px;cursor:pointer;border:1.5px solid #D8D4D4;background:#ffffff;color:#2F486D;transition:all 0.18s;">Management</button><button data-filterbtn type="button" data-cat="Teaching" onclick="var c=this.getAttribute('data-cat');document.querySelectorAll('[data-auth]').forEach(function(el){el.style.display=(c==='All'||el.getAttribute('data-cat')===c)?'':'none'});document.querySelectorAll('[data-filterbtn]').forEach(function(b){b.style.background='#ffffff';b.style.color='#2F486D';b.style.borderColor='#D8D4D4'});this.style.background='#2F486D';this.style.color='#ffffff';this.style.borderColor='#2F486D'" style="font-family:'Inter',sans-serif;font-size:13px;font-weight:600;padding:9px 18px;border-radius:100px;cursor:pointer;border:1.5px solid #D8D4D4;background:#ffffff;color:#2F486D;transition:all 0.18s;">Teaching</button><button data-filterbtn type="button" data-cat="Science & Laboratory" onclick="var c=this.getAttribute('data-cat');document.querySelectorAll('[data-auth]').forEach(function(el){el.style.display=(c==='All'||el.getAttribute('data-cat')===c)?'':'none'});document.querySelectorAll('[data-filterbtn]').forEach(function(b){b.style.background='#ffffff';b.style.color='#2F486D';b.style.borderColor='#D8D4D4'});this.style.background='#2F486D';this.style.color='#ffffff';this.style.borderColor='#2F486D'" style="font-family:'Inter',sans-serif;font-size:13px;font-weight:600;padding:9px 18px;border-radius:100px;cursor:pointer;border:1.5px solid #D8D4D4;background:#ffffff;color:#2F486D;transition:all 0.18s;">Science & Laboratory</button></div>
-    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;"><div data-auth data-cat="Engineering" style="background:#ffffff;border:1px solid #E2DDD9;border-radius:16px;padding:26px;transition:transform 0.25s,box-shadow 0.25s;" onmouseover="this.style.transform='translateY(-4px)';this.style.boxShadow='0 12px 30px rgba(47,72,109,0.1)'" onmouseout="this.style.transform='';this.style.boxShadow=''">
-    <div style="display:flex;align-items:center;gap:14px;margin-bottom:16px;">
-      <div style="width:52px;height:52px;border-radius:12px;background:linear-gradient(150deg,#2F486D,#1C2B3A);display:flex;align-items:center;justify-content:center;flex-shrink:0;"><span style="font-family:'Manrope',sans-serif;font-weight:800;font-size:13px;color:#d4b06a;letter-spacing:0.5px;">EA</span></div>
-      <div><div style="font-family:'Inter',sans-serif;font-size:10px;font-weight:700;color:#9E8548;text-transform:uppercase;letter-spacing:0.1em;">Engineering</div><div style="font-family:'Manrope',sans-serif;font-weight:800;font-size:17px;color:#1C2B3A;line-height:1.1;">EA</div></div>
+  <div class="ph-jump" data-in><ul><li><a href="#authorities">Browse Authorities</a></li><li><a href="#why">Why It Matters</a></li><li><a href="#faq">FAQ</a></li></ul></div>
+</section>
+
+<section class="sc pg pg-white" id="authorities">
+  <div class="sc-wrap">
+<p class="sc-k pg-k" data-rise>Migration Resource Hub</p>
+<h2 class="sc-h pg-h" data-rise>Find your assessing authority</h2>
+<p class="pg-p pg-lead" data-rise>Each occupation is assessed by a designated authority. Filter the directory by profession to identify the right body for your nominated occupation.</p>
+    <div class="pfl" role="group" aria-label="Filter the directory by profession" data-rise><button type="button" data-filterbtn data-cat="All" aria-pressed="true">All</button><button type="button" data-filterbtn data-cat="Engineering" aria-pressed="false">Engineering</button><button type="button" data-filterbtn data-cat="Healthcare" aria-pressed="false">Healthcare</button><button type="button" data-filterbtn data-cat="Medical &amp; Allied Health" aria-pressed="false">Medical & Allied Health</button><button type="button" data-filterbtn data-cat="ICT" aria-pressed="false">ICT</button><button type="button" data-filterbtn data-cat="Trades" aria-pressed="false">Trades</button><button type="button" data-filterbtn data-cat="Accounting" aria-pressed="false">Accounting</button><button type="button" data-filterbtn data-cat="Management" aria-pressed="false">Management</button><button type="button" data-filterbtn data-cat="Teaching" aria-pressed="false">Teaching</button><button type="button" data-filterbtn data-cat="Science &amp; Laboratory" aria-pressed="false">Science & Laboratory</button></div>
+    <ul class="pau"><li data-auth data-cat="Engineering"><b class="n" aria-hidden="true">EA</b><small>Engineering <i>EA</i></small><strong class="t">Engineers Australia</strong><p>Assesses <strong>all engineering disciplines</strong>.</p><p class="pau-w"><span>Typical applicants</span> Civil, mechanical, electrical, chemical, mining & software engineers</p></li><li data-auth data-cat="ICT"><b class="n" aria-hidden="true">ACS</b><small>ICT <i>ACS</i></small><strong class="t">Australian Computer Society</strong><p>Assesses <strong>ict & technology occupations</strong>.</p><p class="pau-w"><span>Typical applicants</span> Developers, analysts, network & cyber-security professionals</p></li><li data-auth data-cat="Management"><b class="n" aria-hidden="true">VETA</b><small>Management <i>VETASSESS</i></small><strong class="t">Vocational Education & Training Assessment Services</strong><p>Assesses <strong>professional, managerial & general occupations</strong>.</p><p class="pau-w"><span>Typical applicants</span> Marketing, HR, project & general managers and many trades</p></li><li data-auth data-cat="Medical &amp; Allied Health"><b class="n" aria-hidden="true">AHPR</b><small>Medical & Allied Health <i>AHPRA</i></small><strong class="t">Australian Health Practitioner Regulation Agency</strong><p>Assesses <strong>registered health practitioners</strong>.</p><p class="pau-w"><span>Typical applicants</span> Doctors, pharmacists, physiotherapists & allied health</p></li><li data-auth data-cat="Healthcare"><b class="n" aria-hidden="true">ANMA</b><small>Healthcare <i>ANMAC</i></small><strong class="t">Australian Nursing & Midwifery Accreditation Council</strong><p>Assesses <strong>nursing & midwifery</strong>.</p><p class="pau-w"><span>Typical applicants</span> Registered nurses, enrolled nurses & midwives</p></li><li data-auth data-cat="Trades"><b class="n" aria-hidden="true">TRA</b><small>Trades <i>TRA</i></small><strong class="t">Trades Recognition Australia</strong><p>Assesses <strong>skilled technical trades</strong>.</p><p class="pau-w"><span>Typical applicants</span> Electricians, plumbers, welders, fitters & mechanics</p></li><li data-auth data-cat="Accounting"><b class="n" aria-hidden="true">CPA</b><small>Accounting <i>CPA</i></small><strong class="t">CPA Australia</strong><p>Assesses <strong>accounting & finance</strong>.</p><p class="pau-w"><span>Typical applicants</span> Accountants, finance managers & auditors</p></li><li data-auth data-cat="Accounting"><b class="n" aria-hidden="true">CAAN</b><small>Accounting <i>CAANZ</i></small><strong class="t">Chartered Accountants ANZ</strong><p>Assesses <strong>chartered accounting</strong>.</p><p class="pau-w"><span>Typical applicants</span> Chartered accountants & external auditors</p></li><li data-auth data-cat="Accounting"><b class="n" aria-hidden="true">IPA</b><small>Accounting <i>IPA</i></small><strong class="t">Institute of Public Accountants</strong><p>Assesses <strong>public accounting</strong>.</p><p class="pau-w"><span>Typical applicants</span> Accountants, taxation & corporate treasury professionals</p></li><li data-auth data-cat="Management"><b class="n" aria-hidden="true">IML</b><small>Management <i>IML</i></small><strong class="t">Institute of Managers & Leaders</strong><p>Assesses <strong>management occupations</strong>.</p><p class="pau-w"><span>Typical applicants</span> Senior managers, directors & specialist managers</p></li><li data-auth data-cat="Teaching"><b class="n" aria-hidden="true">AITS</b><small>Teaching <i>AITSL</i></small><strong class="t">Australian Institute for Teaching & School Leadership</strong><p>Assesses <strong>school teaching</strong>.</p><p class="pau-w"><span>Typical applicants</span> Early childhood, primary & secondary school teachers</p></li><li data-auth data-cat="Science &amp; Laboratory"><b class="n" aria-hidden="true">AIMS</b><small>Science & Laboratory <i>AIMS</i></small><strong class="t">Australian Institute of Medical Scientists</strong><p>Assesses <strong>medical & laboratory science</strong>.</p><p class="pau-w"><span>Typical applicants</span> Medical laboratory scientists & technologists</p></li><li data-auth data-cat="Medical &amp; Allied Health"><b class="n" aria-hidden="true">ASMI</b><small>Medical & Allied Health <i>ASMIRT</i></small><strong class="t">Aust. Society of Medical Imaging & Radiation Therapy</strong><p>Assesses <strong>medical radiation</strong>.</p><p class="pau-w"><span>Typical applicants</span> Radiographers, sonographers & radiation therapists</p></li><li data-auth data-cat="Healthcare"><b class="n" aria-hidden="true">ACWA</b><small>Healthcare <i>ACWA</i></small><strong class="t">Australian Community Workers Association</strong><p>Assesses <strong>community & welfare</strong>.</p><p class="pau-w"><span>Typical applicants</span> Welfare, community & youth workers</p></li><li data-auth data-cat="Healthcare"><b class="n" aria-hidden="true">APC</b><small>Healthcare <i>APC</i></small><strong class="t">Australian Pharmacy Council</strong><p>Assesses <strong>pharmacy</strong>.</p><p class="pau-w"><span>Typical applicants</span> Pharmacists & pharmacy professionals</p></li><li data-auth data-cat="Medical &amp; Allied Health"><b class="n" aria-hidden="true">ADC</b><small>Medical & Allied Health <i>ADC</i></small><strong class="t">Australian Dental Council</strong><p>Assesses <strong>dentistry</strong>.</p><p class="pau-w"><span>Typical applicants</span> Dentists, dental hygienists & therapists</p></li><li data-auth data-cat="Trades"><b class="n" aria-hidden="true">VETA</b><small>Trades <i>VETASSESS (Trades)</i></small><strong class="t">VETASSESS Trades</strong><p>Assesses <strong>technical trades pathway</strong>.</p><p class="pau-w"><span>Typical applicants</span> Cabinetmakers, chefs, bakers & specialist trades</p></li><li data-auth data-cat="Healthcare"><b class="n" aria-hidden="true">AASW</b><small>Healthcare <i>AASW</i></small><strong class="t">Australian Association of Social Workers</strong><p>Assesses <strong>social work</strong>.</p><p class="pau-w"><span>Typical applicants</span> Social workers across health & community sectors</p></li></ul>
+    <p class="pg-sub pau-c" data-rise>Authorities by Category</p>
+    <dl class="pkv pkv-3" data-rise><div><dt>Engineering</dt><dd>1</dd></div><div><dt>Healthcare</dt><dd>4</dd></div><div><dt>Medical & Allied Health</dt><dd>3</dd></div><div><dt>ICT</dt><dd>1</dd></div><div><dt>Trades</dt><dd>2</dd></div><div><dt>Accounting</dt><dd>3</dd></div><div><dt>Management</dt><dd>2</dd></div><div><dt>Teaching</dt><dd>1</dd></div><div><dt>Science & Laboratory</dt><dd>1</dd></div></dl>
+  </div>
+</section>
+
+<section class="sc pg" id="why">
+  <div class="sc-wrap pg-split">
+    <div>
+<p class="sc-k pg-k" data-rise>Why It Matters</p>
+<h2 class="sc-h pg-h" data-rise>The assessment that unlocks every skilled visa.</h2>
+<p class="pg-p pg-lead" data-rise>A positive skills assessment confirms that your qualifications and experience meet the Australian standard for your nominated occupation. It is a prerequisite for GSM and most employer sponsored visas — and it must be valid when you are invited.</p>
+<p class="pg-p" data-rise>Choosing the wrong authority, or submitting incomplete evidence, is one of the most common and costly early mistakes. We confirm the correct body, structure your documentation, and present your case to give it the best chance of a positive outcome.</p>
+<div class="pg-act" data-rise><a class="sc-btn" href="/#contact">Get Assessment Guidance</a></div>
     </div>
-    <div style="font-family:'Inter',sans-serif;font-size:13px;color:#1C2B3A;font-weight:600;line-height:1.45;margin-bottom:10px;">Engineers Australia</div>
-    <div style="font-family:'Inter',sans-serif;font-size:13px;color:#6B7A8D;line-height:1.65;margin-bottom:16px;">Assesses <strong style="color:#374151;">all engineering disciplines</strong>.</div>
-    <div style="border-top:1px solid #EBE8E8;padding-top:14px;"><div style="font-family:'Inter',sans-serif;font-size:10px;font-weight:700;color:#9E8548;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:5px;">Typical applicants</div><div style="font-family:'Inter',sans-serif;font-size:12.5px;color:#6B7A8D;line-height:1.55;">Civil, mechanical, electrical, chemical, mining & software engineers</div></div>
-  </div><div data-auth data-cat="ICT" style="background:#ffffff;border:1px solid #E2DDD9;border-radius:16px;padding:26px;transition:transform 0.25s,box-shadow 0.25s;" onmouseover="this.style.transform='translateY(-4px)';this.style.boxShadow='0 12px 30px rgba(47,72,109,0.1)'" onmouseout="this.style.transform='';this.style.boxShadow=''">
-    <div style="display:flex;align-items:center;gap:14px;margin-bottom:16px;">
-      <div style="width:52px;height:52px;border-radius:12px;background:linear-gradient(150deg,#2F486D,#1C2B3A);display:flex;align-items:center;justify-content:center;flex-shrink:0;"><span style="font-family:'Manrope',sans-serif;font-weight:800;font-size:13px;color:#d4b06a;letter-spacing:0.5px;">ACS</span></div>
-      <div><div style="font-family:'Inter',sans-serif;font-size:10px;font-weight:700;color:#9E8548;text-transform:uppercase;letter-spacing:0.1em;">ICT</div><div style="font-family:'Manrope',sans-serif;font-weight:800;font-size:17px;color:#1C2B3A;line-height:1.1;">ACS</div></div>
-    </div>
-    <div style="font-family:'Inter',sans-serif;font-size:13px;color:#1C2B3A;font-weight:600;line-height:1.45;margin-bottom:10px;">Australian Computer Society</div>
-    <div style="font-family:'Inter',sans-serif;font-size:13px;color:#6B7A8D;line-height:1.65;margin-bottom:16px;">Assesses <strong style="color:#374151;">ict & technology occupations</strong>.</div>
-    <div style="border-top:1px solid #EBE8E8;padding-top:14px;"><div style="font-family:'Inter',sans-serif;font-size:10px;font-weight:700;color:#9E8548;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:5px;">Typical applicants</div><div style="font-family:'Inter',sans-serif;font-size:12.5px;color:#6B7A8D;line-height:1.55;">Developers, analysts, network & cyber-security professionals</div></div>
-  </div><div data-auth data-cat="Management" style="background:#ffffff;border:1px solid #E2DDD9;border-radius:16px;padding:26px;transition:transform 0.25s,box-shadow 0.25s;" onmouseover="this.style.transform='translateY(-4px)';this.style.boxShadow='0 12px 30px rgba(47,72,109,0.1)'" onmouseout="this.style.transform='';this.style.boxShadow=''">
-    <div style="display:flex;align-items:center;gap:14px;margin-bottom:16px;">
-      <div style="width:52px;height:52px;border-radius:12px;background:linear-gradient(150deg,#2F486D,#1C2B3A);display:flex;align-items:center;justify-content:center;flex-shrink:0;"><span style="font-family:'Manrope',sans-serif;font-weight:800;font-size:13px;color:#d4b06a;letter-spacing:0.5px;">VETA</span></div>
-      <div><div style="font-family:'Inter',sans-serif;font-size:10px;font-weight:700;color:#9E8548;text-transform:uppercase;letter-spacing:0.1em;">Management</div><div style="font-family:'Manrope',sans-serif;font-weight:800;font-size:17px;color:#1C2B3A;line-height:1.1;">VETASSESS</div></div>
-    </div>
-    <div style="font-family:'Inter',sans-serif;font-size:13px;color:#1C2B3A;font-weight:600;line-height:1.45;margin-bottom:10px;">Vocational Education & Training Assessment Services</div>
-    <div style="font-family:'Inter',sans-serif;font-size:13px;color:#6B7A8D;line-height:1.65;margin-bottom:16px;">Assesses <strong style="color:#374151;">professional, managerial & general occupations</strong>.</div>
-    <div style="border-top:1px solid #EBE8E8;padding-top:14px;"><div style="font-family:'Inter',sans-serif;font-size:10px;font-weight:700;color:#9E8548;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:5px;">Typical applicants</div><div style="font-family:'Inter',sans-serif;font-size:12.5px;color:#6B7A8D;line-height:1.55;">Marketing, HR, project & general managers and many trades</div></div>
-  </div><div data-auth data-cat="Medical & Allied Health" style="background:#ffffff;border:1px solid #E2DDD9;border-radius:16px;padding:26px;transition:transform 0.25s,box-shadow 0.25s;" onmouseover="this.style.transform='translateY(-4px)';this.style.boxShadow='0 12px 30px rgba(47,72,109,0.1)'" onmouseout="this.style.transform='';this.style.boxShadow=''">
-    <div style="display:flex;align-items:center;gap:14px;margin-bottom:16px;">
-      <div style="width:52px;height:52px;border-radius:12px;background:linear-gradient(150deg,#2F486D,#1C2B3A);display:flex;align-items:center;justify-content:center;flex-shrink:0;"><span style="font-family:'Manrope',sans-serif;font-weight:800;font-size:13px;color:#d4b06a;letter-spacing:0.5px;">AHPR</span></div>
-      <div><div style="font-family:'Inter',sans-serif;font-size:10px;font-weight:700;color:#9E8548;text-transform:uppercase;letter-spacing:0.1em;">Medical & Allied Health</div><div style="font-family:'Manrope',sans-serif;font-weight:800;font-size:17px;color:#1C2B3A;line-height:1.1;">AHPRA</div></div>
-    </div>
-    <div style="font-family:'Inter',sans-serif;font-size:13px;color:#1C2B3A;font-weight:600;line-height:1.45;margin-bottom:10px;">Australian Health Practitioner Regulation Agency</div>
-    <div style="font-family:'Inter',sans-serif;font-size:13px;color:#6B7A8D;line-height:1.65;margin-bottom:16px;">Assesses <strong style="color:#374151;">registered health practitioners</strong>.</div>
-    <div style="border-top:1px solid #EBE8E8;padding-top:14px;"><div style="font-family:'Inter',sans-serif;font-size:10px;font-weight:700;color:#9E8548;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:5px;">Typical applicants</div><div style="font-family:'Inter',sans-serif;font-size:12.5px;color:#6B7A8D;line-height:1.55;">Doctors, pharmacists, physiotherapists & allied health</div></div>
-  </div><div data-auth data-cat="Healthcare" style="background:#ffffff;border:1px solid #E2DDD9;border-radius:16px;padding:26px;transition:transform 0.25s,box-shadow 0.25s;" onmouseover="this.style.transform='translateY(-4px)';this.style.boxShadow='0 12px 30px rgba(47,72,109,0.1)'" onmouseout="this.style.transform='';this.style.boxShadow=''">
-    <div style="display:flex;align-items:center;gap:14px;margin-bottom:16px;">
-      <div style="width:52px;height:52px;border-radius:12px;background:linear-gradient(150deg,#2F486D,#1C2B3A);display:flex;align-items:center;justify-content:center;flex-shrink:0;"><span style="font-family:'Manrope',sans-serif;font-weight:800;font-size:13px;color:#d4b06a;letter-spacing:0.5px;">ANMA</span></div>
-      <div><div style="font-family:'Inter',sans-serif;font-size:10px;font-weight:700;color:#9E8548;text-transform:uppercase;letter-spacing:0.1em;">Healthcare</div><div style="font-family:'Manrope',sans-serif;font-weight:800;font-size:17px;color:#1C2B3A;line-height:1.1;">ANMAC</div></div>
-    </div>
-    <div style="font-family:'Inter',sans-serif;font-size:13px;color:#1C2B3A;font-weight:600;line-height:1.45;margin-bottom:10px;">Australian Nursing & Midwifery Accreditation Council</div>
-    <div style="font-family:'Inter',sans-serif;font-size:13px;color:#6B7A8D;line-height:1.65;margin-bottom:16px;">Assesses <strong style="color:#374151;">nursing & midwifery</strong>.</div>
-    <div style="border-top:1px solid #EBE8E8;padding-top:14px;"><div style="font-family:'Inter',sans-serif;font-size:10px;font-weight:700;color:#9E8548;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:5px;">Typical applicants</div><div style="font-family:'Inter',sans-serif;font-size:12.5px;color:#6B7A8D;line-height:1.55;">Registered nurses, enrolled nurses & midwives</div></div>
-  </div><div data-auth data-cat="Trades" style="background:#ffffff;border:1px solid #E2DDD9;border-radius:16px;padding:26px;transition:transform 0.25s,box-shadow 0.25s;" onmouseover="this.style.transform='translateY(-4px)';this.style.boxShadow='0 12px 30px rgba(47,72,109,0.1)'" onmouseout="this.style.transform='';this.style.boxShadow=''">
-    <div style="display:flex;align-items:center;gap:14px;margin-bottom:16px;">
-      <div style="width:52px;height:52px;border-radius:12px;background:linear-gradient(150deg,#2F486D,#1C2B3A);display:flex;align-items:center;justify-content:center;flex-shrink:0;"><span style="font-family:'Manrope',sans-serif;font-weight:800;font-size:13px;color:#d4b06a;letter-spacing:0.5px;">TRA</span></div>
-      <div><div style="font-family:'Inter',sans-serif;font-size:10px;font-weight:700;color:#9E8548;text-transform:uppercase;letter-spacing:0.1em;">Trades</div><div style="font-family:'Manrope',sans-serif;font-weight:800;font-size:17px;color:#1C2B3A;line-height:1.1;">TRA</div></div>
-    </div>
-    <div style="font-family:'Inter',sans-serif;font-size:13px;color:#1C2B3A;font-weight:600;line-height:1.45;margin-bottom:10px;">Trades Recognition Australia</div>
-    <div style="font-family:'Inter',sans-serif;font-size:13px;color:#6B7A8D;line-height:1.65;margin-bottom:16px;">Assesses <strong style="color:#374151;">skilled technical trades</strong>.</div>
-    <div style="border-top:1px solid #EBE8E8;padding-top:14px;"><div style="font-family:'Inter',sans-serif;font-size:10px;font-weight:700;color:#9E8548;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:5px;">Typical applicants</div><div style="font-family:'Inter',sans-serif;font-size:12.5px;color:#6B7A8D;line-height:1.55;">Electricians, plumbers, welders, fitters & mechanics</div></div>
-  </div><div data-auth data-cat="Accounting" style="background:#ffffff;border:1px solid #E2DDD9;border-radius:16px;padding:26px;transition:transform 0.25s,box-shadow 0.25s;" onmouseover="this.style.transform='translateY(-4px)';this.style.boxShadow='0 12px 30px rgba(47,72,109,0.1)'" onmouseout="this.style.transform='';this.style.boxShadow=''">
-    <div style="display:flex;align-items:center;gap:14px;margin-bottom:16px;">
-      <div style="width:52px;height:52px;border-radius:12px;background:linear-gradient(150deg,#2F486D,#1C2B3A);display:flex;align-items:center;justify-content:center;flex-shrink:0;"><span style="font-family:'Manrope',sans-serif;font-weight:800;font-size:13px;color:#d4b06a;letter-spacing:0.5px;">CPA</span></div>
-      <div><div style="font-family:'Inter',sans-serif;font-size:10px;font-weight:700;color:#9E8548;text-transform:uppercase;letter-spacing:0.1em;">Accounting</div><div style="font-family:'Manrope',sans-serif;font-weight:800;font-size:17px;color:#1C2B3A;line-height:1.1;">CPA</div></div>
-    </div>
-    <div style="font-family:'Inter',sans-serif;font-size:13px;color:#1C2B3A;font-weight:600;line-height:1.45;margin-bottom:10px;">CPA Australia</div>
-    <div style="font-family:'Inter',sans-serif;font-size:13px;color:#6B7A8D;line-height:1.65;margin-bottom:16px;">Assesses <strong style="color:#374151;">accounting & finance</strong>.</div>
-    <div style="border-top:1px solid #EBE8E8;padding-top:14px;"><div style="font-family:'Inter',sans-serif;font-size:10px;font-weight:700;color:#9E8548;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:5px;">Typical applicants</div><div style="font-family:'Inter',sans-serif;font-size:12.5px;color:#6B7A8D;line-height:1.55;">Accountants, finance managers & auditors</div></div>
-  </div><div data-auth data-cat="Accounting" style="background:#ffffff;border:1px solid #E2DDD9;border-radius:16px;padding:26px;transition:transform 0.25s,box-shadow 0.25s;" onmouseover="this.style.transform='translateY(-4px)';this.style.boxShadow='0 12px 30px rgba(47,72,109,0.1)'" onmouseout="this.style.transform='';this.style.boxShadow=''">
-    <div style="display:flex;align-items:center;gap:14px;margin-bottom:16px;">
-      <div style="width:52px;height:52px;border-radius:12px;background:linear-gradient(150deg,#2F486D,#1C2B3A);display:flex;align-items:center;justify-content:center;flex-shrink:0;"><span style="font-family:'Manrope',sans-serif;font-weight:800;font-size:13px;color:#d4b06a;letter-spacing:0.5px;">CAAN</span></div>
-      <div><div style="font-family:'Inter',sans-serif;font-size:10px;font-weight:700;color:#9E8548;text-transform:uppercase;letter-spacing:0.1em;">Accounting</div><div style="font-family:'Manrope',sans-serif;font-weight:800;font-size:17px;color:#1C2B3A;line-height:1.1;">CAANZ</div></div>
-    </div>
-    <div style="font-family:'Inter',sans-serif;font-size:13px;color:#1C2B3A;font-weight:600;line-height:1.45;margin-bottom:10px;">Chartered Accountants ANZ</div>
-    <div style="font-family:'Inter',sans-serif;font-size:13px;color:#6B7A8D;line-height:1.65;margin-bottom:16px;">Assesses <strong style="color:#374151;">chartered accounting</strong>.</div>
-    <div style="border-top:1px solid #EBE8E8;padding-top:14px;"><div style="font-family:'Inter',sans-serif;font-size:10px;font-weight:700;color:#9E8548;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:5px;">Typical applicants</div><div style="font-family:'Inter',sans-serif;font-size:12.5px;color:#6B7A8D;line-height:1.55;">Chartered accountants & external auditors</div></div>
-  </div><div data-auth data-cat="Accounting" style="background:#ffffff;border:1px solid #E2DDD9;border-radius:16px;padding:26px;transition:transform 0.25s,box-shadow 0.25s;" onmouseover="this.style.transform='translateY(-4px)';this.style.boxShadow='0 12px 30px rgba(47,72,109,0.1)'" onmouseout="this.style.transform='';this.style.boxShadow=''">
-    <div style="display:flex;align-items:center;gap:14px;margin-bottom:16px;">
-      <div style="width:52px;height:52px;border-radius:12px;background:linear-gradient(150deg,#2F486D,#1C2B3A);display:flex;align-items:center;justify-content:center;flex-shrink:0;"><span style="font-family:'Manrope',sans-serif;font-weight:800;font-size:13px;color:#d4b06a;letter-spacing:0.5px;">IPA</span></div>
-      <div><div style="font-family:'Inter',sans-serif;font-size:10px;font-weight:700;color:#9E8548;text-transform:uppercase;letter-spacing:0.1em;">Accounting</div><div style="font-family:'Manrope',sans-serif;font-weight:800;font-size:17px;color:#1C2B3A;line-height:1.1;">IPA</div></div>
-    </div>
-    <div style="font-family:'Inter',sans-serif;font-size:13px;color:#1C2B3A;font-weight:600;line-height:1.45;margin-bottom:10px;">Institute of Public Accountants</div>
-    <div style="font-family:'Inter',sans-serif;font-size:13px;color:#6B7A8D;line-height:1.65;margin-bottom:16px;">Assesses <strong style="color:#374151;">public accounting</strong>.</div>
-    <div style="border-top:1px solid #EBE8E8;padding-top:14px;"><div style="font-family:'Inter',sans-serif;font-size:10px;font-weight:700;color:#9E8548;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:5px;">Typical applicants</div><div style="font-family:'Inter',sans-serif;font-size:12.5px;color:#6B7A8D;line-height:1.55;">Accountants, taxation & corporate treasury professionals</div></div>
-  </div><div data-auth data-cat="Management" style="background:#ffffff;border:1px solid #E2DDD9;border-radius:16px;padding:26px;transition:transform 0.25s,box-shadow 0.25s;" onmouseover="this.style.transform='translateY(-4px)';this.style.boxShadow='0 12px 30px rgba(47,72,109,0.1)'" onmouseout="this.style.transform='';this.style.boxShadow=''">
-    <div style="display:flex;align-items:center;gap:14px;margin-bottom:16px;">
-      <div style="width:52px;height:52px;border-radius:12px;background:linear-gradient(150deg,#2F486D,#1C2B3A);display:flex;align-items:center;justify-content:center;flex-shrink:0;"><span style="font-family:'Manrope',sans-serif;font-weight:800;font-size:13px;color:#d4b06a;letter-spacing:0.5px;">IML</span></div>
-      <div><div style="font-family:'Inter',sans-serif;font-size:10px;font-weight:700;color:#9E8548;text-transform:uppercase;letter-spacing:0.1em;">Management</div><div style="font-family:'Manrope',sans-serif;font-weight:800;font-size:17px;color:#1C2B3A;line-height:1.1;">IML</div></div>
-    </div>
-    <div style="font-family:'Inter',sans-serif;font-size:13px;color:#1C2B3A;font-weight:600;line-height:1.45;margin-bottom:10px;">Institute of Managers & Leaders</div>
-    <div style="font-family:'Inter',sans-serif;font-size:13px;color:#6B7A8D;line-height:1.65;margin-bottom:16px;">Assesses <strong style="color:#374151;">management occupations</strong>.</div>
-    <div style="border-top:1px solid #EBE8E8;padding-top:14px;"><div style="font-family:'Inter',sans-serif;font-size:10px;font-weight:700;color:#9E8548;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:5px;">Typical applicants</div><div style="font-family:'Inter',sans-serif;font-size:12.5px;color:#6B7A8D;line-height:1.55;">Senior managers, directors & specialist managers</div></div>
-  </div><div data-auth data-cat="Teaching" style="background:#ffffff;border:1px solid #E2DDD9;border-radius:16px;padding:26px;transition:transform 0.25s,box-shadow 0.25s;" onmouseover="this.style.transform='translateY(-4px)';this.style.boxShadow='0 12px 30px rgba(47,72,109,0.1)'" onmouseout="this.style.transform='';this.style.boxShadow=''">
-    <div style="display:flex;align-items:center;gap:14px;margin-bottom:16px;">
-      <div style="width:52px;height:52px;border-radius:12px;background:linear-gradient(150deg,#2F486D,#1C2B3A);display:flex;align-items:center;justify-content:center;flex-shrink:0;"><span style="font-family:'Manrope',sans-serif;font-weight:800;font-size:13px;color:#d4b06a;letter-spacing:0.5px;">AITS</span></div>
-      <div><div style="font-family:'Inter',sans-serif;font-size:10px;font-weight:700;color:#9E8548;text-transform:uppercase;letter-spacing:0.1em;">Teaching</div><div style="font-family:'Manrope',sans-serif;font-weight:800;font-size:17px;color:#1C2B3A;line-height:1.1;">AITSL</div></div>
-    </div>
-    <div style="font-family:'Inter',sans-serif;font-size:13px;color:#1C2B3A;font-weight:600;line-height:1.45;margin-bottom:10px;">Australian Institute for Teaching & School Leadership</div>
-    <div style="font-family:'Inter',sans-serif;font-size:13px;color:#6B7A8D;line-height:1.65;margin-bottom:16px;">Assesses <strong style="color:#374151;">school teaching</strong>.</div>
-    <div style="border-top:1px solid #EBE8E8;padding-top:14px;"><div style="font-family:'Inter',sans-serif;font-size:10px;font-weight:700;color:#9E8548;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:5px;">Typical applicants</div><div style="font-family:'Inter',sans-serif;font-size:12.5px;color:#6B7A8D;line-height:1.55;">Early childhood, primary & secondary school teachers</div></div>
-  </div><div data-auth data-cat="Science & Laboratory" style="background:#ffffff;border:1px solid #E2DDD9;border-radius:16px;padding:26px;transition:transform 0.25s,box-shadow 0.25s;" onmouseover="this.style.transform='translateY(-4px)';this.style.boxShadow='0 12px 30px rgba(47,72,109,0.1)'" onmouseout="this.style.transform='';this.style.boxShadow=''">
-    <div style="display:flex;align-items:center;gap:14px;margin-bottom:16px;">
-      <div style="width:52px;height:52px;border-radius:12px;background:linear-gradient(150deg,#2F486D,#1C2B3A);display:flex;align-items:center;justify-content:center;flex-shrink:0;"><span style="font-family:'Manrope',sans-serif;font-weight:800;font-size:13px;color:#d4b06a;letter-spacing:0.5px;">AIMS</span></div>
-      <div><div style="font-family:'Inter',sans-serif;font-size:10px;font-weight:700;color:#9E8548;text-transform:uppercase;letter-spacing:0.1em;">Science & Laboratory</div><div style="font-family:'Manrope',sans-serif;font-weight:800;font-size:17px;color:#1C2B3A;line-height:1.1;">AIMS</div></div>
-    </div>
-    <div style="font-family:'Inter',sans-serif;font-size:13px;color:#1C2B3A;font-weight:600;line-height:1.45;margin-bottom:10px;">Australian Institute of Medical Scientists</div>
-    <div style="font-family:'Inter',sans-serif;font-size:13px;color:#6B7A8D;line-height:1.65;margin-bottom:16px;">Assesses <strong style="color:#374151;">medical & laboratory science</strong>.</div>
-    <div style="border-top:1px solid #EBE8E8;padding-top:14px;"><div style="font-family:'Inter',sans-serif;font-size:10px;font-weight:700;color:#9E8548;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:5px;">Typical applicants</div><div style="font-family:'Inter',sans-serif;font-size:12.5px;color:#6B7A8D;line-height:1.55;">Medical laboratory scientists & technologists</div></div>
-  </div><div data-auth data-cat="Medical & Allied Health" style="background:#ffffff;border:1px solid #E2DDD9;border-radius:16px;padding:26px;transition:transform 0.25s,box-shadow 0.25s;" onmouseover="this.style.transform='translateY(-4px)';this.style.boxShadow='0 12px 30px rgba(47,72,109,0.1)'" onmouseout="this.style.transform='';this.style.boxShadow=''">
-    <div style="display:flex;align-items:center;gap:14px;margin-bottom:16px;">
-      <div style="width:52px;height:52px;border-radius:12px;background:linear-gradient(150deg,#2F486D,#1C2B3A);display:flex;align-items:center;justify-content:center;flex-shrink:0;"><span style="font-family:'Manrope',sans-serif;font-weight:800;font-size:13px;color:#d4b06a;letter-spacing:0.5px;">ASMI</span></div>
-      <div><div style="font-family:'Inter',sans-serif;font-size:10px;font-weight:700;color:#9E8548;text-transform:uppercase;letter-spacing:0.1em;">Medical & Allied Health</div><div style="font-family:'Manrope',sans-serif;font-weight:800;font-size:17px;color:#1C2B3A;line-height:1.1;">ASMIRT</div></div>
-    </div>
-    <div style="font-family:'Inter',sans-serif;font-size:13px;color:#1C2B3A;font-weight:600;line-height:1.45;margin-bottom:10px;">Aust. Society of Medical Imaging & Radiation Therapy</div>
-    <div style="font-family:'Inter',sans-serif;font-size:13px;color:#6B7A8D;line-height:1.65;margin-bottom:16px;">Assesses <strong style="color:#374151;">medical radiation</strong>.</div>
-    <div style="border-top:1px solid #EBE8E8;padding-top:14px;"><div style="font-family:'Inter',sans-serif;font-size:10px;font-weight:700;color:#9E8548;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:5px;">Typical applicants</div><div style="font-family:'Inter',sans-serif;font-size:12.5px;color:#6B7A8D;line-height:1.55;">Radiographers, sonographers & radiation therapists</div></div>
-  </div><div data-auth data-cat="Healthcare" style="background:#ffffff;border:1px solid #E2DDD9;border-radius:16px;padding:26px;transition:transform 0.25s,box-shadow 0.25s;" onmouseover="this.style.transform='translateY(-4px)';this.style.boxShadow='0 12px 30px rgba(47,72,109,0.1)'" onmouseout="this.style.transform='';this.style.boxShadow=''">
-    <div style="display:flex;align-items:center;gap:14px;margin-bottom:16px;">
-      <div style="width:52px;height:52px;border-radius:12px;background:linear-gradient(150deg,#2F486D,#1C2B3A);display:flex;align-items:center;justify-content:center;flex-shrink:0;"><span style="font-family:'Manrope',sans-serif;font-weight:800;font-size:13px;color:#d4b06a;letter-spacing:0.5px;">ACWA</span></div>
-      <div><div style="font-family:'Inter',sans-serif;font-size:10px;font-weight:700;color:#9E8548;text-transform:uppercase;letter-spacing:0.1em;">Healthcare</div><div style="font-family:'Manrope',sans-serif;font-weight:800;font-size:17px;color:#1C2B3A;line-height:1.1;">ACWA</div></div>
-    </div>
-    <div style="font-family:'Inter',sans-serif;font-size:13px;color:#1C2B3A;font-weight:600;line-height:1.45;margin-bottom:10px;">Australian Community Workers Association</div>
-    <div style="font-family:'Inter',sans-serif;font-size:13px;color:#6B7A8D;line-height:1.65;margin-bottom:16px;">Assesses <strong style="color:#374151;">community & welfare</strong>.</div>
-    <div style="border-top:1px solid #EBE8E8;padding-top:14px;"><div style="font-family:'Inter',sans-serif;font-size:10px;font-weight:700;color:#9E8548;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:5px;">Typical applicants</div><div style="font-family:'Inter',sans-serif;font-size:12.5px;color:#6B7A8D;line-height:1.55;">Welfare, community & youth workers</div></div>
-  </div><div data-auth data-cat="Healthcare" style="background:#ffffff;border:1px solid #E2DDD9;border-radius:16px;padding:26px;transition:transform 0.25s,box-shadow 0.25s;" onmouseover="this.style.transform='translateY(-4px)';this.style.boxShadow='0 12px 30px rgba(47,72,109,0.1)'" onmouseout="this.style.transform='';this.style.boxShadow=''">
-    <div style="display:flex;align-items:center;gap:14px;margin-bottom:16px;">
-      <div style="width:52px;height:52px;border-radius:12px;background:linear-gradient(150deg,#2F486D,#1C2B3A);display:flex;align-items:center;justify-content:center;flex-shrink:0;"><span style="font-family:'Manrope',sans-serif;font-weight:800;font-size:13px;color:#d4b06a;letter-spacing:0.5px;">APC</span></div>
-      <div><div style="font-family:'Inter',sans-serif;font-size:10px;font-weight:700;color:#9E8548;text-transform:uppercase;letter-spacing:0.1em;">Healthcare</div><div style="font-family:'Manrope',sans-serif;font-weight:800;font-size:17px;color:#1C2B3A;line-height:1.1;">APC</div></div>
-    </div>
-    <div style="font-family:'Inter',sans-serif;font-size:13px;color:#1C2B3A;font-weight:600;line-height:1.45;margin-bottom:10px;">Australian Pharmacy Council</div>
-    <div style="font-family:'Inter',sans-serif;font-size:13px;color:#6B7A8D;line-height:1.65;margin-bottom:16px;">Assesses <strong style="color:#374151;">pharmacy</strong>.</div>
-    <div style="border-top:1px solid #EBE8E8;padding-top:14px;"><div style="font-family:'Inter',sans-serif;font-size:10px;font-weight:700;color:#9E8548;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:5px;">Typical applicants</div><div style="font-family:'Inter',sans-serif;font-size:12.5px;color:#6B7A8D;line-height:1.55;">Pharmacists & pharmacy professionals</div></div>
-  </div><div data-auth data-cat="Medical & Allied Health" style="background:#ffffff;border:1px solid #E2DDD9;border-radius:16px;padding:26px;transition:transform 0.25s,box-shadow 0.25s;" onmouseover="this.style.transform='translateY(-4px)';this.style.boxShadow='0 12px 30px rgba(47,72,109,0.1)'" onmouseout="this.style.transform='';this.style.boxShadow=''">
-    <div style="display:flex;align-items:center;gap:14px;margin-bottom:16px;">
-      <div style="width:52px;height:52px;border-radius:12px;background:linear-gradient(150deg,#2F486D,#1C2B3A);display:flex;align-items:center;justify-content:center;flex-shrink:0;"><span style="font-family:'Manrope',sans-serif;font-weight:800;font-size:13px;color:#d4b06a;letter-spacing:0.5px;">ADC</span></div>
-      <div><div style="font-family:'Inter',sans-serif;font-size:10px;font-weight:700;color:#9E8548;text-transform:uppercase;letter-spacing:0.1em;">Medical & Allied Health</div><div style="font-family:'Manrope',sans-serif;font-weight:800;font-size:17px;color:#1C2B3A;line-height:1.1;">ADC</div></div>
-    </div>
-    <div style="font-family:'Inter',sans-serif;font-size:13px;color:#1C2B3A;font-weight:600;line-height:1.45;margin-bottom:10px;">Australian Dental Council</div>
-    <div style="font-family:'Inter',sans-serif;font-size:13px;color:#6B7A8D;line-height:1.65;margin-bottom:16px;">Assesses <strong style="color:#374151;">dentistry</strong>.</div>
-    <div style="border-top:1px solid #EBE8E8;padding-top:14px;"><div style="font-family:'Inter',sans-serif;font-size:10px;font-weight:700;color:#9E8548;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:5px;">Typical applicants</div><div style="font-family:'Inter',sans-serif;font-size:12.5px;color:#6B7A8D;line-height:1.55;">Dentists, dental hygienists & therapists</div></div>
-  </div><div data-auth data-cat="Trades" style="background:#ffffff;border:1px solid #E2DDD9;border-radius:16px;padding:26px;transition:transform 0.25s,box-shadow 0.25s;" onmouseover="this.style.transform='translateY(-4px)';this.style.boxShadow='0 12px 30px rgba(47,72,109,0.1)'" onmouseout="this.style.transform='';this.style.boxShadow=''">
-    <div style="display:flex;align-items:center;gap:14px;margin-bottom:16px;">
-      <div style="width:52px;height:52px;border-radius:12px;background:linear-gradient(150deg,#2F486D,#1C2B3A);display:flex;align-items:center;justify-content:center;flex-shrink:0;"><span style="font-family:'Manrope',sans-serif;font-weight:800;font-size:13px;color:#d4b06a;letter-spacing:0.5px;">VETA</span></div>
-      <div><div style="font-family:'Inter',sans-serif;font-size:10px;font-weight:700;color:#9E8548;text-transform:uppercase;letter-spacing:0.1em;">Trades</div><div style="font-family:'Manrope',sans-serif;font-weight:800;font-size:17px;color:#1C2B3A;line-height:1.1;">VETASSESS (Trades)</div></div>
-    </div>
-    <div style="font-family:'Inter',sans-serif;font-size:13px;color:#1C2B3A;font-weight:600;line-height:1.45;margin-bottom:10px;">VETASSESS Trades</div>
-    <div style="font-family:'Inter',sans-serif;font-size:13px;color:#6B7A8D;line-height:1.65;margin-bottom:16px;">Assesses <strong style="color:#374151;">technical trades pathway</strong>.</div>
-    <div style="border-top:1px solid #EBE8E8;padding-top:14px;"><div style="font-family:'Inter',sans-serif;font-size:10px;font-weight:700;color:#9E8548;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:5px;">Typical applicants</div><div style="font-family:'Inter',sans-serif;font-size:12.5px;color:#6B7A8D;line-height:1.55;">Cabinetmakers, chefs, bakers & specialist trades</div></div>
-  </div><div data-auth data-cat="Healthcare" style="background:#ffffff;border:1px solid #E2DDD9;border-radius:16px;padding:26px;transition:transform 0.25s,box-shadow 0.25s;" onmouseover="this.style.transform='translateY(-4px)';this.style.boxShadow='0 12px 30px rgba(47,72,109,0.1)'" onmouseout="this.style.transform='';this.style.boxShadow=''">
-    <div style="display:flex;align-items:center;gap:14px;margin-bottom:16px;">
-      <div style="width:52px;height:52px;border-radius:12px;background:linear-gradient(150deg,#2F486D,#1C2B3A);display:flex;align-items:center;justify-content:center;flex-shrink:0;"><span style="font-family:'Manrope',sans-serif;font-weight:800;font-size:13px;color:#d4b06a;letter-spacing:0.5px;">AASW</span></div>
-      <div><div style="font-family:'Inter',sans-serif;font-size:10px;font-weight:700;color:#9E8548;text-transform:uppercase;letter-spacing:0.1em;">Healthcare</div><div style="font-family:'Manrope',sans-serif;font-weight:800;font-size:17px;color:#1C2B3A;line-height:1.1;">AASW</div></div>
-    </div>
-    <div style="font-family:'Inter',sans-serif;font-size:13px;color:#1C2B3A;font-weight:600;line-height:1.45;margin-bottom:10px;">Australian Association of Social Workers</div>
-    <div style="font-family:'Inter',sans-serif;font-size:13px;color:#6B7A8D;line-height:1.65;margin-bottom:16px;">Assesses <strong style="color:#374151;">social work</strong>.</div>
-    <div style="border-top:1px solid #EBE8E8;padding-top:14px;"><div style="font-family:'Inter',sans-serif;font-size:10px;font-weight:700;color:#9E8548;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:5px;">Typical applicants</div><div style="font-family:'Inter',sans-serif;font-size:12.5px;color:#6B7A8D;line-height:1.55;">Social workers across health & community sectors</div></div>
-  </div></div>
-    <div class="cat-card" style="margin-top:40px;background:#ffffff;border:1px solid #E2DDD9;border-radius:18px;padding:32px;">
-      <div style="font-family:'Inter',sans-serif;font-size:11px;font-weight:700;color:#9E8548;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:18px;">Authorities by Category</div>
-      <div class="cat-grid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;"><div style="background:#ffffff;border:1px solid #E2DDD9;border-radius:10px;padding:14px 18px;display:flex;align-items:center;justify-content:space-between;gap:14px;"><span style="font-family:'Inter',sans-serif;font-size:13px;font-weight:600;color:#1C2B3A;">Engineering</span><span style="font-family:'Manrope',sans-serif;font-weight:800;font-size:13px;color:#9E8548;background:#FBF8F2;border:1px solid #E8DEC8;border-radius:6px;padding:2px 9px;">1</span></div><div style="background:#ffffff;border:1px solid #E2DDD9;border-radius:10px;padding:14px 18px;display:flex;align-items:center;justify-content:space-between;gap:14px;"><span style="font-family:'Inter',sans-serif;font-size:13px;font-weight:600;color:#1C2B3A;">Healthcare</span><span style="font-family:'Manrope',sans-serif;font-weight:800;font-size:13px;color:#9E8548;background:#FBF8F2;border:1px solid #E8DEC8;border-radius:6px;padding:2px 9px;">4</span></div><div style="background:#ffffff;border:1px solid #E2DDD9;border-radius:10px;padding:14px 18px;display:flex;align-items:center;justify-content:space-between;gap:14px;"><span style="font-family:'Inter',sans-serif;font-size:13px;font-weight:600;color:#1C2B3A;">Medical & Allied Health</span><span style="font-family:'Manrope',sans-serif;font-weight:800;font-size:13px;color:#9E8548;background:#FBF8F2;border:1px solid #E8DEC8;border-radius:6px;padding:2px 9px;">3</span></div><div style="background:#ffffff;border:1px solid #E2DDD9;border-radius:10px;padding:14px 18px;display:flex;align-items:center;justify-content:space-between;gap:14px;"><span style="font-family:'Inter',sans-serif;font-size:13px;font-weight:600;color:#1C2B3A;">ICT</span><span style="font-family:'Manrope',sans-serif;font-weight:800;font-size:13px;color:#9E8548;background:#FBF8F2;border:1px solid #E8DEC8;border-radius:6px;padding:2px 9px;">1</span></div><div style="background:#ffffff;border:1px solid #E2DDD9;border-radius:10px;padding:14px 18px;display:flex;align-items:center;justify-content:space-between;gap:14px;"><span style="font-family:'Inter',sans-serif;font-size:13px;font-weight:600;color:#1C2B3A;">Trades</span><span style="font-family:'Manrope',sans-serif;font-weight:800;font-size:13px;color:#9E8548;background:#FBF8F2;border:1px solid #E8DEC8;border-radius:6px;padding:2px 9px;">2</span></div><div style="background:#ffffff;border:1px solid #E2DDD9;border-radius:10px;padding:14px 18px;display:flex;align-items:center;justify-content:space-between;gap:14px;"><span style="font-family:'Inter',sans-serif;font-size:13px;font-weight:600;color:#1C2B3A;">Accounting</span><span style="font-family:'Manrope',sans-serif;font-weight:800;font-size:13px;color:#9E8548;background:#FBF8F2;border:1px solid #E8DEC8;border-radius:6px;padding:2px 9px;">3</span></div><div style="background:#ffffff;border:1px solid #E2DDD9;border-radius:10px;padding:14px 18px;display:flex;align-items:center;justify-content:space-between;gap:14px;"><span style="font-family:'Inter',sans-serif;font-size:13px;font-weight:600;color:#1C2B3A;">Management</span><span style="font-family:'Manrope',sans-serif;font-weight:800;font-size:13px;color:#9E8548;background:#FBF8F2;border:1px solid #E8DEC8;border-radius:6px;padding:2px 9px;">2</span></div><div style="background:#ffffff;border:1px solid #E2DDD9;border-radius:10px;padding:14px 18px;display:flex;align-items:center;justify-content:space-between;gap:14px;"><span style="font-family:'Inter',sans-serif;font-size:13px;font-weight:600;color:#1C2B3A;">Teaching</span><span style="font-family:'Manrope',sans-serif;font-weight:800;font-size:13px;color:#9E8548;background:#FBF8F2;border:1px solid #E8DEC8;border-radius:6px;padding:2px 9px;">1</span></div><div style="background:#ffffff;border:1px solid #E2DDD9;border-radius:10px;padding:14px 18px;display:flex;align-items:center;justify-content:space-between;gap:14px;"><span style="font-family:'Inter',sans-serif;font-size:13px;font-weight:600;color:#1C2B3A;">Science & Laboratory</span><span style="font-family:'Manrope',sans-serif;font-weight:800;font-size:13px;color:#9E8548;background:#FBF8F2;border:1px solid #E8DEC8;border-radius:6px;padding:2px 9px;">1</span></div></div>
+    <div>
+<ul class="pit pit-rows pit-num"><li data-rise><strong class="t">Right Body</strong><p>We match your occupation to its designated authority.</p></li><li data-rise><strong class="t">Complete Evidence</strong><p>Documentation structured to meet the standard.</p></li><li data-rise><strong class="t">Valid at Invitation</strong><p>Timed so your assessment is current when it counts.</p></li><li data-rise><strong class="t">Occupation Strategy</strong><p>Aligned to the visa and state best suited to you.</p></li></ul>
     </div>
   </div>
-</section><section id="why" style="background:#ffffff;padding:80px 40px;">
-  <div style="max-width:1100px;margin:0 auto;">
-    <div style="display:grid;grid-template-columns:1.1fr 1fr;gap:56px;align-items:center;">
-      <div>
-        <div class="section-tag" style="margin-bottom:18px;">Why It Matters</div>
-        <h2 style="font-family:'Manrope',sans-serif;font-weight:800;font-size:clamp(28px,3.4vw,40px);color:#1C2B3A;line-height:1.1;letter-spacing:-1px;margin-bottom:18px;">The assessment that unlocks every skilled visa.</h2>
-        <p style="font-family:'Inter',sans-serif;font-size:15px;color:#6B7A8D;line-height:1.78;margin-bottom:16px;">A positive skills assessment confirms that your qualifications and experience meet the Australian standard for your nominated occupation. It is a prerequisite for GSM and most employer sponsored visas — and it must be valid when you are invited.</p>
-        <p style="font-family:'Inter',sans-serif;font-size:15px;color:#6B7A8D;line-height:1.78;margin-bottom:28px;">Choosing the wrong authority, or submitting incomplete evidence, is one of the most common and costly early mistakes. We confirm the correct body, structure your documentation, and present your case to give it the best chance of a positive outcome.</p>
-        <a href="/#contact" class="btn-primary">Get Assessment Guidance</a>
-      </div>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
-        <div style="background:#2F486D;border:1px solid transparent;border-radius:14px;padding:22px;"><div style="font-family:'Manrope',sans-serif;font-weight:700;font-size:15px;color:#ffffff;margin-bottom:6px;">Right Body</div><div style="font-family:'Inter',sans-serif;font-size:12.5px;color:rgba(255,255,255,0.65);line-height:1.6;">We match your occupation to its designated authority.</div></div><div style="background:#EBE8E8;border:1px solid #D8D4D4;border-radius:14px;padding:22px;"><div style="font-family:'Manrope',sans-serif;font-weight:700;font-size:15px;color:#1C2B3A;margin-bottom:6px;">Complete Evidence</div><div style="font-family:'Inter',sans-serif;font-size:12.5px;color:#6B7A8D;line-height:1.6;">Documentation structured to meet the standard.</div></div><div style="background:#EBE8E8;border:1px solid #D8D4D4;border-radius:14px;padding:22px;"><div style="font-family:'Manrope',sans-serif;font-weight:700;font-size:15px;color:#1C2B3A;margin-bottom:6px;">Valid at Invitation</div><div style="font-family:'Inter',sans-serif;font-size:12.5px;color:#6B7A8D;line-height:1.6;">Timed so your assessment is current when it counts.</div></div><div style="background:#EBE8E8;border:1px solid #D8D4D4;border-radius:14px;padding:22px;"><div style="font-family:'Manrope',sans-serif;font-weight:700;font-size:15px;color:#1C2B3A;margin-bottom:6px;">Occupation Strategy</div><div style="font-family:'Inter',sans-serif;font-size:12.5px;color:#6B7A8D;line-height:1.6;">Aligned to the visa and state best suited to you.</div></div>
-      </div>
+</section>
+
+<section class="sc fq" id="faq">
+  <div class="sc-wrap fq-grid">
+    <div class="fq-l"><p class="sc-k fq-k" data-rise>Frequently Asked</p><h2 class="sc-h pg-h" data-rise>Skills assessment questions</h2></div>
+    <div data-rise>
+      <details class="faq-item"><summary>How do I know which authority assesses my occupation?<span class="faq-icon" aria-hidden="true"><svg width="12" height="12" viewbox="0 0 12 12" fill="none"><path d="M6 1v10M1 6h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></svg></span></summary><div class="faq-a">Every occupation on the skilled lists is tied to a specific assessing authority. We confirm the correct body for your exact occupation code before you begin — choosing the wrong one wastes time and money.</div></details>
+      <details class="faq-item"><summary>How long is a skills assessment valid?<span class="faq-icon" aria-hidden="true"><svg width="12" height="12" viewbox="0 0 12 12" fill="none"><path d="M6 1v10M1 6h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></svg></span></summary><div class="faq-a">Validity varies by authority, but most assessments are valid for a set period (commonly up to three years). Your assessment must be valid at the time you are invited to apply, so timing is part of the strategy we manage.</div></details>
+      <details class="faq-item"><summary>Can my work experience be assessed even without a degree?<span class="faq-icon" aria-hidden="true"><svg width="12" height="12" viewbox="0 0 12 12" fill="none"><path d="M6 1v10M1 6h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></svg></span></summary><div class="faq-a">In many cases, yes. Several authorities — particularly for trades and certain professional occupations — recognise skilled work experience and vocational qualifications. The right pathway depends on your occupation and evidence.</div></details>
+      <details class="faq-item"><summary>What happens after a positive assessment?<span class="faq-icon" aria-hidden="true"><svg width="12" height="12" viewbox="0 0 12 12" fill="none"><path d="M6 1v10M1 6h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></svg></span></summary><div class="faq-a">A positive assessment lets you claim points for your skilled occupation and lodge an Expression of Interest for GSM, or proceed with an employer sponsored application. We move directly into your visa strategy from there.</div></details>
     </div>
   </div>
-</section><section id="faq" style="background:#EBE8E8;padding:80px 40px;">
-  <div style="max-width:860px;margin:0 auto;">
-    <div class="section-tag" style="margin-bottom:18px;">Frequently Asked</div>
-    <h2 style="font-family:'Manrope',sans-serif;font-weight:800;font-size:clamp(28px,3.4vw,40px);color:#1C2B3A;line-height:1.08;letter-spacing:-1px;margin-bottom:30px;">Skills assessment questions</h2>
-    <details class="faq-item"><summary>How do I know which authority assesses my occupation?<span class="faq-icon" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M6 1v10M1 6h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span></summary><div class="faq-a">Every occupation on the skilled lists is tied to a specific assessing authority. We confirm the correct body for your exact occupation code before you begin — choosing the wrong one wastes time and money.</div></details>
-    <details class="faq-item"><summary>How long is a skills assessment valid?<span class="faq-icon" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M6 1v10M1 6h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span></summary><div class="faq-a">Validity varies by authority, but most assessments are valid for a set period (commonly up to three years). Your assessment must be valid at the time you are invited to apply, so timing is part of the strategy we manage.</div></details>
-    <details class="faq-item"><summary>Can my work experience be assessed even without a degree?<span class="faq-icon" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M6 1v10M1 6h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span></summary><div class="faq-a">In many cases, yes. Several authorities — particularly for trades and certain professional occupations — recognise skilled work experience and vocational qualifications. The right pathway depends on your occupation and evidence.</div></details>
-    <details class="faq-item"><summary>What happens after a positive assessment?<span class="faq-icon" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M6 1v10M1 6h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span></summary><div class="faq-a">A positive assessment lets you claim points for your skilled occupation and lodge an Expression of Interest for GSM, or proceed with an employer sponsored application. We move directly into your visa strategy from there.</div></details>
+</section>
+
+<section class="sc pg pg-white">
+  <div class="sc-wrap">
+    <p class="sc-k pg-k" data-rise>Related Visa Pathways</p><h2 class="sc-h pg-h" data-rise>Where your assessment leads</h2>
+    <div class="plk plk-m" data-rise><a href="australia-gsm"><small>Skilled PR</small><b>General Skilled Migration</b><span>189, 190 and 491 — points-tested PR pathways.</span><em>Learn more →</em></a><a href="australia-employer-sponsored"><small>Sponsored</small><b>Employer Sponsored Visas</b><span>482, 186 and 407 work-based routes.</span><em>Learn more →</em></a><a href="australia-national-innovation-visa"><small>Elite</small><b>National Innovation Visa</b><span>For exceptional, globally recognised talent.</span><em>Learn more →</em></a></div>
   </div>
-</section><section style="background:#2F486D;padding:72px 40px;"><div style="max-width:1200px;margin:0 auto;"><div class="section-tag" style="background:rgba(158,133,72,0.2);border-color:rgba(158,133,72,0.4);color:#d4b06a;margin-bottom:18px;">Related Visa Pathways</div><h2 style="font-family:'Manrope',sans-serif;font-weight:800;font-size:clamp(26px,3vw,34px);color:#ffffff;letter-spacing:-1px;margin-bottom:28px;">Where your assessment leads</h2><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;"><a href="australia-gsm" style="background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:16px;padding:26px;text-decoration:none;display:block;transition:transform 0.25s;" onmouseover="this.style.transform='translateY(-4px)'" onmouseout="this.style.transform=''"><div style="font-family:'Inter',sans-serif;font-size:11px;font-weight:700;color:#d4b06a;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:10px;">Skilled PR</div><div style="font-family:'Manrope',sans-serif;font-weight:800;font-size:18px;color:#ffffff;margin-bottom:8px;line-height:1.2;">General Skilled Migration</div><div style="font-family:'Inter',sans-serif;font-size:13px;color:rgba(255,255,255,0.6);line-height:1.6;">189, 190 and 491 — points-tested PR pathways.</div><div style="font-family:'Inter',sans-serif;font-size:12px;color:#d4b06a;font-weight:600;margin-top:14px;">Learn more →</div></a><a href="australia-employer-sponsored" style="background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:16px;padding:26px;text-decoration:none;display:block;transition:transform 0.25s;" onmouseover="this.style.transform='translateY(-4px)'" onmouseout="this.style.transform=''"><div style="font-family:'Inter',sans-serif;font-size:11px;font-weight:700;color:#d4b06a;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:10px;">Sponsored</div><div style="font-family:'Manrope',sans-serif;font-weight:800;font-size:18px;color:#ffffff;margin-bottom:8px;line-height:1.2;">Employer Sponsored Visas</div><div style="font-family:'Inter',sans-serif;font-size:13px;color:rgba(255,255,255,0.6);line-height:1.6;">482, 186 and 407 work-based routes.</div><div style="font-family:'Inter',sans-serif;font-size:12px;color:#d4b06a;font-weight:600;margin-top:14px;">Learn more →</div></a><a href="australia-national-innovation-visa" style="background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:16px;padding:26px;text-decoration:none;display:block;transition:transform 0.25s;" onmouseover="this.style.transform='translateY(-4px)'" onmouseout="this.style.transform=''"><div style="font-family:'Inter',sans-serif;font-size:11px;font-weight:700;color:#d4b06a;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:10px;">Elite</div><div style="font-family:'Manrope',sans-serif;font-weight:800;font-size:18px;color:#ffffff;margin-bottom:8px;line-height:1.2;">National Innovation Visa</div><div style="font-family:'Inter',sans-serif;font-size:13px;color:rgba(255,255,255,0.6);line-height:1.6;">For exceptional, globally recognised talent.</div><div style="font-family:'Inter',sans-serif;font-size:12px;color:#d4b06a;font-weight:600;margin-top:14px;">Learn more →</div></a></div></div></section><section id="contact" style="background:#1C2B3A;padding:80px 40px;"><div style="max-width:900px;margin:0 auto;text-align:center;"><div class="section-tag" style="background:rgba(158,133,72,0.15);border-color:rgba(158,133,72,0.3);color:#d4b06a;margin-bottom:24px;">Free Assessment</div><h2 style="font-family:'Manrope',sans-serif;font-weight:800;font-size:clamp(32px,4vw,48px);color:#ffffff;line-height:1.05;letter-spacing:-1.5px;margin-bottom:16px;">Not sure which authority is right for you?</h2><p style="font-family:'Inter',sans-serif;font-size:17px;color:rgba(255,255,255,0.6);line-height:1.7;margin-bottom:40px;">Tell us your occupation and we’ll confirm the correct assessing body and prepare a complete, confident submission.</p><div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap;"><a href="tel:+96550610991" class="btn-primary" style="font-size:15px;padding:15px 32px;">Call +965 5061 0991</a><a href="mailto:info@truviaconsultants.com" class="btn-outline" style="color:#ffffff;border-color:rgba(255,255,255,0.3);font-size:15px;padding:14px 32px;">Email Us</a></div></div></section><!-- FOOTER -->
-<footer style="background:#0F1C2E;padding:72px 40px 36px;">
+</section>
+
+<section class="sc pg pcta" id="contact">
+  <div class="sc-wrap">
+    <p class="sc-k pg-k" data-rise>Free Assessment</p><h2 class="sc-h pg-h" data-rise>Not sure which authority is right for you?</h2><p class="pg-p" data-rise>Tell us your occupation and we’ll confirm the correct assessing body and prepare a complete, confident submission.</p>
+    <div class="pg-act" data-rise><a class="sc-btn" href="tel:+96550610991">Call +965 5061 0991</a><a class="pg-btn2" href="mailto:info@truviaconsultants.com">Email Us</a></div>
+  </div>
+</section>
+</main>
+
+<footer class="ft" style="background:#0F1C2E;padding:72px 40px 36px;">
   <div style="max-width:1200px;margin:0 auto;">
     <div style="display:grid;grid-template-columns:1.8fr 1fr 1.2fr 1fr 1fr;gap:40px;margin-bottom:56px;">
       <div>
@@ -586,236 +374,11 @@ src="https://www.facebook.com/tr?id=1937357283786150&ev=PageView&noscript=1"
       <a href="/" style="font-family:'Inter',sans-serif;font-size:13px;color:rgba(255,255,255,0.4);text-decoration:none;" onmouseover="this.style.color='#9E8548'" onmouseout="this.style.color='rgba(255,255,255,0.4)'">← Back to Home</a>
     </div>
   </div>
+  <div class="ft-big" aria-hidden="true">TRUVIA</div>
 </footer>
+
 <a href="https://wa.me/96550610991" target="_blank" style="position:fixed;bottom:28px;right:28px;z-index:1000;width:54px;height:54px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 16px rgba(37,211,102,0.4);text-decoration:none;transition:transform 0.2s;" onmouseover="this.style.transform='scale(1.1)'" onmouseout="this.style.transform='scale(1)'"><svg width="26" height="26" viewBox="0 0 26 26" fill="white"><path d="M13 2C7 2 2 7 2 13c0 2 .6 3.9 1.6 5.5L2 24l5.7-1.5C9.2 23.4 11 24 13 24c6 0 11-5 11-11S19 2 13 2zm5.8 15.2c-.3.7-1.4 1.3-2 1.4-.5.1-1.1.1-1.7-.1s-1.3-.5-2.1-.9c-3.4-1.7-5.6-5.1-5.8-5.4-.2-.3-1.2-1.6-1.2-3s.7-2.2 1-2.5c.3-.3.6-.4.9-.4h.6c.2 0 .4 0 .6.5l1.1 2.7c.1.2.1.4 0 .6l-.6.9c-.1.1-.2.3-.1.5.5.9 1.2 1.7 2 2.4.7.6 1.6 1.1 2.4 1.3.2.1.3 0 .5-.1l.8-.9c.2-.2.4-.3.6-.2l2.7 1.3c.2.1.4.3.4.5v.8z"/></svg></a>
 
-
-<script>
-document.addEventListener("DOMContentLoaded", function () {
-
-    window.openDD = (wrap) => { const p = wrap.querySelector('.dd-panel'); if (p) p.classList.add('open'); };
-    window.closeDD = (wrap) => { const p = wrap.querySelector('.dd-panel'); if (p) p.classList.remove('open'); };
-
-    // ── Premium motion engine ──
-    setTimeout(function(){
-      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if(reduce) return;
-      function hide(el){
-        var d = el.getAttribute('data-om-delay') || 0;
-        el.style.opacity = '0';
-        el.style.transform = 'translateY(34px)';
-        el.style.transition = 'opacity .85s cubic-bezier(.16,1,.3,1) '+d+'ms, transform .85s cubic-bezier(.16,1,.3,1) '+d+'ms';
-      }
-      function show(el){ el.style.opacity='1'; el.style.transform='translateY(0)'; el.setAttribute('data-om-shown','1'); setTimeout(function(){ el.style.transition=''; if(!/reveal/.test(el.className)){ el.style.transform=''; el.style.opacity=''; } },900); }
-      var io = new IntersectionObserver(function(es){
-        es.forEach(function(e){ if(e.isIntersecting){ show(e.target); io.unobserve(e.target); } });
-      }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
-      function tag(el, delay){
-        if(el.getAttribute('data-om-tagged')) return;
-        el.setAttribute('data-om-tagged','1');
-        if(delay) el.setAttribute('data-om-delay', delay);
-        hide(el);
-        var r = el.getBoundingClientRect();
-        if(r.top < (window.innerHeight||800) && r.bottom > -40){ requestAnimationFrame(function(){ requestAnimationFrame(function(){ show(el); }); }); }
-        else { io.observe(el); }
-      }
-
-      // 1) Headings
-      document.querySelectorAll('section h1, section h2').forEach(function(h){ tag(h, 0); });
-      // 2) Grid cards — staggered
-      document.querySelectorAll('section [style*="grid-template-columns"] > *').forEach(function(el,i){ tag(el, (i%4)*95); });
-      // 3) Subheads + standalone paragraphs
-      document.querySelectorAll('section h3, section > div > p').forEach(function(el){ if(!el.closest('[style*="grid-template-columns"]')) tag(el, 0); });
-
-      // 4) Magnetic buttons
-      document.querySelectorAll('.btn-primary, a[class*="btn"]').forEach(function(btn){
-        var base = btn.style.transition || '';
-        btn.style.transition = (base ? base + ',' : '') + 'transform .3s cubic-bezier(.16,1,.3,1)';
-        btn.addEventListener('mousemove', function(e){ var r=btn.getBoundingClientRect(); btn.style.transform='translate('+((e.clientX-r.left-r.width/2)*0.22)+'px,'+((e.clientY-r.top-r.height/2)*0.34)+'px)'; });
-        btn.addEventListener('mouseleave', function(){ btn.style.transform='translate(0,0)'; });
-      });
-
-      // 5) Hero parallax
-      var heroBg = document.querySelector('section [style*="cover"]');
-      if(heroBg){ heroBg.style.transform='scale(1.06)'; heroBg.style.willChange='transform'; window.addEventListener('scroll', function(){ var y=window.scrollY; if(y<800) heroBg.style.transform='translateY('+(y*0.16)+'px) scale(1.06)'; }, {passive:true}); }
-
-      // 6) Floating ambient orbs
-      var hero = document.querySelector('section');
-      if(hero){
-        if(getComputedStyle(hero).position==='static') hero.style.position='relative';
-        var o1=document.createElement('div'); o1.style.cssText='position:absolute;top:-120px;left:8%;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(47,72,109,0.16) 0%,transparent 65%);animation:omFloat 22s ease-in-out infinite;pointer-events:none;z-index:1;';
-        var o2=document.createElement('div'); o2.style.cssText='position:absolute;bottom:-80px;right:14%;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,rgba(158,133,72,0.12) 0%,transparent 65%);animation:omFloat2 18s ease-in-out infinite;pointer-events:none;z-index:1;';
-        hero.appendChild(o1); hero.appendChild(o2);
-      }
-
-
-
-      // ── Premium cursor-reactive interactions ──
-      (function(){
-        function addCursorGlow(cards, gc) {
-          cards.forEach(function(card) {
-            var gl=document.createElement('div');
-            gl.style.cssText='position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity 0.4s;z-index:1;';
-            if(getComputedStyle(card).position==='static') card.style.position='relative';
-            card.insertBefore(gl,card.firstChild);
-            card.addEventListener('mousemove',function(e){
-              var r=card.getBoundingClientRect();
-              var cx=((e.clientX-r.left)/r.width*100).toFixed(1)+'%';
-              var cy=((e.clientY-r.top)/r.height*100).toFixed(1)+'%';
-              gl.style.background='radial-gradient(circle at '+cx+' '+cy+','+(gc||'rgba(158,133,72,0.14)')+' 0%,transparent 55%)';
-              gl.style.opacity='1';
-            },{passive:true});
-            card.addEventListener('mouseleave',function(){gl.style.opacity='0';});
-          });
-        }
-        function addCardTilt(cards,opts) {
-          opts=opts||{};
-          cards.forEach(function(card) {
-            var mo=card.getAttribute('onmouseover')||'';
-            if(mo.indexOf('translateY')!==-1){card.removeAttribute('onmouseover');card.removeAttribute('onmouseout');}
-            var gl=document.createElement('div');
-            gl.style.cssText='position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity 0.4s;z-index:1;';
-            if(getComputedStyle(card).position==='static') card.style.position='relative';
-            card.insertBefore(gl,card.firstChild);
-            var t=opts.maxTilt||7; var gc=opts.glow||'rgba(158,133,72,0.14)';
-            card.addEventListener('mousemove',function(e){
-              var r=card.getBoundingClientRect();
-              var cx=(e.clientX-r.left)/r.width; var cy=(e.clientY-r.top)/r.height;
-              var rx=(cy-0.5)*-t; var ry=(cx-0.5)*t;
-              card.style.transition='transform 0.1s linear,box-shadow 0.1s linear';
-              card.style.transform='perspective(900px) rotateX('+rx+'deg) rotateY('+ry+'deg) translateZ(10px)';
-              card.style.boxShadow='0 24px 56px rgba(0,0,0,0.2),0 8px 20px rgba(0,0,0,0.1)';
-              gl.style.background='radial-gradient(circle at '+(cx*100).toFixed(1)+'% '+(cy*100).toFixed(1)+'%,'+gc+' 0%,transparent 55%)';
-              gl.style.opacity='1';
-            },{passive:true});
-            card.addEventListener('mouseleave',function(){
-              card.style.transition='transform 0.7s cubic-bezier(.16,1,.3,1),box-shadow 0.7s cubic-bezier(.16,1,.3,1)';
-              card.style.transform='perspective(900px) rotateX(0) rotateY(0) translateZ(0)';
-              card.style.boxShadow=''; gl.style.opacity='0';
-            });
-          });
-        }
-        function upgradeCTA() {
-          var cta=document.getElementById('contact');
-          if(!cta) return;
-          cta.style.background='#07111F'; cta.style.padding='110px 48px';
-          cta.style.position='relative'; cta.style.overflow='hidden';
-          ['position:absolute;inset:0;background:radial-gradient(ellipse 85% 60% at 50% 110%,rgba(47,72,109,0.62) 0%,transparent 60%);pointer-events:none;',
-           'position:absolute;inset:0;background:radial-gradient(ellipse 55% 55% at 76% 48%,rgba(158,133,72,0.1) 0%,transparent 56%);pointer-events:none;',
-           'position:absolute;inset:0;background:radial-gradient(ellipse 40% 40% at 18% 28%,rgba(47,72,109,0.25) 0%,transparent 52%);pointer-events:none;',
-           'position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent 5%,rgba(158,133,72,0.3) 28%,rgba(232,200,112,0.55) 50%,rgba(158,133,72,0.3) 72%,transparent 95%);'
-          ].forEach(function(css){var d=document.createElement('div');d.style.cssText=css;cta.insertBefore(d,cta.firstChild);});
-          cta.querySelectorAll('a.btn-primary').forEach(function(btn){
-            btn.style.background='linear-gradient(135deg,#2F486D,#3d5f8f)';
-            btn.style.fontSize='15px'; btn.style.padding='18px 38px'; btn.style.borderRadius='13px';
-            btn.style.boxShadow='0 8px 32px rgba(47,72,109,0.38)';
-            btn.style.transition='transform 0.25s cubic-bezier(.16,1,.3,1),box-shadow 0.25s';
-            btn.addEventListener('mouseover',function(){btn.style.transform='translateY(-4px)';btn.style.boxShadow='0 18px 56px rgba(47,72,109,0.5)';});
-            btn.addEventListener('mouseout',function(){btn.style.transform='translateY(0)';btn.style.boxShadow='0 8px 32px rgba(47,72,109,0.38)';});
-          });
-          cta.querySelectorAll('a.btn-outline').forEach(function(btn){
-            btn.style.fontSize='15px'; btn.style.padding='18px 38px'; btn.style.borderRadius='13px';
-            btn.style.transition='transform 0.25s cubic-bezier(.16,1,.3,1),box-shadow 0.25s';
-            btn.addEventListener('mouseover',function(){btn.style.transform='translateY(-4px)';btn.style.boxShadow='0 8px 28px rgba(47,72,109,0.2)';});
-            btn.addEventListener('mouseout',function(){btn.style.transform='translateY(0)';btn.style.boxShadow='';});
-          });
-        }
-        // Authority body cards
-        addCardTilt(Array.from(document.querySelectorAll('section [style*="border-radius:16px"][style*="padding"]')),{maxTilt:6,glow:'rgba(158,133,72,0.12)'});
-        addCardTilt(Array.from(document.querySelectorAll('section [style*="border-radius:20px"][style*="padding"]')),{maxTilt:7,glow:'rgba(158,133,72,0.12)'});
-        addCursorGlow(Array.from(document.querySelectorAll('section [style*="border-radius:14px"][style*="padding:24px"]')),'rgba(47,72,109,0.1)');
-        upgradeCTA();
-      })();
-      // ── Premium upgrades ──
-
-      // A) Cursor spotlight
-      var glow = document.getElementById('om-cursor-glow');
-      if(!glow){ glow = document.createElement('div'); glow.id='om-cursor-glow'; document.body.appendChild(glow); }
-      document.addEventListener('mousemove', function(e){
-        glow.style.left = e.clientX + 'px';
-        glow.style.top = e.clientY + 'px';
-        var el = document.elementFromPoint(e.clientX, e.clientY);
-        var dark = el && el.closest('section,nav,footer');
-        glow.style.opacity = dark ? '1' : '0';
-      });
-
-      // B) Gold shimmer on CTAs
-      document.querySelectorAll('a[style*="background:#9E8548"], a[style*="background:#2F486D"], a[style*="background: #9E8548"], a[style*="background: #2F486D"], a[style*="background:linear-gradient"][style*="9E8548"], a[style*="background:linear-gradient"][style*="2F486D"]').forEach(function(btn){
-        btn.classList.add('om-btn-gold');
-      });
-      // Also catch any a/button with inline background set by hover handlers
-      document.querySelectorAll('section a, section button').forEach(function(btn){
-        var s = btn.getAttribute('style') || '';
-        if(s.includes('#9E8548') || s.includes('#2F486D') || s.includes('background:#C09040')) btn.classList.add('om-btn-gold');
-      });
-
-      // C) Accent lines before every h2
-      document.querySelectorAll('section h2').forEach(function(h2){
-        if(h2.previousElementSibling && h2.previousElementSibling.classList.contains('om-line')) return;
-        var line = document.createElement('span');
-        line.className = 'om-line';
-        line.style.cssText = 'display:block;height:2px;background:linear-gradient(90deg,#9E8548,transparent);border-radius:2px;transform-origin:left;width:60px;margin-bottom:14px;';
-        h2.parentNode.insertBefore(line, h2);
-        var lio = new IntersectionObserver(function(es){
-          es.forEach(function(e){
-            if(e.isIntersecting){
-              e.target.style.animation = 'omLineGrow 0.9s cubic-bezier(.16,1,.3,1) forwards';
-              lio.unobserve(e.target);
-            }
-          });
-        },{threshold:0.5});
-        lio.observe(line);
-      });
-
-      // D) Word-by-word hero h1
-      var heroH1 = document.querySelector('section:first-of-type h1');
-      if(heroH1 && !heroH1.getAttribute('data-words-done')){
-        heroH1.setAttribute('data-words-done','1');
-        var words = heroH1.textContent.trim().split(/\s+/);
-        heroH1.innerHTML = words.map(function(w,i){
-          return '<span style="display:inline-block;opacity:0;animation:omWordIn 0.7s cubic-bezier(.16,1,.3,1) '+(180+i*90)+'ms both;">'+w+'<\/span>';
-        }).join(' ');
-      }
-
-      // E) Counter animations
-      function omCount(el){
-        var target = parseFloat(el.getAttribute('data-count'));
-        var suffix = el.getAttribute('data-suffix') || '';
-        var dur = 1800;
-        var start = Date.now();
-        var tick = function(){
-          var p = Math.min((Date.now()-start)/dur,1);
-          var ease = 1-Math.pow(1-p,3);
-          el.textContent = (target>=1000 ? Math.round(ease*target).toLocaleString() : (Number.isInteger(target) ? Math.round(ease*target) : (ease*target).toFixed(1))) + suffix;
-          if(p<1) requestAnimationFrame(tick);
-        };
-        tick();
-      }
-      var cio = new IntersectionObserver(function(es){
-        es.forEach(function(e){ if(e.isIntersecting){ omCount(e.target); cio.unobserve(e.target); } });
-      },{threshold:0.6});
-      document.querySelectorAll('[data-count]').forEach(function(el){ cio.observe(el); });
-
-      // F) Page transition
-      document.querySelectorAll('a[href$=".dc.html"]').forEach(function(a){
-        a.addEventListener('click', function(e){
-          var href = a.getAttribute('href');
-          if(!href || href.startsWith('#') || href.startsWith('http')) return;
-          e.preventDefault();
-          document.body.style.transition = 'opacity 0.3s ease';
-          document.body.style.opacity = '0';
-          setTimeout(function(){ window.location.href = href; }, 300);
-        });
-      });
-
-      // 7) Hard safety net — guarantee everything visible
-      setTimeout(function(){ document.querySelectorAll('[data-om-tagged]:not([data-om-shown])').forEach(function(el){ show(el); }); }, 2600);
-    }, 120);
-
-  
-});
-</script>
-<script src="motion-engine.js" defer></script>
 <script src="mobile.js" defer></script>
 <script src="search.js" defer></script>
 </body>

@@ -84,6 +84,28 @@ has been removed from the site.
 
 The calculator keys carry their normal numerals and signs; no other object has any text. An earlier set of six work garments was replaced by these objects on 22 Dec 2026 and is no longer used.
 
+## Inner pages (roll-out, 23 December 2026)
+
+No new picture, film or generated object was added for the roll-out. Every inner page reuses what is listed above, plus photographs that were already in `uploads/` before the redesign.
+
+| Page | Picture or film | File(s) | Source as recorded |
+|---|---|---|---|
+| About | Hero photo: Sydney Opera House and skyline under cloud | `uploads/pexels-federicoabisphotography-15571947-8b41f16e.jpg` | Already in the repo. File name is a Pexels download name (photo 15571947); Pexels Licence |
+| Success stories | Hero photo: Harbour Bridge above Luna Park | `uploads/pexels-donovan-kelly-110228397-26834515.jpg` | Already in the repo. Pexels download name (photo 26834515); Pexels Licence |
+| Skills assessment | Hero photo: Opera House across the harbour | `uploads/pexels-debitirarmorefotos-33977175.jpg` | Already in the repo. Pexels download name (photo 33977175); Pexels Licence |
+| Visitor visa | Hero photo | `uploads/pexels-talharesitoglu-36983174.jpg` | Already in the repo. Pexels download name (photo 36983174); Pexels Licence |
+| National Innovation visa | Hero and section photos | `uploads/pexels-donovan-kelly-110228397-26834305.jpg`, `uploads/pexels-maotuizhutuzi-4810613.jpg` | Already in the repo. Pexels download names (photos 26834305, 4810613); Pexels Licence |
+| Occupations in demand | Hero photo | `uploads/pexels-luis-sosa-1141354972-22866400.jpg` | Already in the repo. Pexels download name (photo 22866400); Pexels Licence |
+| Other services | Hero photo | `uploads/pexels-donovan-kelly-110228397-26834512.jpg` | Already in the repo. Pexels download name (photo 26834512); Pexels Licence |
+| Appeals and reviews | Hero photo; Melbourne film (same film as the Subclass 190 panel) | `uploads/pexels-belle-co-99483-783681.jpg`, `uploads/video/pw-190-*.mp4` | Photo already in the repo (Pexels download name, photo 783681). The film replaces `uploads/Melbourne-2.jpg`, whose source was never confirmed and which is no longer shown |
+| Employer sponsored | Hero photo; Brisbane and Sydney films (same films as the 482 and 186 panels) | `uploads/pexels-allyson-fernando-1551211-7549817.jpg`, `uploads/video/pw-482-*.mp4`, `uploads/video/pw-186-*.mp4` | Photo already in the repo (Pexels download name, photo 7549817). Films as listed under Video |
+| Australia migration | Hero: the home-page Sydney photo and its cut-out. Place pictures: harbour, tram, The Rocks | `uploads/hero/au-*`, `uploads/scenes/life-harbour-*`, `uploads/scenes/life-tram-*`, `uploads/Looking down on to the famous Rocks with the Harbor bridge in the background.jpg` | First three as listed above. **The Rocks photo was in the repo before the redesign and its source is not confirmed** |
+| Canada immigration | Hero: the home-page Toronto photo and CN Tower cut-out | `uploads/hero/ca-bg-*`, `uploads/hero/ca-fg-*` | As listed above |
+| IT, trades, accountant, chef, nurse pages | Hero: the same tool object as on the home-page rail, with a home-page film behind it | `uploads/tools/*`, `uploads/video/*` | As listed under Generated objects and Video |
+| IELTS, training hub | Studio headphones (the one approved test object) | `uploads/tools/headphones-front-*` | As listed under Generated objects |
+| OET | Stethoscope (the nurses' object from the rail) | `uploads/tools/steth-*` | As listed under Generated objects |
+| Salaries, cost of living, processing times, news, blog, privacy | No pictures: typography only | — | — |
+
 ## Fonts (self-hosted in `assets/fonts/`)
 
 | Font | Used for | Licence |

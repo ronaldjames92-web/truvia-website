@@ -4,6 +4,10 @@
 (function () {
   'use strict';
   var d = document, root = d.documentElement, g = window.gsap, ST = window.ScrollTrigger, T = window.Truvia || {};
+  /* a page-to-page transition the browser cancels (a fast second tap, say) must not log an error */
+  ['pageswap', 'pagereveal'].forEach(function (ev) {
+    window.addEventListener(ev, function (e) { var v = e.viewTransition; if (v) { if (v.ready) v.ready.catch(function () {}); if (v.finished) v.finished.catch(function () {}); } });
+  });
   var mq = function (q) { return !!(window.matchMedia && window.matchMedia(q).matches); };
   var reduce = T.reduce != null ? T.reduce : mq('(prefers-reduced-motion: reduce)');
   var on = !!(g && ST) && !reduce;
@@ -114,7 +118,8 @@
     /* scroll: the back moves least, the near cut-out most */
     var sc = { trigger: h, start: 'top top+=' + NAV, end: 'bottom top', scrub: .5 };
     if (bg) g.fromTo(bg, { yPercent: 0 }, { yPercent: 10, ease: 'none', scrollTrigger: sc });
-    word.forEach(function (w) { g.fromTo(w, { x: 0 }, { x: isObj ? 0 : -60, y: isObj ? 70 : 0, ease: 'none', scrollTrigger: sc }); });
+    /* the centred word keeps its centring whatever the rounding of its width */
+    word.forEach(function (w) { if (isObj) g.set(w, { xPercent: -50, yPercent: -50, x: 0, y: 0 }); g.fromTo(w, { x: 0, y: 0 }, { x: isObj ? 0 : -60, y: isObj ? 70 : 0, ease: 'none', scrollTrigger: sc }); });
     nears.forEach(function (n, i) { g.fromTo(n, { yPercent: 0 }, { yPercent: i % 2 ? -46 : -70, ease: 'none', scrollTrigger: sc, immediateRender: false }); });
     var holder = $('.ph-obj', h);
     if (holder) g.fromTo(holder, { y: 0 }, { y: -90, ease: 'none', scrollTrigger: sc });
@@ -164,6 +169,19 @@
       start: function () { return ST.maxScroll(window) - b.offsetHeight * 1.15; }, end: 'max' } });
   }
 
-  [films, rise, hero, counts, drift, foot].forEach(function (f) { try { f(); } catch (e) { root.classList.add('tv-in'); if (window.console) console.error(e); } });
+  /* ── directory filter (skills assessment): works without GSAP, and with no script every authority simply shows ── */
+  function filters() {
+    var bs = $$('[data-filterbtn]'); if (!bs.length) return;
+    bs.forEach(function (b) {
+      b.addEventListener('click', function () {
+        var c = b.getAttribute('data-cat');
+        $$('[data-auth]').forEach(function (el) { el.hidden = !(c === 'All' || el.getAttribute('data-cat') === c); });
+        bs.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+        if (on) ST.refresh();
+      });
+    });
+  }
+
+  [films, rise, hero, counts, drift, foot, filters].forEach(function (f) { try { f(); } catch (e) { root.classList.add('tv-in'); if (window.console) console.error(e); } });
   if (on) window.addEventListener('load', function () { ST.sort(); ST.refresh(); });
 })();
