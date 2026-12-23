@@ -29,22 +29,45 @@
 }
 
 /* ───────── 2 · Proof statement: the sentence rises line by line, then the numbers roll into place ───────── */
-.pf{background:var(--tv-paper);padding-top:clamp(64px,9vw,140px);padding-bottom:clamp(40px,5vw,72px);overflow:hidden;}
+.pf{background:var(--tv-paper);padding-top:clamp(64px,9vw,140px);padding-bottom:clamp(40px,5vw,72px);overflow:hidden;overflow:clip;}
 .pf-top{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:clamp(26px,3.6vw,52px);}
 .pf-h{font-size:clamp(30px,3.9vw,58px);}
 .pf-h span{color:var(--tv-blue);}
 .pf-k{color:var(--tv-blue);text-align:right;}
-.pf-say{position:relative;z-index:2;font-size:clamp(26px,4.3vw,64px);line-height:1.14;font-weight:500;letter-spacing:-.024em;color:var(--tv-navy);text-wrap:pretty;}
+.pf-body{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);column-gap:clamp(28px,4.4vw,76px);align-items:start;
+  --bleed:max(0px,min(calc((100vw - 1360px)/2 + 20px),230px));}
+/* the statement stays in view while the photographs pass beside it */
+.pf-say{position:sticky;top:calc(var(--tnh,68px) + 9vh);font-size:clamp(26px,3vw,48px);line-height:1.15;font-weight:500;letter-spacing:-.024em;color:var(--tv-navy);text-wrap:pretty;}
 .pf-say em{font-style:normal;color:var(--tv-blue);}
-.pf-pic{display:inline-block;width:1.66em;height:.8em;border-radius:.4em;overflow:hidden;vertical-align:-.07em;margin:0 .08em;}
-.pf-pic img{width:100%;height:100% !important;object-fit:cover;}
+.pf-wd{will-change:opacity;}
+/* three real photographs beside the statement, overlapping, each at its own depth */
+.pf-wins{position:relative;aspect-ratio:1/1.18;margin-right:calc(-1*var(--bleed));}
+.pf-win{position:absolute;margin:0;will-change:transform;}
+.pf-win>div{overflow:hidden;background:#d8d4d3;}
+.sc .pf-win img{display:block;width:100%;height:100% !important;max-width:none !important;object-fit:cover;}
+.pf-win figcaption{margin-top:9px;font-size:11px;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:rgba(10,26,48,.6);white-space:nowrap;}
+.pf-w1{right:0;top:0;width:66%;z-index:1;}
+.pf-w1>div{aspect-ratio:4/5;}
+.pf-w1 figcaption{text-align:right;}
+.pf-w2{left:0;top:33%;width:48%;z-index:3;}
+.pf-w2>div{aspect-ratio:4/5;box-shadow:0 30px 60px -34px rgba(10,26,48,.55);}
+.pf-w3{right:3%;top:73%;width:47%;z-index:2;}
+.pf-w3>div{aspect-ratio:5/4;}
+.pf.is-js .pf-win>div{clip-path:inset(0 0 100% 0);transition:clip-path 1.25s var(--tv-ease);}
+.pf.is-js .pf-win img{transform:scale(1.28);transition:transform 1.9s var(--tv-ease);}
+.pf.is-js .pf-win figcaption{opacity:0;transition:opacity .7s ease;}
+.pf.is-js .pf-wins.is-in .pf-win>div{clip-path:inset(0 0 0 0);}
+.pf.is-js .pf-wins.is-in .pf-win img{transform:none;}
+.pf.is-js .pf-wins.is-in .pf-win figcaption{opacity:1;transition-delay:.7s;}
+.pf.is-js .pf-wins.is-in .pf-w2>div,.pf.is-js .pf-wins.is-in .pf-w2 img{transition-delay:.16s;}
+.pf.is-js .pf-wins.is-in .pf-w3>div,.pf.is-js .pf-wins.is-in .pf-w3 img{transition-delay:.3s;}
 .pf-l-mask{padding-bottom:.12em;margin-bottom:-.12em;}
-.pf-near{position:absolute;z-index:1;right:-19%;top:30%;width:min(34vw,500px);height:auto;pointer-events:none;opacity:.9;transform:rotate(-14deg);}
+.pf-near{position:absolute;z-index:3;right:-17%;top:15vw;width:min(30vw,460px);height:auto;pointer-events:none;opacity:.9;transform:rotate(-14deg);}
 .pf-band{position:relative;z-index:2;margin-top:clamp(52px,7.5vw,112px);}
 .pf-stats{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:clamp(24px,5vw,80px);}
 .pf-stats li{position:relative;padding:clamp(12px,1.5vw,22px) 0 clamp(24px,3.2vw,46px);display:flex;align-items:flex-end;justify-content:space-between;gap:18px;}
 .pf-stats li::before,.pf-notes::before{content:"";position:absolute;left:0;right:0;top:0;height:1.5px;background:rgba(10,26,48,.18);transform-origin:0 50%;}
-.pf-stats b{display:block;font-family:var(--tv-display);font-weight:400;font-size:clamp(72px,13vw,196px);line-height:1.04;margin-bottom:-.1em;letter-spacing:-.012em;color:var(--tv-navy);white-space:nowrap;}
+.pf-stats b{display:block;font-family:var(--tv-display);font-weight:400;font-size:clamp(72px,9vw,158px);line-height:1.04;margin-bottom:-.1em;letter-spacing:-.012em;color:var(--tv-navy);white-space:nowrap;}
 .pf-stats li:nth-child(2) b,.pf-stats li:nth-child(3) b{color:var(--tv-blue);}
 .pf-stats b i{font-style:normal;font-size:.4em;color:var(--tv-gold);margin-left:.06em;vertical-align:.92em;}
 .pf-stats li>span{font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:rgba(10,26,48,.62);text-align:right;max-width:9em;line-height:1.45;padding-bottom:.5em;}
@@ -57,7 +80,6 @@
 .pf-notes{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,48px);padding-top:clamp(22px,2.6vw,36px);}
 .pf-notes b{display:block;font-size:17px;font-weight:600;letter-spacing:-.01em;}
 .pf-notes span{display:block;margin-top:4px;font-size:14.5px;line-height:1.55;color:rgba(10,26,48,.68);}
-@media(min-width:861px){.pf-say,.pf-stats{margin-right:13vw;}}
 .pf.is-js .pf-stats li::before,.pf.is-js .pf-notes::before{transform:scaleX(0);transition:transform 1.5s var(--tv-ease);}
 .pf.is-js .pf-stats li:nth-child(2)::before{transition-delay:.1s;}
 .pf.is-js .pf-stats li:nth-child(3)::before{transition-delay:.2s;}
@@ -86,7 +108,11 @@
   .pf-notes{grid-template-columns:1fr;gap:18px;}
   .pf-svc{grid-template-columns:1fr 1fr;column-gap:18px;}
   .pf-svc a{padding:16px 0;font-size:13.5px;}
-  .pf-near{width:56vw;right:-30%;top:1%;}
+  .pf-near{width:56vw;right:-39%;top:-1%;z-index:1;}
+  .pf-body{display:block;}
+  .pf-say{position:relative;top:auto;}
+  .pf-wins{margin-top:38px;margin-right:0;aspect-ratio:1/1.2;}
+  .pf-win figcaption{font-size:10px;margin-top:7px;white-space:normal;}
 }
 
 /* ───────── 3 · Visa pathways: full-screen panels that stack, each over a short film of a real place ───────── */
@@ -249,51 +275,60 @@
   .rv.is-js .rv-ring{perspective:1100px;}
 }
 
-/* ───────── 7 · Life in Australia: the photo lives inside the word ───────── */
+/* ───────── 7 · Life in Australia: one place at a time, its photograph opening through its name ───────── */
 .lf{background:var(--tv-navy);color:#fff;--navh:68px;}
 .lf-stage{position:relative;overflow:hidden;background:var(--tv-navy);}
-.lf-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
-.lf-plate{position:absolute;inset:0;background:#000;display:flex;align-items:center;justify-content:center;mix-blend-mode:multiply;will-change:transform,opacity;}
-.lf-word{display:block;font-family:var(--tv-display);font-size:min(32.5vw,62vh);line-height:.86;letter-spacing:-.005em;color:#fff;transform-origin:54.5% 50%;will-change:transform;white-space:nowrap;padding-top:.04em;}
-.lf-tint{position:absolute;inset:0;background:var(--tv-navy);mix-blend-mode:screen;pointer-events:none;}
-.lf-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,12,24,.5) 0%,rgba(5,12,24,.18) 34%,rgba(5,12,24,.62) 100%);opacity:0;pointer-events:none;}
-.lf-head{position:absolute;z-index:3;left:clamp(24px,4vw,56px);right:clamp(24px,4vw,56px);top:clamp(22px,4.6vh,46px);display:flex;justify-content:space-between;align-items:flex-start;gap:24px;}
+.lf-phs{list-style:none;margin:0;padding:0;}
+.lf-phs figure{margin:0;}
+.lf-phs figcaption b{display:block;font-family:var(--tv-display);font-weight:400;text-transform:uppercase;font-size:clamp(22px,2.1vw,34px);line-height:1.02;letter-spacing:.01em;}
+.lf-phs figcaption span{display:block;font-size:13.5px;font-weight:500;color:rgba(255,255,255,.92);margin-top:5px;}
+.lf-cv,.sc img.lf-near,.lf-ticks{display:none;}
+.lf-head{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;}
 .lf-h{font-size:clamp(34px,4.4vw,70px);}
 .lf-h span{color:var(--tv-au-acc);}
 .lf-k{color:rgba(255,255,255,.86);margin-bottom:12px !important;}
 .lf-head .sc-link{margin-top:8px;}
-.lf-cards{position:absolute;z-index:4;inset:0;pointer-events:none;}
-.lf-cards li{position:absolute;left:var(--x);top:var(--y);width:var(--w);z-index:var(--z,1);pointer-events:auto;will-change:transform;}
-@media(max-width:860px){.lf-cards li{left:var(--mx);top:var(--my);width:var(--mw);}}
-.lf-cards figure{position:relative;border-radius:5px;overflow:hidden;background:#0d2038;box-shadow:0 44px 70px -30px rgba(0,0,0,.8);}
-.lf-cards img{width:100%;}
-.lf-cards figcaption{position:absolute;left:0;right:0;bottom:0;padding:38px 14px 12px;background:linear-gradient(180deg,rgba(5,12,24,0) 0%,rgba(5,12,24,.8) 100%);color:#fff;}
-.lf-cards b{display:block;font-family:var(--tv-display);font-weight:400;text-transform:uppercase;font-size:clamp(17px,1.5vw,24px);line-height:1.05;}
-.lf-cards span{display:block;font-size:12px;color:rgba(255,255,255,.84);margin-top:3px;}
-.lf-foot{position:absolute;z-index:3;left:clamp(24px,4vw,56px);right:clamp(96px,8vw,120px);bottom:clamp(18px,3.4vh,34px);display:flex;justify-content:space-between;gap:20px;font-size:13.5px;font-weight:500;color:rgba(255,255,255,.9);}
+.lf-foot{font-size:13.5px;font-weight:500;color:rgba(255,255,255,.92);}
 .lf-foot b{font-weight:600;color:var(--tv-au-acc);}
-/* plain version (no script / reduced motion): word with the photo inside, then the five photos in a row */
-.lf:not(.is-js) .lf-stage{display:flex;flex-direction:column;}
-.lf:not(.is-js) .lf-photo{height:min(60vw,70vh);}
-.lf:not(.is-js) .lf-plate,.lf:not(.is-js) .lf-tint{bottom:auto;height:min(60vw,70vh);}
-.lf:not(.is-js) .lf-head{position:relative;inset:auto;order:-1;padding:56px clamp(24px,4vw,56px) 28px;}
-.lf:not(.is-js) .lf-cards{position:relative;inset:auto;display:grid;grid-template-columns:repeat(5,1fr);gap:16px;padding:0 clamp(24px,4vw,56px);margin-top:calc(min(60vw,70vh) + 28px) !important;}
-.lf:not(.is-js) .lf-cards img{aspect-ratio:4/5;object-fit:cover;}
-.lf:not(.is-js) .lf-cards li{position:static;width:auto;}
-.lf:not(.is-js) .lf-foot{position:relative;inset:auto;padding:28px clamp(24px,4vw,56px) 56px;}
-.lf.is-js .lf-pin{height:calc(var(--len,3.2)*100vh);}
+/* without the motion: the six photographs in a plain grid, each with its caption */
+.lf:not(.is-js) .lf-stage{display:flex;flex-direction:column;padding:56px clamp(24px,4vw,56px);}
+.lf:not(.is-js) .lf-head{order:-1;margin-bottom:28px;}
+.lf:not(.is-js) .lf-phs{display:grid;grid-template-columns:repeat(3,1fr);gap:24px 16px;}
+.sc.lf:not(.is-js) .lf-phs img{display:block;width:100%;height:auto !important;aspect-ratio:4/3;object-fit:cover;}
+.lf:not(.is-js) .lf-phs figcaption{padding-top:10px;}
+.lf:not(.is-js) .lf-foot{margin-top:28px;}
+/* with the motion: the scene is held; a navy sheet with the name cut out of it lies over each photograph */
+.lf.is-js .lf-pin{height:calc(var(--len,3.9)*100vh);}
 .lf.is-js .lf-stage{position:sticky;top:var(--navh);height:calc(100vh - var(--navh));height:calc(100svh - var(--navh));}
-.lf.is-js .lf-head,.lf.is-js .lf-foot{opacity:0;}
+.lf.is-js .lf-phs li{position:absolute;inset:0;overflow:hidden;visibility:hidden;background:#0d2038;}
+.lf.is-js .lf-phs li:first-child{visibility:visible;}
+.lf.is-js .lf-phs figure{position:absolute;inset:0;}
+.sc.lf.is-js .lf-phs img{position:absolute;inset:0;width:100%;height:100% !important;max-width:none !important;object-fit:cover;transform:scale(1.14);will-change:transform;}
+.lf.is-js .lf-phs figure::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,12,24,.64) 0%,rgba(5,12,24,.14) 30%,rgba(5,12,24,0) 56%,rgba(5,12,24,.7) 100%);pointer-events:none;}
+.lf.is-js .lf-phs figcaption{position:absolute;z-index:2;left:clamp(24px,4vw,56px);bottom:clamp(18px,3.4vh,34px);opacity:0;}
+.lf.is-js .lf-cv{display:block;position:absolute;z-index:3;left:0;top:0;width:100%;height:100%;pointer-events:none;}
+.sc.lf.is-js img.lf-near{display:block;position:absolute;z-index:4;right:-9%;top:14%;width:min(25vw,400px);height:auto;max-width:none !important;pointer-events:none;opacity:.94;will-change:transform;}
+.lf.is-js .lf-head{position:absolute;z-index:5;left:clamp(24px,4vw,56px);right:clamp(24px,4vw,56px);top:clamp(22px,4.6vh,46px);}
+.lf.is-js .lf-foot{position:absolute;z-index:5;right:clamp(96px,8vw,120px);bottom:clamp(18px,3.4vh,34px);margin:0;}
+.lf.is-js .lf-ticks{display:flex;position:absolute;z-index:5;left:50%;bottom:clamp(26px,4vh,42px);transform:translateX(-50%);gap:7px;list-style:none;margin:0;padding:0;}
+.lf-ticks li{width:26px;height:2px;background:rgba(255,255,255,.36);transition:background-color .4s ease,width .5s var(--tv-ease);}
+.lf-ticks li.is-on{width:46px;background:#D8BE7C;}
 @media(max-width:860px){
   .lf{padding-left:0 !important;padding-right:0 !important;}
-  .lf-word{font-size:33vw;}
-  .lf-head{flex-direction:column;gap:6px;left:22px;right:22px;top:26px;}
-  .lf-foot{left:22px;right:22px;flex-direction:column;gap:3px;font-size:12.5px;bottom:84px;}
-  .lf-cards figcaption{padding:26px 10px 9px;}
-  .lf-cards b{font-size:15px;}
-  .lf-cards span{font-size:10.5px;}
-  .lf:not(.is-js) .lf-cards{grid-template-columns:1fr 1fr;padding:0 22px;}
-  .lf.is-js .lf-pin{height:calc(var(--lenm,3)*100vh);}
+  .lf-head{flex-direction:column;gap:6px;}
+  .lf-phs figcaption b{font-size:22px;}
+  .lf-phs figcaption span{font-size:12px;margin-top:3px;}
+  .lf-foot{font-size:12.5px;}
+  .lf:not(.is-js) .lf-stage{padding:48px 22px;}
+  .lf:not(.is-js) .lf-phs{grid-template-columns:1fr 1fr;gap:20px 12px;}
+  .lf.is-js .lf-pin{height:calc(var(--lenm,3.9)*100vh);}
+  .lf.is-js .lf-head{left:22px;right:22px;top:26px;}
+  .lf.is-js .lf-foot{left:22px;right:96px;bottom:84px;}
+  .lf.is-js .lf-phs figcaption{left:22px;bottom:136px;}
+  .lf.is-js .lf-ticks{left:auto;right:22px;top:150px;bottom:auto;transform:none;gap:5px;}
+  .lf-ticks li{width:13px;}
+  .lf-ticks li.is-on{width:24px;}
+  .sc.lf.is-js img.lf-near{width:44vw;right:-21%;top:7%;}
 }
 
 /* ───────── 8 · Why Truvia and MARA: a sheet that slides over the photo ───────── */

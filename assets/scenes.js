@@ -24,7 +24,11 @@
       if (ctx) ctx.revert();
       ctx = g.context(function () {
         if (window.SplitText) {
-          split = new window.SplitText(say, { type: 'lines', mask: 'lines', linesClass: 'pf-l' });
+          split = new window.SplitText(say, { type: 'lines,words', mask: 'lines', linesClass: 'pf-l', wordsClass: 'pf-wd' });
+          /* the words light up one by one as the page moves */
+          g.fromTo(split.words, { opacity: .2 }, { opacity: 1, ease: 'none', duration: .5, stagger: .1,
+            scrollTrigger: mq('(max-width: 860px)') ? { trigger: say, start: 'top 52%', end: 'bottom 46%', scrub: .4 }
+              : { trigger: say.parentNode, start: 'top 50%', end: 'bottom 82%', scrub: .4 } });
           /* on a computer this section lies under the hero and is shown through its opening:
              the lines rise as the opening spreads (hero.js says when), not at a point of the scroll */
           var lying = r.classList.contains('dh-under'),
@@ -33,13 +37,29 @@
           var tw = g.from(split.lines, v);
           if (lying) { rise = tw; if (T.through) tw.progress(1); }
         }
-        var tl = g.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: say, start: 'top 74%', end: 'bottom 52%', scrub: .6 } });
-        $$('.pf-pic', say).forEach(function (p, i) {
-          tl.fromTo(p, { clipPath: 'inset(0% 48.5% 0% 48.5%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1 }, i * .55);
-          tl.fromTo($('img', p), { scale: 1.7 }, { scale: 1, duration: 1.2 }, i * .55);
-        });
+        /* the three photographs drift at different speeds, the nearest one fastest */
+        if (wins) {
+          var k = mq('(max-width: 860px)') ? .45 : 1, dep = [[64, -64], [170, -150], [36, -30]];
+          $$('.pf-win', wins).forEach(function (w, i) {
+            var d = dep[i] || dep[0];
+            g.fromTo(w, { y: d[0] * k }, { y: d[1] * k, ease: 'none',
+              scrollTrigger: { trigger: wins, start: 'top bottom', end: 'bottom top', scrub: .5 } });
+          });
+          /* the leaf is nearest the camera, so it moves furthest */
+          var leaf = $('.pf-near', r);
+          if (leaf) g.fromTo(leaf, { y: 70 * k }, { y: -210 * k, ease: 'none',
+            scrollTrigger: { trigger: wins, start: 'top bottom', end: 'bottom top', scrub: .5 } });
+        }
       });
     };
+    /* the photographs open when they come into view: with the hero's opening on a computer, at a point of the scroll elsewhere */
+    var wins = $('.pf-wins', r);
+    if (wins) {
+      var lies = function () { return r.classList.contains('dh-under'); };
+      window.addEventListener('truvia:through', function (e) { if (lies()) wins.classList.toggle('is-in', !!e.detail); });
+      if (lies() && T.through) wins.classList.add('is-in');
+      ST.create({ trigger: wins, start: 'top 84%', onEnter: function () { if (!lies()) wins.classList.add('is-in'); } });
+    }
     if (say) {
       build();
       if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { build(); ST.refresh(); });
@@ -344,28 +364,118 @@
     new IntersectionObserver(function (es) { vis = es[0].isIntersecting; wake(); }, { rootMargin: '120px 0px' }).observe(ring);
   }
 
-  /* ── 7 · life in Australia: the letters open until the photo fills the screen ── */
+  /* ── 7 · life in Australia: one place at a time. A navy sheet with the place name cut out of it lies over
+          each photograph; scrolling opens the letters until the photograph fills the screen, then the next
+          sheet rises from below. The sheet is drawn on one canvas, and only when the scroll position changes. ── */
   function life() {
     var r = $('#life'); if (!r || !on) return;
+    var pin = $('.lf-pin', r), stage = $('.lf-stage', r), cv = $('.lf-cv', r), items = $$('.lf-phs li', r);
+    var ctx = cv && cv.getContext ? cv.getContext('2d') : null;
+    if (!ctx || !items.length) return;
     r.classList.add('is-js');
-    var pin = $('.lf-pin', r), stage = $('.lf-stage', r), word = $('.lf-word', r), cards = $$('.lf-cards li', r);
+    var N = items.length, ZO = .62, WI = .66;
+    var imgs = items.map(function (li) { return $('img', li); }), caps = items.map(function (li) { return $('figcaption', li); });
+    var ticks = $$('.lf-ticks li', r), head = $('.lf-head', r), near = $('.lf-near', r);
+    var words = items.map(function (li) { return (li.getAttribute('data-word') || '').split('|'); });
+    var cs = getComputedStyle(r), fam = cs.getPropertyValue('--tv-display') || "'Anton',sans-serif", navy = cs.backgroundColor || '#0A1A30';
+    var W = 0, HH = 0, dpr = 1, lay = [], st = { p: 0 }, was = [], tick = -1;
     var H = function () { return stage.offsetHeight; };
+
+    /* where each name sits, and the point inside one of its letters that the opening grows from */
+    function measure() {
+      W = stage.clientWidth; HH = stage.clientHeight; if (!W || !HH) return;
+      dpr = Math.min(window.devicePixelRatio || 1, W > 860 ? 1.5 : 2);
+      cv.width = Math.round(W * dpr); cv.height = Math.round(HH * dpr);
+      var sr = stage.getBoundingClientRect(), small = W <= 860, foot = $('.lf-foot', r);
+      var top = head.getBoundingClientRect().bottom - sr.top + HH * .03, bot = (foot ? foot.getBoundingClientRect().top - sr.top : HH) - HH * .035;
+      var zone = Math.max(120, bot - top), maxW = W * .9;
+      var mw = 360, k = mw / W, mh = Math.max(40, Math.round(HH * k));
+      var off = document.createElement('canvas'); off.width = mw; off.height = mh;
+      var ox = off.getContext('2d', { willReadFrequently: true });
+      lay = words.map(function (ls) {
+        ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.font = '400 100px ' + fam;
+        var ms = ls.map(function (t) { var m = ctx.measureText(t); return { t: t, w: m.width / 100, a: (m.actualBoundingBoxAscent || 73) / 100 }; });
+        var uni = Infinity; ms.forEach(function (m) { uni = Math.min(uni, maxW / m.w); });
+        ms.forEach(function (m) { m.s = small ? Math.min(maxW / m.w, uni * 1.45) : uni; });
+        var gap = .07, tot = function () { var h = 0; ms.forEach(function (m, i) { h += m.a * m.s + (i ? gap * m.s : 0); }); return h; };
+        var h = tot(); if (h > zone) { var q = zone / h; ms.forEach(function (m) { m.s *= q; }); h = tot(); }
+        var y = top + (zone - h) / 2, lines = ms.map(function (m, i) {
+          if (i) y += gap * m.s; y += m.a * m.s;
+          return { t: m.t, size: m.s, x: W / 2, y: y };
+        });
+        /* a small picture of the name, to find the point furthest inside a letter and nearest the middle */
+        ox.setTransform(1, 0, 0, 1, 0, 0); ox.clearRect(0, 0, mw, mh); ox.setTransform(k, 0, 0, k, 0, 0);
+        ox.fillStyle = '#fff'; ox.textAlign = 'center'; ox.textBaseline = 'alphabetic';
+        lines.forEach(function (l) { ox.font = '400 ' + l.size + 'px ' + fam; ox.fillText(l.t, l.x, l.y); });
+        var d = ox.getImageData(0, 0, mw, mh).data, n = mw * mh, dist = new Float32Array(n), x, yy, i, v;
+        for (i = 0; i < n; i++) dist[i] = d[i * 4 + 3] > 128 ? 1e6 : 0;
+        for (yy = 0; yy < mh; yy++) for (x = 0; x < mw; x++) {
+          i = yy * mw + x; if (!dist[i]) continue; v = dist[i];
+          if (x > 0) v = Math.min(v, dist[i - 1] + 1); else v = 1;
+          if (yy > 0) { v = Math.min(v, dist[i - mw] + 1); if (x > 0) v = Math.min(v, dist[i - mw - 1] + 1.414); if (x < mw - 1) v = Math.min(v, dist[i - mw + 1] + 1.414); } else v = 1;
+          dist[i] = v;
+        }
+        var best = 1e9, bx = mw / 2, by = mh / 2;
+        for (yy = mh - 1; yy >= 0; yy--) for (x = mw - 1; x >= 0; x--) {
+          i = yy * mw + x; if (!dist[i]) continue; v = dist[i];
+          if (x < mw - 1) v = Math.min(v, dist[i + 1] + 1); else v = 1;
+          if (yy < mh - 1) { v = Math.min(v, dist[i + mw] + 1); if (x < mw - 1) v = Math.min(v, dist[i + mw + 1] + 1.414); if (x > 0) v = Math.min(v, dist[i + mw - 1] + 1.414); } else v = 1;
+          dist[i] = v;
+          if (v < 2.5) continue;
+          var fx = Math.max(x, mw - x), fy = Math.max(yy, mh - yy), sc = Math.sqrt(fx * fx + fy * fy) / (v - 1);
+          if (sc < best) { best = sc; bx = x; by = yy; }
+        }
+        return { lines: lines, ox: (bx + .5) / k, oy: (by + .5) / k, S: Math.min(400, Math.max(12, best * 1.12)) };
+      });
+    }
+
+    function paint(j, s, y0, dy) {
+      var L = lay[j]; if (!L) return;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.globalCompositeOperation = 'source-over'; ctx.fillStyle = navy; ctx.fillRect(0, y0, W, HH - y0 + 1);
+      ctx.globalCompositeOperation = 'destination-out'; ctx.fillStyle = '#000'; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+      ctx.translate(L.ox, L.oy + dy); ctx.scale(s, s); ctx.translate(-L.ox, -L.oy);
+      for (var i = 0; i < L.lines.length; i++) { var l = L.lines[i]; ctx.font = '400 ' + l.size + 'px ' + fam; ctx.fillText(l.t, l.x, l.y); }
+      ctx.globalCompositeOperation = 'source-over';
+    }
+
+    /* p runs from 0 to the number of places: the whole part is the place, the rest is how far through it */
+    function draw(p) {
+      var i = Math.min(N - 1, Math.floor(p)), f = Math.min(1, p - i);
+      var z = clamp(f / ZO, 0, 1), w = i < N - 1 ? clamp((f - WI) / (1 - WI), 0, 1) : 0;
+      for (var j = 0; j < N; j++) {
+        var cur = j === i, nxt = j === i + 1 && w > 0;
+        var key = cur ? 'c' + f.toFixed(3) : nxt ? 'n' + w.toFixed(4) : 'h';
+        if (was[j] === key) continue; was[j] = key;
+        var li = items[j];
+        li.style.visibility = cur || nxt ? 'visible' : 'hidden';
+        if (cur) {
+          li.style.clipPath = 'none'; li.style.zIndex = 1;
+          if (imgs[j]) imgs[j].style.transform = 'scale(' + (1.14 - .14 * f).toFixed(4) + ')';
+          if (caps[j]) caps[j].style.opacity = clamp((z - .72) / .28, 0, 1).toFixed(3);
+        } else if (nxt) {
+          li.style.clipPath = 'inset(' + ((1 - w) * 100).toFixed(3) + '% 0 0 0)'; li.style.zIndex = 2;
+          if (imgs[j]) imgs[j].style.transform = 'scale(1.14)';
+          if (caps[j]) caps[j].style.opacity = 0;
+        }
+      }
+      var t = w > .5 ? i + 1 : i;
+      if (t !== tick) { tick = t; ticks.forEach(function (li, q) { li.classList.toggle('is-on', q === t); }); }
+      ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, cv.width, cv.height);
+      if (w > 0) paint(i + 1, 1, HH * (1 - w), (1 - w) * HH * .07);
+      else if (z < 1) paint(i, Math.pow(lay[i] ? lay[i].S : 30, Math.pow(z, 1.35)), 0, 0);
+    }
+    var redo = function () { measure(); was = []; draw(st.p); };
+
     var tl = g.timeline({ defaults: { ease: 'none' }, scrollTrigger: {
       trigger: pin, start: 'top top+=' + NAV, scrub: .45, invalidateOnRefresh: true,
       end: function () { return '+=' + Math.max(200, pin.offsetHeight - 2 * H()); }
     } });
-    tl.fromTo(word, { scale: 1 }, { scale: 30, duration: 5, ease: 'power3.in' }, 0)
-      .fromTo($('.lf-photo', r), { scale: 1.14 }, { scale: 1, duration: 5.4 }, 0)
-      .to([$('.lf-plate', r), $('.lf-tint', r)], { autoAlpha: 0, duration: 1.1 }, 3.9)
-      .to($('.lf-shade', r), { opacity: 1, duration: 1.2 }, 4.2)
-      .fromTo([$('.lf-head', r), $('.lf-foot', r)], { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 1, ease: 'power2.out', stagger: .15 }, 4.7);
-    /* the photographs drift up at different speeds, nearer ones faster, and keep moving until the scene ends */
-    var depth = [1.05, 1.7, .85, 1.4, .65];
-    cards.forEach(function (c, i) {
-      var d = depth[i] || 1;
-      tl.fromTo(c, { y: function () { return H() * (1.02 + d * .55); } }, { y: function () { return -H() * .045 * d; }, duration: 5.6, ease: 'power1.out' }, 5 + i * .12);
-    });
-    tl.to({}, { duration: .2 });
+    tl.fromTo(st, { p: 0 }, { p: N - .22, duration: 1, onUpdate: function () { draw(st.p); } }, 0);
+    if (near) tl.fromTo(near, { yPercent: mq('(max-width: 860px)') ? 22 : 74, rotate: -22 }, { yPercent: 0, rotate: -8, duration: 1 }, 0);
+    redo();
+    ST.addEventListener('refresh', redo);
+    if (document.fonts && document.fonts.load) document.fonts.load('400 100px ' + fam).then(redo, function () {});
   }
 
   /* ── 8 · why Truvia: with a mouse a photograph follows the cursor over the rows;
