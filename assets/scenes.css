@@ -115,8 +115,9 @@
   .pf-win figcaption{font-size:10px;margin-top:7px;white-space:normal;}
 }
 
-/* ───────── 2 · Proof (home): three words over a night film of Sydney Harbour, one at a time.
-   Without the script, or with reduced motion, it is one still dark section with everything in view. ───────── */
+/* ───────── 2 · Proof (home): three doors over a daylight film of central Sydney. The open door is wide and
+   carries its word and proof; the closed ones are narrow and tinted. No giant word here: the hero above has one.
+   Without the script, or with reduced motion, it is one still section with everything in view. ───────── */
 .pf3{background:var(--tv-navy);color:#fff;--navh:var(--tnh,68px);}
 .pf3-stage{position:relative;overflow:hidden;background:#06101f;padding:clamp(56px,8vw,120px) 0 clamp(48px,6vw,88px);}
 .pf3-film{position:absolute;inset:0;z-index:0;transform-origin:50% 40%;}
@@ -124,127 +125,81 @@
 .pf3-film video{opacity:0;transition:opacity 1.2s ease;}
 .pf3-film video.is-live{opacity:1;}
 .pf3-film video.is-live.is-fade{opacity:0;transition-duration:.7s;}
-.pf3-shade{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(6,16,31,.78) 0%,rgba(10,26,48,.46) 30%,rgba(8,20,38,.66) 58%,rgba(6,16,31,.9) 100%);}
+.pf3-shade{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(10,26,48,.76) 0%,rgba(16,36,68,.56) 30%,rgba(12,30,58,.7) 56%,rgba(8,20,40,.9) 100%);}
 .sc img.pf3-leaf{position:absolute;z-index:3;right:-13%;top:max(-21vw,-354px);width:min(38vw,640px);filter:brightness(1.55) saturate(1.1);height:auto !important;max-width:none !important;pointer-events:none;opacity:.97;will-change:transform;}
 .pf3-in{position:relative;}
 .pf3-in>*{position:relative;z-index:4;}
-.pf3-in>.pf3-h{z-index:2;}
 .pf3 .pf-k{margin:0;color:var(--tv-gold-l);text-align:left;}
-.pf3-idx{display:none;gap:16px;margin:0;padding:0;list-style:none;font-family:var(--tv-display);font-size:16px;letter-spacing:.08em;color:rgba(255,255,255,.42);}
-.pf3-idx li{transition:color .5s ease;}
-.pf3-idx li.is-on{color:#fff;}
-.pf3-h{margin:clamp(18px,2.4vw,36px) 0 0;font-size:clamp(54px,12.5vw,210px);line-height:.92;color:#fff;}
-.pf3-b{margin-top:clamp(34px,5vw,76px);}
+.pf3-h{margin:clamp(16px,2vw,30px) 0 0;font-size:clamp(46px,7vw,132px);line-height:.98;color:#fff;}
+.pf3-b{margin-top:clamp(30px,4.4vw,64px);}
 .pf3 .pf-notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,56px);margin:0;padding:0;list-style:none;}
 .pf3 .pf-notes::before{display:none;}
 .pf3 .pf-notes li{padding-top:clamp(16px,1.8vw,26px);border-top:1.5px solid rgba(255,255,255,.34);}
 .pf3 .pf-notes b{display:block;font-size:clamp(21px,2.05vw,34px);font-weight:600;letter-spacing:-.022em;line-height:1.14;color:#fff;}
-.pf3 .pf-notes span{display:block;margin-top:10px;max-width:23em;font-size:clamp(14.5px,1.12vw,17.5px);line-height:1.55;color:rgba(255,255,255,.8);}
-.pf3 .pf-say{position:static;margin:0;max-width:22em;font-size:clamp(24px,2.9vw,50px);line-height:1.15;font-weight:500;letter-spacing:-.024em;color:#fff;text-wrap:pretty;}
+.pf3 .pf-notes span{display:block;margin-top:10px;max-width:23em;font-size:clamp(14.5px,1.12vw,17.5px);line-height:1.55;color:rgba(255,255,255,.84);}
+.pf3 .pf-say{position:static;margin:0;max-width:24em;font-size:clamp(22px,2.3vw,40px);line-height:1.18;font-weight:500;letter-spacing:-.022em;color:#fff;text-wrap:pretty;}
 .pf3 .pf-say em{font-style:normal;color:var(--tv-gold-l);}
 .pf3 .pf-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:clamp(18px,3vw,56px);margin:0;padding:0;list-style:none;}
 .pf3 .pf-stats li{display:block;padding:clamp(12px,1.5vw,22px) 0 0;border-top:1.5px solid rgba(255,255,255,.34);}
 .pf3 .pf-stats li::before{display:none;}
-.pf3 .pf-stats li b{margin:0;font-size:clamp(64px,8.8vw,160px);line-height:1.04;color:#fff;}
+.pf3 .pf-stats li b{margin:0;font-size:clamp(46px,5.2vw,96px);line-height:1.04;color:#fff;}
 .pf3 .pf-stats li b i{color:var(--tv-gold-l);}
-.pf3 .pf-stats li>span{display:block;margin-top:4px;max-width:none;padding:0;text-align:left;font-size:13px;color:rgba(255,255,255,.78);}
-.pf3-bar{display:none;position:absolute;left:0;right:0;bottom:0;z-index:4;height:3px;background:rgba(255,255,255,.16);}
+.pf3 .pf-stats li>span{display:block;margin-top:4px;max-width:none;padding:0;text-align:left;font-size:13px;color:rgba(255,255,255,.8);}
+.pf3-bar{display:none;position:absolute;left:0;right:0;bottom:0;z-index:6;height:3px;background:rgba(255,255,255,.16);}
 .pf3-bar i{display:block;height:100%;background:var(--tv-gold-l);transform-origin:0 50%;transform:scaleX(0);will-change:transform;}
 .pf3-foot{background:var(--tv-paper);color:var(--tv-navy);padding-bottom:clamp(40px,5vw,72px);}
 .pf3-foot .pf-svc{margin-top:0;border-top:0;padding-top:clamp(20px,2.6vw,38px);}
+.pf-wd{will-change:opacity;}
 
-/* with the script: the stage holds under the menu while the three beats play */
+/* with the script: the stage holds under the menu while the three doors open in turn */
 .pf3.is-js .pf3-hold{height:calc(250vh - var(--navh));height:calc(250svh - var(--navh));}
 .pf3.is-js .pf3-stage{position:sticky;top:var(--navh);height:calc(100vh - var(--navh));height:calc(100svh - var(--navh));padding:0;}
-.pf3.is-js .pf3-in{display:flex;flex-direction:column;height:100%;max-width:none;padding:clamp(20px,3.4vh,40px) clamp(24px,3.3vw,60px) clamp(30px,5vh,58px);}
-.pf3.is-js .pf3-idx{display:flex;flex:none;}
+.pf3.is-js .pf3-in{height:100%;max-width:none;margin:0;padding:0;}
 .pf3.is-js .pf3-bar{display:block;}
-.pf3.is-js .pf3-h{position:relative;flex:none;height:1em;margin-top:clamp(2px,1.2vh,16px);font-size:var(--fs,18vw);line-height:1;white-space:nowrap;}
-.pf3.is-js .pf3-w{position:absolute;left:-.012em;top:0;display:block;overflow:hidden;padding-right:.04em;}
-.pf3-c{display:inline-block;will-change:transform;}
-.pf3.is-js .pf3-beats{position:relative;flex:1;min-height:0;margin-top:clamp(8px,2.2vh,30px);}
-.pf3.is-js .pf3-b{position:absolute;inset:0;margin:0;display:flex;align-items:center;visibility:hidden;}
-.pf3.is-js .pf3-b>*{width:100%;}
-.pf-wd{will-change:opacity;}
+.pf3.is-js .pf3-beats{display:none;}
+.pf3.is-js .pf3-h,.pf3.is-js .pf3-in>.pf-k{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;margin:0;}
+.pf3.is-js .pf3-shade{background:linear-gradient(180deg,rgba(8,20,40,.5) 0,rgba(8,20,40,0) 130px);}
+.sc.pf3.is-js img.pf3-leaf{z-index:5;}
+.pf3-in>.pf3-doors{position:absolute;inset:0;display:flex;}
+.pf3-door{position:relative;flex:1 1 0;min-width:0;min-height:0;overflow:hidden;contain:layout paint;cursor:pointer;border-left:1px solid rgba(255,255,255,.36);}
+.pf3-door:first-child{border-left:0;}
+.pf3-door.is-open{cursor:default;}
+.pf3-door::before,.pf3-door::after{content:"";position:absolute;inset:0;pointer-events:none;will-change:opacity;transition:opacity .9s var(--tv-ease);}
+.pf3-door::before{background:rgba(8,20,40,.66);}
+.pf3-door::after{background:linear-gradient(180deg,rgba(8,20,40,.18) 0%,rgba(8,20,40,0) 18%,rgba(8,20,40,.1) 32%,rgba(8,20,40,.62) 54%,rgba(8,20,40,.86) 76%,rgba(6,16,31,.94) 100%);opacity:0;}
+.pf3-door.is-open::before{opacity:0;}
+.pf3-door.is-open::after{opacity:1;}
+@media(hover:hover) and (pointer:fine){.pf3-door:not(.is-open):hover::before{opacity:.78;}}
+.pf3-dv{position:absolute;z-index:1;left:0;bottom:0;width:var(--cw,12.5vw);padding-bottom:clamp(84px,9.4vh,104px);display:flex;flex-direction:column;align-items:center;gap:20px;color:#fff;will-change:opacity;}
+.pf3-dv span{writing-mode:vertical-rl;transform:rotate(180deg);font-family:var(--tv-display);text-transform:uppercase;font-size:clamp(30px,3.3vw,58px);line-height:1;letter-spacing:.012em;white-space:nowrap;}
+.pf3-dv b,.pf3-dk b{font-family:var(--tv-display);font-weight:400;font-size:15px;letter-spacing:.1em;color:var(--tv-gold-l);}
+.pf3-dc{position:absolute;z-index:1;left:0;top:0;bottom:0;width:var(--ow,75vw);display:flex;flex-direction:column;justify-content:flex-end;padding:0 clamp(24px,3.3vw,60px) clamp(34px,5.8vh,66px);color:#fff;visibility:hidden;will-change:opacity;}
+.pf3-dk{display:flex;align-items:center;gap:16px;margin:0;font-size:12.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--tv-gold-l);text-shadow:0 1px 14px rgba(6,16,31,.7);}
+.pf3-dk b{color:#fff;}
+.pf3-dh{margin-top:12px;font-family:var(--tv-display);text-transform:uppercase;font-size:clamp(54px,7vw,132px);line-height:1;letter-spacing:.004em;}
+.pf3-dh span{display:block;overflow:hidden;}
+.pf3-dh i{display:block;font-style:normal;will-change:transform;}
+.pf3-dc .pf3-b{margin:clamp(22px,3.6vh,44px) 0 0;}
 
 @media(max-width:860px){
   .pf3-stage{margin-left:-22px;margin-right:-22px;}
   .pf3-in{padding-left:22px;padding-right:22px;}
   .pf3{--navh:0px;}
-  .pf3.is-js .pf3-in{padding:calc(var(--tnh,68px) + 14px) 22px 88px;}
   .sc img.pf3-leaf{width:62vw;right:-27%;top:-30vw;}
+  .pf3 .pf-k{font-size:10.5px;letter-spacing:.13em;white-space:nowrap;}
+  .pf3-h{font-size:clamp(44px,13.5vw,60px);}
   .pf3 .pf-notes{grid-template-columns:1fr;gap:16px;}
   .pf3 .pf-notes li{padding-top:14px;}
   .pf3 .pf-notes b{font-size:21px;}
   .pf3 .pf-notes span{margin-top:5px;font-size:14.5px;}
-  .pf3 .pf-say{font-size:clamp(23px,6.6vw,31px);line-height:1.2;}
+  .pf3 .pf-say{font-size:clamp(20px,5.6vw,25px);line-height:1.22;}
   .pf3 .pf-stats{grid-template-columns:1fr 1fr;row-gap:22px;}
-  .pf3 .pf-stats li b{font-size:clamp(66px,21.5vw,104px);}
+  .pf3 .pf-stats li b{font-size:clamp(54px,17vw,80px);}
   .pf3 .pf-stats li>span{font-size:11.5px;}
-  .pf3-idx{font-size:14px;gap:13px;}
-  .pf3 .pf-k{font-size:10.5px;letter-spacing:.13em;white-space:nowrap;}
   .pf3-foot{margin-left:-22px;margin-right:-22px;padding-left:22px;padding-right:22px;}
   .pf3-foot .sc-wrap{padding:0;}
-}
-@media(max-width:860px) and (max-height:700px){
-  .pf3 .pf-notes span{font-size:13.5px;line-height:1.45;}
-  .pf3 .pf-say{font-size:clamp(21px,5.9vw,27px);}
-  .pf3 .pf-stats li b{font-size:clamp(56px,18vw,84px);}
-}
-
-/* REVIEW ONLY: other looks of the scene above, chosen with ?look=2 … 5 in the address (see proof() in scenes.js) */
-.pf3-l2 .pf3-shade{background:linear-gradient(180deg,rgba(6,16,31,.56) 0%,rgba(10,26,48,.14) 28%,rgba(8,20,38,.3) 56%,rgba(6,16,31,.76) 100%);}
-.pf3-l3 .pf3-shade{background:linear-gradient(180deg,rgba(10,26,48,.74) 0%,rgba(20,42,78,.42) 30%,rgba(14,34,66,.6) 54%,rgba(8,20,40,.88) 100%);}
-.pf3-l5 .pf3-shade{background:linear-gradient(180deg,rgba(8,20,40,.52) 0%,rgba(10,26,48,.2) 30%,rgba(8,20,40,.42) 58%,rgba(6,16,31,.82) 100%);}
-.pf3-l4,.pf3-l4 .pf3-stage{background:var(--tv-paper);color:var(--tv-navy);}
-.pf3-l4 .pf3-shade{display:none;}
-.pf3-band{position:absolute;left:-.03em;right:-.03em;top:0;bottom:0;overflow:hidden;display:block;}
-.pf3-band .pf3-film{inset:1px;}
-.pf3-cv{position:absolute;left:-2px;top:-2px;width:calc(100% + 4px);height:calc(100% + 4px);display:block;}
-.pf3-l4 .pf3-w{visibility:hidden;}
-.pf3-l4 .pf-k{color:var(--tv-blue);}
-.pf3-l4 .pf3-idx{color:rgba(10,26,48,.36);}
-.pf3-l4 .pf3-idx li.is-on{color:var(--tv-navy);}
-.pf3-l4 .pf-notes li,.pf3-l4 .pf-stats li{border-top-color:rgba(10,26,48,.26);}
-.pf3-l4 .pf-notes b,.pf3-l4 .pf-say,.pf3-l4 .pf-stats li b{color:var(--tv-navy);}
-.pf3-l4 .pf-notes span{color:rgba(10,26,48,.78);}
-.pf3-l4 .pf-say em,.pf3-l4 .pf-stats li b i{color:var(--tv-gold);}
-.pf3-l4 .pf-stats li>span{color:rgba(10,26,48,.72);}
-.pf3-l4 .pf3-bar{background:rgba(10,26,48,.12);}
-.pf3-l4 .pf3-bar i{background:var(--tv-gold);}
-.sc.pf3-l4 img.pf3-leaf{filter:none;}
-@media(max-width:860px){.sc.pf3-l4 img.pf3-leaf{top:-43vw;right:-30%;}}
-
-/* look 6 (REVIEW ONLY): three doors over the daylight film; no giant word */
-.pf3-l6 .pf3-idx,.pf3-l6 .pf3-beats{display:none !important;}
-.pf3-l6 .pf3-h,.pf3-l6 .pf3-in>.pf-k{position:absolute !important;width:1px;height:1px !important;overflow:hidden;clip-path:inset(50%);white-space:nowrap;margin:0;}
-.pf3-l6 .pf3-shade{background:linear-gradient(180deg,rgba(8,20,40,.5) 0,rgba(8,20,40,0) 130px);}
-.pf3-l6.is-js .pf3-in{padding:0;}
-.sc.pf3-l6 img.pf3-leaf{z-index:5;}
-.pf3-doors{position:absolute !important;inset:0;display:flex;}
-.pf3-door{position:relative;flex:1 1 0;min-width:0;min-height:0;overflow:hidden;cursor:pointer;border-left:1px solid rgba(255,255,255,.36);}
-.pf3-door:first-child{border-left:0;}
-.pf3-door.is-open{cursor:default;}
-.pf3-door::before,.pf3-door::after{content:"";position:absolute;inset:0;pointer-events:none;transition:opacity .9s var(--tv-ease);}
-.pf3-door::before{background:rgba(8,20,40,.66);}
-.pf3-door::after{background:linear-gradient(180deg,rgba(8,20,40,.18) 0%,rgba(8,20,40,0) 20%,rgba(8,20,40,.06) 36%,rgba(8,20,40,.8) 74%,rgba(6,16,31,.93) 100%);opacity:0;}
-.pf3-door.is-open::before{opacity:0;}
-.pf3-door.is-open::after{opacity:1;}
-@media(hover:hover) and (pointer:fine){.pf3-door:not(.is-open):hover::before{opacity:.74;}}
-.pf3-dv{position:absolute;z-index:1;left:0;bottom:0;width:var(--cw,12.5vw);padding-bottom:clamp(84px,9.4vh,104px);display:flex;flex-direction:column;align-items:center;gap:20px;color:#fff;}
-.pf3-dv span{writing-mode:vertical-rl;transform:rotate(180deg);font-family:var(--tv-display);text-transform:uppercase;font-size:clamp(30px,3.3vw,58px);line-height:1;letter-spacing:.012em;white-space:nowrap;}
-.pf3-dv b,.pf3-dk b{font-family:var(--tv-display);font-weight:400;font-size:15px;letter-spacing:.1em;color:var(--tv-gold-l);}
-.pf3-dc{position:absolute;z-index:1;left:0;top:0;bottom:0;width:var(--ow,75vw);display:flex;flex-direction:column;justify-content:flex-end;padding:0 clamp(24px,3.3vw,60px) clamp(34px,5.8vh,66px);color:#fff;visibility:hidden;}
-.pf3-dk{display:flex;align-items:center;gap:16px;margin:0;font-size:12.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--tv-gold-l);}
-.pf3-dk b{color:#fff;}
-.pf3-dh{margin-top:12px;font-family:var(--tv-display);text-transform:uppercase;font-size:clamp(54px,7vw,132px);line-height:1;letter-spacing:.004em;}
-.pf3-dh span{display:block;overflow:hidden;}
-.pf3-dh i{display:block;font-style:normal;will-change:transform;}
-.pf3-l6.is-js .pf3-b{position:static;inset:auto;display:block;margin:clamp(22px,3.6vh,44px) 0 0;}
-.pf3-l6 .pf-stats li b{font-size:clamp(46px,5.2vw,96px);}
-.pf3-l6 .pf-say{font-size:clamp(22px,2.3vw,40px);max-width:24em;}
-@media(max-width:860px){
-  .pf3-doors{flex-direction:column;top:var(--tnh,68px);bottom:62px;}
+  /* the doors stack as rows; the open one takes most of the screen */
+  .pf3-in>.pf3-doors{flex-direction:column;top:var(--tnh,68px);bottom:62px;}
   .pf3-door{border-left:0;border-top:1px solid rgba(255,255,255,.36);}
   .pf3-door::after{background:linear-gradient(180deg,rgba(8,20,40,.22) 0%,rgba(8,20,40,.5) 22%,rgba(8,20,40,.84) 52%,rgba(6,16,31,.94) 100%);}
   .pf3-dv{top:0;bottom:auto;width:100%;height:var(--cw,70px);padding:0 22px;flex-direction:row-reverse;justify-content:flex-end;align-items:center;gap:14px;}
@@ -252,9 +207,16 @@
   .pf3-dc{width:100%;bottom:auto;height:var(--ow,70vh);padding:0 22px 24px;}
   .pf3-dh{font-size:clamp(50px,15vw,66px);margin-top:8px;}
   .pf3-dk{font-size:10.5px;letter-spacing:.13em;gap:12px;white-space:nowrap;}
-  .pf3-l6.is-js .pf3-b{margin-top:18px;}
-  .pf3-l6 .pf-stats li b{font-size:clamp(54px,17vw,80px);}
-  .pf3-l6 .pf-say{font-size:clamp(20px,5.6vw,25px);}
+  .pf3-dc .pf3-b{margin-top:18px;}
+}
+@media(max-width:860px) and (max-height:700px){
+  .pf3 .pf-notes{gap:12px;}
+  .pf3 .pf-notes li{padding-top:11px;}
+  .pf3 .pf-notes span{font-size:13.5px;line-height:1.45;}
+  .pf3 .pf-say{font-size:clamp(19px,5.2vw,23px);}
+  .pf3 .pf-stats{row-gap:14px;}
+  .pf3 .pf-stats li b{font-size:clamp(46px,14.5vw,64px);}
+  .pf3-dh{font-size:clamp(44px,13vw,56px);}
 }
 
 /* ───────── 3 · Visa pathways: full-screen panels that stack, each over a short film of a real place ───────── */

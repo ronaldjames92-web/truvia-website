@@ -11,87 +11,19 @@
   var clamp = function (v, a, b) { return v < a ? a : v > b ? b : v; };
   var NAV = 68;
 
-  /* ── 2 · proof: the statement rises line by line, its photographs open from a slit,
-          then the numbers roll into place like a departure board ── */
+  /* ── 2 · proof: three doors over one film. The open door is wide and carries its word and proof; the closed
+          ones are narrow and tinted. Scrolling opens them in turn, and a click on a closed door opens it too.
+          There is no giant word here on purpose: the hero above already has one ── */
   function proof() {
     var r = $('#proof'); if (!r || !on) return;
-    var hold = $('.pf3-hold', r), stage = $('.pf3-stage', r), h = $('.pf3-h', r);
+    var hold = $('.pf3-hold', r), stage = $('.pf3-stage', r), inner = $('.pf3-in', r);
     var words = $$('.pf3-w', r), beats = $$('.pf3-b', r);
-    if (!hold || !stage || !h || words.length < 2 || beats.length !== words.length) return;
+    if (!hold || !stage || !inner || words.length < 2 || beats.length !== words.length) return;
     r.classList.add('is-js');
-    var idx = $$('.pf3-idx li', r), bar = $('.pf3-bar i', r), say = $('.pf-say', r), leaf = $('.pf3-leaf', r), film = $('.pf3-film', r);
-    var small = mq('(max-width: 860px)'), last = beats.length - 1;
+    var bar = $('.pf3-bar i', r), say = $('.pf-say', r), leaf = $('.pf3-leaf', r), film = $('.pf3-film', r), kick = $('.pf-k', r);
+    var small = mq('(max-width: 860px)'), last = beats.length - 1, lastW = window.innerWidth;
 
-    /* REVIEW ONLY: other looks of this scene, chosen in the address (?look=2 … 5), for the owner to compare.
-       2 the night film with a lighter shade · 3 a daylight film of Sydney · 4 paper, the film inside the letters · 5 a dusk film ·
-       6 no giant word: three doors over the daylight film, the open one carries the words */
-    var look = +((location.search.match(/[?&]look=([2-6])/) || [])[1] || 1), paper = look === 4;
-    var other = { 3: 'gsm-hero', 4: 'gsm-hero', 5: 'pw-482', 6: 'gsm-hero' }[look];
-    if (look > 1) r.classList.add('pf3-l' + look);
-    if (other && film) {
-      var pic = $('img', film), vid = $('video', film);
-      if (pic) { pic.removeAttribute('srcset'); pic.src = 'uploads/scenes/' + other + '-' + (small ? '800' : '1600') + '.webp'; }
-      if (vid) { vid.setAttribute('data-src', 'uploads/video/' + other + '-hi.mp4'); vid.setAttribute('data-src-s', 'uploads/video/' + other + '-lo.mp4'); }
-    }
-
-    /* the heading keeps its words for screen readers; each letter becomes its own piece so it can rise */
-    h.setAttribute('aria-label', h.textContent.replace(/\s+/g, ' ').trim());
-    var chars = words.map(function (w) {
-      var t = w.textContent; w.textContent = ''; w.setAttribute('aria-hidden', 'true');
-      return t.split('').map(function (ch) {
-        var s = document.createElement('span'); s.className = 'pf3-c'; s.textContent = ch; w.appendChild(s); return s;
-      });
-    });
-    /* the widest word spans the stage, unless the stage is too short for letters that tall */
-    var lastW = 0;
-    var fit = function () {
-      var W = h.clientWidth, H = stage.clientHeight; if (!W || !H) return;
-      lastW = window.innerWidth;
-      h.style.setProperty('--fs', '100px');
-      var widest = 1; words.forEach(function (w) { widest = Math.max(widest, w.offsetWidth); });
-      h.style.setProperty('--fs', Math.min(100 * W / widest, H * (small ? .22 : .4)).toFixed(1) + 'px');
-      if (paper) measure();
-    };
-    /* look 4: the film sits in a band behind the word; a paper-coloured sheet over it has the letters cut out,
-       redrawn only while the letters are moving */
-    var band, cv, cx, lay = null, until = 0;
-    var measure = function () {
-      if (!cx) return;
-      var probe = document.createElement('i'); probe.style.cssText = 'display:inline-block;width:0;height:0;vertical-align:baseline';
-      words[0].appendChild(probe);
-      var hb = h.getBoundingClientRect(), base = probe.getBoundingClientRect().bottom - hb.top; words[0].removeChild(probe);
-      var cs = getComputedStyle(h);
-      lay = { W: band.offsetWidth + 4, H: band.offsetHeight + 4, x0: band.offsetLeft - 2, base: base + 2, up: cs.textTransform === 'uppercase', font: '400 ' + cs.fontSize + ' ' + cs.fontFamily, ch: parseFloat(cs.fontSize),
-        xs: words.map(function (w, wi) { return chars[wi].map(function (c) { return w.offsetLeft + c.offsetLeft; }); }) };
-      var d = Math.min(2, window.devicePixelRatio || 1);
-      cv.width = Math.round(lay.W * d); cv.height = Math.round(lay.H * d); lay.d = d;
-      draw();
-    };
-    var draw = function () {
-      if (!lay) return;
-      cx.setTransform(lay.d, 0, 0, lay.d, 0, 0);
-      cx.globalCompositeOperation = 'source-over'; cx.fillStyle = '#EBE8E8'; cx.fillRect(0, 0, lay.W, lay.H);
-      cx.font = lay.font; cx.textBaseline = 'alphabetic'; cx.textAlign = 'left';
-      cx.globalCompositeOperation = 'destination-out'; cx.fillStyle = '#000';
-      chars.forEach(function (cs, wi) {
-        cs.forEach(function (c, ci) {
-          var y = +g.getProperty(c, 'yPercent') || 0; if (y > 108 || y < -108) return;
-          cx.fillText(lay.up ? c.textContent.toUpperCase() : c.textContent, lay.xs[wi][ci] - lay.x0, lay.base + y / 100 * lay.ch);
-        });
-      });
-      cx.globalCompositeOperation = 'source-over';
-    };
-    if (paper && film) {
-      cv = document.createElement('canvas'); cx = cv.getContext && cv.getContext('2d');
-      if (cx) {
-        band = document.createElement('span'); band.className = 'pf3-band'; band.setAttribute('aria-hidden', 'true');
-        cv.className = 'pf3-cv'; band.appendChild(film); band.appendChild(cv); h.insertBefore(band, h.firstChild);
-        g.ticker.add(function () { if (performance.now() < until) draw(); });
-      } else { paper = false; r.classList.remove('pf3-l4'); }
-    }
-    fit();
-
-    /* the mission sentence lights up word by word while its beat is on stage */
+    /* the mission sentence lights up word by word while its door is open */
     var lit = null;
     if (say && window.SplitText) {
       var sp = new window.SplitText(say, { type: 'words', wordsClass: 'pf-wd' });
@@ -120,73 +52,62 @@
     });
     var roll = function () {
       cols.forEach(function (c) {
-        g.fromTo(c.el, { yPercent: 100 / c.n }, { yPercent: -100 * (c.n - 1) / c.n, duration: 1.7 + c.d, delay: .35 + c.d, ease: 'power3.out', overwrite: true });
+        g.fromTo(c.el, { yPercent: 100 / c.n }, { yPercent: -100 * (c.n - 1) / c.n, duration: 1.7 + c.d, delay: .8 + c.d, ease: 'power3.out', overwrite: true });
       });
     };
 
-    /* one beat on stage at a time: its word rises letter by letter, its proof follows */
+    /* the doors are built here; each takes its proof block from the page. The heading stays in the page for
+       screen readers, so the words drawn on the doors are hidden from them */
+    var wrap = document.createElement('div'); wrap.className = 'pf3-doors';
+    var dv = [], dc = [], dht = [], N = 6, cur = -1, seen = false, p = 0, prog = null;
+    var doors = beats.map(function (b, i) {
+      var d = document.createElement('div'), num = '0' + (i + 1), name = words[i].textContent.replace(/\s+/g, ' ').trim();
+      d.className = 'pf3-door';
+      var v1 = document.createElement('div'); v1.className = 'pf3-dv'; v1.setAttribute('aria-hidden', 'true');
+      v1.innerHTML = '<span></span><b>' + num + '</b>'; v1.firstChild.textContent = name;
+      var c1 = document.createElement('div'); c1.className = 'pf3-dc';
+      c1.innerHTML = '<p class="pf3-dk" aria-hidden="true"><b>' + num + '</b><span></span></p><div class="pf3-dh" aria-hidden="true"><span><i></i></span></div>';
+      $('.pf3-dk span', c1).textContent = kick ? kick.textContent : '';
+      var ht = $('.pf3-dh i', c1); ht.textContent = name;
+      c1.appendChild(b); d.appendChild(v1); d.appendChild(c1); wrap.appendChild(d);
+      dv.push(v1); dc.push(c1); dht.push(ht);
+      d.addEventListener('click', function () { if (cur !== i) jump(i); });
+      return d;
+    });
+    inner.appendChild(wrap);
+    g.set(dc, { autoAlpha: 0 });
     var kids = beats.map(function (b) { return $$('li, .pf-say', b); });
-    var cur = -1, seen = false, p = 0;
 
-    /* look 6: three doors side by side over the film (stacked on a phone). The open door is wide and carries
-       its word and proof; the closed ones are narrow, tinted, and show only their word. A click opens a door. */
-    var doors = null, dwrap = null, dv = [], dc = [], dht = [], N = 6, prog = null;
+    /* a closed door is one share of the row (the column, on a phone) and the open one N shares; the words inside
+       keep the open door's full size, so nothing re-wraps while a door moves */
     var size = function () {
-      if (!dwrap) return;
-      var total = small ? dwrap.clientHeight : dwrap.clientWidth; if (!total) return;
+      var total = small ? wrap.clientHeight : wrap.clientWidth; if (!total) return;
       N = small ? Math.max(4, total / 70 - 2) : 6;
-      dwrap.style.setProperty('--cw', (total / (N + 2)).toFixed(1) + 'px');
-      dwrap.style.setProperty('--ow', (total * N / (N + 2)).toFixed(1) + 'px');
+      wrap.style.setProperty('--cw', (total / (N + 2)).toFixed(1) + 'px');
+      wrap.style.setProperty('--ow', (total * N / (N + 2)).toFixed(1) + 'px');
       doors.forEach(function (d, k) { g.set(d, { flexGrow: k === cur ? N : 1 }); });
     };
+    size();
     var jump = function (i) {
       var st = prog && prog.scrollTrigger; if (!st) return;
       var y = st.start + (st.end - st.start) * [.12, .48, .86][i];
       if (T.lenis) T.lenis.scrollTo(y, { duration: 1.1 }); else window.scrollTo({ top: y, behavior: 'smooth' });
     };
-    if (look === 6) {
-      var kick = $('.pf-k', r), names = chars.map(function (cs) { return cs.map(function (c) { return c.textContent; }).join(''); });
-      dwrap = document.createElement('div'); dwrap.className = 'pf3-doors';
-      doors = beats.map(function (b, i) {
-        var d = document.createElement('div'), num = '0' + (i + 1); d.className = 'pf3-door';
-        var v1 = document.createElement('div'); v1.className = 'pf3-dv'; v1.setAttribute('aria-hidden', 'true');
-        v1.innerHTML = '<span></span><b>' + num + '</b>'; v1.firstChild.textContent = names[i];
-        var c1 = document.createElement('div'); c1.className = 'pf3-dc';
-        c1.innerHTML = '<p class="pf3-dk" aria-hidden="true"><b>' + num + '</b><span></span></p><div class="pf3-dh" aria-hidden="true"><span><i></i></span></div>';
-        $('.pf3-dk span', c1).textContent = kick ? kick.textContent : ''; $('i', c1).textContent = names[i];
-        c1.appendChild(b); d.appendChild(v1); d.appendChild(c1); dwrap.appendChild(d);
-        dv.push(v1); dc.push(c1); dht.push($('i', c1));
-        d.addEventListener('click', function () { if (cur !== i) jump(i); });
-        return d;
-      });
-      $('.pf3-in', r).appendChild(dwrap);
-      g.set(dc, { autoAlpha: 0 });
-      size();
-    }
-    chars.forEach(function (c) { g.set(c, { yPercent: 112 }); });
-    g.set(beats, { autoAlpha: 0 });
-    if (paper) draw();
+
+    /* one door open at a time: it widens, its word rises, its proof follows */
     var to = function (i, dir) {
       if (i === cur) return;
-      var was = cur, wait = doors ? .55 : was >= 0 ? .36 : 0; cur = i;
-      until = performance.now() + 2600;
-      if (doors) doors.forEach(function (d, k) {
+      cur = i;
+      doors.forEach(function (d, k) {
         var open = k === i;
         d.classList.toggle('is-open', open);
         g.to(d, { flexGrow: open ? N : 1, duration: 1.05, ease: 'expo.inOut', overwrite: true });
         g.to(dv[k], { autoAlpha: open ? 0 : 1, duration: .35, delay: open ? 0 : .55, overwrite: true });
         g.to(dc[k], { autoAlpha: open ? 1 : 0, duration: open ? .4 : .22, delay: open ? .5 : 0, overwrite: true });
-        if (open) g.fromTo(dht[k], { yPercent: 108 }, { yPercent: 0, duration: .9, ease: 'expo.out', delay: .55, overwrite: true });
       });
-      if (was >= 0) {
-        g.to(chars[was], { yPercent: dir > 0 ? -112 : 112, duration: .34, ease: 'power2.in', stagger: .012, overwrite: true });
-        g.to(beats[was], { autoAlpha: 0, duration: .3, ease: 'power1.in', overwrite: true });
-      }
-      idx.forEach(function (li, k) { li.classList.toggle('is-on', k === i); });
       if (i < 0) return;
-      g.fromTo(chars[i], { yPercent: dir > 0 ? 112 : -112 }, { yPercent: 0, duration: .8, ease: 'expo.out', stagger: .035, delay: wait, overwrite: true });
-      g.fromTo(beats[i], { autoAlpha: 0 }, { autoAlpha: 1, duration: .45, delay: wait + .12, overwrite: true });
-      g.fromTo(kids[i], { y: dir > 0 ? 38 : -38, opacity: 0 }, { y: 0, opacity: 1, duration: 1, ease: 'expo.out', stagger: .09, delay: wait + .16, overwrite: true });
+      g.fromTo(dht[i], { yPercent: 108 }, { yPercent: 0, duration: .9, ease: 'expo.out', delay: .55, overwrite: true });
+      g.fromTo(kids[i], { y: dir > 0 ? 38 : -38, opacity: 0 }, { y: 0, opacity: 1, duration: 1, ease: 'expo.out', stagger: .09, delay: .7, overwrite: true });
       if (i === last) roll();
     };
     var CUT = [.3, .66];
@@ -224,7 +145,7 @@
     }
 
     /* on a computer this section lies under the hero and is shown through its opening (hero.js says when);
-       elsewhere the first word rises when the stage comes into view */
+       elsewhere the first door opens when the stage comes into view */
     var arrive = function (yes) {
       if (yes === seen) return; seen = yes;
       if (yes) to(beatAt(p), 1); else to(-1, -1);
@@ -234,16 +155,16 @@
     ST.create({ trigger: stage, start: 'top 70%', end: 'bottom top',
       onEnter: function () { if (!lies()) arrive(true); }, onLeaveBack: function () { if (!lies()) arrive(false); } });
 
-    /* depth: the film eases back as the page moves, the leaf crosses in front of the word */
+    /* depth: the film eases back as the page moves, the leaf drifts across the doors */
     if (film) g.fromTo(film, { scale: 1.14 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: hold, start: 'top bottom', end: 'bottom bottom', scrub: .5 } });
     if (leaf) g.fromTo(leaf, { yPercent: 7, xPercent: 8, rotate: -24 }, { yPercent: -9, xPercent: -8, rotate: -6, ease: 'none',
       scrollTrigger: { trigger: hold, start: 'top bottom', end: 'bottom bottom', scrub: .6 } });
 
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { fit(); ST.refresh(); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { ST.refresh(); });
     var rt = 0;
     window.addEventListener('resize', function () {
       if (window.innerWidth === lastW) return;
-      clearTimeout(rt); rt = setTimeout(function () { small = mq('(max-width: 860px)'); fit(); size(); }, 200);
+      clearTimeout(rt); rt = setTimeout(function () { lastW = window.innerWidth; small = mq('(max-width: 860px)'); size(); }, 200);
     });
   }
 
