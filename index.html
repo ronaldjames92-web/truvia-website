@@ -221,10 +221,10 @@ src="https://www.facebook.com/tr?id=1937357283786150&ev=PageView&noscript=1"
   <link rel="stylesheet" href="assets/truvia.css?v=6">
   <link rel="stylesheet" href="assets/hero.css?v=8">
   <link rel="stylesheet" href="assets/rail.css?v=6">
-  <link rel="stylesheet" href="assets/scenes.css?v=20">
+  <link rel="stylesheet" href="assets/scenes.css?v=21">
 <link rel="stylesheet" href="assets/nav.css?v=7">
 <script>document.documentElement.className+=' tn-js'</script>
-<script src="assets/nav.js?v=5" defer></script>
+<script src="assets/nav.js?v=6" defer></script>
   <script src="assets/vendor/gsap.min.js" defer></script>
   <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
   <script src="assets/vendor/SplitText.min.js" defer></script>
@@ -232,7 +232,7 @@ src="https://www.facebook.com/tr?id=1937357283786150&ev=PageView&noscript=1"
   <script src="assets/motion.js?v=8" defer></script>
   <script src="assets/hero.js?v=9" defer></script>
   <script src="assets/rail.js?v=6" defer></script>
-  <script src="assets/scenes.js?v=19" defer></script>
+  <script src="assets/scenes.js?v=20" defer></script>
   <style>
     @media(max-width:900px){.mara-chip{display:none !important;}}
     @media(max-width:860px){ #hero h1{ font-size:clamp(28px,9.6vw,52px) !important; letter-spacing:-1.5px !important; } }
@@ -1025,23 +1025,31 @@ src="https://www.facebook.com/tr?id=1937357283786150&ev=PageView&noscript=1"
 <!-- ══════════ 9 · THE QUESTION ══════════
      The gold route comes in from the scene above. The Truvia plane flies it as the page scrolls: across the
      question, wiping it into the offer, round the three windows, behind the words and down beside the button. -->
-<section class="sc qw" id="ask" data-tv data-join="0" aria-labelledby="ask-h">
-  <div class="qw-pin">
-    <div class="qw-box">
-    <div class="qw-wins" aria-hidden="true">
-        <span class="qw-w qw-w1"><span><img src="uploads/scenes/win-au-600.webp" alt="" width="600" height="800" loading="lazy" decoding="async"></span></span>
-        <span class="qw-w qw-w2"><span><img src="uploads/scenes/win-ca-600.webp" alt="" width="600" height="800" loading="lazy" decoding="async"></span></span>
-        <span class="qw-w qw-w3"><span><img src="uploads/scenes/win-nz-600.webp" alt="" width="600" height="800" loading="lazy" decoding="async"></span></span>
+<section class="sc qx" id="ask" data-tv data-join="0" aria-labelledby="ask-h">
+  <div class="qx-pin">
+    <div class="qx-box">
+      <div class="qx-world qx-sky" aria-hidden="true">
+        <picture><source type="image/avif" srcset="uploads/scenes/ask-sky-1400.avif 1400w, uploads/scenes/ask-sky-2400.avif 2400w, uploads/scenes/ask-sky-3840.avif 3840w" sizes="max(100vw, 150vh)"><img src="uploads/scenes/ask-sky-2000.jpg" width="2400" height="1664" alt="" loading="lazy" decoding="async"></picture>
       </div>
-      <img class="qw-near" src="uploads/hero/leaf-ca.webp" alt="" width="660" height="673" loading="lazy" decoding="async" aria-hidden="true">
-      <div class="qw-route" aria-hidden="true"></div>
-      <div class="qw-stage">
-        <h2 class="qw-t qw-a" id="ask-h">Not sure which pathway fits you?</h2>
-        <p class="qw-t qw-b">Free eligibility assessment</p>
-        <svg class="qw-pl" viewBox="0 0 100 100" width="116" height="116" aria-hidden="true"><path fill="currentColor" transform="rotate(90 50 50)" d="M50 3c3.6 0 6 6.6 6 14v20l39 24.5v8.2L56 58.5V80l11.5 9.2V95L50 90.2 32.500 95v-5.800L44 80V58.500L5 69.700v-8.200L44 37V17c0-7.400 2.400-14 6-14z"/></svg>
+      <div class="qx-world qx-air" aria-hidden="true">
+        <span class="qx-far"><picture><source type="image/avif" srcset="uploads/scenes/jet-side-544.avif 544w, uploads/scenes/jet-side-1088.avif 1088w" sizes="(max-width:860px) 24vh, 12vw"><img src="uploads/scenes/jet-side-520.png" width="1100" height="323" alt="" loading="lazy" decoding="async"></picture></span>
       </div>
-      <p class="qw-sub">Get a free eligibility assessment. We'll match you to the right visa within 24 hours.</p>
-      <a class="sc-btn" href="#contact">Free Assessment</a>
+      <div class="qx-words">
+        <h2 class="qx-t qx-q" id="ask-h">Not sure which pathway fits you?</h2>
+        <p class="qx-t qx-o">Free eligibility assessment</p>
+      </div>
+      <div class="qx-world qx-land" aria-hidden="true">
+        <img src="uploads/hero/au-fg-2400.webp" srcset="uploads/hero/au-fg-1200.webp 1200w, uploads/hero/au-fg-2400.webp 2400w, uploads/hero/au-fg-3840.webp 3840w" sizes="max(100vw, 150vh)" width="2400" height="1298" alt="" loading="lazy" decoding="async">
+      </div>
+      <div class="qx-night"></div>
+      <span class="qx-jet" aria-hidden="true">
+        <picture><source type="image/avif" srcset="uploads/scenes/jet-front-1098.avif 1098w, uploads/scenes/jet-front-2176.avif 2176w" sizes="150vw"><img src="uploads/scenes/jet-front-1100.png" width="2200" height="897" alt="" loading="lazy" decoding="async"></picture>
+        <picture><source type="image/avif" srcset="uploads/scenes/jet-front-1098.avif 1098w" sizes="150vw"><img class="qx-soft" src="uploads/scenes/jet-front-1100.png" width="2200" height="897" alt="" loading="lazy" decoding="async"></picture>
+      </span>
+      <div class="qx-foot">
+        <p class="qx-sub">Get a free eligibility assessment. We'll match you to the right visa within 24 hours.</p>
+        <a class="sc-btn" href="#contact">Free Assessment</a>
+      </div>
     </div>
   </div>
 </section>

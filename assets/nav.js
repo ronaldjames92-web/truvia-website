@@ -21,7 +21,7 @@
     /* a scene held under the bar needs the bar in place */
     var ST = window.ScrollTrigger, i, r;
     if (ST && ST.getAll) { var all = ST.getAll(); for (i = 0; i < all.length; i++) if (all[i].pin && all[i].isActive) return true; }
-    if (!stages) stages = d.querySelectorAll('.pw,.lf,.vp');
+    if (!stages) stages = d.querySelectorAll('.pw,.lf,.vp,.qx');
     for (i = 0; i < stages.length; i++) { r = stages[i].getBoundingClientRect(); if (r.top < 90 && r.bottom > 90) return true; }
     return false;
   }

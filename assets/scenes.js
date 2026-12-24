@@ -694,87 +694,82 @@
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { lay(); was = []; seek(); });
   }
 
-  /* ── 9 · the question: the route comes in from the scene above and the plane flies it as the page scrolls.
-          It crosses in front of the question and turns it into the offer, circles the small window, comes back
-          behind the words and lands beside the button, which then fills with gold. Every step follows the
-          scrollbar, so scrolling back flies it home again ── */
+  /* ── 9 · the question: night over the harbour. As the page scrolls an aircraft passes close to the camera,
+          right to left; the dawn follows its tail across the screen and the question behind it becomes the offer.
+          After that a distant aircraft glides behind the words and the bridge for as long as the scene is held.
+          The pass follows the scrollbar, so scrolling back flies it home and brings the night back ── */
   function ask() {
     var r = $('#ask'); if (!r || !on) return;
-    var pin = $('.qw-pin', r), box = $('.qw-box', r), stage = $('.qw-stage', r), a = $('.qw-a', r), b = $('.qw-b', r),
-        pl = $('.qw-pl', r), host = $('.qw-route', r), btn = $('.sc-btn', r), sub = $('.qw-sub', r);
-    if (!pin || !box || !stage || !a || !b || !pl || !host || !btn) return;
+    var pin = $('.qx-pin', r), box = $('.qx-box', r), sky = $('.qx-sky', r), land = $('.qx-land', r), words = $('.qx-words', r),
+        q = $('.qx-q', r), o = $('.qx-o', r), night = $('.qx-night', r), jet = $('.qx-jet', r), far = $('.qx-far', r), btn = $('.sc-btn', r);
+    if (!pin || !box || !sky || !land || !words || !q || !o || !night || !jet || !far || !btn) return;
     r.classList.add('is-js');
-    var wins = $$('.qw-w', r), line = routeLines(host), half = 30, F = { in0: 0, w0: 0, w1: 0, u0: 0, u1: 0, lead: 0, trail: 0, win: [] }, ha, hb;
+    /* the night side is a copy of the same photograph and cut-out, with the question between them */
+    var sky2 = sky.cloneNode(true), land2 = land.cloneNode(true), veil = document.createElement('div'), words2 = document.createElement('div');
+    veil.className = 'qx-veil'; words2.className = 'qx-words';
+    night.appendChild(sky2); night.appendChild(veil); night.appendChild(words2); night.appendChild(land2);
+    words2.appendChild(q);
+    var soft = $('.qx-soft', jet), W = 0, H = 0, JW = 0, JH = 0, WW = 0, WH = 0, WL = 0, bx = 0, by = 0, last = -1, split = .4;
+    var SIN = Math.sin(112 * Math.PI / 180), COS = -Math.cos(112 * Math.PI / 180), K = COS / SIN;   /* the dawn's edge leans the way the tail fin does, so the fin hides it */
     var lay = function () {
-      var B = box.getBoundingClientRect(), W = B.width, H = B.height; if (!W || !H) return;
-      var R = function (el) { var q = el.getBoundingClientRect(); return { l: q.left - B.left, t: q.top - B.top, r: q.right - B.left, b: q.bottom - B.top, w: q.width, h: q.height, cx: q.left - B.left + q.width / 2, cy: q.top - B.top + q.height / 2 }; };
-      var small = mq('(max-width: 860px)'), lh = parseFloat(getComputedStyle(a).lineHeight) || 60, bt = R(btn), xe = routeX(W, small);
-      ha = R(a); hb = R(b); half = (parseFloat(getComputedStyle(pl).width) || 60) / 2;
-      var Lx = Math.min(ha.l, hb.l), Rx = Math.max(ha.r, hb.r), y1 = ha.t + lh * .5, y2 = hb.b - lh * .5, by = bt.cy,
-          vis = wins.map(function (w) { return w.offsetParent ? R(w) : null; }), w2 = vis[1], w3 = vis[2], P = [[xe, -16], [xe, H * .035]], mark = {};
-      if (!small) {
-        /* in from the top, a hook to the right, then west across the first line */
-        P.push([xe + W * .085, y1 * .44], [Math.min(W - 44, Rx + W * .07), y1 * .8]);
-        mark.w0 = [Rx + W * .012, y1 + 2]; P.push(mark.w0, [(Lx + Rx) / 2, y1 - lh * .08]);
-        mark.w1 = [Lx - W * .012, y1 + 3]; P.push(mark.w1);
-        /* once round the small window, clockwise, then down its right side */
-        var c3 = w3 ? [w3.cx, w3.cy] : [Lx - W * .05, y1 - lh * 1.5], rr = w3 ? Math.max(w3.w, w3.h) / 2 + clamp(W * .013, 14, 24) : lh * .5;
-        rr = Math.min(rr, c3[1] - 8);
-        [90, 135, 180, 225, 270, 315, 360].forEach(function (dg) { var t = dg * Math.PI / 180; P.push([c3[0] + rr * Math.cos(t), c3[1] + rr * Math.sin(t)]); });
-        mark.u0 = P[P.length - 1];
-        P.push([c3[0] + rr + 6, c3[1] + rr * .95], [c3[0] + rr + 12, y2 - lh * .62], [c3[0] + rr + 12 + lh * .7, y2 + 2]);
-        /* east behind the second line, a hook down, and west to the button */
-        P.push([(Lx + Rx) / 2, y2 + lh * .07], [Rx + W * .012, y2 - 2]);
-        var xr = Math.min(Rx + W * .075, w2 ? w2.l - 30 : W - 60);
-        mark.u1 = [xr, y2 + (by - y2) * .36]; P.push(mark.u1, [xr - W * .012, y2 + (by - y2) * .78], [xr - W * .08, by + 1]);
-      } else {
-        /* phones: down past the window, west across the first line, one loop over the top of it, then down
-           behind the words and along the right edge, clear of the small text, to the button */
-        var sb = sub ? R(sub) : null, rr2 = clamp((y1 - 22) / 2, 16, 34), xw = Math.max(Lx + 8, rr2 + 18);
-        mark.w0 = [xe - 20, y1 - lh * .42]; P.push([xe, y1 - lh * 1.5], mark.w0, [xe - 66, y1 + 1], [(xe - 66 + xw) / 2, y1 - 3]);
-        mark.w1 = [xw, y1]; P.push(mark.w1);
-        [135, 180, 225, 270, 315, 360].forEach(function (dg) { var t = dg * Math.PI / 180; P.push([xw + rr2 * Math.cos(t), y1 - rr2 + rr2 * Math.sin(t)]); });
-        mark.u0 = P[P.length - 1];
-        P.push([xw + rr2 + 8, y1 + lh * .35], [W * .44, (y1 + y2) / 2 + lh * .2], [W * .7, y2 + 2], [W - 30, y2 + lh * .5]);
-        mark.u1 = [W - 12, sb ? sb.t + 6 : y2 + (by - y2) * .4]; P.push(mark.u1, [W - 12, sb ? sb.b - 6 : y2 + (by - y2) * .7], [W - 22, by - 6]);
-      }
-      P.push([bt.r + half * 1.5, by], [bt.r + half * 1.02, by]);
-      line.set(spline(P));
-      var T0 = line.len;
-      F.w0 = line.near(mark.w0[0], mark.w0[1], 0, T0 * .5) / T0; F.w1 = line.near(mark.w1[0], mark.w1[1], F.w0 * T0, T0 * .7) / T0;
-      F.u0 = line.near(mark.u0[0], mark.u0[1], F.w1 * T0) / T0; F.u1 = line.near(mark.u1[0], mark.u1[1], F.u0 * T0) / T0;
-      F.in0 = F.w0 * .9;
-      /* where the plane meets the words short of their edge, the cut runs ahead of it at first and trails it at the end */
-      F.lead = Math.max(0, Rx + 14 - line.l.getPointAtLength(F.w0 * T0).x); F.trail = Math.max(0, line.l.getPointAtLength(F.w1 * T0).x - (Lx - 14));
-      F.win = vis.map(function (v) { return v ? Math.max(.02, line.near(v.cx, v.cy) / T0 - .03) : 2; });
+      W = box.clientWidth; H = box.clientHeight; if (!W || !H) return;
+      JW = jet.offsetWidth; JH = jet.offsetHeight;
+      var a = sky.getBoundingClientRect(), b = box.getBoundingClientRect(), c = btn.getBoundingClientRect();
+      WW = sky.offsetWidth; WH = sky.offsetHeight; WL = Math.round(a.left - b.left + (parseFloat(getComputedStyle(box).getPropertyValue('--mx')) || 0) * 12);
+      bx = c.left - b.left + c.width / 2; by = c.top - b.top + c.height / 2;
+      night.style.setProperty('--f', Math.round(clamp(W * .075, 44, 130)) + 'px');
     };
-    var o = { p: 0 }, split = .4, last = -1;
-    var cut = function (el, box0, e, left) {
-      /* a slanted edge at e (measured in the scene) cuts the line of words: one keeps what lies left of it, the other the rest */
-      var x = e - box0.l, s = box0.h * .09, h = box0.h, w = box0.w;
-      el.style.clipPath = left ? 'polygon(-60px -40px,' + r1(x + s) + 'px -40px,' + r1(x - s) + 'px ' + (h + 40) + 'px,-60px ' + (h + 40) + 'px)'
-                               : 'polygon(' + r1(x + s) + 'px -40px,' + (w + 60) + 'px -40px,' + (w + 60) + 'px ' + (h + 40) + 'px,' + r1(x - s) + 'px ' + (h + 40) + 'px)';
+    var cut = function (el, px, py, left) {
+      /* the same slanted edge as the dawn, drawn hard, so letters never show half of each line at once */
+      var a = r1(px + (py + 40) * K), b = r1(px - (H + 40 - py) * K);
+      el.style.clipPath = left ? 'polygon(-40px -40px,' + a + 'px -40px,' + b + 'px ' + (H + 40) + 'px,-40px ' + (H + 40) + 'px)'
+                               : 'polygon(' + a + 'px -40px,' + (W + 40) + 'px -40px,' + (W + 40) + 'px ' + (H + 40) + 'px,' + b + 'px ' + (H + 40) + 'px)';
     };
+    var st = { p: 0 }, lerp = function (a, b, t) { return a + (b - a) * t; };
     var render = function () {
-      if (!line.len || !ha) return;
-      var p = o.p, f = p < split ? F.in0 * (p / split) : F.in0 + (1 - F.in0) * clamp((p - split) / ((1 - split) * .88), 0, 1);
-      if (Math.abs(f - last) < .00005) return; last = f;
-      var L = f * line.len, pt = line.ride(pl, L, half), tw = (f - F.w0) / Math.max(.0001, F.w1 - F.w0),
-          e = f <= F.w0 ? 1e5 : f >= F.w1 ? -1e5 : pt.x + (1 - tw) * F.lead - tw * F.trail;
-      line.draw(L);
-      cut(a, ha, e, true); cut(b, hb, e, false);
-      pl.classList.toggle('is-under', f > F.u0 && f < F.u1);
-      wins.forEach(function (w, i) { w.classList.toggle('is-seen', f >= F.win[i]); });
-      r.classList.toggle('is-land', f > .985);
+      if (!W) return;
+      /* the scene first rides up into place; the pass takes the next stretch; the rest is held on the dawn */
+      var k = clamp((st.p - split - (1 - split) * .04) / ((1 - split) * .62), 0, 1);
+      if (Math.abs(k - last) < .0002) return; last = k;
+      var e = k * k * (3 - 2 * k), B = JW / 2.4, sc = lerp(1 / 2.4, 1, Math.pow(e, 1.25)), w = JW * sc,
+          cx = lerp(W + B * .58, -B * 1.34, e), cy = lerp(H * .3, H * .6, e), rot = lerp(4, -7, e),
+          px = k <= 0 ? W + H * 2 : k >= 1 ? -H * 2 : cx + w * .114, py = cy - JH * sc * .274;   /* a point on the tail fin */
+      jet.style.visibility = k > 0 && k < 1 ? 'visible' : 'hidden';
+      jet.style.transform = 'translate3d(' + r1(cx - JW / 2) + 'px,' + r1(cy - JH / 2) + 'px,0) rotate(' + r1(rot) + 'deg) scale(' + sc.toFixed(4) + ')';
+      if (soft) soft.style.opacity = clamp((e - .52) / .4, 0, 1).toFixed(3);
+      /* where the edge sits along the dawn's own line of travel */
+      night.style.setProperty('--t', r1((W * SIN + H * COS) / 2 + (px - W / 2) * SIN + (py - H / 2) * COS) + 'px');
+      night.style.visibility = k >= 1 ? 'hidden' : 'visible';
+      cut(words2, px, py, true); cut(words, px, py, false);
+      r.classList.toggle('is-day', px - (by - py) * K < bx);
     };
-    g.to(o, { p: 1, ease: 'none', onUpdate: render, scrollTrigger: { trigger: pin, start: 'top bottom', scrub: .45, invalidateOnRefresh: true,
+    /* the distant aircraft: a slow glide from the right, behind the words and the bridge, over and over */
+    var fo = { u: 0 }, place = function () {
+      if (!WW) return;
+      var vr = (W - WL) / WW, vl = -WL / WW, x = lerp(Math.min(1.04, vr + .03), vl - .2, fo.u), y = .44 + (1.04 - x) / 1.24 * .145;
+      far.style.transform = 'translate3d(' + r1(x * WW) + 'px,' + r1(y * WH) + 'px,0) rotate(-3.5deg)';
+    };
+    var glide = g.to(fo, { u: 1, duration: 38, ease: 'none', repeat: -1, repeatDelay: 2.5, paused: true, onUpdate: place });
+    glide.progress(.16); place();
+    g.to(st, { p: 1, ease: 'none', onUpdate: render, scrollTrigger: { trigger: pin, start: 'top bottom', scrub: .5, invalidateOnRefresh: true,
       end: function () {
         var inn = Math.max(1, window.innerHeight - NAV), held = Math.max(1, pin.offsetHeight - box.offsetHeight);
         split = inn / (inn + held); return '+=' + (inn + held);
       },
-      onRefresh: function () { lay(); last = -1; render(); } } });
-    lay(); b.style.visibility = 'visible'; render();
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { lay(); last = -1; render(); });
+      onToggle: function (self) { if (self.isActive) glide.play(); else glide.pause(); },
+      onRefresh: function () { lay(); last = -1; render(); place(); } } });
+    lay(); render(); place();
+    /* with a mouse, the layers lean a little against it: the words most, the photograph least */
+    if (mq('(hover: hover) and (pointer: fine)')) {
+      var mv = { x: 0, y: 0 }, lean = function (x, y) {
+        g.to(mv, { x: x, y: y, duration: .9, ease: 'power3.out', overwrite: true, onUpdate: function () {
+          box.style.setProperty('--mx', mv.x.toFixed(4)); box.style.setProperty('--my', mv.y.toFixed(4)); } });
+      };
+      box.addEventListener('pointermove', function (ev) {
+        var b = box.getBoundingClientRect(); lean((ev.clientX - b.left) / b.width * 2 - 1, (ev.clientY - b.top) / b.height * 2 - 1);
+      });
+      box.addEventListener('pointerleave', function () { lean(0, 0); });
+    }
   }
 
   /* ── 11 · contact: the form is a sheet of paper that slides up onto the navy scene and settles ── */
