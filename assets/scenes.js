@@ -22,6 +22,17 @@
     var idx = $$('.pf3-idx li', r), bar = $('.pf3-bar i', r), say = $('.pf-say', r), leaf = $('.pf3-leaf', r), film = $('.pf3-film', r);
     var small = mq('(max-width: 860px)'), last = beats.length - 1;
 
+    /* REVIEW ONLY: other looks of this scene, chosen in the address (?look=2 … 5), for the owner to compare.
+       2 the night film with a lighter shade · 3 a daylight film of Sydney · 4 paper, the film inside the letters · 5 a dusk film */
+    var look = +((location.search.match(/[?&]look=([2-5])/) || [])[1] || 1), paper = look === 4;
+    var other = { 3: 'gsm-hero', 4: 'gsm-hero', 5: 'pw-482' }[look];
+    if (look > 1) r.classList.add('pf3-l' + look);
+    if (other && film) {
+      var pic = $('img', film), vid = $('video', film);
+      if (pic) { pic.removeAttribute('srcset'); pic.src = 'uploads/scenes/' + other + '-' + (small ? '800' : '1600') + '.webp'; }
+      if (vid) { vid.setAttribute('data-src', 'uploads/video/' + other + '-hi.mp4'); vid.setAttribute('data-src-s', 'uploads/video/' + other + '-lo.mp4'); }
+    }
+
     /* the heading keeps its words for screen readers; each letter becomes its own piece so it can rise */
     h.setAttribute('aria-label', h.textContent.replace(/\s+/g, ' ').trim());
     var chars = words.map(function (w) {
@@ -38,7 +49,45 @@
       h.style.setProperty('--fs', '100px');
       var widest = 1; words.forEach(function (w) { widest = Math.max(widest, w.offsetWidth); });
       h.style.setProperty('--fs', Math.min(100 * W / widest, H * (small ? .22 : .4)).toFixed(1) + 'px');
+      if (paper) measure();
     };
+    /* look 4: the film sits in a band behind the word; a paper-coloured sheet over it has the letters cut out,
+       redrawn only while the letters are moving */
+    var band, cv, cx, lay = null, until = 0;
+    var measure = function () {
+      if (!cx) return;
+      var probe = document.createElement('i'); probe.style.cssText = 'display:inline-block;width:0;height:0;vertical-align:baseline';
+      words[0].appendChild(probe);
+      var hb = h.getBoundingClientRect(), base = probe.getBoundingClientRect().bottom - hb.top; words[0].removeChild(probe);
+      var cs = getComputedStyle(h);
+      lay = { W: band.offsetWidth + 4, H: band.offsetHeight + 4, x0: band.offsetLeft - 2, base: base + 2, up: cs.textTransform === 'uppercase', font: '400 ' + cs.fontSize + ' ' + cs.fontFamily, ch: parseFloat(cs.fontSize),
+        xs: words.map(function (w, wi) { return chars[wi].map(function (c) { return w.offsetLeft + c.offsetLeft; }); }) };
+      var d = Math.min(2, window.devicePixelRatio || 1);
+      cv.width = Math.round(lay.W * d); cv.height = Math.round(lay.H * d); lay.d = d;
+      draw();
+    };
+    var draw = function () {
+      if (!lay) return;
+      cx.setTransform(lay.d, 0, 0, lay.d, 0, 0);
+      cx.globalCompositeOperation = 'source-over'; cx.fillStyle = '#EBE8E8'; cx.fillRect(0, 0, lay.W, lay.H);
+      cx.font = lay.font; cx.textBaseline = 'alphabetic'; cx.textAlign = 'left';
+      cx.globalCompositeOperation = 'destination-out'; cx.fillStyle = '#000';
+      chars.forEach(function (cs, wi) {
+        cs.forEach(function (c, ci) {
+          var y = +g.getProperty(c, 'yPercent') || 0; if (y > 108 || y < -108) return;
+          cx.fillText(lay.up ? c.textContent.toUpperCase() : c.textContent, lay.xs[wi][ci] - lay.x0, lay.base + y / 100 * lay.ch);
+        });
+      });
+      cx.globalCompositeOperation = 'source-over';
+    };
+    if (paper && film) {
+      cv = document.createElement('canvas'); cx = cv.getContext && cv.getContext('2d');
+      if (cx) {
+        band = document.createElement('span'); band.className = 'pf3-band'; band.setAttribute('aria-hidden', 'true');
+        cv.className = 'pf3-cv'; band.appendChild(film); band.appendChild(cv); h.insertBefore(band, h.firstChild);
+        g.ticker.add(function () { if (performance.now() < until) draw(); });
+      } else { paper = false; r.classList.remove('pf3-l4'); }
+    }
     fit();
 
     /* the mission sentence lights up word by word while its beat is on stage */
@@ -79,9 +128,11 @@
     var cur = -1, seen = false, p = 0;
     chars.forEach(function (c) { g.set(c, { yPercent: 112 }); });
     g.set(beats, { autoAlpha: 0 });
+    if (paper) draw();
     var to = function (i, dir) {
       if (i === cur) return;
       var was = cur, wait = was >= 0 ? .36 : 0; cur = i;
+      until = performance.now() + 2600;
       if (was >= 0) {
         g.to(chars[was], { yPercent: dir > 0 ? -112 : 112, duration: .34, ease: 'power2.in', stagger: .012, overwrite: true });
         g.to(beats[was], { autoAlpha: 0, duration: .3, ease: 'power1.in', overwrite: true });

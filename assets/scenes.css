@@ -192,6 +192,29 @@
   .pf3 .pf-stats li b{font-size:clamp(56px,18vw,84px);}
 }
 
+/* REVIEW ONLY: other looks of the scene above, chosen with ?look=2 … 5 in the address (see proof() in scenes.js) */
+.pf3-l2 .pf3-shade{background:linear-gradient(180deg,rgba(6,16,31,.56) 0%,rgba(10,26,48,.14) 28%,rgba(8,20,38,.3) 56%,rgba(6,16,31,.76) 100%);}
+.pf3-l3 .pf3-shade{background:linear-gradient(180deg,rgba(10,26,48,.74) 0%,rgba(20,42,78,.42) 30%,rgba(14,34,66,.6) 54%,rgba(8,20,40,.88) 100%);}
+.pf3-l5 .pf3-shade{background:linear-gradient(180deg,rgba(8,20,40,.52) 0%,rgba(10,26,48,.2) 30%,rgba(8,20,40,.42) 58%,rgba(6,16,31,.82) 100%);}
+.pf3-l4,.pf3-l4 .pf3-stage{background:var(--tv-paper);color:var(--tv-navy);}
+.pf3-l4 .pf3-shade{display:none;}
+.pf3-band{position:absolute;left:-.03em;right:-.03em;top:0;bottom:0;overflow:hidden;display:block;}
+.pf3-band .pf3-film{inset:1px;}
+.pf3-cv{position:absolute;left:-2px;top:-2px;width:calc(100% + 4px);height:calc(100% + 4px);display:block;}
+.pf3-l4 .pf3-w{visibility:hidden;}
+.pf3-l4 .pf-k{color:var(--tv-blue);}
+.pf3-l4 .pf3-idx{color:rgba(10,26,48,.36);}
+.pf3-l4 .pf3-idx li.is-on{color:var(--tv-navy);}
+.pf3-l4 .pf-notes li,.pf3-l4 .pf-stats li{border-top-color:rgba(10,26,48,.26);}
+.pf3-l4 .pf-notes b,.pf3-l4 .pf-say,.pf3-l4 .pf-stats li b{color:var(--tv-navy);}
+.pf3-l4 .pf-notes span{color:rgba(10,26,48,.78);}
+.pf3-l4 .pf-say em,.pf3-l4 .pf-stats li b i{color:var(--tv-gold);}
+.pf3-l4 .pf-stats li>span{color:rgba(10,26,48,.72);}
+.pf3-l4 .pf3-bar{background:rgba(10,26,48,.12);}
+.pf3-l4 .pf3-bar i{background:var(--tv-gold);}
+.sc.pf3-l4 img.pf3-leaf{filter:none;}
+@media(max-width:860px){.sc.pf3-l4 img.pf3-leaf{top:-43vw;right:-30%;}}
+
 /* ───────── 3 · Visa pathways: full-screen panels that stack, each over a short film of a real place ───────── */
 .pw{background:var(--tv-paper);--navh:68px;}
 .pw-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;padding-top:clamp(28px,4vw,64px);padding-bottom:clamp(26px,3.4vw,48px);}
