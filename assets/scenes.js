@@ -15,61 +15,40 @@
           then the numbers roll into place like a departure board ── */
   function proof() {
     var r = $('#proof'); if (!r || !on) return;
+    var hold = $('.pf3-hold', r), stage = $('.pf3-stage', r), h = $('.pf3-h', r);
+    var words = $$('.pf3-w', r), beats = $$('.pf3-b', r);
+    if (!hold || !stage || !h || words.length < 2 || beats.length !== words.length) return;
     r.classList.add('is-js');
-    var say = $('.pf-say', r), split = null, ctx = null, lastW = 0, rise = null;
-    window.addEventListener('truvia:through', function (e) { if (rise) { if (e.detail) rise.play(); else rise.reverse(); } });
-    var build = function () {
-      lastW = window.innerWidth; rise = null;
-      if (split) { split.revert(); split = null; }
-      if (ctx) ctx.revert();
-      ctx = g.context(function () {
-        if (window.SplitText) {
-          split = new window.SplitText(say, { type: 'lines,words', mask: 'lines', linesClass: 'pf-l', wordsClass: 'pf-wd' });
-          /* the words light up one by one as the page moves */
-          g.fromTo(split.words, { opacity: .2 }, { opacity: 1, ease: 'none', duration: .5, stagger: .1,
-            scrollTrigger: mq('(max-width: 860px)') ? { trigger: say, start: 'top 52%', end: 'bottom 46%', scrub: .4 }
-              : { trigger: say.parentNode, start: 'top 50%', end: 'bottom 82%', scrub: .4 } });
-          /* on a computer this section lies under the hero and is shown through its opening:
-             the lines rise as the opening spreads (hero.js says when), not at a point of the scroll */
-          var lying = r.classList.contains('dh-under'),
-              v = { yPercent: 112, duration: 1.2, ease: 'expo.out', stagger: .09 };
-          if (lying) v.paused = true; else v.scrollTrigger = { trigger: say, start: 'top 84%', toggleActions: 'play none none reverse' };
-          var tw = g.from(split.lines, v);
-          if (lying) { rise = tw; if (T.through) tw.progress(1); }
-        }
-        /* the three photographs drift at different speeds, the nearest one fastest */
-        if (wins) {
-          var k = mq('(max-width: 860px)') ? .45 : 1, dep = [[64, -64], [170, -150], [36, -30]];
-          $$('.pf-win', wins).forEach(function (w, i) {
-            var d = dep[i] || dep[0];
-            g.fromTo(w, { y: d[0] * k }, { y: d[1] * k, ease: 'none',
-              scrollTrigger: { trigger: wins, start: 'top bottom', end: 'bottom top', scrub: .5 } });
-          });
-          /* the leaf is nearest the camera, so it moves furthest */
-          var leaf = $('.pf-near', r);
-          if (leaf) g.fromTo(leaf, { y: 70 * k }, { y: -210 * k, ease: 'none',
-            scrollTrigger: { trigger: wins, start: 'top bottom', end: 'bottom top', scrub: .5 } });
-        }
+    var idx = $$('.pf3-idx li', r), bar = $('.pf3-bar i', r), say = $('.pf-say', r), leaf = $('.pf3-leaf', r), film = $('.pf3-film', r);
+    var small = mq('(max-width: 860px)'), last = beats.length - 1;
+
+    /* the heading keeps its words for screen readers; each letter becomes its own piece so it can rise */
+    h.setAttribute('aria-label', h.textContent.replace(/\s+/g, ' ').trim());
+    var chars = words.map(function (w) {
+      var t = w.textContent; w.textContent = ''; w.setAttribute('aria-hidden', 'true');
+      return t.split('').map(function (ch) {
+        var s = document.createElement('span'); s.className = 'pf3-c'; s.textContent = ch; w.appendChild(s); return s;
       });
+    });
+    /* the widest word spans the stage, unless the stage is too short for letters that tall */
+    var lastW = 0;
+    var fit = function () {
+      var W = h.clientWidth, H = stage.clientHeight; if (!W || !H) return;
+      lastW = window.innerWidth;
+      h.style.setProperty('--fs', '100px');
+      var widest = 1; words.forEach(function (w) { widest = Math.max(widest, w.offsetWidth); });
+      h.style.setProperty('--fs', Math.min(100 * W / widest, H * (small ? .22 : .4)).toFixed(1) + 'px');
     };
-    /* the photographs open when they come into view: with the hero's opening on a computer, at a point of the scroll elsewhere */
-    var wins = $('.pf-wins', r);
-    if (wins) {
-      var lies = function () { return r.classList.contains('dh-under'); };
-      window.addEventListener('truvia:through', function (e) { if (lies()) wins.classList.toggle('is-in', !!e.detail); });
-      if (lies() && T.through) wins.classList.add('is-in');
-      ST.create({ trigger: wins, start: 'top 84%', onEnter: function () { if (!lies()) wins.classList.add('is-in'); } });
+    fit();
+
+    /* the mission sentence lights up word by word while its beat is on stage */
+    var lit = null;
+    if (say && window.SplitText) {
+      var sp = new window.SplitText(say, { type: 'words', wordsClass: 'pf-wd' });
+      lit = g.fromTo(sp.words, { opacity: .26 }, { opacity: 1, ease: 'none', duration: .5, stagger: .1, paused: true });
     }
-    if (say) {
-      build();
-      if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { build(); ST.refresh(); });
-      var rt = 0;
-      window.addEventListener('resize', function () {
-        if (window.innerWidth === lastW) return;
-        clearTimeout(rt); rt = setTimeout(build, 260);
-      });
-    }
-    var band = $('.pf-band', r), cols = [];
+    /* the numbers: each digit is a column that rolls to its figure */
+    var cols = [];
     $$('.pf-stats b', r).forEach(function (b, bi) {
       var sr = document.createElement('span'), vis = document.createElement('span'), k = 0;
       sr.className = 'pf-sr'; sr.textContent = b.textContent.replace(/[^\d.,+]/g, '');
@@ -83,22 +62,93 @@
           for (var j = 0; j < n; j++) html += '<em>' + (((+ch - (n - 1 - j)) % 10 + 10) % 10) + '</em>';
           el.className = 'pf-d'; el.innerHTML = '<s>' + ch + '</s><u>' + html + '</u>';
           vis.appendChild(el);
-          cols.push({ el: el.lastChild, n: n, d: bi * .13 + k * .1 });
-          g.set(el.lastChild, { yPercent: 100 / n });
+          cols.push({ el: el.lastChild, n: n, d: bi * .11 + k * .09 });
           k++;
         });
       });
       b.textContent = ''; b.appendChild(sr); b.appendChild(vis);
     });
-    if (band) ST.create({ trigger: band, start: 'top 80%', once: true, onEnter: function () {
-      band.classList.add('is-in');
+    var roll = function () {
       cols.forEach(function (c) {
-        g.to(c.el, { yPercent: -100 * (c.n - 1) / c.n, duration: 1.9 + c.d, delay: c.d, ease: 'power3.out' });
+        g.fromTo(c.el, { yPercent: 100 / c.n }, { yPercent: -100 * (c.n - 1) / c.n, duration: 1.7 + c.d, delay: .35 + c.d, ease: 'power3.out', overwrite: true });
       });
-    } });
-    var near = $('.pf-near', r);
-    if (near) g.fromTo(near, { yPercent: 46, rotate: -24 }, { yPercent: -50, rotate: -4, ease: 'none',
-      scrollTrigger: { trigger: r, start: 'top bottom', end: 'bottom top', scrub: .6 } });
+    };
+
+    /* one beat on stage at a time: its word rises letter by letter, its proof follows */
+    var kids = beats.map(function (b) { return $$('li, .pf-say', b); });
+    var cur = -1, seen = false, p = 0;
+    chars.forEach(function (c) { g.set(c, { yPercent: 112 }); });
+    g.set(beats, { autoAlpha: 0 });
+    var to = function (i, dir) {
+      if (i === cur) return;
+      var was = cur, wait = was >= 0 ? .36 : 0; cur = i;
+      if (was >= 0) {
+        g.to(chars[was], { yPercent: dir > 0 ? -112 : 112, duration: .34, ease: 'power2.in', stagger: .012, overwrite: true });
+        g.to(beats[was], { autoAlpha: 0, duration: .3, ease: 'power1.in', overwrite: true });
+      }
+      idx.forEach(function (li, k) { li.classList.toggle('is-on', k === i); });
+      if (i < 0) return;
+      g.fromTo(chars[i], { yPercent: dir > 0 ? 112 : -112 }, { yPercent: 0, duration: .8, ease: 'expo.out', stagger: .035, delay: wait, overwrite: true });
+      g.fromTo(beats[i], { autoAlpha: 0 }, { autoAlpha: 1, duration: .45, delay: wait + .12, overwrite: true });
+      g.fromTo(kids[i], { y: dir > 0 ? 38 : -38, opacity: 0 }, { y: 0, opacity: 1, duration: 1, ease: 'expo.out', stagger: .09, delay: wait + .16, overwrite: true });
+      if (i === last) roll();
+    };
+    var CUT = [.3, .66];
+    var beatAt = function (v) { return v < CUT[0] ? 0 : v < CUT[1] ? 1 : last; };
+    var apply = function () {
+      if (bar) g.set(bar, { scaleX: p });
+      if (lit) lit.progress(Math.max(0, Math.min(1, (p - CUT[0] - .02) / (CUT[1] - CUT[0] - .1))));
+      if (!seen) return;
+      var b = beatAt(p); if (b !== cur) to(b, b > cur ? 1 : -1);
+    };
+    var o = { p: 0 };
+    g.to(o, { p: 1, ease: 'none', onUpdate: function () { p = o.p; apply(); },
+      scrollTrigger: { trigger: hold, start: function () { return 'top ' + (parseFloat(getComputedStyle(stage).top) || 0) + 'px'; }, end: 'bottom bottom', scrub: .3, invalidateOnRefresh: true } });
+
+    /* the film: loaded ahead, playing only while the stage is seen */
+    var v = $('video', film), conn = navigator.connection || {}, loaded = false, inView = false;
+    var lies = function () { return r.classList.contains('dh-under'); };
+    var shown = function () { return inView && (!lies() || !!T.through) && !document.hidden; };
+    var sync = function () {
+      if (!v || !loaded) return;
+      if (shown()) { var q = v.play(); if (q && q.catch) q.catch(function () {}); } else v.pause();
+    };
+    if (v && !conn.saveData && 'IntersectionObserver' in window) {
+      var slow = /(^|-)[23]g$/.test(conn.effectiveType || '') || (conn.downlink > 0 && conn.downlink < 4);
+      v.muted = true; v.setAttribute('muted', '');
+      v.addEventListener('playing', function () { v.classList.add('is-live'); });
+      v.addEventListener('timeupdate', function () { if (v.duration) v.classList.toggle('is-fade', v.duration - v.currentTime < .8 || v.currentTime < .1); });
+      new IntersectionObserver(function (es, io) {
+        if (!es[0].isIntersecting) return; io.disconnect(); loaded = true;
+        v.preload = 'auto'; v.src = v.getAttribute(small || slow ? 'data-src-s' : 'data-src') || v.getAttribute('data-src'); v.load(); sync();
+      }, { rootMargin: '150% 0px' }).observe(stage);
+      /* it stops once the stage is half gone, so it never runs beside the first visa film below */
+      new IntersectionObserver(function (es) { inView = es[0].intersectionRatio > .55; sync(); }, { threshold: [0, .3, .55, .7] }).observe(stage);
+      document.addEventListener('visibilitychange', sync);
+    }
+
+    /* on a computer this section lies under the hero and is shown through its opening (hero.js says when);
+       elsewhere the first word rises when the stage comes into view */
+    var arrive = function (yes) {
+      if (yes === seen) return; seen = yes;
+      if (yes) to(beatAt(p), 1); else to(-1, -1);
+    };
+    window.addEventListener('truvia:through', function (e) { if (lies()) arrive(!!e.detail); sync(); });
+    if (lies() && T.through) arrive(true);
+    ST.create({ trigger: stage, start: 'top 70%', end: 'bottom top',
+      onEnter: function () { if (!lies()) arrive(true); }, onLeaveBack: function () { if (!lies()) arrive(false); } });
+
+    /* depth: the film eases back as the page moves, the leaf crosses in front of the word */
+    if (film) g.fromTo(film, { scale: 1.14 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: hold, start: 'top bottom', end: 'bottom bottom', scrub: .5 } });
+    if (leaf) g.fromTo(leaf, { yPercent: 7, xPercent: 8, rotate: -24 }, { yPercent: -9, xPercent: -8, rotate: -6, ease: 'none',
+      scrollTrigger: { trigger: hold, start: 'top bottom', end: 'bottom bottom', scrub: .6 } });
+
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { fit(); ST.refresh(); });
+    var rt = 0;
+    window.addEventListener('resize', function () {
+      if (window.innerWidth === lastW) return;
+      clearTimeout(rt); rt = setTimeout(function () { small = mq('(max-width: 860px)'); fit(); }, 200);
+    });
   }
 
   /* ── 3 · visa pathways: each panel slides over the one before it; its film plays only while it is on screen ── */
