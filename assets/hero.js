@@ -54,6 +54,10 @@
 
   /* ── photos of the other destinations are fetched after the first is showing ── */
   function hydrate(d) {
+    /* a larger copy for computers sits in a <source>; it has to be set before the picture itself */
+    all('source[data-srcset]', scenes[d].el).forEach(function (so) {
+      so.srcset = so.getAttribute('data-srcset'); so.removeAttribute('data-srcset');
+    });
     all('img[data-src]', scenes[d].el).forEach(function (im) {
       if (im.getAttribute('data-srcset')) im.srcset = im.getAttribute('data-srcset');
       im.src = im.getAttribute('data-src');

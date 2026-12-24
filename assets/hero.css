@@ -206,7 +206,11 @@
     grid-template-areas:"stage" "head" "bar" "cta" "side";
   }
   .dh-view{bottom:auto;height:var(--mh);}
-  .dh-zoom{--wm:46px;}
+  .dh-zoom{--wm:46px;
+    /* a slide whose landmark starts high in its photo enlarges the photo just enough (--need) for the full-size name to fit above it */
+    --sw:max(100cqw,calc(100cqh*var(--ar)),var(--need,0px));}
+  .dh-scene[data-bg="ca"],.dh-scene[data-bg="nz"]{--fy:0 !important;}
+  .dh-scene[data-bg="ca"] .dh-zoom,.dh-scene[data-bg="nz"] .dh-zoom{--need:calc((var(--wm) + (var(--cap) - .24)*100cqw*var(--wk) + 4px)/var(--wy)*var(--ar));}
   .dh-near{bottom:auto;height:calc(var(--mh) + 60px);}
   .dh-leaf-a{right:-22%;top:-15%;width:62%;}
   .dh-leaf-b{left:-22%;top:50%;width:50%;}
