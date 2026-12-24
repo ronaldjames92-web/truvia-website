@@ -583,132 +583,198 @@
     if (document.fonts && document.fonts.load) document.fonts.load('400 100px ' + fam).then(redo, function () {});
   }
 
-  /* ── 8 · why Truvia: with a mouse a photograph follows the cursor over the rows;
-          on touch screens the row in the middle of the screen fills and its photograph slides in ── */
-  function why() {
-    var r = $('#why'); if (!r) return;
-    var rows = $$('.wy-rows li', r);
-    if (!mq('(hover:hover) and (pointer:fine)')) {
-      r.classList.add('is-touch'); if (on) r.classList.add('is-js');
-      if (ST) rows.forEach(function (li) {
-        ST.create({ trigger: li, start: 'top 50%', end: 'bottom 50%', toggleClass: { targets: li, className: 'is-on' } });
-        var ph = $('.wy-pic figure', li);
-        if (ph && on) ST.create({ trigger: ph, start: 'top 86%', once: true, onEnter: function () { ph.classList.add('is-seen'); } });
-      });
-      return;
+  /* ── 8 + 9 share one gold route. These helpers draw a smooth line through a list of points and find
+          how far along that line a given spot lies ── */
+  var SVGNS = 'http://www.w3.org/2000/svg';
+  var r1 = function (v) { return Math.round(v * 10) / 10; };
+  function spline(P) {
+    /* the pull at each point is scaled by the distance to its neighbours, so a long straight run
+       followed by a tight turn does not swing wide of the turn */
+    var dist = function (p, q) { return Math.sqrt((p[0] - q[0]) * (p[0] - q[0]) + (p[1] - q[1]) * (p[1] - q[1])) || 1; };
+    var dir = function (i) { var a = P[i - 1] || P[i], c = P[i + 1] || P[i], k = dist(a, P[i]) + dist(P[i], c); return [(c[0] - a[0]) / k, (c[1] - a[1]) / k]; };
+    var d = 'M' + r1(P[0][0]) + ' ' + r1(P[0][1]);
+    for (var i = 0; i < P.length - 1; i++) {
+      var b = P[i], c = P[i + 1], s = dist(b, c) / 3, tb = dir(i), tc = dir(i + 1);
+      d += 'C' + r1(b[0] + tb[0] * s) + ' ' + r1(b[1] + tb[1] * s) + ' ' + r1(c[0] - tc[0] * s) + ' ' + r1(c[1] - tc[1] * s) + ' ' + r1(c[0]) + ' ' + r1(c[1]);
     }
-    if (!on) return;
-    /* mouse: one row is open at a time. The open row turns blue and its photograph unfolds below the words. The row
-       above closes by the same amount, so the list keeps its height and the pointer never slips out of the row it opened. */
-    var open = function (i) { rows.forEach(function (li, k) { li.classList.toggle('is-on', k === i); }); };
-    r.classList.add('is-acc'); open(0);
-    rows.forEach(function (li, i) {
-      var im = $('.wy-pic img', li); if (im) im.loading = 'eager';
-      li.addEventListener('pointerenter', function () { open(i); });
-      li.addEventListener('click', function () { open(i); });
+    return d;
+  }
+  function routeLines(host, cls) {
+    var svg = document.createElementNS(SVGNS, 'svg'), t = document.createElementNS(SVGNS, 'path'), l = document.createElementNS(SVGNS, 'path');
+    if (cls) svg.setAttribute('class', cls);
+    t.setAttribute('class', 't'); l.setAttribute('class', 'l');
+    svg.appendChild(t); svg.appendChild(l); host.insertBefore(svg, host.firstChild);
+    return { t: t, l: l, len: 0,
+      set: function (d) { t.setAttribute('d', d); l.setAttribute('d', d); this.len = l.getTotalLength(); l.style.strokeDasharray = this.len + ' ' + (this.len + 40); },
+      draw: function (L) { l.style.strokeDashoffset = r1(this.len - L); l.style.visibility = L < 1 ? 'hidden' : ''; },
+      /* the length along the line that lies nearest to a point; from/to narrow the search to one stretch of it */
+      near: function (x, y, from, to) {
+        var best = 0, bd = 1e12, a = from || 0, b = to == null ? this.len : to;
+        for (var s = a; s <= b; s += 4) { var p = l.getPointAtLength(s), q = (p.x - x) * (p.x - x) + (p.y - y) * (p.y - y); if (q < bd) { bd = q; best = s; } }
+        return best;
+      },
+      /* put an object on the line at a length, turned the way the line is heading */
+      ride: function (el, L, half) {
+        var p = l.getPointAtLength(L), q = l.getPointAtLength(Math.min(this.len, L + 2)), o = l.getPointAtLength(Math.max(0, L - 2));
+        el.style.transform = 'translate3d(' + r1(p.x - half) + 'px,' + r1(p.y - half) + 'px,0) rotate(' + r1(Math.atan2(q.y - o.y, q.x - o.x) * 180 / Math.PI) + 'deg)';
+        return p;
+      } };
+  }
+  /* where the route leaves scene 8 and enters scene 9: the same share of the width in both */
+  var routeX = function (W, small) { return Math.round(W * (small ? .7 : .76)); };
+
+  /* ── 8 · why Truvia: one held screen. The MARA registration opens it, then the four reasons take the screen
+          one at a time. Each has a giant figure lying half on its photograph: navy above the edge, white on the
+          picture. The gold route along the foot is drawn from stop to stop as the page scrolls ── */
+  function why() {
+    var r = $('#why'); if (!r || !on) return;
+    var pin = $('.wy-pin', r), stage = $('.wy-stage', r), chs = $$('.wy-ch', r), host = $('.wy-route', r), plane = $('.wy-plane', r);
+    if (!pin || !stage || !host || !plane || chs.length < 2) return;
+    r.classList.add('is-js');
+    var n = chs.length, tx = [], pics = [], imgs = [], figs = [], until = [];
+    chs.forEach(function (ch, i) {
+      var p = $('.wy-pic', ch), f = $('.wy-fig', ch), pair = [];
+      tx.push($('.wy-tx', ch)); pics.push(p); imgs.push(p ? $('img', p) : null);
+      if (f) {
+        var s = document.createElement('span'); s.textContent = f.textContent; f.textContent = ''; f.appendChild(s); pair.push(s);
+        if (p) { var c = f.cloneNode(true); p.appendChild(c); pair.push(c.firstChild); }
+      }
+      figs.push(pair); until.push(i);
+      /* a step with no picture of its own keeps the picture and figure before it on screen */
+      if (!p && i) for (var k = i - 1; k >= 0; k--) if (pics[k]) { until[k] = i; break; }
     });
-    requestAnimationFrame(function () { requestAnimationFrame(function () { r.classList.add('is-live'); }); });
+    /* the route: it starts at the left edge and has one stop for every step after the first */
+    var line = routeLines(host, 'wy-ln'), at = [], half = 24;
+    var stops = chs.slice(1).map(function (ch, k) {
+      var num = $('.wy-tx i', ch), s = document.createElement('span'); s.className = 'wy-stop' + (k % 2 ? ' up' : '');
+      s.innerHTML = '<i></i><b></b>'; s.lastChild.textContent = num ? num.textContent : 'MARA'; host.insertBefore(s, plane); return s;
+    });
+    var lay = function () {
+      var W = host.clientWidth, Hh = host.clientHeight; if (!W || !Hh) return;
+      var small = mq('(max-width: 860px)'), x0 = (parseFloat(getComputedStyle(stage).paddingLeft) || 24) + 8, x1 = W * (small ? .56 : .6), xe = routeX(W, small),
+          y0 = Hh * (small ? .36 : .38), amp = Hh * (small ? .075 : .09), P = [], i;
+      for (i = 0; i < n; i++) P.push([x0 + (x1 - x0) * i / (n - 1), i ? y0 + (i % 2 ? amp : -amp) : y0 + amp * .2]);
+      var end = P[n - 1];
+      line.set(spline(P.concat([[end[0] + (xe - end[0]) * .5, y0 - amp * 1.5], [xe - 2, y0 + amp * .4], [xe, Hh * .66], [xe, Hh * .84], [xe, Hh + 12]])));
+      at[0] = 0;
+      for (i = 1; i < n; i++) { at[i] = line.near(P[i][0], P[i][1]); stops[i - 1].style.transform = 'translate(' + r1(P[i][0]) + 'px,' + r1(P[i][1]) + 'px)'; }
+      half = (parseFloat(getComputedStyle(plane).width) || 48) / 2;
+    };
+    var st = { c: 0, x: 0 }, was = [];
+    var render = function () {
+      if (!line.len) return;
+      var c = st.c, k = Math.min(n - 2, Math.floor(c)), L = at[k] + (at[k + 1] - at[k]) * (c - k) + (line.len - at[n - 1]) * st.x, now = Math.round(c);
+      line.draw(L); line.ride(plane, L, half);
+      for (var i = 0; i < n; i++) {
+        var d = i - c, o = clamp(1 - Math.abs(d) * 2.5, 0, 1), key = r1(d * 100) + '|' + (c >= i - .03) + '|' + (now === i);
+        if (was[i] === key) continue; was[i] = key;
+        if (tx[i]) { tx[i].style.opacity = r1(o * 100) / 100; tx[i].style.visibility = o > .01 ? '' : 'hidden'; tx[i].style.transform = 'translate3d(0,' + r1(d * 54) + 'px,0)'; }
+        if (i && pics[i]) {
+          var cut = clamp(d, 0, 1);                              // the photograph unrolls from its top edge
+          pics[i].style.clipPath = cut > .001 ? 'inset(0 0 ' + r1(cut * 100) + '% 0)' : '';
+          pics[i].style.visibility = cut > .999 ? 'hidden' : '';
+          if (imgs[i]) imgs[i].style.transform = 'scale(' + r1((1 + cut * .14) * 1000) / 1000 + ')';
+        }
+        var dd = c < i ? i - c : c > until[i] ? until[i] - c : 0, roll = 'translate3d(0,' + r1(clamp(dd, -1, 1) * 100) + '%,0)';   // the figure rolls like a counter wheel
+        figs[i].forEach(function (s) { s.style.transform = roll; });
+        if (i) { stops[i - 1].classList.toggle('is-on', c >= i - .03); stops[i - 1].classList.toggle('is-now', now === i); }
+      }
+    };
+    /* each change takes a part of the scroll and then rests, so a reason is never left half way for long */
+    var first = .045, wide = .125, gap = (.87 - first - wide) / Math.max(1, n - 2), o = { p: 0 };
+    var ease = function (t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; };
+    var seek = function () {
+      var c = 0; for (var i = 0; i < n - 1; i++) c += ease(clamp((o.p - first - i * gap) / wide, 0, 1));
+      st.c = c; st.x = clamp((o.p - .9) / .1, 0, 1); render();
+    };
+    g.to(o, { p: 1, ease: 'none', onUpdate: seek, scrollTrigger: { trigger: pin, start: 'top top+=' + NAV, scrub: .45, invalidateOnRefresh: true,
+      end: function () { return '+=' + Math.max(1, pin.offsetHeight - stage.offsetHeight); },
+      onRefresh: function () { lay(); was = []; seek(); } } });
+    lay(); seek();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { lay(); was = []; seek(); });
   }
 
-  /* ── 9 · the question: the plane swings on its thread and wipes one line into the other ── */
+  /* ── 9 · the question: the route comes in from the scene above and the plane flies it as the page scrolls.
+          It crosses in front of the question and turns it into the offer, circles the small window, comes back
+          behind the words and lands beside the button, which then fills with gold. Every step follows the
+          scrollbar, so scrolling back flies it home again ── */
   function ask() {
     var r = $('#ask'); if (!r || !on) return;
-    var stage = $('.qw-stage', r), els = [$('.qw-a', r), $('.qw-b', r)], pend = $('.qw-pend', r), plane = $('.qw-pl', r);
-    if (!stage || !els[0] || !els[1] || !pend || !plane) return;
+    var pin = $('.qw-pin', r), box = $('.qw-box', r), stage = $('.qw-stage', r), a = $('.qw-a', r), b = $('.qw-b', r),
+        pl = $('.qw-pl', r), host = $('.qw-route', r), btn = $('.sc-btn', r), sub = $('.qw-sub', r);
+    if (!pin || !box || !stage || !a || !b || !pl || !host || !btn) return;
     r.classList.add('is-js');
-    var wins = $$('.qw-w', r), dep = [1, -.8, .55];
-    var W = 0, P = 400, L = 600, thMax = 1, thC = .75, th = 0, om = 0, omPrev = 0, cur = 0, pass = null, phi = 0,
-        dragging = false, userE = false, raf = 0, last = 0, vis = false, started = false, box = [null, null], wake;
-    var clip = function (i, side, a) {
-      var b = box[i], t = Math.tan(a), x0 = (W / 2 + (b.t + P) * t - b.l).toFixed(1), x1 = (W / 2 + (b.t + b.h + P) * t - b.l).toFixed(1);
-      els[i].style.clipPath = els[i].style.webkitClipPath = side < 0
-        ? 'polygon(-4000px 0,' + x0 + 'px 0,' + x1 + 'px 100%,-4000px 100%)'
-        : 'polygon(' + x0 + 'px 0,4000px 0,4000px 100%,' + x1 + 'px 100%)';
-    };
-    var draw = function () {
-      pend.style.transform = 'rotate(' + (-th).toFixed(4) + 'rad)';
-      /* the windows lean a little against the swing of the plane */
-      for (var w = 0; w < wins.length; w++) wins[w].style.transform = 'translate3d(' + (th * dep[w] * -24).toFixed(1) + 'px,0,0) rotate(' + (th * dep[w] * 3).toFixed(2) + 'deg)';
-      var nx = 1 - cur;
-      if (!pass) {
-        els[cur].style.visibility = 'visible'; els[cur].style.clipPath = els[cur].style.webkitClipPath = 'none';
-        els[nx].style.visibility = 'hidden';
+    var wins = $$('.qw-w', r), line = routeLines(host), half = 30, F = { in0: 0, w0: 0, w1: 0, u0: 0, u1: 0, lead: 0, trail: 0, win: [] }, ha, hb;
+    var lay = function () {
+      var B = box.getBoundingClientRect(), W = B.width, H = B.height; if (!W || !H) return;
+      var R = function (el) { var q = el.getBoundingClientRect(); return { l: q.left - B.left, t: q.top - B.top, r: q.right - B.left, b: q.bottom - B.top, w: q.width, h: q.height, cx: q.left - B.left + q.width / 2, cy: q.top - B.top + q.height / 2 }; };
+      var small = mq('(max-width: 860px)'), lh = parseFloat(getComputedStyle(a).lineHeight) || 60, bt = R(btn), xe = routeX(W, small);
+      ha = R(a); hb = R(b); half = (parseFloat(getComputedStyle(pl).width) || 60) / 2;
+      var Lx = Math.min(ha.l, hb.l), Rx = Math.max(ha.r, hb.r), y1 = ha.t + lh * .5, y2 = hb.b - lh * .5, by = bt.cy,
+          vis = wins.map(function (w) { return w.offsetParent ? R(w) : null; }), w2 = vis[1], w3 = vis[2], P = [[xe, -16], [xe, H * .035]], mark = {};
+      if (!small) {
+        /* in from the top, a hook to the right, then west across the first line */
+        P.push([xe + W * .085, y1 * .44], [Math.min(W - 44, Rx + W * .07), y1 * .8]);
+        mark.w0 = [Rx + W * .012, y1 + 2]; P.push(mark.w0, [(Lx + Rx) / 2, y1 - lh * .08]);
+        mark.w1 = [Lx - W * .012, y1 + 3]; P.push(mark.w1);
+        /* once round the small window, clockwise, then down its right side */
+        var c3 = w3 ? [w3.cx, w3.cy] : [Lx - W * .05, y1 - lh * 1.5], rr = w3 ? Math.max(w3.w, w3.h) / 2 + clamp(W * .013, 14, 24) : lh * .5;
+        rr = Math.min(rr, c3[1] - 8);
+        [90, 135, 180, 225, 270, 315, 360].forEach(function (dg) { var t = dg * Math.PI / 180; P.push([c3[0] + rr * Math.cos(t), c3[1] + rr * Math.sin(t)]); });
+        mark.u0 = P[P.length - 1];
+        P.push([c3[0] + rr + 6, c3[1] + rr * .95], [c3[0] + rr + 12, y2 - lh * .62], [c3[0] + rr + 12 + lh * .7, y2 + 2]);
+        /* east behind the second line, a hook down, and west to the button */
+        P.push([(Lx + Rx) / 2, y2 + lh * .07], [Rx + W * .012, y2 - 2]);
+        var xr = Math.min(Rx + W * .075, w2 ? w2.l - 30 : W - 60);
+        mark.u1 = [xr, y2 + (by - y2) * .36]; P.push(mark.u1, [xr - W * .012, y2 + (by - y2) * .78], [xr - W * .08, by + 1]);
       } else {
-        els[nx].style.visibility = 'visible';
-        clip(nx, -pass.dir, phi); clip(cur, pass.dir, phi);
+        /* phones: down past the window, west across the first line, one loop over the top of it, then down
+           behind the words and along the right edge, clear of the small text, to the button */
+        var sb = sub ? R(sub) : null, rr2 = clamp((y1 - 22) / 2, 16, 34), xw = Math.max(Lx + 8, rr2 + 18);
+        mark.w0 = [xe - 20, y1 - lh * .42]; P.push([xe, y1 - lh * 1.5], mark.w0, [xe - 66, y1 + 1], [(xe - 66 + xw) / 2, y1 - 3]);
+        mark.w1 = [xw, y1]; P.push(mark.w1);
+        [135, 180, 225, 270, 315, 360].forEach(function (dg) { var t = dg * Math.PI / 180; P.push([xw + rr2 * Math.cos(t), y1 - rr2 + rr2 * Math.sin(t)]); });
+        mark.u0 = P[P.length - 1];
+        P.push([xw + rr2 + 8, y1 + lh * .35], [W * .44, (y1 + y2) / 2 + lh * .2], [W * .7, y2 + 2], [W - 30, y2 + lh * .5]);
+        mark.u1 = [W - 12, sb ? sb.t + 6 : y2 + (by - y2) * .4]; P.push(mark.u1, [W - 12, sb ? sb.b - 6 : y2 + (by - y2) * .7], [W - 22, by - 6]);
       }
+      P.push([bt.r + half * 1.5, by], [bt.r + half * 1.02, by]);
+      line.set(spline(P));
+      var T0 = line.len;
+      F.w0 = line.near(mark.w0[0], mark.w0[1], 0, T0 * .5) / T0; F.w1 = line.near(mark.w1[0], mark.w1[1], F.w0 * T0, T0 * .7) / T0;
+      F.u0 = line.near(mark.u0[0], mark.u0[1], F.w1 * T0) / T0; F.u1 = line.near(mark.u1[0], mark.u1[1], F.u0 * T0) / T0;
+      F.in0 = F.w0 * .9;
+      /* where the plane meets the words short of their edge, the cut runs ahead of it at first and trails it at the end */
+      F.lead = Math.max(0, Rx + 14 - line.l.getPointAtLength(F.w0 * T0).x); F.trail = Math.max(0, line.l.getPointAtLength(F.w1 * T0).x - (Lx - 14));
+      F.win = vis.map(function (v) { return v ? Math.max(.02, line.near(v.cx, v.cy) / T0 - .03) : 2; });
     };
-    var size = function () {
-      W = stage.clientWidth;
-      var hA = els[0].offsetHeight, hB = els[1].offsetHeight, th0 = Math.max(hA, hB), ph = plane.getBoundingClientRect().height || 90;
-      els[0].style.top = (th0 - hA) / 2 + 'px'; els[1].style.top = (th0 - hB) / 2 + 'px';
-      els[0].style.transform = els[1].style.transform = 'none';
-      r.style.setProperty('--qh', Math.round(th0 + 44 + ph) + 'px');
-      P = clamp(W * .36, 380, 520); L = P + th0 + 40;
-      pend.style.top = -P + 'px'; r.style.setProperty('--L', L + 'px');
-      thMax = Math.atan((W / 2 + 24) / P); thC = thMax * .7;
-      for (var i = 0; i < 2; i++) box[i] = { l: els[i].offsetLeft, t: els[i].offsetTop, h: els[i].offsetHeight };
-      if (!started) th = -thMax * 1.1;
-      draw();
+    var o = { p: 0 }, split = .4, last = -1;
+    var cut = function (el, box0, e, left) {
+      /* a slanted edge at e (measured in the scene) cuts the line of words: one keeps what lies left of it, the other the rest */
+      var x = e - box0.l, s = box0.h * .09, h = box0.h, w = box0.w;
+      el.style.clipPath = left ? 'polygon(-60px -40px,' + r1(x + s) + 'px -40px,' + r1(x - s) + 'px ' + (h + 40) + 'px,-60px ' + (h + 40) + 'px)'
+                               : 'polygon(' + r1(x + s) + 'px -40px,' + (w + 60) + 'px -40px,' + (w + 60) + 'px ' + (h + 40) + 'px,' + r1(x - s) + 'px ' + (h + 40) + 'px)';
     };
-    var begin = function (dir) { pass = { dir: dir, back: false }; phi = th; };
-    var logic = function () {
-      if (pass && !pass.back) {
-        phi = th;
-        if (th * pass.dir >= thC) { cur = 1 - cur; pass = null; }
-        else if (!dragging && om * pass.dir < -.02) {
-          var p = pass, o = { v: phi }; p.back = true;
-          g.to(o, { v: -p.dir * thMax * 1.25, duration: .55, ease: 'power2.out',
-            onUpdate: function () { if (pass === p) { phi = o.v; wake(); } },
-            onComplete: function () { if (pass === p) { pass = null; draw(); } } });
-        }
-      }
-      if (!pass && userE && Math.abs(th) >= thC && (dragging || (omPrev * om <= 0 && Math.abs(th) >= thC * 1.1))) begin(th > 0 ? -1 : 1);
+    var render = function () {
+      if (!line.len || !ha) return;
+      var p = o.p, f = p < split ? F.in0 * (p / split) : F.in0 + (1 - F.in0) * clamp((p - split) / ((1 - split) * .88), 0, 1);
+      if (Math.abs(f - last) < .00005) return; last = f;
+      var L = f * line.len, pt = line.ride(pl, L, half), tw = (f - F.w0) / Math.max(.0001, F.w1 - F.w0),
+          e = f <= F.w0 ? 1e5 : f >= F.w1 ? -1e5 : pt.x + (1 - tw) * F.lead - tw * F.trail;
+      line.draw(L);
+      cut(a, ha, e, true); cut(b, hb, e, false);
+      pl.classList.toggle('is-under', f > F.u0 && f < F.u1);
+      wins.forEach(function (w, i) { w.classList.toggle('is-seen', f >= F.win[i]); });
+      r.classList.toggle('is-land', f > .985);
     };
-    var tick = function (t) {
-      raf = 0;
-      var dt = Math.min((t - last) / 1000, .034) || 0; last = t;
-      if (!dragging) {
-        omPrev = om;
-        om += (-10 * Math.sin(th) - .55 * om) * dt; th += om * dt;
-        if (Math.abs(th) < .003 && Math.abs(om) < .01 && !pass) { th = 0; om = 0; userE = false; draw(); return; }
-      }
-      logic(); draw();
-      if (vis) raf = requestAnimationFrame(tick);
-    };
-    wake = function () { if (vis && started && !raf) { last = performance.now(); raf = requestAnimationFrame(tick); } };
-    var ang = function (e) { var b = stage.getBoundingClientRect(); return clamp(Math.atan2(e.clientX - b.left - W / 2, Math.max(40, e.clientY - b.top + P)), -thMax * 1.12, thMax * 1.12); };
-    var pid = null, lt = 0;
-    plane.addEventListener('pointerdown', function (e) {
-      if (e.button || !started) return;
-      dragging = true; userE = true; pid = e.pointerId; lt = e.timeStamp; om = 0;
-      plane.classList.add('is-drag'); try { plane.setPointerCapture(pid); } catch (x) {}
-      e.preventDefault(); wake();
-    });
-    plane.addEventListener('pointermove', function (e) {
-      if (!dragging || e.pointerId !== pid) return;
-      var a = ang(e), dt = Math.max(8, e.timeStamp - lt) / 1000; lt = e.timeStamp;
-      omPrev = om; om = om * .5 + ((a - th) / dt) * .5; th = a;
-    });
-    var up = function (e) {
-      if (!dragging || (e && e.pointerId !== pid)) return;
-      dragging = false; plane.classList.remove('is-drag'); om = clamp(om, -7, 7); wake();
-    };
-    plane.addEventListener('pointerup', up); plane.addEventListener('pointercancel', up); plane.addEventListener('lostpointercapture', up);
-    size();
-    window.addEventListener('resize', size);
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(size);
-    new IntersectionObserver(function (es) { vis = es[0].isIntersecting; wake(); }).observe(r);
-    ST.create({ trigger: stage, start: 'top 62%', once: true, onEnter: function () {
-      started = true; th = -thMax * 1.1; om = 0; begin(1); vis = true; wake();
-      r.classList.add('is-open');
-    } });
-    $$('.qw-w>span', r).forEach(function (el, i) {
-      var d = [1, .7, 1.5][i] || 1;
-      g.fromTo(el, { yPercent: 26 * d }, { yPercent: -26 * d, ease: 'none', scrollTrigger: { trigger: r, start: 'top bottom', end: 'bottom top', scrub: .6 } });
-    });
-    var near = $('.qw-near', r);
-    if (near) g.fromTo(near, { yPercent: 40, rotate: 10 }, { yPercent: -46, rotate: 34, ease: 'none', scrollTrigger: { trigger: r, start: 'top bottom', end: 'bottom top', scrub: .6 } });
+    g.to(o, { p: 1, ease: 'none', onUpdate: render, scrollTrigger: { trigger: pin, start: 'top bottom', scrub: .45, invalidateOnRefresh: true,
+      end: function () {
+        var inn = Math.max(1, window.innerHeight - NAV), held = Math.max(1, pin.offsetHeight - box.offsetHeight);
+        split = inn / (inn + held); return '+=' + (inn + held);
+      },
+      onRefresh: function () { lay(); last = -1; render(); } } });
+    lay(); b.style.visibility = 'visible'; render();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { lay(); last = -1; render(); });
   }
 
   /* ── 11 · contact: the form is a sheet of paper that slides up onto the navy scene and settles ── */
