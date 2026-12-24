@@ -218,10 +218,10 @@ src="https://www.facebook.com/tr?id=1937357283786150&ev=PageView&noscript=1"
 
   <link rel="preload" href="assets/fonts/anton-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/poppins-400.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/truvia.css?v=5">
+  <link rel="stylesheet" href="assets/truvia.css?v=6">
   <link rel="stylesheet" href="assets/hero.css?v=8">
   <link rel="stylesheet" href="assets/rail.css?v=6">
-  <link rel="stylesheet" href="assets/scenes.css?v=17">
+  <link rel="stylesheet" href="assets/scenes.css?v=18">
 <link rel="stylesheet" href="assets/nav.css?v=7">
 <script>document.documentElement.className+=' tn-js'</script>
 <script src="assets/nav.js?v=5" defer></script>
@@ -229,10 +229,10 @@ src="https://www.facebook.com/tr?id=1937357283786150&ev=PageView&noscript=1"
   <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
   <script src="assets/vendor/SplitText.min.js" defer></script>
   <script src="assets/vendor/lenis.min.js" defer></script>
-  <script src="assets/motion.js?v=6" defer></script>
+  <script src="assets/motion.js?v=7" defer></script>
   <script src="assets/hero.js?v=9" defer></script>
   <script src="assets/rail.js?v=6" defer></script>
-  <script src="assets/scenes.js?v=16" defer></script>
+  <script src="assets/scenes.js?v=17" defer></script>
   <style>
     @media(max-width:900px){.mara-chip{display:none !important;}}
     @media(max-width:860px){ #hero h1{ font-size:clamp(28px,9.6vw,52px) !important; letter-spacing:-1.5px !important; } }
@@ -594,7 +594,7 @@ src="https://www.facebook.com/tr?id=1937357283786150&ev=PageView&noscript=1"
      and carries its word and proof; scrolling opens the next. The doors are built by assets/scenes.js from the
      heading and the three blocks below, which are the whole section when the script is off.
      Styles: assets/scenes.css -->
-<section class="sc pf3" id="proof" data-tv aria-labelledby="proof-h">
+<section class="sc pf3" id="proof" data-tv data-join aria-labelledby="proof-h">
   <div class="pf3-hold">
     <div class="pf3-stage">
       <div class="pf3-film" aria-hidden="true">
@@ -645,16 +645,9 @@ src="https://www.facebook.com/tr?id=1937357283786150&ev=PageView&noscript=1"
 </section>
 
 <!-- ══════════ 3 · VISA PATHWAYS ══════════
-     Five full-screen panels; each slides over the one before. Behind each one a short, silent film of a real
+     Five full-screen panels; each slides over the one before. The section's heading sits on the first panel. Behind each one a short, silent film of a real
      Australian place (see CREDITS.md). A still frame shows first; the film is fetched only when its panel is near. -->
-<section class="sc pw" id="pathways" data-tv aria-labelledby="pw-h">
-  <div class="sc-wrap pw-head">
-    <div>
-      <p class="sc-k" style="color:var(--tv-blue);margin-bottom:14px;">Our Core Expertise</p>
-      <h2 class="sc-h" id="pw-h">Australia PR —<br>We know every pathway.</h2>
-    </div>
-    <a class="sc-link" href="australia-migration">View all pathways</a>
-  </div>
+<section class="sc pw" id="pathways" data-tv data-join aria-labelledby="pw-h">
   <div class="pw-stack">
 
     <article class="pw-p" style="--c:10,26,48;--acc:#D8BE7C;">
@@ -666,6 +659,13 @@ src="https://www.facebook.com/tr?id=1937357283786150&ev=PageView&noscript=1"
           </div>
           <span class="pw-n" aria-hidden="true">189</span><span class="pw-n pw-no" aria-hidden="true">189</span>
           <img class="pw-near" style="--nw:21%;--nr:-9%;--nt:13%;--nrot:118deg;" src="uploads/hero/leaf-au.webp" alt="" width="900" height="900" loading="lazy" decoding="async" aria-hidden="true">
+        </div>
+        <div class="pw-head">
+          <div>
+            <p class="sc-k">Our Core Expertise</p>
+            <h2 class="sc-h" id="pw-h">Australia PR — <br>We know every pathway.</h2>
+          </div>
+          <a class="sc-link" href="australia-migration">View all pathways</a>
         </div>
         <span class="pw-i" aria-hidden="true">01 / 05</span>
         <p class="pw-loc">Sydney, New South Wales</p>
@@ -769,7 +769,8 @@ src="https://www.facebook.com/tr?id=1937357283786150&ev=PageView&noscript=1"
 
 <!-- ══════════ OCCUPATION RAIL ══════════
      Work garments on a rail, one per profession. Plain row without JavaScript; assets/rail.js makes it move. -->
-<section class="rk" id="rail" data-tv aria-labelledby="rail-h">
+<section class="rk" id="rail" data-tv data-join=".22" aria-labelledby="rail-h">
+  <img class="jn-carry rk-ride" src="uploads/tools/hardhat-side-500.webp" alt="" width="666" height="500" loading="lazy" decoding="async" aria-hidden="true">
   <div class="rk-top">
     <div class="rk-head">
       <h2 class="rk-h" id="rail-h">Find your profession's pathway to Australia.</h2>
@@ -883,7 +884,7 @@ src="https://www.facebook.com/tr?id=1937357283786150&ev=PageView&noscript=1"
 <!-- ══════════ 5 · HOW IT WORKS ══════════
      The five stages from /australia-gsm as a flight route: the line draws as you scroll, the Truvia plane
      follows it and each stage lights up as the plane passes. On phones the plane moves as you swipe the stages. -->
-<section class="sc hw" id="how" data-tv aria-labelledby="how-h">
+<section class="sc hw" id="how" data-tv data-join aria-labelledby="how-h">
   <div class="hw-pin">
     <div class="hw-air" aria-hidden="true"><picture><source media="(max-width:860px)" srcset="uploads/scenes/hw-air-p1100.webp" width="1100" height="1650"><img src="uploads/scenes/hw-air-2400.webp" alt="" width="2400" height="1200" loading="lazy" decoding="async"></picture></div>
     <div class="hw-big" aria-hidden="true"><b>01</b><b>02</b><b>03</b><b>04</b><b>05</b></div>
@@ -917,7 +918,7 @@ src="https://www.facebook.com/tr?id=1937357283786150&ev=PageView&noscript=1"
 
 <!-- ══════════ 6 · CLIENT REVIEWS ══════════
      Real Google reviews, word for word. A slowly turning ring; drag it, or use the arrows. -->
-<section class="sc rv" id="testi-section" data-tv aria-labelledby="rv-h">
+<section class="sc rv" id="testi-section" data-tv data-join=".3" aria-labelledby="rv-h">
   <div class="sc-wrap rv-head">
     <div>
       <p class="sc-k" style="color:var(--tv-blue);margin-bottom:14px;">Google Reviews</p>
@@ -993,7 +994,7 @@ src="https://www.facebook.com/tr?id=1937357283786150&ev=PageView&noscript=1"
 <!-- ══════════ 8 · WHY TRUVIA + MARA ══════════
      A rounded sheet that slides up over the photograph. Rows fill with blue on hover and a real photograph
      follows the cursor (on phones: the row mid-screen fills and its photograph slides in). -->
-<section class="sc wy" id="why" data-tv aria-labelledby="why-h">
+<section class="sc wy" id="why" data-tv data-join=".34" aria-labelledby="why-h">
   <div class="sc-wrap wy-grid">
     <div class="wy-l">
       <p class="sc-k wy-k">Why Choose Truvia</p>
@@ -1016,7 +1017,7 @@ src="https://www.facebook.com/tr?id=1937357283786150&ev=PageView&noscript=1"
 
 <!-- ══════════ 9 · THE QUESTION ══════════
      The Truvia plane swings on a thread and wipes the question into the offer. It can be grabbed and thrown. -->
-<section class="sc qw" id="ask" data-tv aria-labelledby="ask-h">
+<section class="sc qw" id="ask" data-tv data-join=".18" aria-labelledby="ask-h">
   <div class="qw-wins" aria-hidden="true">
     <span class="qw-w qw-w1"><span><img src="uploads/scenes/win-au-600.webp" alt="" width="600" height="800" loading="lazy" decoding="async"></span></span>
     <span class="qw-w qw-w2"><span><img src="uploads/scenes/win-ca-600.webp" alt="" width="600" height="800" loading="lazy" decoding="async"></span></span>

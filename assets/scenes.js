@@ -124,8 +124,11 @@
 
     /* the film: loaded ahead, playing only while the stage is seen */
     var v = $('video', film), conn = navigator.connection || {}, loaded = false, inView = false;
-    var lies = function () { return r.classList.contains('dh-under'); };
-    var shown = function () { return inView && (!lies() || !!T.through) && !document.hidden; };
+    /* the section, or the holder it sits in (motion.js, joins), is what the hero marks as lying under it */
+    var lies = function () { return r.classList.contains('dh-under') || r.parentNode.classList.contains('dh-under'); };
+    var covered = false;
+    r.addEventListener('truvia:cover', function (e) { covered = !!e.detail; sync(); });   // the first visa film has slid over it
+    var shown = function () { return inView && !covered && (!lies() || !!T.through) && !document.hidden; };
     var sync = function () {
       if (!v || !loaded) return;
       if (shown()) { var q = v.play(); if (q && q.catch) q.catch(function () {}); } else v.pause();

@@ -38,3 +38,27 @@ html.lenis,html.lenis body{height:auto;}
   @view-transition{navigation:auto;}
   ::view-transition-group(tv-obj){animation-duration:.75s;animation-timing-function:cubic-bezier(.16,1,.3,1);}
 }
+
+/* ── joins between sections ──
+   A section marked data-join holds still on its last screen while the next section slides over it, and darkens a
+   little as it is covered. motion.js puts the section in a holder (.jn) one screen taller than itself; the section
+   sticks inside it. The holder gives that extra screen back as a negative margin, so the page is no longer than
+   before and every section still starts exactly where the one above ends. --jh is the section's own height;
+   --jq is the share of the screen the next section may fill before this one holds (0 = a full-screen scene).
+   Without the script, or with reduced motion, there is no holder and the sections simply follow each other. */
+.jn{position:relative;--jn-nav:var(--tnh,68px);--jn-b:0px;--jq:0;
+  --jl:calc((100vh - var(--jn-b))*(1 - var(--jq)));               /* the line its foot holds at */
+  --jc:min(var(--jh,100vh),calc(var(--jl) - var(--jn-nav)));     /* how far the next section travels over it */
+  margin-bottom:calc(-1*var(--jc));}
+@supports(height:100svh){.jn{--jl:calc((100svh - var(--jn-b))*(1 - var(--jq)));}}
+.jn::after{content:"";display:block;height:var(--jc);pointer-events:none;}
+.jn>.jn-s{position:sticky;top:calc(var(--jn-nav) + var(--jc) - var(--jh,0px));}
+.jn-dim{position:absolute;left:0;right:0;bottom:0;height:var(--jc);z-index:60;background:#05080d;opacity:0;pointer-events:none;will-change:opacity;}
+.jn-top{position:relative;}
+/* while the scroll scenes are being measured the sections sit where they naturally fall */
+html.jn-measure .jn>.jn-s{position:relative;top:auto;}
+/* phones: the last screen ends at the contact bar, not behind it */
+@media(max-width:860px){.jn{--jn-b:calc(63px + env(safe-area-inset-bottom,0px));}}
+/* an object that rides on the top edge of the incoming section, across the join */
+.jn-carry{display:none;}
+.jn>.jn-carry{display:block;position:absolute;z-index:2;top:0;pointer-events:none;height:auto;max-width:none;}

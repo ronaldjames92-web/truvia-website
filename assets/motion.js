@@ -118,6 +118,76 @@
     document.addEventListener('visibilitychange', function () { if (!document.hidden && seen && loaded) play(); });
   };
 
+  /* ── joins between sections (styles and the idea: truvia.css) ──
+     Each section marked data-join is put in a holder and holds on its last screen while the next one slides over.
+     This runs before the page's own scenes are set up, so they measure the page as it will be. */
+  T.joins = function () {
+    if (T.reduce || T.joined) return;
+    var outs = [].slice.call(document.querySelectorAll('[data-join]'));
+    if (!outs.length || !(window.CSS && CSS.supports && CSS.supports('position', 'sticky'))) return;
+    T.joined = true;
+    var root = document.documentElement, z = 10, list = [];
+    /* boxes that take no room in the page (scripts, dialogs, fixed layers) are not sections */
+    var flows = function (el) { var cs = getComputedStyle(el); return !/^(SCRIPT|STYLE|TEMPLATE|DIALOG)$/.test(el.tagName) && !/^(fixed|absolute)$/.test(cs.position) && cs.display !== 'none'; };
+    /* from the first marked section down, every section gets its place in the pile: later ones lie on top */
+    var sibs = [].filter.call(outs[0].parentNode.children, flows), from = sibs.indexOf(outs[0]);
+    sibs.slice(from).forEach(function (s, k, all) {
+      var nx = all[k + 1];
+      if (!s.hasAttribute('data-join') || !nx) { s.classList.add('jn-top'); s.style.zIndex = z++; return; }
+      var w = document.createElement('div'); w.className = 'jn'; w.style.zIndex = z++;
+      /* the value is how much of the next section may show before this one holds: 0 for a full-screen scene,
+         a share of the screen for a section with words at its foot, so they are not covered as soon as they arrive */
+      var q = Math.max(0, Math.min(.6, parseFloat(s.getAttribute('data-join')) || 0));
+      w.style.setProperty('--jq', q);
+      s.parentNode.insertBefore(w, s); w.appendChild(s); s.classList.add('jn-s');
+      var dim = document.createElement('i'); dim.className = 'jn-dim'; dim.setAttribute('aria-hidden', 'true'); s.appendChild(dim);
+      var ride = [].filter.call(s.children, function (c) { return c.classList.contains('jn-carry'); });
+      ride.forEach(function (c) { w.appendChild(c); });
+      var set = function () { w.style.setProperty('--jh', s.offsetHeight + 'px'); };
+      set(); if (window.ResizeObserver) new ResizeObserver(set).observe(s); else window.addEventListener('resize', set);
+      list.push({ s: s, w: w, nx: nx, dim: dim, ride: ride, q: q });
+    });
+    root.classList.add('jn-on');
+    /* a link to a section that is being held at that moment: go to where the section really starts */
+    var jump = function (e) {
+      var a = e.target.closest && e.target.closest('a[href*="#"]'); if (!a || e.defaultPrevented) return;
+      var id = (a.getAttribute('href') || '').split('#')[1]; if (!id || (a.pathname && a.pathname !== location.pathname)) return;
+      var el = document.getElementById(id), s = el && el.closest('.jn-s'); if (!s) return;
+      var off = s.getBoundingClientRect().top - s.parentNode.getBoundingClientRect().top; if (Math.abs(off) < 2) return;
+      e.preventDefault(); e.stopPropagation();
+      var y = Math.max(0, Math.round((window.pageYOffset || 0) + el.getBoundingClientRect().top - off - (el === s ? T.navH() : 84)));
+      if (T.lenis) T.lenis.scrollTo(y, { duration: 1.1 }); else window.scrollTo({ top: y, behavior: 'smooth' });
+    };
+    document.addEventListener('click', jump, true);
+    /* the darkening follows the scroll; set up once the page's own held scenes exist, so it is measured after them */
+    var ST = window.ScrollTrigger;
+    if (!g || !ST) return;
+    ST.addEventListener('refreshInit', function () { root.classList.add('jn-measure'); });
+    ST.addEventListener('refresh', function () { root.classList.remove('jn-measure'); });
+    var later = function () {
+      list.forEach(function (j) {
+        var box = j.nx.parentNode && j.nx.parentNode.classList.contains('jn') ? j.nx.parentNode : j.nx, was = false;
+        /* an object riding on this section's top edge fades before it reaches the menu */
+        if (j.ride.length) g.to(j.ride, { opacity: 0, ease: 'none', scrollTrigger: { trigger: j.w, start: 'top 30%', end: 'top 12%', scrub: true } });
+        /* from the moment the section holds (the next one's top edge is then at the foot of what stays in view) */
+        var hold = function () {
+          var bar = document.getElementById('mbar'), nav = T.navH(), line = (window.innerHeight - (bar ? bar.offsetHeight : 0)) * (1 - j.q);
+          return 'top ' + Math.round(nav + Math.min(j.s.offsetHeight, line - nav)) + 'px';
+        };
+        g.fromTo(j.dim, { opacity: 0 }, { opacity: .5, ease: 'none',
+          scrollTrigger: { trigger: box, start: hold, end: function () { return 'top ' + T.navH() + 'px'; }, scrub: true, invalidateOnRefresh: true,
+            onUpdate: function (self) {
+              var c = self.progress > .6; if (c === was) return; was = c;
+              j.s.classList.toggle('is-covered', c);
+              try { j.s.dispatchEvent(new CustomEvent('truvia:cover', { detail: c })); } catch (e) {}
+            } } });
+      });
+    };
+    var ran = false, once = function () { if (!ran) { ran = true; later(); } };
+    if (document.readyState === 'complete') once(); else { document.addEventListener('DOMContentLoaded', once); window.addEventListener('load', once); }
+  };
+  T.joins();
+
   if (!g) return;
   ['ScrollTrigger', 'SplitText', 'Draggable', 'InertiaPlugin'].forEach(function (p) { if (window[p]) g.registerPlugin(window[p]); });
   /* phones: the address bar sliding away changes the screen height on every scroll; held scenes must not be
