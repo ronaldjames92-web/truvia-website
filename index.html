@@ -479,10 +479,11 @@ src="https://www.facebook.com/tr?id=1937357283786150&ev=PageView&noscript=1"
     <div class="dh-scene is-on" data-bg="au" data-lx=".35" data-ly=".45" style="--ar:1.849;--fy:1;--fx:.4;--wy:.4;--wk:.2315;">
       <div class="dh-view">
         <div class="dh-cam"><div class="dh-arc"><div class="dh-par"><div class="dh-zoom">
-          <img class="dh-ph" src="uploads/hero/au-bg-2400.webp" srcset="uploads/hero/au-bg-1200.webp 1200w, uploads/hero/au-bg-2400.webp 2400w" sizes="(max-width:860px) 200vw, 100vw" width="2400" height="1298" alt="" fetchpriority="high" decoding="async">
+          <!-- computers also get a 4K copy (3840 wide); phones keep the two lighter sizes -->
+          <picture><source media="(min-width:861px)" srcset="uploads/hero/au-bg-1200.webp 1200w, uploads/hero/au-bg-2400.webp 2400w, uploads/hero/au-bg-3840.webp 3840w" sizes="max(100vw, 185vh)"><img class="dh-ph" src="uploads/hero/au-bg-2400.webp" srcset="uploads/hero/au-bg-1200.webp 1200w, uploads/hero/au-bg-2400.webp 2400w" sizes="(max-width:860px) 200vw, 100vw" width="2400" height="1298" alt="" fetchpriority="high" decoding="async"></picture>
           <div class="dh-sky"></div>
           <div class="dh-word"><div class="dh-word-in"><span class="w">Australia</span></div></div>
-          <img class="dh-ph" src="uploads/hero/au-fg-2400.webp" srcset="uploads/hero/au-fg-1200.webp 1200w, uploads/hero/au-fg-2400.webp 2400w" sizes="(max-width:860px) 200vw, 100vw" width="2400" height="1298" alt="" decoding="async">
+          <picture><source media="(min-width:861px)" srcset="uploads/hero/au-fg-1200.webp 1200w, uploads/hero/au-fg-2400.webp 2400w, uploads/hero/au-fg-3840.webp 3840w" sizes="max(100vw, 185vh)"><img class="dh-ph" src="uploads/hero/au-fg-2400.webp" srcset="uploads/hero/au-fg-1200.webp 1200w, uploads/hero/au-fg-2400.webp 2400w" sizes="(max-width:860px) 200vw, 100vw" width="2400" height="1298" alt="" decoding="async"></picture>
         </div></div></div></div>
       </div>
       <div class="dh-shade"></div>
