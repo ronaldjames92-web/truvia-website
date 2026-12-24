@@ -795,96 +795,186 @@
     if (near) g.fromTo(near, { yPercent: 40, rotate: 10 }, { yPercent: -46, rotate: 34, ease: 'none', scrollTrigger: { trigger: r, start: 'top bottom', end: 'bottom top', scrub: .6 } });
   }
 
-  /* ── 11 · contact: the form is a sheet of paper that slides up onto the scene and settles. Beside it stands
-     the chosen country: its name in giant letters, its landmark and a leaf. Picking a destination, in the row of
-     three or in the form's own field, changes the whole section together. ── */
+  /* ── 11 · contact: the form is a small stack of paper that slides up onto the page. It asks one thing at a time:
+     where to, what you do, how to reach you. Each answer is dealt off the stack, the question beside it changes,
+     the answers are written down and the tool of the chosen trade lands next to the stack. Every field, the
+     address the form posts to and its own send script are untouched: the two choices still fill the form's own
+     Destination and Occupation fields. ── */
   function contact() {
     var r = $('.ct'); if (!r) return;
-    var box = $('.ct-r', r), f = $('.ct-form', r), back = $('.ct-back', r);
+    var box = $('.ct-r', r), f = $('.ct-form', r), back = $('.ct-back', r), left = $('.ct-l', r);
     var ph = mq('(max-width: 860px)');
     if (on && box && f) {
       var st = { trigger: box, start: 'top bottom', end: ph ? 'top 52%' : 'top 24%', scrub: .5 };
       g.fromTo(f, { y: ph ? 90 : 170, rotate: ph ? 1.4 : 2.4 }, { y: 0, rotate: 0, ease: 'none', scrollTrigger: st });
       if (back) g.fromTo(back, { x: ph ? -3 : -12, y: ph ? 150 : 290, rotate: ph ? -5 : -8 }, { x: ph ? -3 : -12, y: ph ? 8 : 10, rotate: ph ? -1.7 : -2.4, ease: 'none', scrollTrigger: st });
     }
+    if (!f || !left || !box) return;
+    var selD = $('select[name="destination"]', f), selO = $('select[name="occupation"]', f), lead = $('.ct-lead', left);
+    if (!selD || !selO || !$('.ct-fh', f)) return;
 
-    var pick = $('.ct-pick', r), scene = $('.ct-scene', r); if (!pick || !scene) return;
-    var NAME = { au: 'Australia', ca: 'Canada', nz: 'New Zealand' }, INK = { au: '#0A1A30', ca: '#06262E', nz: '#0B2419' };
-    var btns = $$('button', pick), wash = $('.ct-wash', r), sel = $('select[name="destination"]', r);
-    var cur = r.getAttribute('data-dest') || 'au', tl = null, hit = 0, touched = false;
-    var el = function (k, d) { return $('.ct-' + k + '[data-d="' + d + '"]', scene); };
-    var move = on && !!g;
-    pick.hidden = false;
+    var move = on && !!g, cur = 0, tl = null, timer = 0, sels = [selD, selO];
+    var Q = [['Where would you', 'like to go?'], ['What do', 'you do?'], ['How do we', 'reach you?']];
+    var NAMES = ['Destination', 'Occupation', 'Your details'];
+    var REST = [{ x: 0, y: 0, rotate: 0 }, { x: -10, y: 9, rotate: -2.2 }, { x: 8, y: 14, rotate: 1.7 }];
+    /* the tool that lands beside the stack, by position in the form's own Occupation list */
+    var TOOL = { hardhat: ['hardhat-front-500', 592, 500], steth: ['steth-front-780', 217, 780], laptop: ['laptop-front-460', 662, 460], calc: ['calc-front-600', 427, 600], helmet: ['helmet-front-620', 431, 620], toque: ['toque-front-620', 505, 620] };
+    var BY = { 1: 'hardhat', 2: 'steth', 3: 'steth', 4: 'steth', 5: 'laptop', 6: 'calc', 7: 'laptop', 10: 'helmet', 11: 'hardhat', 13: 'steth', 14: 'laptop', 15: 'toque', 18: 'laptop' };
+    function mk(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+    function btn(cls) { var b = mk('button', cls); b.type = 'button'; return b; }
 
-    $$('.ct-word', scene).forEach(function (w) {                 // one span a letter, so the name can change letter by letter
-      var t = w.textContent; w.textContent = '';
-      t.split('').forEach(function (ch) { var s = document.createElement('span'); s.textContent = ch === ' ' ? '\u00a0' : ch; w.appendChild(s); });
+    /* the three sheets */
+    var sheets = [], ins = [], nexts = [];
+    [0, 1, 2].forEach(function (i) {
+      var s = mk('div', 'cv-sheet'), inn = mk('div', 'cv-in'), top = mk('div', 'cv-top'), bk = btn('cv-bk');
+      bk.innerHTML = '<span aria-hidden="true">\u2190</span> Back'; bk.hidden = !i;
+      bk.addEventListener('click', function (e) { go(i - 1, e.detail === 0); });
+      top.appendChild(bk); top.appendChild(mk('span', 'cv-tag', '0' + (i + 1) + ' / 03'));
+      inn.appendChild(top); s.appendChild(inn); sheets.push(s); ins.push(inn);
     });
+    var oldRow = selD.parentNode.parentNode;
+    sels.forEach(function (sel, i) {
+      var fld = sel.parentNode, lab = $('label', fld), grp = mk('div', 'cv-opts ' + (i ? 'cv-grid' : 'cv-big'));
+      fld.classList.add('cv-f'); if (lab) lab.classList.add('cv-title');
+      grp.setAttribute('role', 'group'); grp.setAttribute('aria-label', NAMES[i]);
+      Array.prototype.forEach.call(sel.options, function (o, k) {
+        if (!o.value) return;
+        var b = btn('cv-o'), t = o.text, cut = i ? t.indexOf(' (') : -1;
+        b.setAttribute('aria-pressed', 'false'); b._v = o.value; b._k = k; b._t = cut > 0 ? t.slice(0, cut) : t;
+        b.appendChild(mk('span', 'cv-ot', b._t));
+        if (cut > 0) { b.appendChild(mk('small', 'cv-os', t.slice(cut + 2).replace(/\)$/, ''))); b.title = t; }
+        if (!i) { var ar = mk('span', 'cv-oa', '\u2192'); ar.setAttribute('aria-hidden', 'true'); b.appendChild(ar); }
+        b.addEventListener('click', function (e) { choose(i, b, e.detail === 0); });
+        grp.appendChild(b);
+      });
+      sel.classList.add('cv-native'); sel.tabIndex = -1; sel.setAttribute('aria-hidden', 'true');
+      fld.appendChild(grp); ins[i].appendChild(fld);
+      var nx = btn('cv-nx'); nx.innerHTML = 'Next <span aria-hidden="true">\u2192</span>'; nx.hidden = true;
+      nx.addEventListener('click', function (e) { go(i + 1, e.detail === 0); });
+      ins[i].appendChild(nx); nexts.push(nx);
+    });
+    if (oldRow && oldRow !== f && !oldRow.children.length) oldRow.parentNode.removeChild(oldRow);
+    Array.prototype.slice.call(f.children).forEach(function (el) {
+      if (el.tagName === 'INPUT') return;                      // the hidden fields stay where they are
+      ins[2].appendChild(el);
+    });
+    sheets.forEach(function (s) { f.appendChild(s); });
+    f.classList.add('cv-on'); box.classList.add('cv-r'); left.classList.add('cv-l');
 
-    function mark(d) {
-      btns.forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-d') === d ? 'true' : 'false'); });
-      r.setAttribute('data-dest', d);
+    /* beside the stack: progress, the question, the answers, and where the tool lands */
+    var cv = mk('div', 'cv');
+    cv.innerHTML = '<div class="cv-prog" aria-hidden="true"><span class="cv-cnt"><b>01</b> / 03</span><span class="cv-bars"><i></i><i></i><i></i></span></div>' +
+      '<div class="cv-qs" aria-live="polite">' + Q.map(function (q) { return '<p class="cv-q"><span class="cv-ln"><span>' + q[0] + '</span></span><span class="cv-ln cv-ac"><span>' + q[1] + '</span></span></p>'; }).join('') + '</div>' +
+      '<ol class="cv-ans">' + NAMES.map(function (n, i) { return '<li><button type="button"><span class="cv-an">0' + (i + 1) + '</span><span class="cv-al">' + n + '</span><span class="cv-av"></span></button></li>'; }).join('') + '</ol>' +
+      '<div class="cv-stage" aria-hidden="true"><span class="cv-float"></span></div>';
+    if (lead && lead.nextSibling) left.insertBefore(cv, lead.nextSibling); else left.appendChild(cv);
+    var qs = $$('.cv-q', cv), rows = $$('.cv-ans li', cv), bars = $$('.cv-bars i', cv), cnt = $('.cv-cnt b', cv), stage = $('.cv-float', cv), obj = null, objKey = '';
+    rows.forEach(function (li, i) { $('button', li).addEventListener('click', function (e) { if (i <= reach()) go(i, e.detail === 0); }); });
+
+    function reach() { return !selD.value ? 0 : !selO.value ? 1 : 2; }
+    function paint() {                                          // everything that only needs classes and text
+      var mx = reach();
+      sheets.forEach(function (s, i) {
+        s.classList.remove('is-cur', 'is-n1', 'is-n2', 'is-done', 'is-out', 'is-in');
+        s.classList.add(i < cur ? 'is-done' : i === cur ? 'is-cur' : i === cur + 1 ? 'is-n1' : 'is-n2');
+      });
+      qs.forEach(function (q, i) { q.classList.toggle('is-on', i === cur); if (i === cur) q.removeAttribute('aria-hidden'); else q.setAttribute('aria-hidden', 'true'); });
+      rows.forEach(function (li, i) {
+        li.classList.toggle('is-cur', i === cur); li.classList.toggle('is-done', i !== cur && i < 2 && !!sels[i].value);
+        $('button', li).disabled = i > mx;
+      });
+      bars.forEach(function (b, i) { b.classList.toggle('is-on', i <= cur); });
+      cnt.textContent = '0' + (cur + 1);
+      nexts.forEach(function (n, i) { n.hidden = !sels[i].value; });
     }
-    function still(d) {                                           // no motion: the new scene simply replaces the old one
-      ['word', 'land', 'leaf'].forEach(function (k) { ['au', 'ca', 'nz'].forEach(function (x) { var e = el(k, x); if (e) e.classList.toggle('is-on', x === d); }); });
-      mark(d); cur = d;
+    function write(i, text) {                                   // an answer is written on its line
+      var av = $('.cv-av', rows[i]), sp = mk('span', '', text);
+      av.textContent = ''; if (text) av.appendChild(sp);
+      rows[i].classList.toggle('has-v', !!text);
+      if (move && text) g.fromTo(sp, { yPercent: 110 }, { yPercent: 0, duration: .6, ease: 'expo.out', clearProps: 'all' });
     }
-    function fill(d) {                                            // the form's own field follows the row of three
-      if (!sel) return;
-      sel.value = NAME[d];
-      var p = sel.parentNode; p.classList.add('ct-hit'); clearTimeout(hit); hit = setTimeout(function () { p.classList.remove('ct-hit'); }, 1100);
+    function tool(k) {                                          // the tool of the trade lands beside the stack
+      var key = BY[k] || '';
+      if (key === objKey) return; objKey = key;
+      var old = obj; obj = null;
+      if (old) { if (move) g.to(old, { y: 46, autoAlpha: 0, duration: .32, ease: 'power2.in', onComplete: function () { if (old.parentNode) old.parentNode.removeChild(old); } }); else stage.removeChild(old); }
+      if (!key) return;
+      var t = TOOL[key], im = new Image();
+      im.className = 'cv-obj'; im.alt = ''; im.width = t[1]; im.height = t[2]; im.decoding = 'async'; im.draggable = false;
+      im.src = 'uploads/tools/' + t[0] + '.webp';
+      stage.appendChild(im); obj = im;
+      if (move) g.fromTo(im, { y: -90, rotate: -19, autoAlpha: 0 }, { y: 0, rotate: -7, autoAlpha: 1, duration: 1, delay: .2, ease: 'expo.out', clearProps: 'transform,opacity,visibility' });
     }
-    function go(d, x, y) {
-      if (!NAME[d] || d === cur) return;
-      if (!move) { still(d); return; }
+    function sync(i) {                                          // the buttons follow the form's own field
+      var sel = sels[i], hit = null;
+      $$('.cv-o', ins[i]).forEach(function (b) { var is = b._v === sel.value; b.setAttribute('aria-pressed', is ? 'true' : 'false'); if (is) hit = b; });
+      write(i, hit ? hit._t : '');
+      if (i === 1) tool(hit ? hit._k : 0);
+    }
+    function choose(i, b, keys) {
+      var sel = sels[i];
+      sel.value = b._v; sel.dispatchEvent(new Event('change', { bubbles: true }));
+      clearTimeout(timer); timer = setTimeout(function () { go(i + 1, keys); }, move ? 420 : 60);
+    }
+    sels.forEach(function (sel, i) { sel.addEventListener('change', function () { sync(i); paint(); }); });
+    f.addEventListener('reset', function () { setTimeout(function () { sync(0); sync(1); paint(); }, 0); });
+    /* a required answer that is still missing on an earlier sheet: go back to that sheet */
+    f.addEventListener('invalid', function (e) {
+      for (var i = 0; i < 2; i++) if (e.target === sels[i] && cur > i) { var n = i; setTimeout(function () { if (cur > n) go(n); }, 0); return; }
+    }, true);
+
+    function size() {                                           // every sheet is as tall as the tallest one
+      var h = 0; f.style.height = '0px';
+      sheets.forEach(function (s, i) { var cs = getComputedStyle(s); h = Math.max(h, ins[i].offsetHeight + parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom)); });
+      h = Math.ceil(h); f.style.height = h + 'px';
+      if (size.h && Math.abs(size.h - h) > 2 && ST) ST.refresh();
+      size.h = h;
+    }
+    function go(n, keys) {
+      clearTimeout(timer);
+      n = clamp(n, 0, Math.min(2, reach()));
+      if (n === cur) return;
       if (tl) tl.progress(1);
-      var old = cur; cur = d;
-      var oW = el('word', old), nW = el('word', d), oL = el('land', old), nL = el('land', d), oF = el('leaf', old), nF = el('leaf', d);
-      var b = r.getBoundingClientRect(), vh = window.innerHeight;
-      var cx = clamp(x - b.left, 0, b.width), cy = y - b.top, t0 = Math.max(0, -b.top), t1 = Math.min(b.height, vh - b.top);
-      var R = Math.sqrt(Math.pow(Math.max(cx, b.width - cx), 2) + Math.pow(Math.max(cy - t0, t1 - cy), 2)) + 60;
-      wash.style.background = INK[old];
-      mark(d);
-      [nW, nL, nF].forEach(function (e) { e.classList.add('is-on'); });
-      var done = function () {
-        [oW, oL, oF].forEach(function (e) { e.classList.remove('is-on'); });
-        g.set([oW.children, nW.children, oL, nL, oF, nF, wash], { clearProps: 'all' });
-        tl = null;
+      var was = cur, fwd = n > was, out = sheets[was], inn = sheets[n], oldQ = qs[was], newQ = qs[n];
+      cur = n; paint();
+      var top = f.getBoundingClientRect().top;                  // keep the top of the stack on screen
+      if (top < NAV + 6) { var y = window.pageYOffset + top - NAV - 16; if (T.lenis) T.lenis.scrollTo(y, { duration: .7 }); else window.scrollTo(0, y); }
+      if (keys) { var first = $('.cv-o[aria-pressed="true"], .cv-o, input:not([type=hidden]):not([type=checkbox])', ins[n]); if (first) first.focus({ preventScroll: true }); }
+      if (!move) return;
+      var kids = Array.prototype.slice.call(ins[n].children), done = function () {
+        paint();
+        g.set(sheets.concat(kids, $$('.cv-ln>span', cv)), { clearProps: 'transform,opacity,visibility' });
+        oldQ.style.visibility = ''; tl = null;
       };
       tl = g.timeline({ onComplete: done });
-      tl.fromTo(wash, { '--cx': cx + 'px', '--cy': cy + 'px', '--r': '0px', opacity: 1 }, { '--r': R + 'px', duration: 1.05, ease: 'power2.inOut' }, 0)
-        .to(oW.children, { yPercent: -34, opacity: 0, duration: .4, ease: 'power2.in', stagger: .016 }, 0)
-        .fromTo(nW.children, { yPercent: 48, opacity: 0 }, { yPercent: 0, opacity: 1, duration: .75, ease: 'expo.out', stagger: .03 }, .22)
-        .to(oL, { yPercent: 24, opacity: 0, duration: .42, ease: 'power2.in' }, 0)
-        .fromTo(nL, { yPercent: 38, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 1.05, ease: 'expo.out' }, .26)
-        .to(oF, { xPercent: -46, yPercent: 30, rotate: '-=26', opacity: 0, duration: .45, ease: 'power2.in' }, 0)
-        .fromTo(nF, { xPercent: -52, yPercent: 36, rotate: '-=30', opacity: 0 }, { xPercent: 0, yPercent: 0, rotate: '+=30', opacity: .96, duration: 1.15, ease: 'expo.out' }, .3);
+      if (fwd) {                                                // the answered sheet is dealt off to the right
+        out.classList.remove('is-done'); out.classList.add('is-out');
+        tl.fromTo(out, { x: 0, y: 0, rotate: 0, xPercent: 0, yPercent: 0, autoAlpha: 1 }, { xPercent: 78, yPercent: 9, rotate: 10, duration: .55, ease: 'power2.in' }, 0)
+          .set(out, { autoAlpha: 0 })
+          .fromTo(inn, Object.assign({}, REST[n - was]), { x: 0, y: 0, rotate: 0, duration: .75, ease: 'expo.out' }, .2);
+      } else {                                                  // going back: the earlier sheet is laid on top again
+        inn.classList.add('is-in');
+        tl.fromTo(inn, { xPercent: 78, yPercent: 9, rotate: 10 }, { xPercent: 0, yPercent: 0, rotate: 0, duration: .75, ease: 'expo.out' }, 0)
+          .fromTo(out, { x: 0, y: 0, rotate: 0 }, Object.assign({ duration: .6, ease: 'power3.out' }, REST[was - n]), 0);
+      }
+      sheets.forEach(function (s, i) {                          // the sheets still waiting shift in the stack
+        if (s === out || s === inn) return;
+        var a = i - was, b = i - n;
+        if (a > 0 && a < 3 && b > 0 && b < 3) tl.fromTo(s, Object.assign({}, REST[a]), Object.assign({ duration: .6, ease: 'power3.out' }, REST[b]), fwd ? .2 : 0);
+      });
+      tl.fromTo(kids, { y: 16, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: .55, ease: 'power3.out', stagger: .04 }, fwd ? .34 : .16);
+      oldQ.style.visibility = 'visible';
+      tl.fromTo($$('.cv-ln>span', oldQ), { yPercent: 0 }, { yPercent: fwd ? -108 : 108, duration: .4, ease: 'power2.in', stagger: .05 }, 0)
+        .fromTo($$('.cv-ln>span', newQ), { yPercent: fwd ? 108 : -108 }, { yPercent: 0, duration: .8, ease: 'expo.out', stagger: .07 }, .3);
     }
 
-    btns.forEach(function (b) {
-      b.addEventListener('click', function (e) {
-        var q = b.getBoundingClientRect(), d = b.getAttribute('data-d');
-        touched = true; fill(d);
-        go(d, e.clientX || q.left + q.width / 2, e.clientY || q.top + q.height / 2);
-      });
-    });
-    if (sel) sel.addEventListener('change', function () {
-      var d = sel.value === 'Australia' ? 'au' : sel.value === 'Canada' ? 'ca' : sel.value === 'New Zealand' ? 'nz' : '';
-      var q = sel.getBoundingClientRect();
-      touched = true; if (d) go(d, q.left + q.width / 2, q.top + q.height / 2);
-    });
-
-    if (!move) return;
-    /* the scene opens on the country the visitor last looked at in the hero */
-    ST.create({ trigger: r, start: 'top bottom', onEnter: function () {
-      var hd = document.getElementById('dhero'), d = hd && hd.getAttribute('data-dest');
-      if (!touched && NAME[d] && d !== cur && !tl) still(d);
-    } });
-    /* depth while the page scrolls: the name drifts slowly, the landmark rises to its place, the leaf moves fastest */
-    var words = $('.ct-words', scene), lands = $$('.ct-land', scene), leaves = $$('.ct-leaf', scene);
-    g.fromTo(words, { y: ph ? 26 : 70 }, { y: ph ? -14 : -36, ease: 'none', scrollTrigger: { trigger: scene, start: 'top bottom', end: 'bottom top', scrub: .5 } });
-    g.fromTo(lands, { y: ph ? 34 : 90 }, { y: 0, ease: 'none', scrollTrigger: { trigger: scene, start: 'top bottom', end: ph ? 'top 46%' : 'top 22%', scrub: .5 } });
-    g.fromTo(leaves, { y: ph ? 60 : 150 }, { y: ph ? -70 : -120, ease: 'none', scrollTrigger: { trigger: scene, start: 'top bottom', end: 'bottom top', scrub: .4 } });
+    sync(0); sync(1); paint(); size();
+    var wide = window.innerWidth, rz = 0;
+    window.addEventListener('resize', function () { if (window.innerWidth === wide) return; wide = window.innerWidth; clearTimeout(rz); rz = setTimeout(size, 160); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(size);
+    window.addEventListener('load', size);
+    if (window.MutationObserver) ['ctaFollowPrompt', 'ctaFormError'].forEach(function (id) { var el = document.getElementById(id); if (el) new MutationObserver(size).observe(el, { attributes: true, attributeFilter: ['style'] }); });
+    if (move) ST.create({ trigger: r, start: 'top bottom', end: 'bottom top', onToggle: function (s) { cv.classList.toggle('is-live', s.isActive); } });
   }
 
   /* ── 12 · footer: the giant word rises from the bottom edge; the film inside its letters is set up in motion.js ── */
