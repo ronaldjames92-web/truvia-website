@@ -58,6 +58,11 @@
   var ST = window.ScrollTrigger, on = !!(g && ST) && !T.reduce;
 
   /* questions: the photograph opens under the heading and drifts; a leaf passes in front */
+  /* questions: opening one closes the one that was open (every page) */
+  document.addEventListener('toggle', function (e) {
+    var d = e.target; if (!d || !d.open || !d.classList || !d.classList.contains('faq-item') || !d.parentNode) return;
+    [].forEach.call(d.parentNode.querySelectorAll('details.faq-item[open]'), function (o) { if (o !== d) o.open = false; });
+  }, true);
   T.faq = function () {
     var r = document.querySelector('.fq2'); if (!r || !on || T.faqDone) return; T.faqDone = true;
     var ph = r.querySelector('.fq-ph'), img = r.querySelector('.fq-pi img'), near = r.querySelector('.fq-near'); if (!ph) return;

@@ -238,6 +238,35 @@
       if (i > 0) rise(tl, p, i - 1);
     });
     rise(g.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: stack, start: 'top bottom', end: 'top top+=' + NAV, scrub: .35 } }), ps[0], 0);
+    /* when the scrolling stops between two panels the page settles on one of them, so a panel is never left half
+       covered and its film always plays. Any real move towards the next panel carries on to it (one notch of a
+       mouse wheel is enough), so the page never pulls back against the hand */
+    var trig = tl.scrollTrigger, dir = 1, lastY = window.pageYOffset, touching = false, tWheel = 0, tScroll = 0;
+    var settle = function () {
+      if (touching) return;
+      var a = trig.start, step = (trig.end - a) / (n - 1); if (!(step > 0)) return;
+      var L = T.lenis, y = L && typeof L.targetScroll === 'number' ? L.targetScroll : window.pageYOffset,
+          f = (y - a) / step, base = Math.floor(f), frac = f - base, k;
+      if (f < 0) { if (dir < 0 || f < -.55) return; k = 0; }                 // arriving: the first panel is over half way in
+      else if (f > n - 1) { if (dir > 0 || f > n - 1 + .6) return; k = n - 1; } // coming back up onto the last panel
+      else k = dir > 0 ? (frac > .035 ? base + 1 : base) : (frac < .965 ? base : base + 1);
+      var to = Math.round(a + Math.max(0, Math.min(n - 1, k)) * step);
+      if (Math.abs(to - window.pageYOffset) < 2 && Math.abs(to - y) < 2) return;
+      if (L) L.scrollTo(to, { duration: .95, easing: function (t) { return 1 - Math.pow(1 - t, 3); } });
+      else window.scrollTo({ top: to, behavior: 'smooth' });
+    };
+    window.addEventListener('wheel', function (e) {
+      if (e.ctrlKey || !e.deltaY) return; dir = e.deltaY > 0 ? 1 : -1;
+      clearTimeout(tWheel); tWheel = setTimeout(settle, 130);
+    }, { passive: true });
+    window.addEventListener('scroll', function () {
+      var y = window.pageYOffset; if (y !== lastY) { if (!T.lenis) dir = y > lastY ? 1 : -1; lastY = y; }
+      clearTimeout(tScroll); tScroll = setTimeout(settle, 170);
+    }, { passive: true });
+    window.addEventListener('touchstart', function () { touching = true; clearTimeout(tScroll); }, { passive: true });
+    ['touchend', 'touchcancel'].forEach(function (ev) {
+      window.addEventListener(ev, function (e) { touching = e.touches && e.touches.length > 0; if (!touching) { clearTimeout(tScroll); tScroll = setTimeout(settle, 170); } }, { passive: true });
+    });
     ST.create({ trigger: stack, start: 'top 58%', onEnter: function () { entered = true; sync(); }, onLeaveBack: function () { entered = false; sync(); } });
     new IntersectionObserver(function (es) { inView = es[0].isIntersecting; sync(); }, { rootMargin: '30% 0px' }).observe(stack);
     /* the first film is fetched ahead of time, so it is already running when its panel arrives:

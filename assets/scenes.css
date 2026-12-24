@@ -750,10 +750,7 @@ html.jn-on #rail,html.jn-on #testi-section,html.jn-on #faq{border-radius:34px 34
 /* the questions open and close and the form has to stay within reach, so neither is held: the form's section
    simply arrives as a navy sheet whose shoulders lie over the foot of the questions */
 html.jn-on #contact{border-radius:34px 34px 0 0;margin-top:-34px;}
-.jn>.rk-ride{left:56.5%;width:clamp(120px,12.5vw,214px);transform:translateY(-91%) rotate(-5deg);transform-origin:50% 100%;filter:drop-shadow(0 18px 22px rgba(5,8,13,.38));}
 @media(max-width:860px){
   html.jn-on #rail,html.jn-on #testi-section,html.jn-on #faq{border-radius:24px 24px 0 0;}
   html.jn-on #contact{border-radius:24px 24px 0 0;margin-top:-24px;}
-  /* a phone panel is words from edge to edge, so the hat would pass over them: the sheet arrives without it */
-  html.jn-on .jn>.rk-ride{display:none;}
 }
