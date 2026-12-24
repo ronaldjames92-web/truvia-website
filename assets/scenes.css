@@ -215,6 +215,48 @@
 .sc.pf3-l4 img.pf3-leaf{filter:none;}
 @media(max-width:860px){.sc.pf3-l4 img.pf3-leaf{top:-43vw;right:-30%;}}
 
+/* look 6 (REVIEW ONLY): three doors over the daylight film; no giant word */
+.pf3-l6 .pf3-idx,.pf3-l6 .pf3-beats{display:none !important;}
+.pf3-l6 .pf3-h,.pf3-l6 .pf3-in>.pf-k{position:absolute !important;width:1px;height:1px !important;overflow:hidden;clip-path:inset(50%);white-space:nowrap;margin:0;}
+.pf3-l6 .pf3-shade{background:linear-gradient(180deg,rgba(8,20,40,.5) 0,rgba(8,20,40,0) 130px);}
+.pf3-l6.is-js .pf3-in{padding:0;}
+.sc.pf3-l6 img.pf3-leaf{z-index:5;}
+.pf3-doors{position:absolute !important;inset:0;display:flex;}
+.pf3-door{position:relative;flex:1 1 0;min-width:0;min-height:0;overflow:hidden;cursor:pointer;border-left:1px solid rgba(255,255,255,.36);}
+.pf3-door:first-child{border-left:0;}
+.pf3-door.is-open{cursor:default;}
+.pf3-door::before,.pf3-door::after{content:"";position:absolute;inset:0;pointer-events:none;transition:opacity .9s var(--tv-ease);}
+.pf3-door::before{background:rgba(8,20,40,.66);}
+.pf3-door::after{background:linear-gradient(180deg,rgba(8,20,40,.18) 0%,rgba(8,20,40,0) 20%,rgba(8,20,40,.06) 36%,rgba(8,20,40,.8) 74%,rgba(6,16,31,.93) 100%);opacity:0;}
+.pf3-door.is-open::before{opacity:0;}
+.pf3-door.is-open::after{opacity:1;}
+@media(hover:hover) and (pointer:fine){.pf3-door:not(.is-open):hover::before{opacity:.74;}}
+.pf3-dv{position:absolute;z-index:1;left:0;bottom:0;width:var(--cw,12.5vw);padding-bottom:clamp(84px,9.4vh,104px);display:flex;flex-direction:column;align-items:center;gap:20px;color:#fff;}
+.pf3-dv span{writing-mode:vertical-rl;transform:rotate(180deg);font-family:var(--tv-display);text-transform:uppercase;font-size:clamp(30px,3.3vw,58px);line-height:1;letter-spacing:.012em;white-space:nowrap;}
+.pf3-dv b,.pf3-dk b{font-family:var(--tv-display);font-weight:400;font-size:15px;letter-spacing:.1em;color:var(--tv-gold-l);}
+.pf3-dc{position:absolute;z-index:1;left:0;top:0;bottom:0;width:var(--ow,75vw);display:flex;flex-direction:column;justify-content:flex-end;padding:0 clamp(24px,3.3vw,60px) clamp(34px,5.8vh,66px);color:#fff;visibility:hidden;}
+.pf3-dk{display:flex;align-items:center;gap:16px;margin:0;font-size:12.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--tv-gold-l);}
+.pf3-dk b{color:#fff;}
+.pf3-dh{margin-top:12px;font-family:var(--tv-display);text-transform:uppercase;font-size:clamp(54px,7vw,132px);line-height:1;letter-spacing:.004em;}
+.pf3-dh span{display:block;overflow:hidden;}
+.pf3-dh i{display:block;font-style:normal;will-change:transform;}
+.pf3-l6.is-js .pf3-b{position:static;inset:auto;display:block;margin:clamp(22px,3.6vh,44px) 0 0;}
+.pf3-l6 .pf-stats li b{font-size:clamp(46px,5.2vw,96px);}
+.pf3-l6 .pf-say{font-size:clamp(22px,2.3vw,40px);max-width:24em;}
+@media(max-width:860px){
+  .pf3-doors{flex-direction:column;top:var(--tnh,68px);bottom:62px;}
+  .pf3-door{border-left:0;border-top:1px solid rgba(255,255,255,.36);}
+  .pf3-door::after{background:linear-gradient(180deg,rgba(8,20,40,.22) 0%,rgba(8,20,40,.5) 22%,rgba(8,20,40,.84) 52%,rgba(6,16,31,.94) 100%);}
+  .pf3-dv{top:0;bottom:auto;width:100%;height:var(--cw,70px);padding:0 22px;flex-direction:row-reverse;justify-content:flex-end;align-items:center;gap:14px;}
+  .pf3-dv span{writing-mode:horizontal-tb;transform:none;font-size:30px;}
+  .pf3-dc{width:100%;bottom:auto;height:var(--ow,70vh);padding:0 22px 24px;}
+  .pf3-dh{font-size:clamp(50px,15vw,66px);margin-top:8px;}
+  .pf3-dk{font-size:10.5px;letter-spacing:.13em;gap:12px;white-space:nowrap;}
+  .pf3-l6.is-js .pf3-b{margin-top:18px;}
+  .pf3-l6 .pf-stats li b{font-size:clamp(54px,17vw,80px);}
+  .pf3-l6 .pf-say{font-size:clamp(20px,5.6vw,25px);}
+}
+
 /* ───────── 3 · Visa pathways: full-screen panels that stack, each over a short film of a real place ───────── */
 .pw{background:var(--tv-paper);--navh:68px;}
 .pw-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;padding-top:clamp(28px,4vw,64px);padding-bottom:clamp(26px,3.4vw,48px);}

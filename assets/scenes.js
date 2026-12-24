@@ -23,9 +23,10 @@
     var small = mq('(max-width: 860px)'), last = beats.length - 1;
 
     /* REVIEW ONLY: other looks of this scene, chosen in the address (?look=2 … 5), for the owner to compare.
-       2 the night film with a lighter shade · 3 a daylight film of Sydney · 4 paper, the film inside the letters · 5 a dusk film */
-    var look = +((location.search.match(/[?&]look=([2-5])/) || [])[1] || 1), paper = look === 4;
-    var other = { 3: 'gsm-hero', 4: 'gsm-hero', 5: 'pw-482' }[look];
+       2 the night film with a lighter shade · 3 a daylight film of Sydney · 4 paper, the film inside the letters · 5 a dusk film ·
+       6 no giant word: three doors over the daylight film, the open one carries the words */
+    var look = +((location.search.match(/[?&]look=([2-6])/) || [])[1] || 1), paper = look === 4;
+    var other = { 3: 'gsm-hero', 4: 'gsm-hero', 5: 'pw-482', 6: 'gsm-hero' }[look];
     if (look > 1) r.classList.add('pf3-l' + look);
     if (other && film) {
       var pic = $('img', film), vid = $('video', film);
@@ -126,13 +127,57 @@
     /* one beat on stage at a time: its word rises letter by letter, its proof follows */
     var kids = beats.map(function (b) { return $$('li, .pf-say', b); });
     var cur = -1, seen = false, p = 0;
+
+    /* look 6: three doors side by side over the film (stacked on a phone). The open door is wide and carries
+       its word and proof; the closed ones are narrow, tinted, and show only their word. A click opens a door. */
+    var doors = null, dwrap = null, dv = [], dc = [], dht = [], N = 6, prog = null;
+    var size = function () {
+      if (!dwrap) return;
+      var total = small ? dwrap.clientHeight : dwrap.clientWidth; if (!total) return;
+      N = small ? Math.max(4, total / 70 - 2) : 6;
+      dwrap.style.setProperty('--cw', (total / (N + 2)).toFixed(1) + 'px');
+      dwrap.style.setProperty('--ow', (total * N / (N + 2)).toFixed(1) + 'px');
+      doors.forEach(function (d, k) { g.set(d, { flexGrow: k === cur ? N : 1 }); });
+    };
+    var jump = function (i) {
+      var st = prog && prog.scrollTrigger; if (!st) return;
+      var y = st.start + (st.end - st.start) * [.12, .48, .86][i];
+      if (T.lenis) T.lenis.scrollTo(y, { duration: 1.1 }); else window.scrollTo({ top: y, behavior: 'smooth' });
+    };
+    if (look === 6) {
+      var kick = $('.pf-k', r), names = chars.map(function (cs) { return cs.map(function (c) { return c.textContent; }).join(''); });
+      dwrap = document.createElement('div'); dwrap.className = 'pf3-doors';
+      doors = beats.map(function (b, i) {
+        var d = document.createElement('div'), num = '0' + (i + 1); d.className = 'pf3-door';
+        var v1 = document.createElement('div'); v1.className = 'pf3-dv'; v1.setAttribute('aria-hidden', 'true');
+        v1.innerHTML = '<span></span><b>' + num + '</b>'; v1.firstChild.textContent = names[i];
+        var c1 = document.createElement('div'); c1.className = 'pf3-dc';
+        c1.innerHTML = '<p class="pf3-dk" aria-hidden="true"><b>' + num + '</b><span></span></p><div class="pf3-dh" aria-hidden="true"><span><i></i></span></div>';
+        $('.pf3-dk span', c1).textContent = kick ? kick.textContent : ''; $('i', c1).textContent = names[i];
+        c1.appendChild(b); d.appendChild(v1); d.appendChild(c1); dwrap.appendChild(d);
+        dv.push(v1); dc.push(c1); dht.push($('i', c1));
+        d.addEventListener('click', function () { if (cur !== i) jump(i); });
+        return d;
+      });
+      $('.pf3-in', r).appendChild(dwrap);
+      g.set(dc, { autoAlpha: 0 });
+      size();
+    }
     chars.forEach(function (c) { g.set(c, { yPercent: 112 }); });
     g.set(beats, { autoAlpha: 0 });
     if (paper) draw();
     var to = function (i, dir) {
       if (i === cur) return;
-      var was = cur, wait = was >= 0 ? .36 : 0; cur = i;
+      var was = cur, wait = doors ? .55 : was >= 0 ? .36 : 0; cur = i;
       until = performance.now() + 2600;
+      if (doors) doors.forEach(function (d, k) {
+        var open = k === i;
+        d.classList.toggle('is-open', open);
+        g.to(d, { flexGrow: open ? N : 1, duration: 1.05, ease: 'expo.inOut', overwrite: true });
+        g.to(dv[k], { autoAlpha: open ? 0 : 1, duration: .35, delay: open ? 0 : .55, overwrite: true });
+        g.to(dc[k], { autoAlpha: open ? 1 : 0, duration: open ? .4 : .22, delay: open ? .5 : 0, overwrite: true });
+        if (open) g.fromTo(dht[k], { yPercent: 108 }, { yPercent: 0, duration: .9, ease: 'expo.out', delay: .55, overwrite: true });
+      });
       if (was >= 0) {
         g.to(chars[was], { yPercent: dir > 0 ? -112 : 112, duration: .34, ease: 'power2.in', stagger: .012, overwrite: true });
         g.to(beats[was], { autoAlpha: 0, duration: .3, ease: 'power1.in', overwrite: true });
@@ -153,7 +198,7 @@
       var b = beatAt(p); if (b !== cur) to(b, b > cur ? 1 : -1);
     };
     var o = { p: 0 };
-    g.to(o, { p: 1, ease: 'none', onUpdate: function () { p = o.p; apply(); },
+    prog = g.to(o, { p: 1, ease: 'none', onUpdate: function () { p = o.p; apply(); },
       scrollTrigger: { trigger: hold, start: function () { return 'top ' + (parseFloat(getComputedStyle(stage).top) || 0) + 'px'; }, end: 'bottom bottom', scrub: .3, invalidateOnRefresh: true } });
 
     /* the film: loaded ahead, playing only while the stage is seen */
@@ -198,7 +243,7 @@
     var rt = 0;
     window.addEventListener('resize', function () {
       if (window.innerWidth === lastW) return;
-      clearTimeout(rt); rt = setTimeout(function () { small = mq('(max-width: 860px)'); fit(); }, 200);
+      clearTimeout(rt); rt = setTimeout(function () { small = mq('(max-width: 860px)'); fit(); size(); }, 200);
     });
   }
 
