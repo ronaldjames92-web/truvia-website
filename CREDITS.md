@@ -31,8 +31,9 @@ from the same real photographs; nothing in this list is AI-generated.
 | Skilled visas page (189, 190, 491) questions section: Sydney Opera House with the Harbour Bridge behind it | `uploads/scenes/fq-syd-1200.webp` (from `uploads/pexels-2149489342-34015562.jpg`) | Pexels, photo 34015562 (file already in the repo under its Pexels download name; photographer not named in the file name) — https://www.pexels.com/photo/34015562/ | Pexels Licence |
 | Employer sponsored page (482, 186) questions section: kangaroos on grass at the edge of the bush | `uploads/scenes/fq-mob-1200.webp` (from `uploads/pexels-gsn-travel-30652425.jpg`) | Pexels, photo 30652425 (file already in the repo under its Pexels download name, photographer shown there as "gsn-travel") — https://www.pexels.com/photo/30652425/ | Pexels Licence |
 | Earlier proof statement pictures, no longer shown on any page (files kept) | `uploads/scenes/pill-au-360.webp`, `pill-ca-360.webp`, `pill-nz-360.webp` | Crops of the three hero photos above (Pexels 5707602, 1868676, 38127741) | Pexels Licence |
-| Free assessment scene (24 Dec 2026): Sydney Harbour at dusk, full frame with more sky, and the Opera House and bridge cut-out in front. The night look is the same photograph darkened in the page; nothing was added to it | `uploads/scenes/ask-sky-1400.avif`, `ask-sky-2400.avif`, `ask-sky-3840.avif`, `ask-sky-2000.jpg` (resized from `uploads/pexels-ben-mack-5707602.jpg`) and `uploads/hero/au-fg-*.webp` | Pexels, photo 5707602 by Ben Mack (the hero photo above) | Pexels Licence |
-| Earlier Free assessment scene pictures, no longer shown on any page (files kept) | `uploads/scenes/win-au-600.webp`, `win-ca-600.webp`, `win-nz-600.webp` | Crops of the three hero photos above (Pexels 5707602, 1868676, 38127741) | Pexels Licence |
+| Free assessment scene: three window-shaped pictures of Sydney, Toronto and Milford Sound | `uploads/scenes/win-au-600.webp`, `win-ca-600.webp`, `win-nz-600.webp` | Crops of the three hero photos above (Pexels 5707602, 1868676, 38127741) | Pexels Licence |
+| Free assessment scene: maple leaf near the camera | `uploads/hero/leaf-ca.webp` (same file as the hero) | Pexels, photo 39585427 | Pexels Licence |
+| Trial pictures for the Free assessment scene (24 Dec 2026), not shown on any page (files kept) | `uploads/scenes/ask-sky-1400.avif`, `ask-sky-2400.avif`, `ask-sky-3840.avif`, `ask-sky-2000.jpg` | Resized from `uploads/pexels-ben-mack-5707602.jpg` (Pexels 5707602 by Ben Mack, the hero photo above) | Pexels Licence |
 | Proof statement, visa panels and flight route: eucalyptus leaves near the camera | `uploads/hero/leaf-au.webp` (same file as the hero) | Pexels, photo 6168330 | Pexels Licence |
 | Skilled migration page (`australia-gsm`): kangaroos on grass at the edge of the bush | `uploads/scenes/gsm-roo-*.webp` (from `uploads/pexels-gsn-travel-30652424.jpg`, re-fetched at 2880 px) | Pexels, photo 30652424 by GSN Travel — https://www.pexels.com/photo/30652424/ | Pexels Licence |
 
@@ -82,7 +83,7 @@ Single objects only: one tool of each profession, transparent background, no log
 | Desk calculator | `calc-*` | Accountants |
 | Chef's hat | `toque-*` | Chefs & Hospitality |
 | Studio headphones (black) | `headphones-front-*`, `near-headphones.webp` (blurred copy) | PTE coaching page (test object for the English-exam pages, 23 Dec 2026) |
-| Passenger aircraft (white, navy tail and engines, thin gold stripe, no airline name or markings) | `uploads/scenes/jet-side-*` (side view, in use), `uploads/scenes/jet-front-*` (three-quarter view, kept but not shown on any page) | Home page, Free assessment scene: the aircraft that swings on the thread (24 Dec 2026, 1.5 credits for the two views) |
+| Passenger aircraft (white, navy tail and engines, thin gold stripe, no airline name or markings) | `uploads/scenes/jet-side-*`, `uploads/scenes/jet-front-*` | Made for two trial versions of the Free assessment scene (24 Dec 2026, 1.5 credits). Not shown on any page; files kept |
 
 `near-helmet.webp` is a blurred copy of the welding helmet (the soft object at the edge of the screen).
 

@@ -571,68 +571,45 @@
   .sc svg.wy-plane{width:30px;}
 }
 
-/* ───────── 9 · The question, wiped by the aircraft on its thread. The aircraft swings like a pendulum over Sydney
-   Harbour; each swing wipes the question into the offer and the night into the dawn along the thread.
-   One real photograph (the hero's), its landmark cut-out in front, the words between the two ───────── */
-.qx{position:relative;overflow:hidden;padding:0 !important;background:var(--tv-navy);color:var(--tv-navy);text-align:center;
-  --sh:clamp(540px,92vh,900px);--ww:max(100vw,calc(var(--sh)*1.56));--pw:clamp(150px,15vw,240px);}
-.qx-box{position:relative;height:var(--sh);overflow:hidden;}
-.sc.qx img{max-width:none !important;height:auto !important;}
-/* the photograph and everything measured against it share one box, so they stay in register on every screen */
-.qx-world{position:absolute;left:50%;top:calc(var(--sh)*.8 - var(--ww)*.5151);width:var(--ww);aspect-ratio:7632 / 5291;pointer-events:none;
-  transform:translate3d(calc(-50% + min((var(--ww) - 100vw)/2,var(--ww)*.13) - var(--mx,0)*12px),calc(var(--my,0)*-7px),0);}
-.qx-world img{position:absolute;left:0;top:0;width:100%;display:block;}
-.qx-sky{z-index:1;}
-.qx-land{z-index:5;}
-.qx-land img{top:22.21%;}
-.qx-words{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;padding:clamp(10px,2.6vh,28px) 16px 0;pointer-events:none;
-  transform:translate3d(calc(var(--mx,0)*-26px),calc(var(--my,0)*-12px),0);}
-.qx-t{font-family:var(--tv-display);font-weight:400;text-transform:uppercase;line-height:.92;letter-spacing:-.004em;max-width:8.6em;margin:0 !important;text-wrap:balance;
-  font-size:clamp(38px,min(6.2vw,calc((var(--sh)*.8 - var(--ww)*.1532 - var(--pw)*.3)/3.9)),112px);}
-.qx-o{color:var(--tv-blue);margin-top:.12em !important;}
-/* the aircraft: on the still page it simply sits under the two headings */
-.qx-pend{display:block;margin-top:clamp(8px,1.6vh,16px);}
-.qx-th{display:none;}
-.qx-pl{display:block;width:var(--pw);}
-.qx-turn{display:block;}
-.qx-pl img{display:block;width:100%;}
-.qx-night{display:none;}
-.qx-box::after{content:"";position:absolute;left:0;right:0;bottom:0;height:36%;z-index:7;pointer-events:none;
-  background:linear-gradient(180deg,rgba(10,26,48,0),rgba(10,26,48,.66) 52%,rgba(10,26,48,.9));}
-.qx-foot{position:absolute;left:0;right:0;bottom:clamp(16px,4.4vh,46px);z-index:9;padding:0 22px;color:#fff;}
-.qx-sub{max-width:34em;margin:0 auto !important;font-size:17px;line-height:1.55;color:rgba(255,255,255,.94);text-shadow:0 1px 14px rgba(10,26,48,.55);}
-.qx .sc-btn{margin-top:clamp(12px,2vh,22px);}
-
-/* the moving page */
-.qx.is-js{overflow:visible;--nv:var(--tnh,68px);--sh:calc(100vh - var(--nv) - var(--jn-b,0px));--pw:clamp(230px,27vw,460px);}
-@supports(height:100svh){.qx.is-js{--sh:calc(100svh - var(--nv) - var(--jn-b,0px));}}
-.qx.is-js .qx-pin{height:calc(var(--sh)*1.6);}
-.qx.is-js .qx-box{position:sticky;top:var(--nv);}
-.qx.is-js .qx-t{font-size:clamp(40px,min(10.6vw,calc((var(--sh)*.8 - var(--ww)*.1532 - 22px - var(--pw)*.2)/1.84)),206px);}
-.qx.is-js .qx-o{color:var(--tv-navy);margin-top:0 !important;}
-.qx.is-js .qx-q{color:#fff;}
-/* night: a second copy of the same scene, kept on the side of the thread the dawn has not reached */
-.qx.is-js .qx-night{display:block;position:absolute;inset:0;z-index:6;overflow:hidden;pointer-events:none;background:var(--tv-navy);}
-.qx-night .qx-sky img{filter:brightness(.56) saturate(.64) contrast(1.06);}
-.qx-night .qx-land img{filter:brightness(.36) saturate(.5) contrast(1.05);}
-.qx-veil{position:absolute;inset:0;z-index:2;background:linear-gradient(180deg,rgba(10,26,48,.74),rgba(15,36,68,.42) 58%,rgba(10,26,48,.62));}
-/* the pendulum: hung from a point above the scene; the thread is the line the wipe follows */
-.qx.is-js .qx-pend{position:absolute;left:50%;top:0;width:0;height:0;margin:0;z-index:8;transform-origin:0 0;will-change:transform;pointer-events:none;}
-.qx.is-js .qx-th{display:block;position:absolute;left:-1px;top:0;width:2px;height:var(--L,600px);
-  background:linear-gradient(180deg,rgba(255,255,255,.5),rgba(255,255,255,.95));box-shadow:0 0 0 .5px rgba(10,26,48,.28);}
-.qx.is-js .qx-pl{position:absolute;left:0;top:var(--L,600px);transform:translate(-52%,-50%);cursor:grab;touch-action:pan-y;pointer-events:auto;
-  -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;}
-.qx.is-js .qx-pl.is-drag{cursor:grabbing;}
-.qx.is-js .qx-turn{transform-origin:52% 50%;will-change:transform;}
-.qx.is-js .sc-btn{background:linear-gradient(var(--tv-gold),var(--tv-gold)) 100% 0 / 0% 100% no-repeat;box-shadow:inset 0 0 0 1.5px var(--tv-gold-l);color:#fff !important;transition:transform .35s var(--tv-ease),background-size .8s var(--tv-ease),color .4s ease,box-shadow .4s ease;}
-.qx.is-js.is-day .sc-btn{background-size:100% 100%;box-shadow:inset 0 0 0 1.5px var(--tv-gold);color:var(--tv-navy) !important;}
+/* ───────── 9 · The question, wiped by the plane on its thread ───────── */
+.qw{background:var(--tv-blue);color:#fff;overflow:hidden;text-align:center;padding-top:clamp(70px,9vw,130px);padding-bottom:clamp(64px,8vw,116px);}
+.qw-stage{position:relative;z-index:2;max-width:1360px;margin:0 auto;}
+.qw-sub,.qw .sc-btn{position:relative;z-index:2;}
+.qw-wins{position:absolute;inset:0;z-index:1;pointer-events:none;}
+.qw-w{position:absolute;display:block;will-change:transform;}
+.qw-w>span{position:relative;display:block;aspect-ratio:3/4;border-radius:999px;overflow:hidden;background:#243a5b;box-shadow:0 0 0 1px rgba(255,255,255,.2),0 44px 64px -30px rgba(5,12,24,.8);transform:rotate(var(--r,0deg));}
+.sc .qw-w img{display:block;width:100%;height:100% !important;max-width:none !important;object-fit:cover;}
+.qw-w1{left:4.2vw;top:45%;width:clamp(150px,15.4vw,236px);--r:-7deg;}
+.qw-w2{right:4.6vw;top:50%;width:clamp(140px,13.6vw,208px);--r:6deg;}
+.qw-w3{left:15.5vw;top:4%;width:clamp(84px,7.6vw,118px);--r:9deg;}
+/* still page (no script, or reduced motion): both headings are stacked, so the side windows sit lower */
+.qw:not(.is-js) .qw-w1{top:60%;}
+.qw:not(.is-js) .qw-w2{top:62%;}
+.qw.is-js .qw-w>span::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#3a5683,#2a4367);transition:transform 1.5s var(--tv-ease);}
+.qw.is-js .qw-w2>span::after{transition-delay:.16s;}
+.qw.is-js .qw-w3>span::after{transition-delay:.3s;}
+.qw.is-js.is-open .qw-w>span::after{transform:translateY(-102%);}
+.sc img.qw-near{position:absolute;z-index:3;right:-7%;top:-11%;width:min(25vw,370px);height:auto;max-width:none !important;pointer-events:none;filter:blur(4px);opacity:.92;transform:rotate(24deg);}
+.qw-t{font-family:var(--tv-display);font-weight:400;text-transform:uppercase;font-size:clamp(46px,8.6vw,138px);line-height:.94;max-width:11em;margin:0 auto !important;text-wrap:balance;}
+.qw-b{color:var(--tv-au-acc);margin-top:.3em !important;}
+.qw-pl{display:block;width:clamp(74px,8vw,116px);height:auto;margin:26px auto 0;color:#D8BE7C;}
+.qw-th{display:none;}
+.qw-sub{max-width:30em;margin:clamp(14px,1.8vw,24px) auto 0 !important;font-size:17px;line-height:1.6;color:rgba(255,255,255,.88);}
+.qw .sc-btn{margin-top:26px;}
+.qw.is-js .qw-stage{height:var(--qh,300px);}
+.qw.is-js .qw-t{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);margin:0 auto !important;}
+.qw.is-js .qw-b{visibility:hidden;}
+.qw.is-js .qw-pend{position:absolute;left:50%;top:0;width:0;height:0;z-index:3;transform-origin:0 0;will-change:transform;}
+.qw.is-js .qw-th{display:block;position:absolute;left:-1px;top:0;width:2px;height:var(--L,600px);background:linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,.75));}
+.qw.is-js .qw-pl{position:absolute;left:0;top:var(--L,600px);margin:0;transform:translate(-50%,-30%);cursor:grab;touch-action:pan-y;filter:drop-shadow(0 16px 18px rgba(0,0,0,.35));}
+.qw.is-js .qw-pl.is-drag{cursor:grabbing;}
 @media(max-width:860px){
-  .qx{padding:0 !important;--pw:clamp(120px,34vw,190px);}
-  .qx.is-js{--pw:clamp(190px,60vw,300px);}
-  .qx-t{max-width:6.3em;font-size:clamp(32px,min(10.4vw,calc((var(--sh)*.8 - var(--ww)*.1532 - var(--pw)*.3)/5.7)),60px);}
-  .qx.is-js .qx-t{font-size:clamp(36px,min(14.6vw,calc((var(--sh)*.8 - var(--ww)*.1532 - 20px - var(--pw)*.2)/2.78)),84px);}
-  .qx-sub{font-size:15px;}
-  .qx-box::after{height:max(42%,236px);}
+  .qw{padding-bottom:142px;}
+  .qw-t{font-size:clamp(44px,14.6vw,72px);}
+  .qw-w1{left:-26px;top:auto;bottom:14px;width:96px;}
+  .qw-w2{right:-26px;top:-20px;width:100px;}
+  .qw-w3{display:none;}
+  .sc img.qw-near{width:46vw;right:-24%;top:auto;bottom:-7%;}
 }
 
 /* ───────── 10 · FAQ, contact, footer: calm and quick ───────── */

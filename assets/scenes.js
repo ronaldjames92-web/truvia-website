@@ -694,99 +694,78 @@
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { lay(); was = []; seek(); });
   }
 
-  /* ── 9 · the question: the aircraft swings on its thread over Sydney Harbour and wipes one line into the other.
-          The same thread wipes the whole scene: the question and the night on one side, the offer and the dawn on
-          the other. The aircraft can be caught and thrown, it turns to face the way it flies, and it sways a little
-          as the page scrolls ── */
+  /* ── 9 · the question: the plane swings on its thread and wipes one line into the other ── */
   function ask() {
     var r = $('#ask'); if (!r || !on) return;
-    var pin = $('.qx-pin', r), box = $('.qx-box', r), sky = $('.qx-sky', r), land = $('.qx-land', r), words = $('.qx-words', r),
-        q = $('.qx-q', r), o = $('.qx-o', r), night = $('.qx-night', r), pend = $('.qx-pend', r), plane = $('.qx-pl', r),
-        turn = $('.qx-turn', r), foot = $('.qx-foot', r);
-    if (!pin || !box || !sky || !land || !words || !q || !o || !night || !pend || !plane || !turn || !foot) return;
+    var stage = $('.qw-stage', r), els = [$('.qw-a', r), $('.qw-b', r)], pend = $('.qw-pend', r), plane = $('.qw-pl', r);
+    if (!stage || !els[0] || !els[1] || !pend || !plane) return;
     r.classList.add('is-js');
-    /* the night side is a copy of the same photograph and cut-out, with the question between them */
-    var sky2 = sky.cloneNode(true), land2 = land.cloneNode(true), veil = document.createElement('div'), words2 = document.createElement('div');
-    veil.className = 'qx-veil'; words2.className = 'qx-words';
-    night.appendChild(sky2); night.appendChild(veil); night.appendChild(words2); night.appendChild(land2);
-    words2.appendChild(q);
-    box.insertBefore(pend, foot);
-    var W = 0, H = 0, P = 400, L = 600, thMax = 1, thC = .7, thOut = 1.2, th0 = 1.2, th = 0, om = 0, omPrev = 0, cur = 0, edge = null,
-        dragging = false, userE = false, raf = 0, last = 0, vis = false, started = false, sv = 0, face = -1, fv = { v: -1 }, wake;
-    var draw = function () {
-      pend.style.transform = 'rotate(' + (-th).toFixed(4) + 'rad)';
-      if (!edge) {
-        night.style.visibility = cur ? 'hidden' : 'visible';
-        night.style.clipPath = night.style.webkitClipPath = 'none';
-        return;
-      }
-      /* the thread's own line, carried on to the bottom of the scene; night keeps the side the old line is on */
-      var t = Math.tan(edge.phi), x0 = r1(W / 2 + P * t), x1 = r1(W / 2 + (H + P) * t), side = edge.from === 0 ? edge.dir : -edge.dir;
-      night.style.visibility = 'visible';
-      night.style.clipPath = night.style.webkitClipPath = side < 0
+    var wins = $$('.qw-w', r), dep = [1, -.8, .55];
+    var W = 0, P = 400, L = 600, thMax = 1, thC = .75, th = 0, om = 0, omPrev = 0, cur = 0, pass = null, phi = 0,
+        dragging = false, userE = false, raf = 0, last = 0, vis = false, started = false, box = [null, null], wake;
+    var clip = function (i, side, a) {
+      var b = box[i], t = Math.tan(a), x0 = (W / 2 + (b.t + P) * t - b.l).toFixed(1), x1 = (W / 2 + (b.t + b.h + P) * t - b.l).toFixed(1);
+      els[i].style.clipPath = els[i].style.webkitClipPath = side < 0
         ? 'polygon(-4000px 0,' + x0 + 'px 0,' + x1 + 'px 100%,-4000px 100%)'
         : 'polygon(' + x0 + 'px 0,4000px 0,4000px 100%,' + x1 + 'px 100%)';
     };
+    var draw = function () {
+      pend.style.transform = 'rotate(' + (-th).toFixed(4) + 'rad)';
+      /* the windows lean a little against the swing of the plane */
+      for (var w = 0; w < wins.length; w++) wins[w].style.transform = 'translate3d(' + (th * dep[w] * -24).toFixed(1) + 'px,0,0) rotate(' + (th * dep[w] * 3).toFixed(2) + 'deg)';
+      var nx = 1 - cur;
+      if (!pass) {
+        els[cur].style.visibility = 'visible'; els[cur].style.clipPath = els[cur].style.webkitClipPath = 'none';
+        els[nx].style.visibility = 'hidden';
+      } else {
+        els[nx].style.visibility = 'visible';
+        clip(nx, -pass.dir, phi); clip(cur, pass.dir, phi);
+      }
+    };
     var size = function () {
-      W = box.clientWidth; H = box.clientHeight; if (!W || !H) return;
-      var b = box.getBoundingClientRect(), low = Math.max(q.getBoundingClientRect().bottom, o.getBoundingClientRect().bottom) - b.top,
-          ph = plane.offsetHeight || 90, pw = plane.offsetWidth || 300;
-      P = clamp(W * .36, 380, 520);
-      /* the thread ends on the roof of the aircraft, which hangs just under the words */
-      L = P + low + clamp(H * .03, 10, 30) + ph * .5;
-      pend.style.top = -P + 'px'; r.style.setProperty('--L', r1(L) + 'px');
+      W = stage.clientWidth;
+      var hA = els[0].offsetHeight, hB = els[1].offsetHeight, th0 = Math.max(hA, hB), ph = plane.getBoundingClientRect().height || 90;
+      els[0].style.top = (th0 - hA) / 2 + 'px'; els[1].style.top = (th0 - hB) / 2 + 'px';
+      els[0].style.transform = els[1].style.transform = 'none';
+      r.style.setProperty('--qh', Math.round(th0 + 44 + ph) + 'px');
+      P = clamp(W * .36, 380, 520); L = P + th0 + 40;
+      pend.style.top = -P + 'px'; r.style.setProperty('--L', L + 'px');
       thMax = Math.atan((W / 2 + 24) / P); thC = thMax * .7;
-      thOut = Math.min(1.45, Math.atan((W / 2 + 60) / P) * 1.12);
-      /* it waits out of sight, up and to the left */
-      th0 = Math.min(1.42, Math.asin(Math.min(.99, (W / 2 + pw * .62) / L)) + .06);
-      if (!started) th = -th0;
+      for (var i = 0; i < 2; i++) box[i] = { l: els[i].offsetLeft, t: els[i].offsetTop, h: els[i].offsetHeight };
+      if (!started) th = -thMax * 1.1;
       draw();
     };
-    var run = function (e, to, d) {
-      var s = { v: e.phi };
-      g.to(s, { v: to, duration: d, ease: 'power2.out',
-        onUpdate: function () { if (edge === e) { e.phi = s.v; draw(); } },
-        onComplete: function () { if (edge === e) { edge = null; draw(); } } });
-    };
-    /* st: 0 the line is catching the thread up, 1 it rides on the thread, 2 it is running on or back by itself */
-    var begin = function (dir, far) { edge = { dir: dir, from: cur, to: 1 - cur, st: far ? 0 : 1, phi: far ? -dir * thOut : th }; };
-    var logic = function (dt) {
-      var e = edge;
-      if (e && e.st < 2) {
-        if (e.st === 0) { e.phi += (th - e.phi) * Math.min(1, dt * 16); if (Math.abs(th - e.phi) < .012) e.st = 1; }
-        else e.phi = th;
-        if (th * e.dir >= thC) {
-          cur = e.to; r.classList.toggle('is-day', cur === 1); e.st = 2; run(e, e.dir * thOut, .55);
-        } else if (!dragging && om * e.dir < -.02) { e.st = 2; run(e, -e.dir * thOut, .55); }
+    var begin = function (dir) { pass = { dir: dir, back: false }; phi = th; };
+    var logic = function () {
+      if (pass && !pass.back) {
+        phi = th;
+        if (th * pass.dir >= thC) { cur = 1 - cur; pass = null; }
+        else if (!dragging && om * pass.dir < -.02) {
+          var p = pass, o = { v: phi }; p.back = true;
+          g.to(o, { v: -p.dir * thMax * 1.25, duration: .55, ease: 'power2.out',
+            onUpdate: function () { if (pass === p) { phi = o.v; wake(); } },
+            onComplete: function () { if (pass === p) { pass = null; draw(); } } });
+        }
       }
-      if (!edge && userE && Math.abs(th) >= thC && (dragging || (omPrev * om <= 0 && Math.abs(th) >= thC * 1.1))) begin(th > 0 ? -1 : 1, true);
-    };
-    /* the aircraft turns round at the end of a wide swing, so it always flies nose first */
-    var look = function (f) {
-      if (f === face) return; face = f;
-      g.to(fv, { v: f, duration: .5, ease: 'power2.inOut', overwrite: true, onUpdate: function () { turn.style.transform = 'scaleX(' + fv.v.toFixed(3) + ')'; } });
-    };
-    var facing = function () {
-      if (dragging) { if (Math.abs(om) > 1.1) look(om > 0 ? -1 : 1); }
-      else if (omPrev * om <= 0 && Math.abs(th) > .3) look(th > 0 ? 1 : -1);
+      if (!pass && userE && Math.abs(th) >= thC && (dragging || (omPrev * om <= 0 && Math.abs(th) >= thC * 1.1))) begin(th > 0 ? -1 : 1);
     };
     var tick = function (t) {
       raf = 0;
       var dt = clamp((t - last) / 1000, 0, .034) || 0; last = t;
       if (!dragging) {
         omPrev = om;
-        om += (-10 * Math.sin(th) - .62 * om + sv) * dt; th += om * dt; sv *= Math.pow(.02, dt);
-        if (Math.abs(th) < .003 && Math.abs(om) < .01 && Math.abs(sv) < .02 && !edge) { th = 0; om = 0; sv = 0; userE = false; draw(); return; }
+        om += (-10 * Math.sin(th) - .55 * om) * dt; th += om * dt;
+        if (Math.abs(th) < .003 && Math.abs(om) < .01 && !pass) { th = 0; om = 0; userE = false; draw(); return; }
       }
-      logic(dt); facing(); draw();
+      logic(); draw();
       if (vis) raf = requestAnimationFrame(tick);
     };
     wake = function () { if (vis && started && !raf) { last = performance.now(); raf = requestAnimationFrame(tick); } };
-    var ang = function (e) { var b = box.getBoundingClientRect(); return clamp(Math.atan2(e.clientX - b.left - W / 2, Math.max(40, e.clientY - b.top + P)), -thOut, thOut); };
+    var ang = function (e) { var b = stage.getBoundingClientRect(); return clamp(Math.atan2(e.clientX - b.left - W / 2, Math.max(40, e.clientY - b.top + P)), -thMax * 1.12, thMax * 1.12); };
     var pid = null, lt = 0;
     plane.addEventListener('pointerdown', function (e) {
       if (e.button || !started) return;
-      dragging = true; userE = true; pid = e.pointerId; lt = e.timeStamp; om = 0; sv = 0;
+      dragging = true; userE = true; pid = e.pointerId; lt = e.timeStamp; om = 0;
       plane.classList.add('is-drag'); try { plane.setPointerCapture(pid); } catch (x) {}
       e.preventDefault(); wake();
     });
@@ -800,32 +779,20 @@
       dragging = false; plane.classList.remove('is-drag'); om = clamp(om, -7, 7); wake();
     };
     plane.addEventListener('pointerup', up); plane.addEventListener('pointercancel', up); plane.addEventListener('lostpointercapture', up);
-    plane.addEventListener('dragstart', function (e) { e.preventDefault(); });
-    turn.style.transform = 'scaleX(-1)';
     size();
     window.addEventListener('resize', size);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(size);
-    $$('img', plane).forEach(function (im) { if (!im.complete) im.addEventListener('load', size); });
     new IntersectionObserver(function (es) { vis = es[0].isIntersecting; wake(); }).observe(r);
-    ST.create({ trigger: pin, start: 'top 42%', once: true, onEnter: function () {
-      size(); started = true; th = -th0; om = 0; begin(1, false); vis = true; wake();
+    ST.create({ trigger: stage, start: 'top 62%', once: true, onEnter: function () {
+      started = true; th = -thMax * 1.1; om = 0; begin(1); vis = true; wake();
+      r.classList.add('is-open');
     } });
-    /* while the page scrolls past, the aircraft sways a little; it never wipes the scene by itself */
-    ST.create({ trigger: r, start: 'top bottom', end: 'bottom top', onRefresh: size, onUpdate: function (self) {
-      if (!started || dragging || userE) return;
-      sv = clamp(self.getVelocity() / 900, -2.6, 2.6); wake();
-    } });
-    /* with a mouse, the layers lean a little against it: the words most, the photograph least */
-    if (mq('(hover: hover) and (pointer: fine)')) {
-      var mv = { x: 0, y: 0 }, lean = function (x, y) {
-        g.to(mv, { x: x, y: y, duration: .9, ease: 'power3.out', overwrite: true, onUpdate: function () {
-          box.style.setProperty('--mx', mv.x.toFixed(4)); box.style.setProperty('--my', mv.y.toFixed(4)); } });
-      };
-      box.addEventListener('pointermove', function (ev) {
-        var b = box.getBoundingClientRect(); lean((ev.clientX - b.left) / b.width * 2 - 1, (ev.clientY - b.top) / b.height * 2 - 1);
-      });
-      box.addEventListener('pointerleave', function () { lean(0, 0); });
-    }
+    $$('.qw-w>span', r).forEach(function (el, i) {
+      var d = [1, .7, 1.5][i] || 1;
+      g.fromTo(el, { yPercent: 26 * d }, { yPercent: -26 * d, ease: 'none', scrollTrigger: { trigger: r, start: 'top bottom', end: 'bottom top', scrub: .6 } });
+    });
+    var near = $('.qw-near', r);
+    if (near) g.fromTo(near, { yPercent: 40, rotate: 10 }, { yPercent: -46, rotate: 34, ease: 'none', scrollTrigger: { trigger: r, start: 'top bottom', end: 'bottom top', scrub: .6 } });
   }
 
   /* ── 11 · contact: the form is a sheet of paper that slides up onto the navy scene and settles ── */
