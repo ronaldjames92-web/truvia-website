@@ -82,7 +82,7 @@ Single objects only: one tool of each profession, transparent background, no log
 | Desk calculator | `calc-*` | Accountants |
 | Chef's hat | `toque-*` | Chefs & Hospitality |
 | Studio headphones (black) | `headphones-front-*`, `near-headphones.webp` (blurred copy) | PTE coaching page (test object for the English-exam pages, 23 Dec 2026) |
-| Passenger aircraft (white, navy tail and engines, thin gold stripe, no airline name or markings) | `uploads/scenes/jet-front-*` (close view), `uploads/scenes/jet-side-*` (side view) | Home page, Free assessment scene: the close fly-by and the distant aircraft (24 Dec 2026, 1.5 credits) |
+| Passenger aircraft (white, navy tail and engines, thin gold stripe, no airline name or markings) | `uploads/scenes/jet-side-*` (side view, in use), `uploads/scenes/jet-front-*` (three-quarter view, kept but not shown on any page) | Home page, Free assessment scene: the aircraft that swings on the thread (24 Dec 2026, 1.5 credits for the two views) |
 
 `near-helmet.webp` is a blurred copy of the welding helmet (the soft object at the edge of the screen).
 

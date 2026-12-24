@@ -571,11 +571,11 @@
   .sc svg.wy-plane{width:30px;}
 }
 
-/* ───────── 9 · The question: night over Sydney Harbour; an aircraft passes close and pulls the dawn across the
-   screen, the question turns into the offer behind it, then a distant aircraft glides behind the bridge.
+/* ───────── 9 · The question, wiped by the aircraft on its thread. The aircraft swings like a pendulum over Sydney
+   Harbour; each swing wipes the question into the offer and the night into the dawn along the thread.
    One real photograph (the hero's), its landmark cut-out in front, the words between the two ───────── */
 .qx{position:relative;overflow:hidden;padding:0 !important;background:var(--tv-navy);color:var(--tv-navy);text-align:center;
-  --sh:clamp(540px,92vh,900px);--ww:max(100vw,calc(var(--sh)*1.56));}
+  --sh:clamp(540px,92vh,900px);--ww:max(100vw,calc(var(--sh)*1.56));--pw:clamp(150px,15vw,240px);}
 .qx-box{position:relative;height:var(--sh);overflow:hidden;}
 .sc.qx img{max-width:none !important;height:auto !important;}
 /* the photograph and everything measured against it share one box, so they stay in register on every screen */
@@ -583,21 +583,20 @@
   transform:translate3d(calc(-50% + min((var(--ww) - 100vw)/2,var(--ww)*.13) - var(--mx,0)*12px),calc(var(--my,0)*-7px),0);}
 .qx-world img{position:absolute;left:0;top:0;width:100%;display:block;}
 .qx-sky{z-index:1;}
-.qx-air{z-index:2;}
 .qx-land{z-index:5;}
 .qx-land img{top:22.21%;}
 .qx-words{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;padding:clamp(10px,2.6vh,28px) 16px 0;pointer-events:none;
   transform:translate3d(calc(var(--mx,0)*-26px),calc(var(--my,0)*-12px),0);}
 .qx-t{font-family:var(--tv-display);font-weight:400;text-transform:uppercase;line-height:.92;letter-spacing:-.004em;max-width:8.6em;margin:0 !important;text-wrap:balance;
-  font-size:clamp(40px,min(6.6vw,calc((var(--sh)*.8 - var(--ww)*.1532)/3.9)),120px);}
+  font-size:clamp(38px,min(6.2vw,calc((var(--sh)*.8 - var(--ww)*.1532 - var(--pw)*.3)/3.9)),112px);}
 .qx-o{color:var(--tv-blue);margin-top:.12em !important;}
-/* the distant aircraft and its two vapour lines */
-.qx-far{position:absolute;left:62%;top:44%;width:11%;display:block;will-change:transform;}
-.qx-far img{position:relative;width:100%;}
-.qx-far::before,.qx-far::after{content:"";position:absolute;left:101%;top:58%;width:330%;height:max(1.5px,.18vw);border-radius:9px;
-  background:linear-gradient(90deg,rgba(255,255,255,.82),rgba(255,255,255,.34) 34%,rgba(255,255,255,0));filter:blur(.7px);}
-.qx-far::after{top:69%;}
-.qx-night,.qx-jet{display:none;}
+/* the aircraft: on the still page it simply sits under the two headings */
+.qx-pend{display:block;margin-top:clamp(8px,1.6vh,16px);}
+.qx-th{display:none;}
+.qx-pl{display:block;width:var(--pw);}
+.qx-turn{display:block;}
+.qx-pl img{display:block;width:100%;}
+.qx-night{display:none;}
 .qx-box::after{content:"";position:absolute;left:0;right:0;bottom:0;height:36%;z-index:7;pointer-events:none;
   background:linear-gradient(180deg,rgba(10,26,48,0),rgba(10,26,48,.66) 52%,rgba(10,26,48,.9));}
 .qx-foot{position:absolute;left:0;right:0;bottom:clamp(16px,4.4vh,46px);z-index:9;padding:0 22px;color:#fff;}
@@ -605,32 +604,33 @@
 .qx .sc-btn{margin-top:clamp(12px,2vh,22px);}
 
 /* the moving page */
-.qx.is-js{overflow:visible;--nv:var(--tnh,68px);--sh:calc(100vh - var(--nv) - var(--jn-b,0px));}
+.qx.is-js{overflow:visible;--nv:var(--tnh,68px);--sh:calc(100vh - var(--nv) - var(--jn-b,0px));--pw:clamp(230px,27vw,460px);}
 @supports(height:100svh){.qx.is-js{--sh:calc(100svh - var(--nv) - var(--jn-b,0px));}}
-.qx.is-js .qx-pin{height:calc(var(--sh)*2.6);}
+.qx.is-js .qx-pin{height:calc(var(--sh)*1.6);}
 .qx.is-js .qx-box{position:sticky;top:var(--nv);}
-.qx.is-js .qx-t{font-size:clamp(40px,min(12.2vw,calc((var(--sh)*.8 - var(--ww)*.1532 - 22px)/1.84)),236px);}
+.qx.is-js .qx-t{font-size:clamp(40px,min(10.6vw,calc((var(--sh)*.8 - var(--ww)*.1532 - 22px - var(--pw)*.2)/1.84)),206px);}
 .qx.is-js .qx-o{color:var(--tv-navy);margin-top:0 !important;}
 .qx.is-js .qx-q{color:#fff;}
-.qx.is-js .qx-far{left:0;top:0;}
-/* night: a second copy of the same scene, kept only on the side the dawn has not reached */
-.qx.is-js .qx-night{display:block;position:absolute;inset:0;z-index:6;overflow:hidden;pointer-events:none;background:var(--tv-navy);
-  -webkit-mask-image:linear-gradient(112deg,#000 calc(var(--t,9999px) - var(--f,90px)),transparent calc(var(--t,9999px) + var(--f,90px)));
-          mask-image:linear-gradient(112deg,#000 calc(var(--t,9999px) - var(--f,90px)),transparent calc(var(--t,9999px) + var(--f,90px)));}
+/* night: a second copy of the same scene, kept on the side of the thread the dawn has not reached */
+.qx.is-js .qx-night{display:block;position:absolute;inset:0;z-index:6;overflow:hidden;pointer-events:none;background:var(--tv-navy);}
 .qx-night .qx-sky img{filter:brightness(.56) saturate(.64) contrast(1.06);}
 .qx-night .qx-land img{filter:brightness(.36) saturate(.5) contrast(1.05);}
 .qx-veil{position:absolute;inset:0;z-index:2;background:linear-gradient(180deg,rgba(10,26,48,.74),rgba(15,36,68,.42) 58%,rgba(10,26,48,.62));}
-/* the passing aircraft: laid out at its largest and scaled down, so it stays sharp as it comes close */
-.qx.is-js .qx-jet{display:block;position:absolute;left:0;top:0;z-index:8;width:max(149vw,calc(var(--sh)*2.16));aspect-ratio:2176 / 888;pointer-events:none;will-change:transform;visibility:hidden;}
-.qx-jet img{position:absolute;left:0;top:0;width:100%;display:block;}
-.qx-jet .qx-soft{filter:blur(5px);opacity:0;}
+/* the pendulum: hung from a point above the scene; the thread is the line the wipe follows */
+.qx.is-js .qx-pend{position:absolute;left:50%;top:0;width:0;height:0;margin:0;z-index:8;transform-origin:0 0;will-change:transform;pointer-events:none;}
+.qx.is-js .qx-th{display:block;position:absolute;left:-1px;top:0;width:2px;height:var(--L,600px);
+  background:linear-gradient(180deg,rgba(255,255,255,.5),rgba(255,255,255,.95));box-shadow:0 0 0 .5px rgba(10,26,48,.28);}
+.qx.is-js .qx-pl{position:absolute;left:0;top:var(--L,600px);transform:translate(-52%,-50%);cursor:grab;touch-action:pan-y;pointer-events:auto;
+  -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;}
+.qx.is-js .qx-pl.is-drag{cursor:grabbing;}
+.qx.is-js .qx-turn{transform-origin:52% 50%;will-change:transform;}
 .qx.is-js .sc-btn{background:linear-gradient(var(--tv-gold),var(--tv-gold)) 100% 0 / 0% 100% no-repeat;box-shadow:inset 0 0 0 1.5px var(--tv-gold-l);color:#fff !important;transition:transform .35s var(--tv-ease),background-size .8s var(--tv-ease),color .4s ease,box-shadow .4s ease;}
 .qx.is-js.is-day .sc-btn{background-size:100% 100%;box-shadow:inset 0 0 0 1.5px var(--tv-gold);color:var(--tv-navy) !important;}
 @media(max-width:860px){
-  .qx{padding:0 !important;}
-  .qx-t{max-width:6.3em;font-size:clamp(34px,min(11vw,calc((var(--sh)*.8 - var(--ww)*.1532)/5.7)),64px);}
-  .qx.is-js .qx-t{font-size:clamp(36px,min(14.6vw,calc((var(--sh)*.8 - var(--ww)*.1532 - 20px)/2.78)),84px);}
-  .qx-far{width:15%;}
+  .qx{padding:0 !important;--pw:clamp(120px,34vw,190px);}
+  .qx.is-js{--pw:clamp(190px,60vw,300px);}
+  .qx-t{max-width:6.3em;font-size:clamp(32px,min(10.4vw,calc((var(--sh)*.8 - var(--ww)*.1532 - var(--pw)*.3)/5.7)),60px);}
+  .qx.is-js .qx-t{font-size:clamp(36px,min(14.6vw,calc((var(--sh)*.8 - var(--ww)*.1532 - 20px - var(--pw)*.2)/2.78)),84px);}
   .qx-sub{font-size:15px;}
   .qx-box::after{height:max(42%,236px);}
 }
