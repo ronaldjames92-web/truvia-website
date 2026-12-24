@@ -795,14 +795,96 @@
     if (near) g.fromTo(near, { yPercent: 40, rotate: 10 }, { yPercent: -46, rotate: 34, ease: 'none', scrollTrigger: { trigger: r, start: 'top bottom', end: 'bottom top', scrub: .6 } });
   }
 
-  /* ── 11 · contact: the form is a sheet of paper that slides up onto the navy scene and settles ── */
+  /* ── 11 · contact: the form is a sheet of paper that slides up onto the scene and settles. Beside it stands
+     the chosen country: its name in giant letters, its landmark and a leaf. Picking a destination, in the row of
+     three or in the form's own field, changes the whole section together. ── */
   function contact() {
-    var r = $('.ct'); if (!r || !on) return;
-    var box = $('.ct-r', r), f = $('.ct-form', r), back = $('.ct-back', r); if (!box || !f) return;
+    var r = $('.ct'); if (!r) return;
+    var box = $('.ct-r', r), f = $('.ct-form', r), back = $('.ct-back', r);
     var ph = mq('(max-width: 860px)');
-    var st = { trigger: box, start: 'top bottom', end: ph ? 'top 52%' : 'top 24%', scrub: .5 };
-    g.fromTo(f, { y: ph ? 90 : 170, rotate: ph ? 1.4 : 2.4 }, { y: 0, rotate: 0, ease: 'none', scrollTrigger: st });
-    if (back) g.fromTo(back, { x: ph ? -3 : -12, y: ph ? 150 : 290, rotate: ph ? -5 : -8 }, { x: ph ? -3 : -12, y: ph ? 8 : 10, rotate: ph ? -1.7 : -2.4, ease: 'none', scrollTrigger: st });
+    if (on && box && f) {
+      var st = { trigger: box, start: 'top bottom', end: ph ? 'top 52%' : 'top 24%', scrub: .5 };
+      g.fromTo(f, { y: ph ? 90 : 170, rotate: ph ? 1.4 : 2.4 }, { y: 0, rotate: 0, ease: 'none', scrollTrigger: st });
+      if (back) g.fromTo(back, { x: ph ? -3 : -12, y: ph ? 150 : 290, rotate: ph ? -5 : -8 }, { x: ph ? -3 : -12, y: ph ? 8 : 10, rotate: ph ? -1.7 : -2.4, ease: 'none', scrollTrigger: st });
+    }
+
+    var pick = $('.ct-pick', r), scene = $('.ct-scene', r); if (!pick || !scene) return;
+    var NAME = { au: 'Australia', ca: 'Canada', nz: 'New Zealand' }, INK = { au: '#0A1A30', ca: '#06262E', nz: '#0B2419' };
+    var btns = $$('button', pick), wash = $('.ct-wash', r), sel = $('select[name="destination"]', r);
+    var cur = r.getAttribute('data-dest') || 'au', tl = null, hit = 0, touched = false;
+    var el = function (k, d) { return $('.ct-' + k + '[data-d="' + d + '"]', scene); };
+    var move = on && !!g;
+    pick.hidden = false;
+
+    $$('.ct-word', scene).forEach(function (w) {                 // one span a letter, so the name can change letter by letter
+      var t = w.textContent; w.textContent = '';
+      t.split('').forEach(function (ch) { var s = document.createElement('span'); s.textContent = ch === ' ' ? '\u00a0' : ch; w.appendChild(s); });
+    });
+
+    function mark(d) {
+      btns.forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-d') === d ? 'true' : 'false'); });
+      r.setAttribute('data-dest', d);
+    }
+    function still(d) {                                           // no motion: the new scene simply replaces the old one
+      ['word', 'land', 'leaf'].forEach(function (k) { ['au', 'ca', 'nz'].forEach(function (x) { var e = el(k, x); if (e) e.classList.toggle('is-on', x === d); }); });
+      mark(d); cur = d;
+    }
+    function fill(d) {                                            // the form's own field follows the row of three
+      if (!sel) return;
+      sel.value = NAME[d];
+      var p = sel.parentNode; p.classList.add('ct-hit'); clearTimeout(hit); hit = setTimeout(function () { p.classList.remove('ct-hit'); }, 1100);
+    }
+    function go(d, x, y) {
+      if (!NAME[d] || d === cur) return;
+      if (!move) { still(d); return; }
+      if (tl) tl.progress(1);
+      var old = cur; cur = d;
+      var oW = el('word', old), nW = el('word', d), oL = el('land', old), nL = el('land', d), oF = el('leaf', old), nF = el('leaf', d);
+      var b = r.getBoundingClientRect(), vh = window.innerHeight;
+      var cx = clamp(x - b.left, 0, b.width), cy = y - b.top, t0 = Math.max(0, -b.top), t1 = Math.min(b.height, vh - b.top);
+      var R = Math.sqrt(Math.pow(Math.max(cx, b.width - cx), 2) + Math.pow(Math.max(cy - t0, t1 - cy), 2)) + 60;
+      wash.style.background = INK[old];
+      mark(d);
+      [nW, nL, nF].forEach(function (e) { e.classList.add('is-on'); });
+      var done = function () {
+        [oW, oL, oF].forEach(function (e) { e.classList.remove('is-on'); });
+        g.set([oW.children, nW.children, oL, nL, oF, nF, wash], { clearProps: 'all' });
+        tl = null;
+      };
+      tl = g.timeline({ onComplete: done });
+      tl.fromTo(wash, { '--cx': cx + 'px', '--cy': cy + 'px', '--r': '0px', opacity: 1 }, { '--r': R + 'px', duration: 1.05, ease: 'power2.inOut' }, 0)
+        .to(oW.children, { yPercent: -34, opacity: 0, duration: .4, ease: 'power2.in', stagger: .016 }, 0)
+        .fromTo(nW.children, { yPercent: 48, opacity: 0 }, { yPercent: 0, opacity: 1, duration: .75, ease: 'expo.out', stagger: .03 }, .22)
+        .to(oL, { yPercent: 24, opacity: 0, duration: .42, ease: 'power2.in' }, 0)
+        .fromTo(nL, { yPercent: 38, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 1.05, ease: 'expo.out' }, .26)
+        .to(oF, { xPercent: -46, yPercent: 30, rotate: '-=26', opacity: 0, duration: .45, ease: 'power2.in' }, 0)
+        .fromTo(nF, { xPercent: -52, yPercent: 36, rotate: '-=30', opacity: 0 }, { xPercent: 0, yPercent: 0, rotate: '+=30', opacity: .96, duration: 1.15, ease: 'expo.out' }, .3);
+    }
+
+    btns.forEach(function (b) {
+      b.addEventListener('click', function (e) {
+        var q = b.getBoundingClientRect(), d = b.getAttribute('data-d');
+        touched = true; fill(d);
+        go(d, e.clientX || q.left + q.width / 2, e.clientY || q.top + q.height / 2);
+      });
+    });
+    if (sel) sel.addEventListener('change', function () {
+      var d = sel.value === 'Australia' ? 'au' : sel.value === 'Canada' ? 'ca' : sel.value === 'New Zealand' ? 'nz' : '';
+      var q = sel.getBoundingClientRect();
+      touched = true; if (d) go(d, q.left + q.width / 2, q.top + q.height / 2);
+    });
+
+    if (!move) return;
+    /* the scene opens on the country the visitor last looked at in the hero */
+    ST.create({ trigger: r, start: 'top bottom', onEnter: function () {
+      var hd = document.getElementById('dhero'), d = hd && hd.getAttribute('data-dest');
+      if (!touched && NAME[d] && d !== cur && !tl) still(d);
+    } });
+    /* depth while the page scrolls: the name drifts slowly, the landmark rises to its place, the leaf moves fastest */
+    var words = $('.ct-words', scene), lands = $$('.ct-land', scene), leaves = $$('.ct-leaf', scene);
+    g.fromTo(words, { y: ph ? 26 : 70 }, { y: ph ? -14 : -36, ease: 'none', scrollTrigger: { trigger: scene, start: 'top bottom', end: 'bottom top', scrub: .5 } });
+    g.fromTo(lands, { y: ph ? 34 : 90 }, { y: 0, ease: 'none', scrollTrigger: { trigger: scene, start: 'top bottom', end: ph ? 'top 46%' : 'top 22%', scrub: .5 } });
+    g.fromTo(leaves, { y: ph ? 60 : 150 }, { y: ph ? -70 : -120, ease: 'none', scrollTrigger: { trigger: scene, start: 'top bottom', end: 'bottom top', scrub: .4 } });
   }
 
   /* ── 12 · footer: the giant word rises from the bottom edge; the film inside its letters is set up in motion.js ── */

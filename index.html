@@ -221,7 +221,7 @@ src="https://www.facebook.com/tr?id=1937357283786150&ev=PageView&noscript=1"
   <link rel="stylesheet" href="assets/truvia.css?v=6">
   <link rel="stylesheet" href="assets/hero.css?v=8">
   <link rel="stylesheet" href="assets/rail.css?v=6">
-  <link rel="stylesheet" href="assets/scenes.css?v=23">
+  <link rel="stylesheet" href="assets/scenes.css?v=24">
 <link rel="stylesheet" href="assets/nav.css?v=7">
 <script>document.documentElement.className+=' tn-js'</script>
 <script src="assets/nav.js?v=6" defer></script>
@@ -232,7 +232,7 @@ src="https://www.facebook.com/tr?id=1937357283786150&ev=PageView&noscript=1"
   <script src="assets/motion.js?v=8" defer></script>
   <script src="assets/hero.js?v=9" defer></script>
   <script src="assets/rail.js?v=6" defer></script>
-  <script src="assets/scenes.js?v=22" defer></script>
+  <script src="assets/scenes.js?v=23" defer></script>
   <style>
     @media(max-width:900px){.mara-chip{display:none !important;}}
     @media(max-width:860px){ #hero h1{ font-size:clamp(28px,9.6vw,52px) !important; letter-spacing:-1.5px !important; } }
@@ -1070,7 +1070,8 @@ src="https://www.facebook.com/tr?id=1937357283786150&ev=PageView&noscript=1"
 </section>
 
 <!-- ══════════ CONTACT ══════════  The form itself (fields, Web3Forms, script) is unchanged. -->
-<section class="sc ct" id="contact" data-tv aria-labelledby="ct-h">
+<section class="sc ct" id="contact" data-tv data-dest="au" aria-labelledby="ct-h">
+  <span class="ct-wash" aria-hidden="true"></span>
   <div class="sc-wrap">
     <div class="ct-head">
       <h2 class="sc-h ct-h" id="ct-h">Your new life starts<br><span>with one conversation.</span></h2>
@@ -1079,17 +1080,25 @@ src="https://www.facebook.com/tr?id=1937357283786150&ev=PageView&noscript=1"
     <div class="ct-grid">
       <div class="ct-l">
         <p class="ct-lead">Our MARA-registered consultants will review your profile, identify your strongest visa pathway, and give you a clear action plan — all in a single call.</p>
-        <dl class="ct-list">
-          <div><dt>Phone / WhatsApp</dt><dd><a href="tel:+96550610991">+965 5061 0991</a></dd></div>
-          <div><dt>Email</dt><dd><a href="mailto:info@truviaconsultants.com">info@truviaconsultants.com</a></dd></div>
-          <div><dt>Office</dt><dd>First Mall, Floor 1, Office 15<br>Salem Al Mubarak St, Block 2, Salmiya</dd></div>
-          <div><dt>Office Hours</dt><dd>Monday – Saturday · 10:00 am – 7:00 pm<small>Sunday closed. By prior appointment only, so please book before you visit.</small></dd></div>
-        </dl>
-        <div class="contact-map">
-          <iframe src="https://maps.google.com/maps?cid=5854586339433703971&amp;output=embed&amp;hl=en" title="Truvia Consultants office on Google Maps" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
-          <a href="https://maps.google.com/?cid=5854586339433703971" target="_blank" rel="noopener" class="contact-map-link"><svg width="14" height="14" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 18s6-5.3 6-10a6 6 0 1 0-12 0c0 4.7 6 10 6 10z" stroke="currentColor" stroke-width="1.6"/><circle cx="10" cy="8" r="2.2" stroke="currentColor" stroke-width="1.6"/></svg>Get directions</a>
+        <div class="ct-pick" role="group" aria-label="Destination" hidden>
+          <span class="ct-pick-k">Destination</span>
+          <button type="button" data-d="au" aria-pressed="true">Australia</button>
+          <button type="button" data-d="ca" aria-pressed="false">Canada</button>
+          <button type="button" data-d="nz" aria-pressed="false">New Zealand</button>
         </div>
-        <p class="ct-note">MARA-registered. Our team is trained and supervised by a registered MARA migration agent.</p>
+        <div class="ct-scene" aria-hidden="true">
+          <div class="ct-words">
+            <span class="ct-word is-on" data-d="au">Australia</span>
+            <span class="ct-word" data-d="ca">Canada</span>
+            <span class="ct-word" data-d="nz">New Zealand</span>
+          </div>
+          <span class="ct-land is-on" data-d="au"><img src="uploads/hero/au-fg-2400.webp" srcset="uploads/hero/au-fg-1200.webp 1200w, uploads/hero/au-fg-2400.webp 2400w, uploads/hero/au-fg-3840.webp 3840w" sizes="(max-width:860px) 190vw, 104vw" alt="" width="2400" height="1298" loading="lazy" decoding="async" draggable="false"></span>
+          <span class="ct-land" data-d="ca"><img src="uploads/hero/ca-fg-2400.webp" alt="" width="2400" height="1592" loading="lazy" decoding="async" draggable="false"></span>
+          <span class="ct-land" data-d="nz"><img src="uploads/hero/nz-fg-1200.webp" srcset="uploads/hero/nz-fg-1200.webp 1200w, uploads/hero/nz-fg-2400.webp 2400w" sizes="(max-width:860px) 120vw, 54vw" alt="" width="1200" height="890" loading="lazy" decoding="async" draggable="false"></span>
+          <img class="ct-leaf is-on" data-d="au" src="uploads/hero/leaf-au.webp" alt="" width="700" height="732" loading="lazy" decoding="async" draggable="false">
+          <img class="ct-leaf" data-d="ca" src="uploads/hero/leaf-ca.webp" alt="" width="660" height="673" loading="lazy" decoding="async" draggable="false">
+          <img class="ct-leaf" data-d="nz" src="uploads/hero/leaf-nz.webp" alt="" width="874" height="580" loading="lazy" decoding="async" draggable="false">
+        </div>
       </div>
       <div class="ct-r">
         <span class="ct-back" aria-hidden="true"></span>
@@ -1236,6 +1245,19 @@ src="https://www.facebook.com/tr?id=1937357283786150&ev=PageView&noscript=1"
         });
       })();
       </script>
+    </div>
+    <div class="ct-info">
+      <dl class="ct-list">
+        <div><dt>Phone / WhatsApp</dt><dd><a href="tel:+96550610991">+965 5061 0991</a></dd></div>
+        <div><dt>Email</dt><dd><a href="mailto:info@truviaconsultants.com">info@truviaconsultants.com</a></dd></div>
+        <div><dt>Office</dt><dd>First Mall, Floor 1, Office 15<br>Salem Al Mubarak St, Block 2, Salmiya</dd></div>
+        <div><dt>Office Hours</dt><dd>Monday – Saturday · 10:00 am – 7:00 pm<small>Sunday closed. By prior appointment only, so please book before you visit.</small></dd></div>
+      </dl>
+      <div class="contact-map">
+        <iframe src="https://maps.google.com/maps?cid=5854586339433703971&amp;output=embed&amp;hl=en" title="Truvia Consultants office on Google Maps" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+        <a href="https://maps.google.com/?cid=5854586339433703971" target="_blank" rel="noopener" class="contact-map-link"><svg width="14" height="14" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 18s6-5.3 6-10a6 6 0 1 0-12 0c0 4.7 6 10 6 10z" stroke="currentColor" stroke-width="1.6"/><circle cx="10" cy="8" r="2.2" stroke="currentColor" stroke-width="1.6"/></svg>Get directions</a>
+      </div>
+      <p class="ct-note">MARA-registered. Our team is trained and supervised by a registered MARA migration agent.</p>
     </div>
   </div>
 </section>
