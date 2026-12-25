@@ -1,5 +1,5 @@
 /* Truvia — behaviour of the top menu (styles in nav.css).
-   1. The bar turns solid as soon as the page is scrolled.
+   1. The bar turns solid as soon as the page is scrolled. On phones it stays clear while the home page's opening picture is behind it.
    2. On phones it slides away while reading down and returns on the way up.
    3. On phones the menu is one full navy screen, built from the links already in the page. */
 (function () {
@@ -25,11 +25,21 @@
     for (i = 0; i < stages.length; i++) { r = stages[i].getBoundingClientRect(); if (r.top < 90 && r.bottom > 90) return true; }
     return false;
   }
+  /* phones: while the home page's held opening scene is still behind the bar, the bar stays clear,
+     so the picture is not cut by a navy band */
+  var hero = d.getElementById('dhero'), sheet = hero && hero.querySelector('.dh-side');
+  function overHero() {
+    if (!hero || !phone() || !hero.classList.contains('is-held')) return false;
+    /* the paper list opens as a circle from the landmark: once it reaches the bar, the bar turns solid */
+    var r = sheet ? parseFloat(sheet.style.getPropertyValue('--r')) || 0 : 0, ly = sheet ? parseFloat(sheet.style.getPropertyValue('--ly')) || 0 : 0;
+    if (r > 1 && r > ly - nav.offsetHeight - 4) return false;
+    return hero.getBoundingClientRect().bottom > nav.offsetHeight + 8;
+  }
   function hide(v) { if (v !== hidden) { hidden = v; nav.classList.toggle('tn-hide', v); } }
   function update() {
     queued = false;
     var y = window.pageYOffset || 0, dy = y - lastY;
-    nav.classList.toggle('is-solid', y > 8);
+    nav.classList.toggle('is-solid', y > 8 && !overHero());
     if (!phone() || reduce || menuOpen || y < 320) hide(false);
     else if (dy > 6) hide(!busy());
     else if (dy < -6) hide(false);

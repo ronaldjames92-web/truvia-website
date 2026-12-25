@@ -90,6 +90,14 @@
   html.tn-js #dhero .dh-zoom{--wm:calc(68px + var(--tnh));}
   @media(min-width:861px) and (max-height:800px){html.tn-js #dhero .dh-zoom{--wm:calc(60px + var(--tnh));}}
   @media(max-width:860px){html.tn-js #dhero .dh-zoom{--wm:calc(46px + var(--tnh));}html.tn-js #dhero .dh-view{height:calc(var(--mh) + var(--tnh));}html.tn-js #dhero .dh-shade{height:calc(var(--mh) + var(--tnh) + 2px);}html.tn-js #dhero .dh-near{height:calc(var(--mh) + var(--tnh) + 60px);}}
+  /* phones, scene held: the scene's own box runs up behind the bar, so nothing has to be drawn outside it
+     (iPhones left that strip empty and the bar showed as a grey band over the page colour) */
+  @media(max-width:860px){
+    html.tn-js section#dhero.dh.is-held{margin-top:calc(-1*var(--tnh));padding-top:var(--tnh) !important;box-sizing:border-box;min-height:100vh;min-height:100lvh;overflow:hidden;clip-path:none;}
+    html.tn-js #dhero.is-held>.dh-bg{top:0;}
+    html.tn-js #dhero.is-held>.dh-place{top:calc(14px + var(--tnh));}
+    html.tn-js #dhero.is-held>.dh-side{padding-top:calc(var(--vt,0px) + 20px);}
+  }
 }
 
 /* ───────── phones ───────── */
@@ -223,6 +231,7 @@ html.tn-js #navbar.tn-route .tn-links:not(.is-drawn) .nav-link::after{transform:
   html.tn-js #navbar.tn.tn-route.tn-over:not(.is-solid):not(.is-open){border-bottom-color:transparent !important;}
   html.tn-js #navbar.tn.tn-route.tn-over:not(.is-solid):not(.is-open)::before{opacity:0;}
   html.tn-js #navbar.tn.tn-route.tn-over:not(.is-solid):not(.is-open)::after{opacity:1;}
+  html.tn-js #navbar.tn.tn-route.tn-hide::after{opacity:0 !important;}
 }
 #navbar.tn.tn-route .tn-logo img{filter:brightness(0) invert(1) !important;}
 #navbar.tn.tn-route .nav-link{text-shadow:0 1px 12px rgba(4,12,24,.35);}
