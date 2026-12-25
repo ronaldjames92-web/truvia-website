@@ -167,7 +167,9 @@
       queued = false;
       var el = document.querySelector('#dhero, main > .ph:first-child, main > .pth:first-child');
       var r = el && el.getBoundingClientRect();
-      root.classList.toggle('wa-wait', !!r && r.height > 0 && r.bottom > window.innerHeight * 0.6);
+      /* and it steps aside again over the footer, which has the phone number and WhatsApp of its own */
+      var ft = document.querySelector('footer.ft2'), fr = ft && ft.getBoundingClientRect();
+      root.classList.toggle('wa-wait', (!!r && r.height > 0 && r.bottom > window.innerHeight * 0.6) || (!!fr && fr.height > 0 && fr.top < window.innerHeight * 0.8));
     }
     function on() { if (!queued) { queued = true; window.requestAnimationFrame(update); } }
     window.addEventListener('scroll', on, { passive: true });

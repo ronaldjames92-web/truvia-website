@@ -738,45 +738,84 @@
 .ft{position:relative;overflow:hidden;background:#06101f !important;border-top:0 !important;padding-bottom:0 !important;}
 .ft-big{display:block;margin:clamp(26px,4vw,56px) 0 -.03em;font-family:var(--tv-display);font-size:35.5vw;line-height:.88;letter-spacing:-.005em;text-align:center;color:#183257;white-space:nowrap;pointer-events:none;user-select:none;will-change:transform;}
 @media(max-width:860px){.ft-big{margin-left:-22px;margin-right:-22px;font-size:37vw;}}
-/* Home-page footer: one large statement and the phone number, the links in five clear columns,
-   then the giant word with a real film of Sydney Harbour playing inside its letters. */
-.ft2{padding:clamp(60px,7vw,112px) 0 0 !important;color:#fff;font-family:var(--tv-body);-webkit-font-smoothing:antialiased;}
+/* Footer, the same on every page: the closing line and the ways to reach the office set as rows with hairlines
+   (the grammar of the pathway list in the opening scene), the links as stops on the dashed route line from the
+   header, then the giant word with a real film playing inside its letters. It arrives in steps as it scrolls
+   into view (motion.js); with no script, or with reduced motion, everything is simply there. */
+.ft2{padding:clamp(64px,7.4vw,120px) 0 0 !important;color:#fff;font-family:var(--tv-body);-webkit-font-smoothing:antialiased;}
 .ft2 *{box-sizing:border-box;}
 .ft2 a{color:inherit;text-decoration:none;}
 .ft2-wrap{width:100%;max-width:1360px;margin:0 auto;padding:0 clamp(24px,4vw,56px);}
-.ft2-top{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(30px,6vw,110px);align-items:end;padding-bottom:clamp(36px,4.4vw,68px);}
-.ft2 img.ft2-logo{display:block;height:64px !important;width:auto;max-width:none;margin-bottom:clamp(22px,2.6vw,38px);}
-.ft2-say{margin:0;font-size:clamp(21px,2.25vw,36px);line-height:1.22;font-weight:500;letter-spacing:-.02em;color:#fff;max-width:21em;text-wrap:balance;}
-.ft2-reach{display:flex;flex-direction:column;align-items:flex-end;text-align:right;gap:8px;}
-.ft2 a.ft2-tel{font-family:var(--tv-display);font-size:clamp(42px,5vw,84px);line-height:.95;letter-spacing:.01em;color:var(--tv-gold-l);white-space:nowrap;}
-.ft2 a.ft2-mail{margin-top:8px;font-size:16px;font-weight:500;color:#fff;border-bottom:1.5px solid rgba(255,255,255,.4);padding-bottom:2px;transition:border-color .25s ease;}
-.ft2-addr{font-size:14px;line-height:1.6;color:rgba(255,255,255,.72);max-width:26em;}
-.ft2-soc{display:flex;gap:10px;margin-top:14px;}
-.ft2-soc a{width:46px;height:46px;border-radius:50%;border:1.5px solid rgba(255,255,255,.32);display:grid;place-items:center;color:#fff;transition:background-color .3s ease,color .3s ease,border-color .3s ease,transform .35s var(--tv-ease);}
-.ft2-cols{display:grid;grid-template-columns:repeat(var(--n,5),minmax(0,1fr));gap:clamp(20px,3vw,48px);padding:clamp(30px,3.4vw,52px) 0;border-top:1.5px solid rgba(255,255,255,.18);border-bottom:1.5px solid rgba(255,255,255,.18);}
-.ft2-t{font-family:var(--tv-display);font-size:clamp(19px,1.5vw,24px);line-height:1;text-transform:uppercase;letter-spacing:.03em;color:var(--tv-gold-l);margin-bottom:14px;}
-.ft2-cols a{display:block;width:fit-content;font-size:15px;line-height:1.35;color:rgba(255,255,255,.82);padding:6px 0;background:linear-gradient(currentColor,currentColor) 0 calc(100% - 3px)/0 1.5px no-repeat;transition:color .25s ease,background-size .45s var(--tv-ease);}
-.ft2-base{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px 24px;padding:22px 0 0;font-size:13px;color:rgba(255,255,255,.62);}
+.ft2-top{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(36px,7vw,128px);align-items:end;padding-bottom:clamp(48px,5.6vw,92px);}
+.ft2-home{display:block;width:fit-content;margin-bottom:clamp(26px,3vw,46px);}
+.ft2 img.ft2-logo{display:block;height:62px !important;width:auto;max-width:none;filter:brightness(0) invert(1);opacity:.96;}
+.ft2-say{margin:0;}
+.ft2-lead{display:block;font-family:var(--tv-display);font-weight:400;text-transform:uppercase;font-size:clamp(38px,4.5vw,74px);line-height:.96;letter-spacing:.005em;color:#fff;max-width:11.5em;text-wrap:balance;}
+.ft2-sub{display:block;margin-top:clamp(16px,1.6vw,24px);font-size:clamp(15.5px,1.2vw,18px);line-height:1.55;color:rgba(255,255,255,.76);max-width:26em;text-wrap:pretty;}
+.ft2-reach{display:flex;flex-direction:column;min-width:0;}
+.ft2-row{position:relative;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:clamp(15px,1.5vw,22px) 0;}
+.ft2-row::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1.5px;background:linear-gradient(90deg,var(--tv-gold-l),var(--tv-gold-l)) 0 0/0 100% no-repeat rgba(255,255,255,.2);transition:background-size .7s var(--tv-ease);}
+.ft2-row svg{flex:none;width:22px;height:22px;color:rgba(255,255,255,.62);transition:transform .5s var(--tv-ease),color .3s ease;}
+.ft2 a.ft2-tel{padding-top:0;font-family:var(--tv-display);font-size:clamp(40px,4.3vw,70px);line-height:1;letter-spacing:.012em;color:var(--tv-gold-l);white-space:nowrap;}
+.ft2 a.ft2-tel svg{width:30px;height:30px;}
+.ft2 a.ft2-mail{font-size:clamp(16px,1.35vw,20px);font-weight:500;color:#fff;overflow-wrap:anywhere;}
+.ft2-addr{font-size:14.5px;line-height:1.6;color:rgba(255,255,255,.74);}
+.ft2-soc{display:flex;gap:10px;margin-top:clamp(20px,2vw,30px);}
+.ft2-soc a{width:46px;height:46px;border-radius:50%;border:1.5px solid rgba(255,255,255,.3);display:grid;place-items:center;color:#fff;transition:background-color .3s ease,color .3s ease,border-color .3s ease,transform .45s var(--tv-ease);}
+/* the links: six stops on one dashed route line */
+.ft2-cols{--cp:clamp(32px,3vw,44px);position:relative;display:flex;justify-content:space-between;align-items:flex-start;gap:clamp(18px,2.2vw,40px);padding:var(--cp) 0 clamp(40px,4.2vw,64px);}
+.ft2-cols::before{content:"";position:absolute;left:0;right:0;top:0;height:1.5px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.5) 0 5px,transparent 5px 11px);clip-path:inset(0 0 0 0);transition:clip-path 1.7s var(--tv-ease) .1s;}
+.ft2-cols>div{position:relative;min-width:0;}
+.ft2-cols>div::before{content:"";position:absolute;left:0;top:calc(-1*var(--cp) - 3px);width:8px;height:8px;border-radius:50%;background:var(--tv-gold-l);box-shadow:0 0 0 5px #06101f;transition:transform .7s var(--tv-ease) calc(.25s + var(--i,0)*.11s);}
+.ft2-t{font-family:var(--tv-display);font-size:clamp(19px,1.5vw,23px);line-height:1;text-transform:uppercase;letter-spacing:.035em;color:var(--tv-gold-l);margin-bottom:14px;white-space:nowrap;}
+.ft2-cols a{display:block;width:fit-content;font-size:15px;line-height:1.35;color:rgba(255,255,255,.8);padding:6px 0;background:linear-gradient(currentColor,currentColor) 0 calc(100% - 3px)/0 1.5px no-repeat;transition:color .25s ease,background-size .45s var(--tv-ease);}
+.ft2-base{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px 24px;padding:22px 0 0;border-top:1.5px solid rgba(255,255,255,.14);font-size:13px;color:rgba(255,255,255,.62);}
 .ft2-base p{margin:0;}
 .ft2-base div{display:flex;gap:24px;}
 .ft2-base a{transition:color .25s ease;}
 .ft2 a:focus-visible{outline:2px solid var(--tv-gold-l);outline-offset:4px;}
 @media(hover:hover) and (pointer:fine){
-  .ft2 a.ft2-mail:hover{border-color:#fff;}
-  .ft2-soc a:hover{background:#fff;border-color:#fff;color:var(--tv-navy);transform:translateY(-2px);}
+  .ft2 a.ft2-row:hover::after{background-size:100% 100%;}
+  .ft2 a.ft2-row:hover svg{transform:translate(4px,-4px);color:var(--tv-gold-l);}
+  .ft2-home:hover img.ft2-logo{opacity:1;}
+  .ft2-soc a:hover{background:#fff;border-color:#fff;color:var(--tv-navy);transform:translateY(-3px);}
   .ft2-cols a:hover{color:#fff;background-size:100% 1.5px;}
   .ft2-base a:hover{color:#fff;}
+}
+/* middle widths and phones: the stops sit in rows, each with its own piece of the line */
+@media(max-width:1180px){
+  .ft2-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(34px,4vw,48px) clamp(20px,3vw,40px);padding-top:0;}
+  .ft2-cols::before{display:none;}
+  .ft2-cols>div{padding-top:26px;}
+  .ft2-cols>div::after{content:"";position:absolute;left:0;right:0;top:0;height:1.5px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.5) 0 5px,transparent 5px 11px);clip-path:inset(0 0 0 0);transition:clip-path 1.2s var(--tv-ease) calc(.1s + var(--i,0)*.09s);}
+  .ft2-cols>div::before{top:-3px;z-index:1;}
 }
 @media(max-width:860px){
   .ft2-wrap{padding:0 22px;}
   .ft2 .ft-big{margin-left:0;margin-right:0;}
-  .ft2-top{grid-template-columns:1fr;align-items:start;gap:30px;}
-  .ft2 img.ft2-logo{height:56px !important;}
-  .ft2-reach{align-items:flex-start;text-align:left;}
-  .ft2-cols{grid-template-columns:1fr 1fr;gap:30px 20px;}
+  .ft2-top{grid-template-columns:1fr;align-items:start;gap:38px;padding-bottom:54px;}
+  .ft2 img.ft2-logo{height:54px !important;}
+  .ft2-lead{font-size:clamp(38px,11.4vw,54px);max-width:none;}
+  .ft2 a.ft2-tel{font-size:clamp(38px,11.6vw,54px);}
+  .ft2 a.ft2-tel svg{width:26px;height:26px;}
+  .ft2-row{padding:17px 0;}
+  .ft2-soc a{width:48px;height:48px;}
+  .ft2-cols{grid-template-columns:1fr 1fr;gap:36px 22px;}
   .ft2-cols a{padding:7px 0;}
+  .ft2-t{font-size:20px;white-space:normal;}
   .ft2-base{flex-direction:column;align-items:flex-start;}
 }
+/* arriving: each part rises into place as the footer scrolls into view, and settles back if the page is
+   scrolled up again. ft-go is set by motion.js, and never when motion is reduced. */
+html.ft-go .ft2 [data-r]{transition:opacity .9s ease calc(var(--i,0)*.075s),transform 1.15s var(--tv-ease) calc(var(--i,0)*.075s);}
+html.ft-go .ft2 [data-rg]:not(.is-in) [data-r]{opacity:0;transform:translateY(30px);}
+html.ft-go .ft2-lead{transition:clip-path 1.25s var(--tv-ease) .05s,transform 1.25s var(--tv-ease) .05s;clip-path:inset(-4% 0 -6% 0);}
+html.ft-go .ft2 [data-rg]:not(.is-in) .ft2-lead{clip-path:inset(-4% 0 100% 0);transform:translateY(38%);}
+html.ft-go .ft2 [data-rg]:not(.is-in) .ft2-row::after{clip-path:inset(0 100% 0 0);}
+html.ft-go .ft2-row::after{clip-path:inset(0 0 0 0);transition:background-size .7s var(--tv-ease),clip-path 1.3s var(--tv-ease) calc(.15s + var(--i,0)*.09s);}
+html.ft-go .ft2-cols:not(.is-in)::before,html.ft-go .ft2-cols:not(.is-in)>div::after{clip-path:inset(0 100% 0 0);}
+html.ft-go .ft2-cols:not(.is-in)>div::before{transform:scale(0);}
+@media(prefers-reduced-motion:reduce){.ft2 *,.ft2 *::before,.ft2 *::after{transition:none !important;}}
 /* the film inside the letters: a sheet in the footer's colour with the word cut out lies over the film (scenes.js) */
 .ft-big.is-film{position:relative;background:#183257 50% 58%/cover no-repeat;letter-spacing:0;}
 .ft-big.is-film .ft-w{visibility:hidden;}

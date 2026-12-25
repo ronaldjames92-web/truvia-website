@@ -193,6 +193,24 @@
   };
   T.joins();
 
+  /* footer: its parts rise into place as it scrolls into view, and settle back when the page is scrolled up
+     past it again. The moving is plain CSS (scenes.css); this only says when, so it needs no GSAP. */
+  (function () {
+    if (T.reduce || !('IntersectionObserver' in window)) return;
+    var gs = [].slice.call(document.querySelectorAll('.ft2 [data-rg]')); if (!gs.length) return;
+    var vh = window.innerHeight || 0;
+    gs.forEach(function (x) { if (x.getBoundingClientRect().top < vh * .86) x.classList.add('is-in'); });   /* already on screen: no flash */
+    document.documentElement.classList.add('ft-go');
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (e.isIntersecting) e.target.classList.add('is-in');
+        else if (e.boundingClientRect.top > 0) e.target.classList.remove('is-in');
+      });
+    }, { rootMargin: '0px 0px -14% 0px', threshold: 0 });
+    gs.forEach(function (x) { io.observe(x); });
+  })();
+
+
   if (!g) return;
   ['ScrollTrigger', 'SplitText', 'Draggable', 'InertiaPlugin'].forEach(function (p) { if (window[p]) g.registerPlugin(window[p]); });
   /* phones: the address bar sliding away changes the screen height on every scroll; held scenes must not be
