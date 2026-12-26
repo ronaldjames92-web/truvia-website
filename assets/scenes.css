@@ -435,8 +435,12 @@
 .lf-h span{color:var(--tv-au-acc);}
 .lf-k{color:rgba(255,255,255,.86);margin-bottom:12px !important;}
 .lf-head .sc-link{margin-top:8px;}
-.lf-foot{font-size:13.5px;font-weight:500;color:rgba(255,255,255,.92);}
-.lf-foot b{font-weight:600;color:var(--tv-au-acc);}
+.lf-foot{font-family:var(--tv-display);font-weight:400;text-transform:uppercase;line-height:.94;letter-spacing:.004em;font-size:clamp(36px,6.6vw,118px);color:#fff;}
+.lf-foot .l{display:block;overflow:hidden;padding-top:.07em;margin-top:-.07em;}
+.lf-foot .l>span{display:block;}
+.lf-foot b{font-weight:400;color:#D8BE7C;}
+.lf-veil{display:none;}
+.lf-f video{display:none;}
 /* without the motion: the six photographs in a plain grid, each with its caption */
 .lf:not(.is-js) .lf-stage{display:flex;flex-direction:column;padding:56px clamp(24px,4vw,56px);}
 .lf:not(.is-js) .lf-head{order:-1;margin-bottom:28px;}
@@ -445,18 +449,24 @@
 .lf:not(.is-js) .lf-phs figcaption{padding-top:10px;}
 .lf:not(.is-js) .lf-foot{margin-top:28px;}
 /* with the motion: the scene is held; a navy sheet with the name cut out of it lies over each photograph */
-.lf.is-js .lf-pin{height:calc(var(--len,3.9)*100vh);}
+.lf.is-js .lf-pin{height:calc(var(--len,4.2)*100vh);}
 .lf.is-js .lf-stage{position:sticky;top:var(--navh);height:calc(100vh - var(--navh));height:calc(100svh - var(--navh));}
 .lf.is-js .lf-phs li{position:absolute;inset:0;overflow:hidden;visibility:hidden;background:#0d2038;}
 .lf.is-js .lf-phs li:first-child{visibility:visible;}
 .lf.is-js .lf-phs figure{position:absolute;inset:0;}
+/* a place with a film: the still picture and the film share one holder, and the holder is what moves */
+.lf.is-js .lf-f{position:absolute;inset:0;will-change:transform;}
+.lf.is-js .lf-f video{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s ease;}
+.lf.is-js .lf-f video.is-live{opacity:1;}
+.lf.is-js .lf-veil{display:block;position:absolute;z-index:4;inset:0;background:var(--tv-navy);opacity:0;pointer-events:none;}
 .sc.lf.is-js .lf-phs img{position:absolute;inset:0;width:100%;height:100% !important;max-width:none !important;object-fit:cover;transform:scale(1.14);will-change:transform;}
+.sc.lf.is-js .lf-phs .lf-f img{transform:none;will-change:auto;}
 .lf.is-js .lf-phs figure::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,12,24,.64) 0%,rgba(5,12,24,.14) 30%,rgba(5,12,24,0) 56%,rgba(5,12,24,.7) 100%);pointer-events:none;}
 .lf.is-js .lf-phs figcaption{position:absolute;z-index:2;left:clamp(24px,4vw,56px);bottom:clamp(18px,3.4vh,34px);opacity:0;}
 .lf.is-js .lf-cv{display:block;position:absolute;z-index:3;left:0;top:0;width:100%;height:100%;pointer-events:none;}
 .sc.lf.is-js img.lf-near{display:block;position:absolute;z-index:4;right:-9%;top:14%;width:min(25vw,400px);height:auto;max-width:none !important;pointer-events:none;opacity:.94;will-change:transform;}
 .lf.is-js .lf-head{position:absolute;z-index:5;left:clamp(24px,4vw,56px);right:clamp(24px,4vw,56px);top:clamp(22px,4.6vh,46px);}
-.lf.is-js .lf-foot{position:absolute;z-index:5;right:clamp(96px,8vw,120px);bottom:clamp(18px,3.4vh,34px);margin:0;}
+.lf.is-js .lf-foot{position:absolute;z-index:5;left:clamp(24px,4vw,56px);right:clamp(96px,8vw,120px);bottom:clamp(64px,11vh,118px);margin:0;pointer-events:none;}
 .lf.is-js .lf-ticks{display:flex;position:absolute;z-index:5;left:50%;bottom:clamp(26px,4vh,42px);transform:translateX(-50%);gap:7px;list-style:none;margin:0;padding:0;}
 .lf-ticks li{width:26px;height:2px;background:rgba(255,255,255,.36);transition:background-color .4s ease,width .5s var(--tv-ease);}
 .lf-ticks li.is-on{width:46px;background:#D8BE7C;}
@@ -465,13 +475,12 @@
   .lf-head{flex-direction:column;gap:6px;}
   .lf-phs figcaption b{font-size:22px;}
   .lf-phs figcaption span{font-size:12px;margin-top:3px;}
-  .lf-foot{font-size:12.5px;}
   .lf:not(.is-js) .lf-stage{padding:48px 22px;}
   .lf:not(.is-js) .lf-phs{grid-template-columns:1fr 1fr;gap:20px 12px;}
-  .lf.is-js .lf-pin{height:calc(var(--lenm,3.9)*100vh);}
+  .lf.is-js .lf-pin{height:calc(var(--lenm,4.2)*100vh);}
   .lf.is-js .lf-head{left:22px;right:22px;top:26px;}
-  .lf.is-js .lf-foot{left:22px;right:96px;bottom:84px;}
-  .lf.is-js .lf-phs figcaption{left:22px;bottom:136px;}
+  .lf.is-js .lf-foot{left:22px;right:22px;bottom:112px;}
+  .lf.is-js .lf-phs figcaption{left:22px;bottom:64px;}
   .lf.is-js .lf-ticks{left:auto;right:22px;top:150px;bottom:auto;transform:none;gap:5px;}
   .lf-ticks li{width:13px;}
   .lf-ticks li.is-on{width:24px;}

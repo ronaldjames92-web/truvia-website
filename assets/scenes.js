@@ -470,17 +470,26 @@
   }
 
   /* ── 7 · life in Australia: one place at a time. A navy sheet with the place name cut out of it lies over
-          each photograph; scrolling opens the letters until the photograph fills the screen, then the next
-          sheet rises from below. The sheet is drawn on one canvas, and only when the scroll position changes. ── */
+          each picture; scrolling opens the letters until the picture fills the screen, the camera pushes on,
+          then the next sheet rises from below. Three of the places (Sydney, Melbourne, Perth) carry a real film
+          over their still picture, so the film is what plays inside the letters. The closing line arrives over
+          the last place. The sheet is drawn on one canvas, and only when the scroll position changes. ── */
   function life() {
     var r = $('#life'); if (!r || !on) return;
     var pin = $('.lf-pin', r), stage = $('.lf-stage', r), cv = $('.lf-cv', r), items = $$('.lf-phs li', r);
     var ctx = cv && cv.getContext ? cv.getContext('2d') : null;
     if (!ctx || !items.length) return;
     r.classList.add('is-js');
-    var N = items.length, ZO = .62, WI = .66;
+    var N = items.length, ZO = .62, WI = .66, END = .78, PUSH = .13;
     var imgs = items.map(function (li) { return $('img', li); }), caps = items.map(function (li) { return $('figcaption', li); });
     var ticks = $$('.lf-ticks li', r), head = $('.lf-head', r), near = $('.lf-near', r);
+    var veil = $('.lf-veil', r), footLines = $$('.lf-foot .l > span', r);
+    /* what moves in each place is the film's holder, or the photograph itself where there is no film */
+    var vids = items.map(function (li) { return $('video', li); }), mov = items.map(function (li, j) { return $('.lf-f', li) || imgs[j]; });
+    var s0 = items.map(function (li) { return parseFloat(li.getAttribute('data-s')) || 1.14; });
+    var dy0 = items.map(function (li) { return parseFloat(li.getAttribute('data-dy')) || 0; });
+    var rest = function (j) { return 'translate3d(0,' + (dy0[j] * 100).toFixed(3) + '%,0) scale(' + s0[j] + ')'; };
+    mov.forEach(function (m, j) { if (m) m.style.transform = rest(j); });
     var words = items.map(function (li) { return (li.getAttribute('data-word') || '').split('|'); });
     var cs = getComputedStyle(r), fam = cs.getPropertyValue('--tv-display') || "'Anton',sans-serif", navy = cs.backgroundColor || '#0A1A30';
     var W = 0, HH = 0, dpr = 1, lay = [], st = { p: 0 }, was = [], tick = -1;
@@ -491,8 +500,18 @@
       W = stage.clientWidth; HH = stage.clientHeight; if (!W || !HH) return;
       dpr = Math.min(window.devicePixelRatio || 1, W > 860 ? 1.5 : 2);
       cv.width = Math.round(W * dpr); cv.height = Math.round(HH * dpr);
-      var sr = stage.getBoundingClientRect(), small = W <= 860, foot = $('.lf-foot', r);
-      var top = head.getBoundingClientRect().bottom - sr.top + HH * .03, bot = (foot ? foot.getBoundingClientRect().top - sr.top : HH) - HH * .035;
+      /* a film is held on the point worth looking at, however the screen crops it, and grows from that point */
+      var dw = Math.max(W, HH * 16 / 9), dh = Math.max(HH, W * 9 / 16);
+      items.forEach(function (li, j) {
+        var fx = parseFloat(li.getAttribute('data-fx')), fy = parseFloat(li.getAttribute('data-fy'));
+        if (!(fx >= 0) || !(fy >= 0) || !mov[j]) return;
+        var px = dw > W + 1 ? clamp((fx * dw - W / 2) / (dw - W), 0, 1) : .5, py = dh > HH + 1 ? clamp((fy * dh - HH / 2) / (dh - HH), 0, 1) : .5;
+        var pos = (px * 100).toFixed(2) + '% ' + (py * 100).toFixed(2) + '%';
+        $$('img,video', li).forEach(function (m) { m.style.objectPosition = pos; });
+        mov[j].style.transformOrigin = (fx * dw - (dw - W) * px).toFixed(1) + 'px ' + (fy * dh - (dh - HH) * py).toFixed(1) + 'px';
+      });
+      var sr = stage.getBoundingClientRect(), small = W <= 860;
+      var top = head.getBoundingClientRect().bottom - sr.top + HH * .03, bot = HH - Math.max(62, HH * .105);
       var zone = Math.max(120, bot - top), maxW = W * .9;
       var mw = 360, k = mw / W, mh = Math.max(40, Math.round(HH * k));
       var off = document.createElement('canvas'); off.width = mw; off.height = mh;
@@ -534,14 +553,49 @@
       });
     }
 
-    function paint(j, s, y0, dy) {
+    /* On a phone a one-line name is a narrow band on a tall screen, so there the sheet lets a little of the
+       picture through all over, and a hairline keeps each letter's shape while the name is whole. */
+    function paint(j, s, y0, dy, line) {
       var L = lay[j]; if (!L) return;
+      var small = W <= 860, i, l;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      ctx.globalCompositeOperation = 'source-over'; ctx.fillStyle = navy; ctx.fillRect(0, y0, W, HH - y0 + 1);
-      ctx.globalCompositeOperation = 'destination-out'; ctx.fillStyle = '#000'; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+      ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = small ? .87 : 1; ctx.fillStyle = navy; ctx.fillRect(0, y0, W, HH - y0 + 1); ctx.globalAlpha = 1;
+      ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic'; ctx.lineJoin = 'round';
       ctx.translate(L.ox, L.oy + dy); ctx.scale(s, s); ctx.translate(-L.ox, -L.oy);
-      for (var i = 0; i < L.lines.length; i++) { var l = L.lines[i]; ctx.font = '400 ' + l.size + 'px ' + fam; ctx.fillText(l.t, l.x, l.y); }
+      if (small && line > .01) {
+        ctx.strokeStyle = 'rgba(235,232,232,' + (.3 * line).toFixed(3) + ')'; ctx.lineWidth = 2 / s;
+        for (i = 0; i < L.lines.length; i++) { l = L.lines[i]; ctx.font = '400 ' + l.size + 'px ' + fam; ctx.strokeText(l.t, l.x, l.y); }
+      }
+      ctx.globalCompositeOperation = 'destination-out'; ctx.fillStyle = '#000';
+      for (i = 0; i < L.lines.length; i++) { l = L.lines[i]; ctx.font = '400 ' + l.size + 'px ' + fam; ctx.fillText(l.t, l.x, l.y); }
       ctx.globalCompositeOperation = 'source-over';
+    }
+
+    /* films: fetched shortly before their place, and playing only while that place is on screen */
+    var conn = navigator.connection || {}, close = false, seen = false, at = 0, rising = false, got = [];
+    var slowNet = /(^|-)[23]g$/.test(conn.effectiveType || '') || (conn.downlink > 0 && conn.downlink < 4);
+    function fetchFilm(j) {
+      if (got[j]) return; got[j] = 1;
+      var im = imgs[j], v = vids[j];
+      if (im && v) { im.loading = 'eager'; if (im.decode) im.decode().catch(function () {}); }
+      if (!v || conn.saveData) return;
+      v.muted = true; v.setAttribute('muted', '');
+      v.addEventListener('playing', function () { v.classList.add('is-live'); }, { once: true });
+      v.preload = 'auto'; v.src = v.getAttribute(W <= 860 || slowNet ? 'data-src-s' : 'data-src') || v.getAttribute('data-src'); v.load();
+    }
+    function films() {
+      for (var j = 0; j < N; j++) {
+        if (close && j <= at + 1) fetchFilm(j);
+        var v = vids[j]; if (!v) continue;
+        var run = seen && !document.hidden && (j === at || (j === at + 1 && rising));
+        if (run && v.getAttribute('src')) { if (v.paused) { var q = v.play(); if (q && q.catch) q.catch(function () {}); } }
+        else if (!v.paused) v.pause();
+      }
+    }
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) { close = es[0].isIntersecting; films(); }, { rootMargin: '150% 0px' }).observe(stage);
+      new IntersectionObserver(function (es) { seen = es[0].isIntersecting; films(); }).observe(stage);
+      document.addEventListener('visibilitychange', films);
     }
 
     /* p runs from 0 to the number of places: the whole part is the place, the rest is how far through it */
@@ -556,19 +610,24 @@
         li.style.visibility = cur || nxt ? 'visible' : 'hidden';
         if (cur) {
           li.style.clipPath = 'none'; li.style.zIndex = 1;
-          if (imgs[j]) imgs[j].style.transform = 'scale(' + (1.14 - .14 * f).toFixed(4) + ')';
-          if (caps[j]) caps[j].style.opacity = clamp((z - .72) / .28, 0, 1).toFixed(3);
+          /* it settles back as the letters open, then the camera pushes on into it */
+          var e = z * (2 - z), q = clamp((f - ZO) / (1 - ZO), 0, 1);
+          if (mov[j]) mov[j].style.transform = 'translate3d(0,' + (dy0[j] * (1 - e) * 100).toFixed(3) + '%,0) scale(' + (s0[j] + (1 - s0[j]) * e + PUSH * q).toFixed(4) + ')';
+          /* the last place gives its small line up to the closing words */
+          var out = j === N - 1 ? clamp((f - ZO - .02) / .05, 0, 1) : 0;
+          if (caps[j]) caps[j].style.opacity = (clamp((z - .72) / .28, 0, 1) * (1 - out)).toFixed(3);
         } else if (nxt) {
           li.style.clipPath = 'inset(' + ((1 - w) * 100).toFixed(3) + '% 0 0 0)'; li.style.zIndex = 2;
-          if (imgs[j]) imgs[j].style.transform = 'scale(1.14)';
+          if (mov[j]) mov[j].style.transform = rest(j);
           if (caps[j]) caps[j].style.opacity = 0;
         }
       }
       var t = w > .5 ? i + 1 : i;
       if (t !== tick) { tick = t; ticks.forEach(function (li, q) { li.classList.toggle('is-on', q === t); }); }
       ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, cv.width, cv.height);
-      if (w > 0) paint(i + 1, 1, HH * (1 - w), (1 - w) * HH * .07);
-      else if (z < 1) paint(i, Math.pow(lay[i] ? lay[i].S : 30, Math.pow(z, 1.35)), 0, 0);
+      if (w > 0) paint(i + 1, 1, HH * (1 - w), (1 - w) * HH * .07, 1);
+      else if (z < 1) paint(i, Math.pow(lay[i] ? lay[i].S : 30, Math.pow(z, 1.35)), 0, 0, Math.max(0, 1 - z * 3.2));
+      if (i !== at || (w > 0) !== rising) { at = i; rising = w > 0; films(); }
     }
     var redo = function () { measure(); was = []; draw(st.p); };
 
@@ -576,8 +635,13 @@
       trigger: pin, start: 'top top+=' + NAV, scrub: .45, invalidateOnRefresh: true,
       end: function () { return '+=' + Math.max(200, pin.offsetHeight - 2 * H()); }
     } });
-    tl.fromTo(st, { p: 0 }, { p: N - .22, duration: 1, onUpdate: function () { draw(st.p); } }, 0);
-    if (near) tl.fromTo(near, { yPercent: mq('(max-width: 860px)') ? 22 : 74, rotate: -22 }, { yPercent: 0, rotate: -8, duration: 1 }, 0);
+    /* the six places, then the closing line over the last one while the camera keeps pushing in */
+    var LAST = N - 1 + ZO + .02, show = function () { draw(st.p); };
+    tl.fromTo(st, { p: 0 }, { p: LAST, duration: 1, onUpdate: show }, 0)
+      .fromTo(st, { p: LAST }, { p: N - 1 + END, duration: .13, immediateRender: false, onUpdate: show }, 1);
+    if (veil) tl.fromTo(veil, { opacity: 0 }, { opacity: .56, duration: .075, ease: 'power1.inOut' }, 1);
+    if (footLines.length) { g.set(footLines, { yPercent: 108 }); tl.to(footLines, { yPercent: 0, duration: .06, stagger: .016, ease: 'power3.out' }, 1.03); }
+    if (near) tl.fromTo(near, { yPercent: mq('(max-width: 860px)') ? 22 : 74, rotate: -22 }, { yPercent: 0, rotate: -8, duration: 1.13 }, 0);
     redo();
     ST.addEventListener('refresh', redo);
     if (document.fonts && document.fonts.load) document.fonts.load('400 100px ' + fam).then(redo, function () {});
