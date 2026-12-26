@@ -180,7 +180,7 @@
     /* the lighter film on phones and on a connection the browser reports as slow */
     var conn = navigator.connection || {}, slow = /(^|-)[23]g$/.test(conn.effectiveType || '') || (conn.downlink > 0 && conn.downlink < 4);
     var small = mq('(max-width: 860px)') || slow, save = !!conn.saveData,
-        vids = ps.map(function (p) { return $('.pw-v', p); }), ready = [], counted = [],
+        vids = ps.map(function (p) { return $('.pw-v', p); }), ready = [],
         inView = false, entered = false, pos = 0;
     var load = function (i) {
       var v = vids[i]; if (!v || ready[i] || save) return; ready[i] = true;
@@ -200,29 +200,19 @@
       if (yes) { load(i); if (v.paused) { var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); } }
       else if (ready[i] && !v.paused) v.pause();
     };
-    var count = function (i) {
-      if (counted[i]) return; counted[i] = true;
-      $$('.pw-copy dd', ps[i]).forEach(function (dd, k) {
-        var txt = dd.textContent, parts = txt.split(/(\d+)/), o = { v: 0 };
-        if (parts.length < 2) return;
-        dd.style.minWidth = dd.offsetWidth + 'px';
-        g.to(o, { v: 1, duration: 1.4, delay: .3 + k * .14, ease: 'power2.out',
-          onUpdate: function () { dd.textContent = parts.map(function (s, j) { return j % 2 ? String(Math.round(+s * o.v)) : s; }).join(''); },
-          onComplete: function () { dd.textContent = txt; dd.style.minWidth = ''; } });
-      });
-    };
     var sync = function () {
       for (var i = 0; i < n; i++) {
         play(i, inView && pos > i - .6 && pos < i + .45);        // one film runs at a time: two at once made the scroll stutter
         if (inView && pos > i - 1.4 && pos < i + 1.2) load(i);   // the film in view and the next one, never the whole set at once
         var isIn = i === 0 ? entered : pos > i - .4;
-        if (ps[i].classList.contains('is-in') !== isIn) { ps[i].classList.toggle('is-in', isIn); if (isIn) count(i); }
+        if (ps[i].classList.contains('is-in') !== isIn) { ps[i].classList.toggle('is-in', isIn); }
       }
     };
     var rise = function (tl, p, at) {
       var vid = $('.pw-vid', p), num = $$('.pw-n', p), near = $('.pw-near', p);
       if (vid) tl.fromTo(vid, { yPercent: -6, scale: 1.14 }, { yPercent: 0, scale: 1, duration: 1 }, at);
-      if (num.length) tl.fromTo(num, { yPercent: 16 }, { yPercent: 0, duration: 1 }, at);
+      /* the number enters at the leading edge of its panel and travels down to its place as the panel settles */
+      if (num.length) tl.fromTo(num, { yPercent: function () { var a = num[0].offsetParent; return a ? -Math.max(0, num[0].offsetTop - a.offsetHeight * .07) / num[0].offsetHeight * 100 : 16; } }, { yPercent: 0, duration: 1 }, at);
       if (near) tl.fromTo(near, { yPercent: 70 }, { yPercent: -12, duration: 1 }, at);
     };
     var tl = g.timeline({ defaults: { ease: 'none' }, scrollTrigger: {
@@ -241,6 +231,7 @@
     /* when the scrolling stops between two panels the page settles on one of them, so a panel is never left half
        covered and its film always plays. Any real move towards the next panel carries on to it (one notch of a
        mouse wheel is enough), so the page never pulls back against the hand */
+    T.pw = { trig: tl.scrollTrigger, ps: ps, n: n, pos: function () { return pos; } };
     var trig = tl.scrollTrigger, dir = 1, lastY = window.pageYOffset, touching = false, tWheel = 0, tScroll = 0;
     var settle = function () {
       if (touching) return;
@@ -278,6 +269,150 @@
       var first = function () { setTimeout(function () { load(0); }, 1600); };
       if (document.readyState === 'complete') first(); else window.addEventListener('load', first);
     }
+  }
+
+  /* ── 4b · the visa panels' numbers: each giant number leads its panel in as a window onto the city film, then
+     fills white one digit at a time. Also the visa's name rising by lines, the hour in each city, depth under the
+     pointer, and arrow keys / sideways swipe between the visas. Runs only when the panels' own scene is running ── */
+  function pathwaysMore() {
+    var T = window.Truvia || {}, P = T.pw, g = window.gsap, ST = window.ScrollTrigger;
+    var sec = document.getElementById('pathways'); if (!sec || !P || !g || !ST) return;
+    var stack = sec.querySelector('.pw-stack'), ps = P.ps, n = P.n;
+    var $$ = function (s, r) { return [].slice.call((r || document).querySelectorAll(s)); };
+    var mq = function (q) { return !!(window.matchMedia && window.matchMedia(q).matches); };
+    var fine = mq('(hover:hover) and (pointer:fine)') && !mq('(max-width: 860px)');
+    sec.classList.add('pwx');
+
+    /* 1 · the number, digit by digit (both the outline and the white fill, so they stay together) */
+    ps.forEach(function (p) {
+      $$('.pw-n', p).forEach(function (el) {
+        var t = el.textContent; el.textContent = '';
+        t.split('').forEach(function (ch, i) {
+          var o = document.createElement('span'), s = document.createElement('span');
+          o.className = 'pwx-d'; s.textContent = ch; s.style.setProperty('--i', i); o.appendChild(s); el.appendChild(o);
+        });
+      });
+      /* each figure rises into place already showing its true value: nothing counts up */
+      $$('.pw-copy dd', p).forEach(function (dd, i) {
+        var s = document.createElement('span'); s.className = 'pwx-v'; s.style.setProperty('--i', i);
+        while (dd.firstChild) s.appendChild(dd.firstChild); dd.appendChild(s);
+      });
+    });
+
+    /* the dark sheet with the number cut out of it. It is a child of the number itself, so it follows every move the
+       number makes. Each digit is placed where the real digit sits, measured from the page */
+    var NS = 'http://www.w3.org/2000/svg';
+    function veils() {
+      ps.forEach(function (p, k) {
+        var no = p.querySelector('.pw-no'), art = p.querySelector('.pw-art'); if (!no || !art) return;
+        var old = no.querySelector('.pwx-veil'); if (old) no.removeChild(old);
+        var nr = no.getBoundingClientRect(), s = (nr.width / no.offsetWidth) || 1, pad = 150;
+        var L = -no.offsetLeft - pad, Tp = -no.offsetTop - pad, W = art.offsetWidth + pad * 2, H = art.offsetHeight + pad * 2;
+        var fs = parseFloat(getComputedStyle(no).fontSize), col = '#050D1A';
+        var svg = document.createElementNS(NS, 'svg'), html = '';
+        $$('.pwx-d>span', no).forEach(function (sp) {
+          var pr = document.createElement('i'); pr.style.cssText = 'display:inline-block;width:0;height:0;vertical-align:baseline'; sp.appendChild(pr);
+          var r = sp.getBoundingClientRect(), b = pr.getBoundingClientRect(); sp.removeChild(pr);
+          html += '<text x="' + ((r.left - nr.left) / s - L).toFixed(2) + '" y="' + ((b.top - nr.top) / s - Tp).toFixed(2) + '" font-size="' + fs + '" fill="#000">' + sp.textContent + '</text>';
+        });
+        svg.setAttribute('class', 'pwx-veil'); svg.setAttribute('aria-hidden', 'true'); svg.setAttribute('width', W); svg.setAttribute('height', H);
+        svg.style.left = L + 'px'; svg.style.top = Tp + 'px';
+        svg.style.transformOrigin = (-L + no.offsetWidth / 2) + 'px ' + (-Tp + no.offsetHeight / 2) + 'px';
+        svg.innerHTML = '<defs><mask id="pwxm' + k + '" maskUnits="userSpaceOnUse" x="0" y="0" width="' + W + '" height="' + H + '"><rect width="' + W + '" height="' + H + '" fill="#fff"/>' + html + '</mask></defs>' +
+          '<rect width="' + W + '" height="' + H + '" fill="' + col + '" mask="url(#pwxm' + k + ')"/>';
+        no.insertBefore(svg, no.firstChild);
+      });
+    }
+    /* which panels are open (sheet lifted, number filled) and which keep their sheet ready */
+    function state() {
+      var pos = P.pos();
+      ps.forEach(function (p, i) {
+        var open = i === 0 ? open0 : pos > i - .1, near = Math.abs(pos - i) < 1.6;
+        if (p.classList.contains('pwx-open') !== open) p.classList.toggle('pwx-open', open);
+        if (p.classList.contains('pwx-near') !== near) p.classList.toggle('pwx-near', near);
+      });
+    }
+
+    /* 2 · the visa's name, line by line. Lines are measured again when the width changes */
+    var heads = ps.map(function (p) { return p.querySelector('.pw-copy h3'); }), splits = [], lastW = 0;
+    function split() {
+      if (!window.SplitText || window.innerWidth === lastW) return; lastW = window.innerWidth;
+      splits.forEach(function (s) { s.revert(); });
+      splits = heads.map(function (h) {
+        var s = new window.SplitText(h, { type: 'lines', linesClass: 'pwx-l' });
+        s.lines.forEach(function (l, i) {
+          var inr = document.createElement('span'); inr.className = 'pwx-li'; inr.style.setProperty('--i', i);
+          while (l.firstChild) inr.appendChild(l.firstChild); l.appendChild(inr);
+        });
+        return s;
+      });
+      sec.classList.add('pwx-split');
+    }
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { split(); veils(); }); else { split(); veils(); }
+    var tR = 0; window.addEventListener('resize', function () { clearTimeout(tR); tR = setTimeout(function () { split(); veils(); }, 200); });
+
+    /* 3 · the hour in each city, now */
+    var ZONE = { 'New South Wales': 'Australia/Sydney', 'Victoria': 'Australia/Melbourne', 'Western Australia': 'Australia/Perth', 'Queensland': 'Australia/Brisbane' };
+    var meta = ps.map(function (p) {
+      var loc = (p.querySelector('.pw-loc') || {}).textContent || '', parts = loc.split(','), city = parts[0].replace(/ River$/, '').trim(), zone = ZONE[(parts[1] || '').trim()];
+      var num = (p.querySelector('.pw-n') || {}).textContent || '', fmt = null, el = null;
+      try { if (zone) fmt = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false, timeZone: zone }); } catch (e) {}
+      if (fmt) {
+        el = document.createElement('p'); el.className = 'pwx-time'; el.setAttribute('aria-hidden', 'true');
+        el.innerHTML = 'Now in ' + city + '<b></b>'; p.querySelector('.pw-in').appendChild(el);
+      }
+      return { city: city, num: num, fmt: fmt, out: el && el.lastChild };
+    });
+    function clock() { var now = new Date(); meta.forEach(function (m) { if (m.out) m.out.textContent = m.fmt.format(now); }); }
+    clock();
+
+    /* 4 · arrow keys and a sideways swipe also move between the visas */
+    function go(k) {
+      k = Math.max(0, Math.min(n - 1, k));
+      var tr = P.trig, y = Math.round(tr.start + (tr.end - tr.start) * k / (n - 1));
+      if (T.lenis) T.lenis.scrollTo(y, { duration: 1.15 }); else window.scrollTo({ top: y, behavior: 'smooth' });
+    }
+    var seen = false, open0 = false;
+    ST.create({ trigger: stack, start: 'top 58%', onEnter: function () { seen = true; }, onLeaveBack: function () { seen = false; } });
+    ST.create({ trigger: stack, start: 'top 24%', onEnter: function () { open0 = true; state(); }, onLeaveBack: function () { open0 = false; state(); } });
+    function held() { var r = stack.getBoundingClientRect(); return r.top < window.innerHeight * .4 && r.bottom > window.innerHeight * .6; }
+    window.addEventListener('keydown', function (e) {
+      if ((e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') || e.altKey || e.ctrlKey || e.metaKey || !held()) return;
+      var t = e.target; if (t && /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)) return;
+      go(cur + (e.key === 'ArrowRight' ? 1 : -1));
+    });
+    var tx0 = null, ty0 = 0;
+    stack.addEventListener('touchstart', function (e) { var t = e.touches[0]; tx0 = e.touches.length === 1 ? t.clientX : null; ty0 = t.clientY; }, { passive: true });
+    stack.addEventListener('touchend', function (e) {
+      if (tx0 === null) return; var t = e.changedTouches[0], dx = t.clientX - tx0, dy = t.clientY - ty0; tx0 = null;
+      if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.6) go(cur + (dx < 0 ? 1 : -1));
+    }, { passive: true });
+
+    /* 5 · depth under the pointer: the film, the number and the words each move a different amount (computers only) */
+    var media = ps.map(function (p) { return $$('.pw-poster,.pw-v', p); }), nums = ps.map(function (p) { return $$('.pw-n', p); }), copies = ps.map(function (p) { return p.querySelector('.pw-copy'); });
+    var mx = 0, my = 0, sx = 0, sy = 0;
+    if (fine) {
+      media.forEach(function (m) { g.set(m, { scale: 1.045 }); });
+      stack.addEventListener('mousemove', function (e) { mx = e.clientX / window.innerWidth - .5; my = e.clientY / window.innerHeight - .5; });
+      stack.addEventListener('mouseleave', function () { mx = 0; my = 0; });
+    }
+
+    var cur = 0, lastPos = -9, sec0 = -1;
+    g.ticker.add(function () {
+      var pos = P.pos();
+      if (pos !== lastPos) {
+        lastPos = pos;
+        cur = Math.max(0, Math.min(n - 1, Math.round(pos)));
+        state();
+      }
+      var s = Math.floor(Date.now() / 1000); if (s !== sec0) { sec0 = s; if (seen && !document.hidden) clock(); }
+      if (fine && (Math.abs(mx - sx) > .0004 || Math.abs(my - sy) > .0004)) {
+        sx += (mx - sx) * .07; sy += (my - sy) * .07;
+        g.set(media[cur], { x: -sx * 20, y: -sy * 12 });
+        g.set(nums[cur], { x: sx * 26, y: sy * 14 });
+        g.set(copies[cur], { x: sx * 7, y: sy * 4 });
+      }
+    });
   }
 
   /* ── 5 · how it works: the plane follows the route and each stage lights up as it passes ── */
@@ -880,7 +1015,7 @@
   /* ── 10 · questions: the photograph and its leaf (motion.js) ── */
   function faq() { if (T.faq) T.faq(); }
 
-  var run = [proof, pathways, how, reviews, life, why, ask, faq, contact, foot];
+  var run = [proof, pathways, pathwaysMore, how, reviews, life, why, ask, faq, contact, foot];
   run.forEach(function (f) { try { f(); } catch (e) { if (window.console) console.error(e); } });
   if (on) window.addEventListener('load', function () { ST.sort(); ST.refresh(); });
 })();
