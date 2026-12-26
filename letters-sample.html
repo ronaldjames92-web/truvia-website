@@ -256,15 +256,18 @@ html.fl-live .fl-close{position:absolute;z-index:5;left:0;right:0;bottom:calc(va
   }
 
   /* the navy sheet from y0 down, with place j's name cut out of it at scale s */
-  function sheet(j, s, y0, dy) {
+  function sheet(j, s, y0, dy, line) {
     var L = lay[j]; if (!L) return;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = W <= 860 ? .87 : 1; ctx.fillStyle = navy; ctx.fillRect(0, y0, W, H - y0 + 1); ctx.globalAlpha = 1;
     ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic'; ctx.lineJoin = 'round';
     ctx.translate(L.ox, L.oy + dy); ctx.scale(s, s); ctx.translate(-L.ox, -L.oy);
     var i, l;
-    ctx.strokeStyle = 'rgba(235,232,232,.3)'; ctx.lineWidth = 2 / s;
-    for (i = 0; i < L.lines.length; i++) { l = L.lines[i]; ctx.font = '400 ' + l.size + 'px ' + fam; ctx.strokeText(l.t, l.x, l.y); }
+    /* phones only, and only while the name is whole: a hairline that keeps each letter's shape where the film in it is dark */
+    if (W <= 860 && line > .01) {
+      ctx.strokeStyle = 'rgba(235,232,232,' + (.3 * line).toFixed(3) + ')'; ctx.lineWidth = 2 / s;
+      for (i = 0; i < L.lines.length; i++) { l = L.lines[i]; ctx.font = '400 ' + l.size + 'px ' + fam; ctx.strokeText(l.t, l.x, l.y); }
+    }
     ctx.globalCompositeOperation = 'destination-out'; ctx.fillStyle = '#000';
     for (i = 0; i < L.lines.length; i++) { l = L.lines[i]; ctx.font = '400 ' + l.size + 'px ' + fam; ctx.fillText(l.t, l.x, l.y); }
     ctx.globalCompositeOperation = 'source-over';
@@ -282,8 +285,8 @@ html.fl-live .fl-close{position:absolute;z-index:5;left:0;right:0;bottom:calc(va
       li.style.clipPath = rising ? 'inset(' + ((1 - st.rise) * 100).toFixed(3) + '% 0 0 0)' : 'none';
     }
     ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, cv.width, cv.height);
-    if (st.rise < 1) sheet(k, 1, H * (1 - st.rise), (1 - st.rise) * H * .07);
-    else if (st.open < 1) sheet(k, Math.pow(lay[k] ? lay[k].S : 30, Math.pow(st.open, 1.35)), 0, 0);
+    if (st.rise < 1) sheet(k, 1, H * (1 - st.rise), (1 - st.rise) * H * .07, 1);
+    else if (st.open < 1) sheet(k, Math.pow(lay[k] ? lay[k].S : 30, Math.pow(st.open, 1.35)), 0, 0, Math.max(0, 1 - st.open * 3.2));
     var t = st.rise > .5 ? k : Math.max(0, k - 1);
     if (t !== tick) { tick = t; ticks.forEach(function (li, q) { li.classList.toggle('is-on', q === t); }); }
   }
