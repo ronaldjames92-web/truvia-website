@@ -828,153 +828,150 @@
           picture. The gold route along the foot is drawn from stop to stop as the page scrolls ── */
   function why() {
     var r = $('#why'); if (!r || !on) return;
-    var pin = $('.wy-pin', r), stage = $('.wy-stage', r), chs = $$('.wy-ch', r), host = $('.wy-route', r), plane = $('.wy-plane', r);
-    if (!pin || !stage || !host || !plane || chs.length < 2) return;
-    r.classList.add('is-js', 'wyx');
-    var n = chs.length, tx = [], cards = [];
-    /* the pictures become a stack of cards: each card carries its photograph and its giant figure */
-    var deck = document.createElement('div'); deck.className = 'wyx-deck'; stage.insertBefore(deck, host);
+    var pin = $('.wy-pin', r), stage = $('.wy-stage', r), head = $('.wy-head', r), chs = $$('.wy-ch', r);
+    if (!pin || !stage || !head || chs.length < 3) return;
+    r.classList.add('is-js', 'wyl');
+    var mk = function (tag, cls, par) { var e = document.createElement(tag); if (cls) e.className = cls; if (par) par.appendChild(e); return e; };
+    /* the heading runs on as one sentence, and the promise sits beside it */
+    $$('.wy-h br', r).forEach(function (b) { b.parentNode.insertBefore(document.createTextNode(' '), b); });
+    var lead = $('.wy-lead', r); if (lead) head.appendChild(lead);
+    /* the reasons become one list of giant lines. Nothing sits in a box: the photograph is a small window inside the line */
+    var list = mk('div', 'wyl-list', stage), rows = [];
     var letters = function (el) {
       var t = el.textContent, out = []; el.textContent = '';
       t.split('').forEach(function (ch) {
         if (ch === ' ') { el.appendChild(document.createTextNode(' ')); return; }
-        var s = document.createElement('span'); s.textContent = ch; el.appendChild(s); out.push(s);
+        var s = mk('span', '', el); s.textContent = ch; out.push(s);
       });
       return out;
     };
-    chs.forEach(function (ch, i) {
-      var p = $('.wy-pic', ch), f = $('.wy-fig', ch);
-      tx.push($('.wy-tx', ch));
-      /* a step with no picture of its own keeps the card before it at the front */
-      if (!p) { if (cards.length) cards[cards.length - 1].u = i; return; }
-      var card = document.createElement('div'), tilt = document.createElement('div'), dim = document.createElement('i'), L = [];
-      card.className = 'wyx-card' + (p.classList.contains('wy-seal') ? ' wyx-seal' : ''); tilt.className = 'wyx-tilt'; dim.className = 'wyx-dim';
-      card.style.zIndex = 20 - cards.length; card.appendChild(tilt);
-      if (f) { var a = letters(f); tilt.appendChild(f); var c2 = f.cloneNode(true); p.appendChild(c2); L = [a, $$('span', c2)]; }
-      tilt.appendChild(p); p.appendChild(dim); deck.appendChild(card);
-      cards.push({ el: card, pic: p, img: $('img', p), dim: dim, L: L, seal: $('b', p), lines: [], s: i, u: i });
-    });
-    /* the route: it starts at the left edge and has one stop for every step after the first */
-    var line = routeLines(host, 'wy-ln'), at = [], half = 24;
-    var stops = chs.slice(1).map(function (ch, k) {
-      var num = $('.wy-tx i', ch), s = document.createElement('span'); s.className = 'wy-stop' + (k % 2 ? ' up' : '');
-      s.innerHTML = '<i></i><b></b>'; s.lastChild.textContent = num ? num.textContent : 'MARA'; host.insertBefore(s, plane); return s;
-    });
-    /* the words: every title line and number rises out of its own line; the paragraph follows */
-    var parts = [], splits = [], lastW = 0;
-    var words = function () {
-      if (window.innerWidth === lastW) return; lastW = window.innerWidth;
-      splits.forEach(function (s) { s.revert(); }); splits = [];
-      var cut = function (el) {
-        if (!window.SplitText) return [el];
-        var s = new window.SplitText(el, { type: 'lines', linesClass: 'wyx-l' }); splits.push(s); return s.lines.length ? s.lines : [el];
-      };
-      parts = tx.map(function (T) {
-        var M = [], F = []; if (!T) return { M: M, F: F };
-        [].slice.call(T.children).forEach(function (el) {
-          if (el.tagName === 'I' || el.tagName === 'A') M.push(el);
-          else if (el.tagName === 'H3' || el.classList.contains('wy-lead')) M = M.concat(cut(el));
-          else F.push(el);
-        });
-        return { M: M, F: F };
-      });
-      cards.forEach(function (k) { if (k.seal) k.lines = cut(k.seal); k.was = ''; });
-      wasT = [];
+    var TICK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.6l4.6 4.6L19 7.4" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    var add = function (o) {
+      if (!o.title || !o.text) return;
+      var el = mk('div', 'wyl-row', list), line = mk('div', 'wyl-line', el), ix = o.num || mk('i', 'wyl-dot');
+      ix.classList.add('wyl-ix'); line.appendChild(ix);
+      /* the title is cut after its first word, and the window opens in the cut */
+      var host = o.title.tagName === 'A' ? o.title : o.title, raw = host.textContent.replace(/\s+/g, ' ').trim(), sp = raw.indexOf(' ');
+      host.textContent = '';
+      var a = mk('span', 'wyl-a', host); a.textContent = sp > 0 ? raw.slice(0, sp) : raw;
+      host.appendChild(document.createTextNode(' '));
+      var pill = mk('span', 'wyl-pill', host); pill.setAttribute('aria-hidden', 'true');
+      if (o.img) { o.img.setAttribute('sizes', '220px'); pill.appendChild(o.img); } else { pill.classList.add('wyl-tick'); pill.innerHTML = TICK; }
+      host.appendChild(document.createTextNode(' '));
+      var rest = sp > 0 ? raw.slice(sp + 1) : '', arr = /\s*\u2197$/.test(rest);
+      var b = mk('span', 'wyl-b', host); b.textContent = arr ? rest.replace(/\s*\u2197$/, '') : rest;
+      if (arr) { b.appendChild(document.createTextNode(' ')); mk('span', 'wyl-arr', b).textContent = '\u2197'; }
+      var t = o.title.tagName === 'A' ? mk('p', 'wyl-t', line) : o.title;
+      if (t !== o.title) t.appendChild(o.title); else { t.classList.add('wyl-t'); line.appendChild(t); }
+      var open = mk('div', 'wyl-open', el); open.appendChild(o.text);
+      var L = [], seal = null;
+      if (o.seal) { seal = o.seal; seal.classList.add('wyl-seal'); open.appendChild(seal); }
+      else if (o.fig) { o.fig.className = 'wyl-fig'; L = letters(o.fig); open.appendChild(o.fig); }
+      rows.push({ el: el, line: line, t: t, open: open, p: o.text, L: L, seal: seal, lines: [], slines: [], was: '' });
     };
-    var small = false, pk = 20, H = 400, W = 600, up = 500;
+    add({ title: $('.wy-mara .wy-tx a', r), text: $('.wy-mara .wy-tx a + p', r), seal: $('.wy-seal b', r) });
+    $$('.wy-rows .wy-ch', r).forEach(function (li) {
+      add({ num: $('.wy-tx i', li), title: $('.wy-tx h3', li), text: $('.wy-tx p', li), img: $('.wy-pic img', li), fig: $('.wy-fig', li) });
+    });
+    var n = rows.length; if (n < 2) return;
+    list.style.setProperty('--n', n);
+
+    var small = false, rh = 90, op = 180, splits = [], sized = '';
     var lay = function () {
-      var Wd = host.clientWidth, Hh = host.clientHeight; if (!Wd || !Hh) return;
+      var Hl = list.clientHeight, Wl = list.clientWidth; if (!Hl || !Wl) return;
+      var key = Wl + 'x' + Hl; if (key === sized) return; sized = key;
       small = mq('(max-width: 860px)');
-      var x0 = (parseFloat(getComputedStyle(stage).paddingLeft) || 24) + 8, x1 = Wd * (small ? .56 : .6), xe = routeX(Wd, small),
-          y0 = Hh * (small ? .36 : .38), amp = Hh * (small ? .075 : .09), P = [], i;
-      for (i = 0; i < n; i++) P.push([x0 + (x1 - x0) * i / (n - 1), i ? y0 + (i % 2 ? amp : -amp) : y0 + amp * .2]);
-      var end = P[n - 1];
-      line.set(spline(P.concat([[end[0] + (xe - end[0]) * .5, y0 - amp * 1.5], [xe - 2, y0 + amp * .4], [xe, Hh * .66], [xe, Hh * .84], [xe, Hh + 12]])));
-      at[0] = 0;
-      for (i = 1; i < n; i++) { at[i] = line.near(P[i][0], P[i][1]); stops[i - 1].style.transform = 'translate(' + r1(P[i][0]) + 'px,' + r1(P[i][1]) + 'px)'; }
-      half = (parseFloat(getComputedStyle(plane).width) || 48) / 2;
-      pk = parseFloat(getComputedStyle(deck).getPropertyValue('--pk')) || 20;
-      H = deck.clientHeight || 400; W = cards[0] ? cards[0].el.clientWidth : 600; up = H + deck.offsetTop + 60;
-      cards.forEach(function (k) { k.was = ''; }); wasT = [];
+      splits.forEach(function (s) { s.revert(); }); splits = [];
+      rh = small ? clamp(Hl * .122, 38, 58) : clamp(Hl * .142, 56, 124);
+      op = Math.max(80, Hl - rh * n - 2);
+      var ix = small ? 30 : clamp(Wl * .085, 64, 130);
+      list.style.setProperty('--rh', r1(rh) + 'px'); list.style.setProperty('--op', r1(op) + 'px'); list.style.setProperty('--ix', r1(ix) + 'px');
+      /* one type size for every line: the largest at which the longest title still fits */
+      list.style.setProperty('--tf', '100px');
+      var wide = 1; rows.forEach(function (R) { wide = Math.max(wide, R.t.offsetWidth); });
+      list.style.setProperty('--tf', r1(Math.min(rh * .72, (Wl - ix - 2) / (wide / 100))) + 'px');
+      if (small) {
+        /* on a phone the figure sits under the words, as large as the room left allows */
+        var tall = 0; rows.forEach(function (R, i) { if (i) tall = Math.max(tall, R.p.offsetHeight); });
+        var ff = clamp(op - tall - 14, 0, 64); list.style.setProperty('--ff', (ff < 24 ? 0 : r1(ff)) + 'px');
+        var R0 = rows[0];
+        if (R0.seal) {
+          list.style.setProperty('--sf', '100px');
+          var sf = Math.min(21, (Wl - ix) / (R0.seal.offsetWidth / 100)); if (op - R0.p.offsetHeight - 12 < sf * 1.1) sf = 0;
+          list.style.setProperty('--sf', r1(sf) + 'px');
+        }
+      }
+      var cut = function (el) {
+        if (!el || !window.SplitText) return el ? [el] : [];
+        var s = new window.SplitText(el, { type: 'lines', linesClass: 'wyl-l' }); splits.push(s); return s.lines.length ? s.lines : [el];
+      };
+      rows.forEach(function (R) { R.lines = cut(R.p); R.slines = small ? (R.seal ? [R.seal] : []) : cut(R.seal); R.was = ''; });
     };
     var out3 = function (t) { return 1 - Math.pow(1 - t, 3); };
-    var rise = function (el, y) {      /* move a line and clip it at the line it came from, like text rising from behind an edge */
+    var rise = function (el, y) {
       y = Math.round(y);
       el.style.transform = y ? 'translate3d(0,' + y + '%,0)' : '';
-      el.style.clipPath = y > 0 ? 'inset(0 0 ' + Math.min(100, y) + '% 0)' : y < 0 ? 'inset(' + Math.min(100, -y) + '% 0 0 0)' : '';
+      el.style.clipPath = y > 0 ? 'inset(0 0 ' + Math.min(100, y) + '% 0)' : '';
     };
-    var st = { c: 0, x: 0, q: 0 }, was = [], wasT = [];
+    var st = { c: 0, q: 0 };
     var render = function () {
-      if (!line.len) return;
-      var c = st.c, q = st.q, k0 = Math.min(n - 2, Math.floor(c)), L = at[k0] + (at[k0 + 1] - at[k0]) * (c - k0) + (line.len - at[n - 1]) * st.x, now = Math.round(c), i;
-      line.draw(L); line.ride(plane, L, half);
-      for (i = 1; i < n; i++) {
-        var key = (c >= i - .03) + '|' + (now === i); if (was[i] === key) continue; was[i] = key;
-        stops[i - 1].classList.toggle('is-on', c >= i - .03); stops[i - 1].classList.toggle('is-now', now === i);
-      }
-      /* the words */
-      for (i = 0; i < n; i++) {
-        var T = tx[i], pt = parts[i]; if (!T || !pt) continue;
-        var d = i - c, tk = Math.abs(d) >= .5 ? 'x' : String(Math.round(d * 400));
-        if (wasT[i] === tk) continue; wasT[i] = tk;
-        if (tk === 'x') { T.style.visibility = 'hidden'; continue; }
-        T.style.visibility = ''; T.style.opacity = ''; T.style.transform = '';
-        var M = pt.M.length;
-        pt.M.forEach(function (el, m) { rise(el, d > 0 ? clamp((d - (M - 1 - m) * .03) * 470, 0, 104) : clamp((d + m * .028) * 470, -104, 0)); });
-        pt.F.forEach(function (el) { el.style.opacity = r1(clamp(1 - Math.abs(d) * 3.6, 0, 1) * 100) / 100; el.style.transform = 'translate3d(0,' + r1(d * 40) + 'px,0)'; });
-      }
-      /* the cards: waiting ones stand behind to the right, the front one is whole, a finished one lifts away */
-      var cc = 0; for (i = 0; i < cards.length - 1; i++) cc += clamp(c - cards[i].u, 0, 1);   // how many cards have gone, so far
-      cards.forEach(function (k, j) {
-        var d = Math.max(0, j - cc), e = clamp(cc - j, 0, 1);
-        var key = Math.round(d * 300) + '|' + Math.round(e * 500) + '|' + Math.round(q * 300); if (k.was === key) return; k.was = key;
-        var el = k.el, op = e ? clamp((1 - e) * 5, 0, 1) : clamp(2.7 - d, 0, 1);
-        if (op <= 0) { el.style.visibility = 'hidden'; return; }
-        el.style.visibility = ''; el.style.opacity = r1(op * 100) / 100;
-        var dd = Math.min(d, 2.5), x, y, rz = 0, rx = 0, sc = 1;
-        if (e) {
-          if (small) { x = -e * (W + 70); y = -e * 22; rz = -e * 8; }
-          else { x = e * W * .03; y = -e * up; rz = -e * 6; rx = e * 12; }
-        } else { x = dd * pk * (1 + q * 1.5); y = q * H * .16; sc = 1 - dd * .05 - q * .04; rz = q * (2 + dd * 1.6); }
-        el.style.transformOrigin = e ? '24% 100%' : '100% 50%';
-        el.style.transform = 'translate3d(' + r1(x) + 'px,' + r1(y) + 'px,0)' + (rx ? ' rotateX(' + r1(rx) + 'deg)' : '') + (rz ? ' rotate(' + r1(rz) + 'deg)' : '') + (sc !== 1 ? ' scale(' + Math.round(sc * 1000) / 1000 + ')' : '');
-        el.style.setProperty('--w', r1(clamp(1 - (d + e) * 2.4 - q * 2, 0, 1) * 10) / 10);
-        k.dim.style.opacity = r1(Math.min(1, d) * 55) / 100;
-        if (k.img) k.img.style.transform = 'translate3d(0,' + r1(e * 7) + '%,0) scale(' + Math.round((1.07 + Math.min(1, d) * .13) * 1000) / 1000 + ')';
-        /* the giant figure rises letter by letter as its card comes to the front */
-        var tt = clamp((.62 - d) / .62, 0, 1) * (1 - q), Mn = k.L[0] ? k.L[0].length : 0;
-        k.L.forEach(function (set) { set.forEach(function (s, m) { s.style.transform = 'translate3d(0,' + r1((1 - out3(clamp(tt * 1.55 - (m / Math.max(1, Mn)) * .55, 0, 1))) * 104) + '%,0)'; }); });
-        k.lines.forEach(function (ln, m) { rise(ln, (1 - out3(clamp((1 - q) * 1.5 - m * .16, 0, 1))) * 104); });
+      var c = st.c, q = st.q, acc = 0;
+      rows.forEach(function (R, i) {
+        var d = i - c, a = clamp(1 - Math.abs(d), 0, 1), y = i * rh + acc * op, qi = clamp(q * 1.7 - i * .14, 0, 1), come = d >= 0;
+        acc += a;
+        var key = Math.round(y * 2) + '|' + Math.round(a * 500) + '|' + Math.round(qi * 200) + '|' + Math.round(q * 200) + '|' + come;
+        if (R.was === key) return; R.was = key;
+        R.el.style.transform = 'translate3d(0,' + r1(y + qi * qi * 90) + 'px,0)';
+        R.el.style.opacity = qi ? r1((1 - qi) * 100) / 100 : '';
+        R.el.style.setProperty('--a', Math.round(a * 1000) / 1000);
+        if (a <= 0) { R.open.style.visibility = 'hidden'; return; }
+        R.open.style.visibility = '';
+        /* the text below a line is uncovered exactly as far as the next line has moved away */
+        R.open.style.clipPath = a < 1 ? 'inset(0 0 ' + r1((1 - a) * 100) + '% 0)' : '';
+        R.open.style.opacity = come ? '' : r1(a * a * 100) / 100;
+        var aa = a * (1 - q), M = Math.max(1, R.L.length);
+        R.lines.forEach(function (ln, m) { rise(ln, come ? (1 - out3(clamp(aa * 1.7 - .3 - m * .12, 0, 1))) * 104 : 0); });
+        R.slines.forEach(function (ln, m) { rise(ln, come ? (1 - out3(clamp(aa * 1.7 - .4 - m * .14, 0, 1))) * 104 : 0); });
+        R.L.forEach(function (s, m) { s.style.transform = come ? 'translate3d(0,' + r1((1 - out3(clamp(aa * 1.8 - .5 - (m / M) * .4, 0, 1))) * 104) + '%,0)' : ''; });
       });
     };
     /* each change takes a part of the scroll and then rests, so a reason is never left half way for long */
-    var first = .045, wide = .125, gap = (.87 - first - wide) / Math.max(1, n - 2), o = { p: 0 }, oq = { p: 0 };
+    var first = .05, wide = .13, gap = (.9 - first - wide) / Math.max(1, n - 2), o = { p: 0 }, oq = { p: 0 };
     var ease = function (t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; };
     var seek = function () {
       var c = 0; for (var i = 0; i < n - 1; i++) c += ease(clamp((o.p - first - i * gap) / wide, 0, 1));
-      st.c = c; st.x = clamp((o.p - .9) / .1, 0, 1); st.q = 1 - oq.p; render();
+      st.c = c; st.q = 1 - oq.p; render();
     };
-    var redo = function () { words(); lay(); was = []; seek(); };
-    /* the stack is dealt in as the section arrives */
-    g.to(oq, { p: 1, ease: 'power2.out', onUpdate: seek, scrollTrigger: { trigger: pin, start: 'top 78%', end: 'top top+=' + (NAV + 40), scrub: .5 } });
-    g.to(o, { p: 1, ease: 'none', onUpdate: seek, scrollTrigger: { trigger: pin, start: 'top top+=' + NAV, scrub: .45, invalidateOnRefresh: true,
+    var redo = function () { lay(); seek(); };
+    /* the list is dealt in line by line as the section arrives */
+    g.to(oq, { p: 1, ease: 'power2.out', onUpdate: seek, scrollTrigger: { trigger: pin, start: 'top 80%', end: 'top top+=' + (NAV + 30), scrub: .5 } });
+    var tw = g.to(o, { p: 1, ease: 'none', onUpdate: seek, scrollTrigger: { trigger: pin, start: 'top top+=' + NAV, scrub: .45, invalidateOnRefresh: true,
       end: function () { return '+=' + Math.max(1, pin.offsetHeight - stage.offsetHeight); },
       onRefresh: redo } });
-    ST.create({ trigger: r, start: 'top bottom', end: 'bottom top', toggleClass: { targets: r, className: 'wyx-live' } });
+    ST.create({ trigger: r, start: 'top bottom', end: 'bottom top', toggleClass: { targets: r, className: 'wyl-live' } });
     redo();
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { lastW = 0; redo(); });
-    /* depth under the pointer: the front card leans a little, its photograph and its figure shift by different amounts */
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { sized = ''; redo(); });
+    /* a line can be clicked to go straight to its reason */
+    rows.forEach(function (R, i) {
+      R.line.addEventListener('click', function (ev) {
+        if (ev.target.closest && ev.target.closest('a')) return;
+        var s = tw.scrollTrigger; if (!s) return;
+        var y = s.start + (s.end - s.start) * (i ? first + (i - 1) * gap + wide + .012 : 0);
+        if (T.lenis && T.lenis.scrollTo) T.lenis.scrollTo(y, { duration: 1.1 }); else window.scrollTo({ top: y, behavior: 'smooth' });
+      });
+    });
+    /* depth under the pointer: the photograph shifts inside its window and the figure drifts the other way */
     if (mq('(hover: hover) and (pointer: fine)')) {
       var P = { x: 0, y: 0, tx: 0, ty: 0 };
       stage.addEventListener('pointermove', function (ev) {
-        var b = deck.getBoundingClientRect(); if (!b.width) return;
-        P.tx = clamp(((ev.clientX - b.left) / b.width - .5) * 2, -1.5, 1.5); P.ty = clamp(((ev.clientY - b.top) / b.height - .5) * 2, -1.5, 1.5);
+        var b = list.getBoundingClientRect(); if (!b.width) return;
+        P.tx = clamp(((ev.clientX - b.left) / b.width - .5) * 2, -1.2, 1.2); P.ty = clamp(((ev.clientY - b.top) / b.height - .5) * 2, -1.2, 1.2);
       });
       stage.addEventListener('pointerleave', function () { P.tx = P.ty = 0; });
       g.ticker.add(function () {
         if (Math.abs(P.tx - P.x) < .003 && Math.abs(P.ty - P.y) < .003) return;
         P.x += (P.tx - P.x) * .07; P.y += (P.ty - P.y) * .07;
-        deck.style.setProperty('--tx', Math.round(P.x * 1000) / 1000); deck.style.setProperty('--ty', Math.round(P.y * 1000) / 1000);
+        list.style.setProperty('--tx', Math.round(P.x * 1000) / 1000); list.style.setProperty('--ty', Math.round(P.y * 1000) / 1000);
       });
     }
   }
