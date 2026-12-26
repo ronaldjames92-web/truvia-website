@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- WORKING PAGE ONLY: step 1 of the home page round 2 (study and direction), for the owner to review. Not linked from any page. Remove before go-live, with uploads/direction/ and the two heading fonts that are not chosen. -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Truvia home page, round 2: step 1 direction</title>
+<style>
+@font-face{font-family:'Anton';src:url(assets/fonts/anton-400.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Poppins';src:url(assets/fonts/poppins-400.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Poppins';src:url(assets/fonts/poppins-500.woff2) format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:'Poppins';src:url(assets/fonts/poppins-600.woff2) format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:'Archivo';src:url(assets/fonts/archivo-var.woff2) format('woff2');font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+@font-face{font-family:'Clash Display';src:url(assets/fonts/clash-display-var.woff2) format('woff2');font-weight:200 700;font-display:swap}
+@font-face{font-family:'Boska';src:url(assets/fonts/boska-var.woff2) format('woff2');font-weight:200 900;font-display:swap}
+:root{--paper:#EBE8E8;--blue:#2F486D;--gold:#9E8548;--goldl:#D8BE7C;--navy:#0A1A30;--ink:#16202E}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.6 Poppins,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--blue)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(18px,4vw,48px)}
+header.top{background:var(--navy);color:#fff;padding:clamp(40px,7vw,90px) 0 clamp(28px,4vw,48px)}
+header.top h1{font:800 clamp(30px,5.2vw,68px)/1 Archivo,sans-serif;font-stretch:118%;text-transform:uppercase;letter-spacing:-.01em;margin:0 0 18px;max-width:16ch}
+header.top p{max-width:62ch;color:#C9D2DF;margin:0 0 10px}
+nav.toc{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:22px;font-size:14px}
+nav.toc a{color:var(--goldl);text-decoration:none;border-bottom:1px solid rgba(216,190,124,.4)}
+section{padding:clamp(44px,7vw,96px) 0;border-top:1px solid rgba(10,26,48,.12)}
+section>.wrap>h2{font:800 clamp(26px,3.6vw,46px)/1.02 Archivo,sans-serif;font-stretch:112%;text-transform:uppercase;letter-spacing:-.01em;margin:0 0 10px;color:var(--navy)}
+.lede{max-width:70ch;margin:0 0 28px;color:#33404F}
+.pick{display:inline-block;background:var(--gold);color:#fff;font:600 12px/1 Poppins;letter-spacing:.08em;text-transform:uppercase;padding:7px 10px;border-radius:3px;vertical-align:middle;margin-left:8px}
+.note{background:#fff;border-left:3px solid var(--gold);padding:14px 18px;margin:18px 0;max-width:80ch;font-size:15px}
+.ask{background:var(--navy);color:#fff;padding:18px 22px;margin:26px 0 0;max-width:80ch}
+.ask b{color:var(--goldl)}
+table{border-collapse:collapse;width:100%;font-size:14px;background:#fff}
+th,td{border:1px solid rgba(10,26,48,.14);padding:9px 11px;text-align:left;vertical-align:top}
+th{background:var(--navy);color:#fff;font-weight:500}
+.scroll{overflow-x:auto}
+.scroll table{min-width:980px}
+
+/* fonts */
+.opt{margin:0 0 42px}
+.opt-h{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:0 0 12px;font:600 18px/1.3 Poppins}
+.spec{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:18px;align-items:start}
+.pane{position:relative;overflow:hidden;color:#fff;padding:clamp(22px,3vw,44px);background:var(--navy)}
+.pane::before{content:"";position:absolute;inset:0;background:url(uploads/scenes/pw-189-1600.webp) center/cover;opacity:.34}
+.pane::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,26,48,.55),rgba(10,26,48,.9))}
+.pane>*{position:relative;z-index:1}
+.pane.light{background:var(--paper);color:var(--navy);border:1px solid rgba(10,26,48,.14)}
+.pane.light::before,.pane.light::after{display:none}
+.pane p{font:400 15px/1.6 Poppins;max-width:46ch;margin:10px 0 26px;opacity:.86}
+.hd{margin:0 0 4px}
+.hd.s{margin-top:4px}
+.num{display:flex;gap:28px;flex-wrap:wrap;margin-top:6px}
+.num div{font:400 12px/1.3 Poppins;letter-spacing:.14em;text-transform:uppercase}
+.num b{display:block;letter-spacing:0;margin-bottom:4px}
+.phone{width:340px;border:8px solid #111;border-radius:34px;overflow:hidden;background:var(--navy)}
+.phone .pane{padding:26px 20px 30px;min-height:560px}
+.cap{font-size:13px;color:#566170;margin:8px 0 0}
+/* A Archivo */
+.fa .hd{font-family:Archivo,sans-serif;font-weight:800;font-stretch:122%;text-transform:uppercase;letter-spacing:-.012em;line-height:.98;font-size:clamp(28px,3.9vw,56px)}
+.fa .hd.s{font-size:clamp(18px,1.9vw,26px);font-stretch:112%;font-weight:700}
+.fa .num b{font:800 clamp(34px,4vw,56px)/1 Archivo;font-stretch:118%}
+.fa .phone .hd{font-size:33px;font-stretch:86%;line-height:1}
+.fa .phone .hd.s{font-size:19px;font-stretch:92%}
+.fa .phone .num b{font-size:36px;font-stretch:90%}
+/* B Clash Display */
+.fb .hd{font-family:'Clash Display',sans-serif;font-weight:600;letter-spacing:-.015em;line-height:1;font-size:clamp(32px,4.8vw,70px)}
+.fb .hd.s{font-size:clamp(19px,2vw,28px);font-weight:500}
+.fb .num b{font:600 clamp(36px,4.2vw,60px)/1 'Clash Display'}
+.fb .phone .hd{font-size:36px}
+.fb .phone .hd.s{font-size:20px}
+.fb .phone .num b{font-size:38px}
+/* C Boska */
+.fc .hd{font-family:Boska,serif;font-weight:500;letter-spacing:-.018em;line-height:1;font-size:clamp(34px,5vw,74px)}
+.fc .hd.s{font-size:clamp(20px,2.1vw,30px)}
+.fc .num b{font:500 clamp(38px,4.4vw,62px)/1 Boska}
+.fc .phone .hd{font-size:38px}
+.fc .phone .hd.s{font-size:21px}
+.fc .phone .num b{font-size:40px}
+
+/* hero photos */
+.ph{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.ph figure{margin:0;background:#fff}
+.ph .im{position:relative;aspect-ratio:16/10;overflow:hidden;background:#223}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ph .w{position:absolute;left:0;right:0;text-align:center;font:400 clamp(40px,7.4vw,112px)/1 Anton,sans-serif;text-transform:uppercase;color:rgba(255,255,255,.9);letter-spacing:.01em;mix-blend-mode:soft-light}
+.ph figcaption{padding:12px 14px 16px;font-size:14px}
+.ph figcaption b{display:block;font-weight:600;margin-bottom:4px}
+
+/* visa stage */
+.stagewrap{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px;align-items:start}
+.stage{position:relative;overflow:hidden;container-type:inline-size;aspect-ratio:16/9;background:var(--c,#0D2743);color:#fff;user-select:none;touch-action:pan-y}
+.stage.ph2{aspect-ratio:auto;height:600px;border:8px solid #111;border-radius:34px}
+.st-num{position:absolute;left:0;right:0;top:4%;text-align:center;font:900 41cqw/.8 Archivo,sans-serif;font-stretch:125%;letter-spacing:-.03em;color:rgba(255,255,255,.1);white-space:nowrap}
+.ph2 .st-num{font-size:60cqw;top:9%;font-stretch:66%}
+.st-halo{position:absolute;left:57%;top:50%;width:70%;aspect-ratio:1;transform:translate(-50%,-52%);background:radial-gradient(closest-side,rgba(216,190,124,.34),rgba(216,190,124,.1) 55%,rgba(216,190,124,0) 72%)}
+.ph2 .st-halo{width:130%;left:50%;top:40%}
+.st-obj{position:absolute;left:57%;top:50%;width:50%;transform:translate(-50%,-46%)}
+.ph2 .st-obj{width:112%;left:50%;top:38%}
+.st-obj img{position:absolute;left:0;top:0;width:100%;display:block;transform:translate(-50%,-50%)}
+.st-obj .o{position:absolute;left:50%;top:50%;width:100%}
+.st-obj .o img{position:static;transform:none;width:100%;margin:-50% 0 0 -50%}
+.st-obj .o.ghost img{filter:brightness(0) invert(.2)}
+.st-obj .o i{position:absolute;left:-50%;right:50%;top:8%;text-align:center;font:500 11px/1.3 Poppins;font-style:normal;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.7)}
+.st-near{position:absolute;width:34%;filter:blur(9px);opacity:.75;pointer-events:none}
+.st-near.a{left:-13%;bottom:-20%}
+.st-near.b{right:-15%;top:-17%;width:26%;filter:blur(13px)}
+.ph2 .st-near.a{width:70%;left:-34%;bottom:16%}
+.ph2 .st-near.b{width:56%;right:-30%;top:-7%}
+.st-txt{position:absolute;left:4.5%;bottom:15%;max-width:29%}
+.st-txt .k{font:500 11px/1 Poppins;letter-spacing:.18em;text-transform:uppercase;color:var(--goldl);margin:0 0 8px}
+.st-txt .t{font:800 3.3cqw/1 Archivo;font-stretch:112%;text-transform:uppercase;margin:0 0 8px}
+.st-txt .c{font:400 clamp(11px,1.5cqw,14px)/1.45 Poppins;opacity:.82;margin:0}
+.ph2 .st-txt{left:20px;right:20px;bottom:74px;max-width:none}
+.ph2 .st-txt .t{font-size:24px;font-stretch:88%}
+.ph2 .st-txt .c{font-size:13px}
+.st-th{position:absolute;left:50%;bottom:4.5%;transform:translateX(-50%);display:flex;gap:8px}
+.st-th button{width:46px;height:30px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.06);color:#fff;font:600 11px/1 Poppins;cursor:pointer;padding:0}
+.st-th button.on{background:var(--gold);border-color:var(--gold)}
+.ph2 .st-th{bottom:22px}
+.st-ar{position:absolute;right:4.5%;bottom:9%;display:flex;gap:8px}
+.st-ar button{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.5);background:transparent;color:#fff;font-size:18px;cursor:pointer}
+.sw{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 0}
+.sw div{flex:1 1 150px;color:#fff;padding:14px 14px 16px;font-size:13px;min-height:92px}
+.sw b{display:block;font:800 22px/1 Archivo;font-stretch:112%;margin-bottom:6px}
+.frames{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:8px}
+.frames figure{margin:0;background:#fff}
+.frames svg{display:block;width:100%;height:auto;background:#081425}
+.frames figcaption{padding:10px 12px 14px;font-size:14px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px}
+.sc{position:relative;background:#0D2743;overflow:hidden;aspect-ratio:1}
+.sc img{position:absolute;left:6%;top:10%;width:88%}
+.sc::before{content:"";position:absolute;left:50%;top:50%;width:84%;aspect-ratio:1;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(216,190,124,.3),rgba(216,190,124,0) 72%)}
+ul.tight{margin:8px 0 0;padding-left:20px}
+ul.tight li{margin:0 0 6px}
+@media (max-width:900px){
+  .spec,.stagewrap,.two{grid-template-columns:minmax(0,1fr)}
+  .phone,.stage.ph2{margin:0 auto;width:min(340px,100%)}
+  .ph,.frames{grid-template-columns:minmax(0,1fr)}
+  .stage:not(.ph2) .st-txt{max-width:36%;bottom:22%}
+  .stage:not(.ph2) .st-txt .k{font-size:9px;letter-spacing:.12em}
+  .stage:not(.ph2) .st-txt .t{font-size:4.1cqw}
+  .stage:not(.ph2) .st-obj,.stage:not(.ph2) .st-halo{left:66%}
+  .stage:not(.ph2) .st-txt .c{display:none}
+  .stage:not(.ph2) .st-th button{width:38px;height:26px}
+  .st-ar{display:none}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="top"><div class="wrap">
+  <h1>Home page, round 2. Step 1: study and direction</h1>
+  <p>This page is for you only. It is not part of the website and nothing here is live. It holds everything your instructions ask for in step 1, so you can choose before I build anything.</p>
+  <p>Nothing on the home page itself has changed yet.</p>
+  <nav class="toc">
+    <a href="#fonts">1. Heading fonts</a><a href="#photos">2. Australia photo</a><a href="#words">3. Headline wording</a><a href="#visa">4. Visa storyboards</a><a href="#sculpt">5. Test sculpture</a><a href="#reels">6. Reel table</a><a href="#sites">7. MotionSites and Brand Motion</a><a href="#credits">8. Higgsfield estimate</a><a href="#flags">9. Things to tell you</a>
+  </nav>
+</div></header>
+
+<!-- 1 FONTS -->
+<section id="fonts"><div class="wrap">
+  <h2>1. Heading fonts</h2>
+  <p class="lede">Your real headings in the three fonts you named, on a laptop (the wide panel) and on a phone (the framed one). The giant country words in the hero stay in Anton. Body text stays Poppins. All three are self-hosted on this page.</p>
+
+  <div class="opt fa">
+    <p class="opt-h">A. Archivo, wide and bold <span class="pick">My pick</span></p>
+    <div class="spec">
+      <div>
+        <div class="pane"><h3 class="hd" data-wd>Find your profession's pathway to Australia.</h3><p>Six occupations. One clear route for each. Turn a card to see what your skills assessment needs.</p><h3 class="hd" data-wd>From assessment to permanent residence</h3><p>Every GSM application follows the same five-stage journey. We manage each stage end to end.</p><h4 class="hd s">Skilled Independent Visa</h4><div class="num"><div><b>2,000+</b>GCC clients</div><div><b>12+</b>Years of excellence</div><div><b>4.9</b>Google rating</div></div></div>
+        <div class="pane light"><h3 class="hd" data-wd>Questions, answered honestly.</h3><h3 class="hd" data-wd style="margin-top:14px">Your new life starts with one conversation.</h3></div>
+      </div>
+      <div class="phone"><div class="pane"><h3 class="hd">Find your profession's pathway to Australia.</h3><p>Six occupations. One clear route for each.</p><h3 class="hd">From assessment to permanent residence</h3><p>We manage each stage end to end.</p><h4 class="hd s">Skilled Independent Visa</h4><div class="num"><div><b>2,000+</b>GCC clients</div><div><b>4.9</b>Google rating</div></div></div></div>
+    </div>
+    <p class="cap">Scroll this block slowly on a laptop: the letters start wide and settle narrower as the heading comes into place. That is the width moving. The phone column uses a narrower width so long headings take fewer lines.</p>
+  </div>
+
+  <div class="opt fb">
+    <p class="opt-h">B. Clash Display</p>
+    <div class="spec">
+      <div>
+        <div class="pane"><h3 class="hd">Find your profession's pathway to Australia.</h3><p>Six occupations. One clear route for each. Turn a card to see what your skills assessment needs.</p><h3 class="hd">From assessment to permanent residence</h3><p>Every GSM application follows the same five-stage journey. We manage each stage end to end.</p><h4 class="hd s">Skilled Independent Visa</h4><div class="num"><div><b>2,000+</b>GCC clients</div><div><b>12+</b>Years of excellence</div><div><b>4.9</b>Google rating</div></div></div>
+        <div class="pane light"><h3 class="hd">Questions, answered honestly.</h3><h3 class="hd" style="margin-top:14px">Your new life starts with one conversation.</h3></div>
+      </div>
+      <div class="phone"><div class="pane"><h3 class="hd">Find your profession's pathway to Australia.</h3><p>Six occupations. One clear route for each.</p><h3 class="hd">From assessment to permanent residence</h3><p>We manage each stage end to end.</p><h4 class="hd s">Skilled Independent Visa</h4><div class="num"><div><b>2,000+</b>GCC clients</div><div><b>4.9</b>Google rating</div></div></div></div>
+    </div>
+  </div>
+
+  <div class="opt fc">
+    <p class="opt-h">C. Boska, a high-contrast serif</p>
+    <div class="spec">
+      <div>
+        <div class="pane"><h3 class="hd">Find your profession's pathway to Australia.</h3><p>Six occupations. One clear route for each. Turn a card to see what your skills assessment needs.</p><h3 class="hd">From assessment to permanent residence</h3><p>Every GSM application follows the same five-stage journey. We manage each stage end to end.</p><h4 class="hd s">Skilled Independent Visa</h4><div class="num"><div><b>2,000+</b>GCC clients</div><div><b>12+</b>Years of excellence</div><div><b>4.9</b>Google rating</div></div></div>
+        <div class="pane light"><h3 class="hd">Questions, answered honestly.</h3><h3 class="hd" style="margin-top:14px">Your new life starts with one conversation.</h3></div>
+      </div>
+      <div class="phone"><div class="pane"><h3 class="hd">Find your profession's pathway to Australia.</h3><p>Six occupations. One clear route for each.</p><h3 class="hd">From assessment to permanent residence</h3><p>We manage each stage end to end.</p><h4 class="hd s">Skilled Independent Visa</h4><div class="num"><div><b>2,000+</b>GCC clients</div><div><b>4.9</b>Google rating</div></div></div></div>
+    </div>
+  </div>
+
+  <div class="note"><b>Why I recommend A (Archivo).</b>
+    <ul class="tight">
+      <li>It keeps the strength your brand already has, but it is wider and calmer than Anton, so it reads as confident instead of loud.</li>
+      <li>It is the only one of the three whose width can move. That gives the site a motion of its own in the headings, and it lets phones use a narrower cut so long headings do not run to five lines.</li>
+      <li>Clash Display is a good font, but it is one of the most used fonts on new template sites, so it works against "does not look AI-made".</li>
+      <li>Boska is the most elegant of the three. My worry: next to Anton country words and Poppins text, a serif starts to look like a third brand. You also told me on 23 December that the serif I tried then was a bad idea, so I would only go this way if you love it here.</li>
+    </ul>
+  </div>
+  <div class="note"><b>Licences checked.</b> Archivo: SIL Open Font Licence, from Google Fonts (file 90 KB). Clash Display and Boska: ITF Free Font Licence, from Fontshare (29 KB and 47 KB). All three are free for business use and may be hosted on your own site. The two you do not choose will be deleted.</div>
+  <div class="ask"><b>Your call:</b> A, B or C for the headings.</div>
+</div></section>
+
+<!-- 2 PHOTOS -->
+<section id="photos"><div class="wrap">
+  <h2>2. A new Australia photo for the hero</h2>
+  <p class="lede">Three real photographs from Unsplash, all free for business use and all wider than 3840 pixels. I have not downloaded any of them yet. The word is laid on top roughly, only to show where it would sit: in the real hero it goes behind the landmark, as now.</p>
+  <div class="ph">
+    <figure><div class="im"><img src="https://images.unsplash.com/photo-1771760171302-2d60b9a3576f?w=1400&q=72&fm=jpg" alt="Sydney Opera House from the water at sunset" loading="lazy"><span class="w" style="top:10%">Australia</span></div><figcaption><b>A. Sunset, from the water <span class="pick">My pick</span></b>9240 × 6150 pixels. A big clear sky for the word, one clean roofline to cut out, and warm light on the sails that suits your gold. Different side and a different hour from today's photo.<br><a href="https://unsplash.com/photos/sydney-opera-house-at-sunset-over-the-water-M7xPhPxyV2Y" rel="noopener">Open on Unsplash</a></figcaption></figure>
+    <figure><div class="im"><img src="https://images.unsplash.com/photo-1624138784614-87fd1b6528f8?w=1400&q=72&fm=jpg" alt="Aerial view of the Sydney Opera House and Harbour Bridge" loading="lazy"><span class="w" style="top:3%">Australia</span></div><figcaption><b>B. From the air, morning light</b>5154 × 2896 pixels. The most impressive view, with the Opera House, the bridge and the city in one frame. Harder to layer: the sky is a thin strip, so the word would sit over the water.<br><a href="https://unsplash.com/photos/sydney-opera-house-near-body-of-water-during-daytime-JmuyB_LibRo" rel="noopener">Open on Unsplash</a></figcaption></figure>
+    <figure><div class="im"><img src="https://images.unsplash.com/photo-1540448051910-09cfadd5df61?w=1400&q=72&fm=jpg" alt="Close view of the Sydney Opera House sails" loading="lazy"><span class="w" style="top:1%;color:rgba(10,26,48,.55);mix-blend-mode:normal">Australia</span></div><figcaption><b>C. Close on the sails, daytime</b>6000 × 4000 pixels. The boldest cut-out, and the sails would overlap the word strongly. The sky is almost white, so the scene is bright and the header would need a dark edge to stay readable.<br><a href="https://unsplash.com/photos/syndey-opera-house-J5IHHz-q9RU" rel="noopener">Open on Unsplash</a></figcaption></figure>
+  </div>
+  <div class="note">Canada and New Zealand: your file is right that the Canada picture is only 2400 pixels wide. The New Zealand (Auckland) picture already has a 3840 copy for laptops. In step 2 I will find a sharper Canada source and show it to you before it goes in, and make tall phone versions of all three.</div>
+  <div class="ask"><b>Your call:</b> photo A, B or C. I will then ask before downloading it (file name, source and size).</div>
+</div></section>
+
+<!-- 3 WORDS -->
+<section id="words"><div class="wrap">
+  <h2>3. Hero headline wording</h2>
+  <p class="lede">One main heading on the page, as now. Its words change with the country. The Australia line is the one written in the page itself, so it is the one Google reads. The smaller line under it stays exactly as it is today.</p>
+  <div class="scroll"><table style="min-width:680px">
+    <tr><th style="width:14%">Slide</th><th style="width:28%">Today</th><th style="width:30%">Proposed</th><th>Other option</th></tr>
+    <tr><td>Australia</td><td rowspan="3">Kuwait's only MARA-registered migration consultancy. (same line on all three slides)</td><td><b>Move to Australia with Kuwait's only MARA-registered consultancy.</b> (your wording)</td><td>none</td></tr>
+    <tr><td>Canada</td><td><b>Move to Canada through Express Entry, with your case handled from Kuwait.</b></td><td>Your Express Entry route to Canada, planned and filed from Kuwait.</td></tr>
+    <tr><td>New Zealand</td><td><b>Move to New Zealand on a skilled pathway, with your case handled from Kuwait.</b></td><td>A skilled pathway to New Zealand for Gulf professionals and their families.</td></tr>
+  </table></div>
+  <div class="note"><b>Wording changes to approve:</b> the main heading on all three slides (table above). Nothing else changes: page title, description, the lines under the heading and the buttons stay word for word.<br><br><b>One question.</b> MARA is left out of Canada and New Zealand, as you asked. I have not added any Canadian or New Zealand licence wording, because I do not know what Truvia holds there. If you work with a licensed Canadian or New Zealand adviser and want that said, tell me the exact words.</div>
+  <div class="ask"><b>Your call:</b> approve the three proposed lines, or tell me what to change.</div>
+</div></section>
+
+<!-- 4 VISA -->
+<section id="visa"><div class="wrap">
+  <h2>4. Visa pathways: two storyboards</h2>
+  <p class="lede"><b>Main concept: five sculptures on a dark stage.</b> This one moves. Press the arrows, the numbers under it, or swipe. The Sydney sculpture is the real test piece. The other four are grey stand-ins, because your file says to make one first.</p>
+  <div class="stagewrap">
+    <div class="stage" data-stage>
+      <div class="st-num"><span>189</span></div>
+      <div class="st-halo"></div>
+      <img class="st-near b" src="uploads/direction/sculpt-189-test-640.png" alt="">
+      <div class="st-obj"></div>
+      <img class="st-near a" src="uploads/direction/sculpt-189-test-640.png" alt="">
+      <div class="st-txt"><p class="k"></p><p class="t"></p><p class="c"></p></div>
+      <div class="st-th"></div>
+      <div class="st-ar"><button type="button" data-d="-1" aria-label="Previous visa">&#8592;</button><button type="button" data-d="1" aria-label="Next visa">&#8594;</button></div>
+    </div>
+    <div class="stage ph2" data-stage>
+      <div class="st-num"><span>189</span></div>
+      <div class="st-halo"></div>
+      <img class="st-near b" src="uploads/direction/sculpt-189-test-640.png" alt="">
+      <div class="st-obj"></div>
+      <img class="st-near a" src="uploads/direction/sculpt-189-test-640.png" alt="">
+      <div class="st-txt"><p class="k"></p><p class="t"></p><p class="c"></p></div>
+      <div class="st-th"></div>
+    </div>
+  </div>
+  <p class="cap">The wide one is the laptop view. The tall one is the phone view, with the sculpture large in the middle and the text under it. Timing as your file asks: the old sculpture leaves to one side while the new one arrives from the other, both in view for a moment, about 0.4 seconds. Colour, number and text finish just after, at about 0.7 seconds. The number shows its final value from the first frame; nothing counts up.</p>
+
+  <div class="sw">
+    <div style="background:#0D2743"><b>189</b>Sydney. Harbour blue.</div>
+    <div style="background:#0F3237"><b>190</b>Melbourne. Deep teal.</div>
+    <div style="background:#45300F"><b>491</b>Perth. West-coast amber.</div>
+    <div style="background:#24341F"><b>482</b>Brisbane. Subtropical green.</div>
+    <div style="background:#2A3036"><b>186</b>Adelaide. Sandstone slate.</div>
+  </div>
+  <div class="note"><b>How it is layered, back to front:</b> the full-screen colour, the giant number, a soft halo, the sculpture overlapping the number, then two blurred shapes close to the camera. For those two shapes I suggest the edges of the neighbouring plinths, so it feels like a collection on one table. No leaves here.<br><br><b>186 needs its own city.</b> I suggest Adelaide (Adelaide Oval and the cathedral spires make a clear miniature). Canberra would mean modelling Parliament House, and your file rules out government symbols.<br><br><b>In the real build</b> each stop also shows that visa's facts, exactly as they are on the site today, and links to its page. I left them off this sketch so no figure could be shown wrongly.</div>
+
+  <p class="lede" style="margin-top:44px"><b>Backup concept: a flight across Australia.</b> Sketch frames only. The real thing would be a 3D relief map made from real elevation data.</p>
+  <div class="frames">
+    <figure><svg viewBox="0 0 430 300" role="img" aria-label="Sketch: the whole of Australia as a dark relief map with five lit cities"><g transform="translate(52,10) scale(.72)"><polygon points="305,20 333,75 348,118 388,166 411,213 416,225 392,286 380,328 344,346 329,337 315,343 286,334 265,299 258,270 239,298 217,266 190,259 169,261 99,286 59,299 31,292 37,265 26,228 15,190 21,147 66,130 102,104 109,85 161,69 188,39 248,37 235,67 275,98 288,98 298,41" fill="#12294A" stroke="#2F486D" stroke-width="1.5"/><polygon points="327,365 363,367 360,393 340,398 332,382" fill="#12294A" stroke="#2F486D" stroke-width="1.5"/><path d="M392,286 C370,330 345,340 329,335 C300,320 285,310 265,299 C180,290 90,285 37,265" fill="none" stroke="#D8BE7C" stroke-width="1.6" stroke-dasharray="4 5"/><path d="M392,286 C405,260 410,235 411,213" fill="none" stroke="#D8BE7C" stroke-width="1.6" stroke-dasharray="4 5"/><g fill="#D8BE7C"><circle cx="392" cy="286" r="6"/><circle cx="329" cy="335" r="5"/><circle cx="411" cy="213" r="5"/><circle cx="265" cy="299" r="5"/><circle cx="37" cy="265" r="5"/></g><g fill="#fff" font-family="Poppins,sans-serif" font-size="15"><text x="300" y="282">189 Sydney</text><text x="250" y="366">190 Melbourne</text><text x="300" y="205">482 Brisbane</text><text x="190" y="322">186 Adelaide</text><text x="50" y="250">491 Perth</text></g></g></svg><figcaption><b>1. The whole country.</b> A dark relief map seen from high up. Five cities glow gold. A faint route joins them.</figcaption></figure>
+    <figure><svg viewBox="0 0 430 300" role="img" aria-label="Sketch: the camera diving down to a lit city"><rect width="430" height="300" fill="#0B1D36"/><g stroke="#1D3760" stroke-width="1" fill="none"><path d="M-20,210 C80,150 150,190 230,150 S380,120 460,160"/><path d="M-20,240 C90,190 170,230 250,190 S390,170 460,200"/><path d="M-20,180 C70,110 140,150 220,110 S370,80 460,120"/><path d="M-20,270 C100,230 190,262 270,230 S400,215 460,240"/></g><circle cx="250" cy="176" r="46" fill="rgba(216,190,124,.16)"/><circle cx="250" cy="176" r="9" fill="#D8BE7C"/><text x="28" y="58" fill="#fff" font-family="Archivo,sans-serif" font-weight="800" font-size="46">190</text><text x="28" y="82" fill="#D8BE7C" font-family="Poppins,sans-serif" font-size="13" letter-spacing="2">MELBOURNE</text><path d="M392,24 L262,164" stroke="#D8BE7C" stroke-width="1.4" stroke-dasharray="4 5"/></svg><figcaption><b>2. The dive.</b> As you scroll, the camera drops along the route towards the next city. The hills and coast pass underneath.</figcaption></figure>
+    <figure><svg viewBox="0 0 430 300" role="img" aria-label="Sketch: the camera holding over a city with the visa text beside it"><rect width="430" height="300" fill="#0B1D36"/><g stroke="#1D3760" stroke-width="1" fill="none"><path d="M-20,230 C60,200 120,215 200,196 S340,190 460,205"/><path d="M-20,262 C70,238 150,250 230,232 S360,228 460,240"/></g><g fill="#D8BE7C"><rect x="236" y="120" width="12" height="76"/><rect x="254" y="96" width="14" height="100"/><rect x="274" y="136" width="12" height="60"/><rect x="292" y="110" width="16" height="86"/><rect x="314" y="146" width="12" height="50"/></g><text x="28" y="58" fill="#fff" font-family="Archivo,sans-serif" font-weight="800" font-size="46">190</text><text x="28" y="84" fill="#fff" font-family="Poppins,sans-serif" font-size="14">State Nominated Visa</text><rect x="28" y="100" width="120" height="6" fill="#2F486D"/><rect x="28" y="114" width="150" height="6" fill="#2F486D"/><rect x="28" y="128" width="96" height="6" fill="#2F486D"/></svg><figcaption><b>3. The stop.</b> The camera holds over the lit city while that visa's text sits beside it. Then it lifts and flies to the next one.</figcaption></figure>
+  </div>
+
+  <div class="note"><b>My recommendation: the sculptures.</b>
+    <ul class="tight">
+      <li>The test piece below passed. It reads as a hand-made museum model, not as an AI picture of a city.</li>
+      <li>It is the layered effect your first brief asked for, and nobody in your field has it.</li>
+      <li>It behaves the same on a phone, and it is light: five pictures, no 3D engine.</li>
+      <li>The flight is impressive, but a map makes a promise the visas do not make. A 189 is not "the Sydney visa". On a map people will read it that way. With sculptures, the city is clearly a mood, not a fact.</li>
+      <li>The flight also needs a 3D engine and elevation data, so it is the heavier one on a mid-range phone.</li>
+    </ul>
+  </div>
+  <div class="ask"><b>Your call:</b> sculptures or flight, and Adelaide for the 186.</div>
+</div></section>
+
+<!-- 5 SCULPTURE -->
+<section id="sculpt"><div class="wrap">
+  <h2>5. The test sculpture</h2>
+  <p class="lede">One piece, as your file asks: Sydney, for the 189. Made with Higgsfield as a single object on a clear background. Cost: 0.75 credits.</p>
+  <div class="two">
+    <div class="sc"><img src="uploads/direction/sculpt-189-test-1100.png" alt="Miniature model of Sydney on a round plinth with a gold rim"></div>
+    <div>
+      <div class="note" style="margin-top:0"><b>What is right.</b>
+        <ul class="tight"><li>The Opera House, the Harbour Bridge with its stone pylons, and Sydney Tower are all correct and recognisable. I checked them against real photographs.</li><li>It looks like a physical model: painted resin, resin water, a dark plinth and a thin gold rim.</li><li>The clear background is clean, with no halo round the edges.</li></ul>
+      </div>
+      <div class="note"><b>What I would fix in the real set.</b>
+        <ul class="tight"><li>The camera is a little higher than I asked. I will lower it so all five match and the towers overlap the number more.</li><li>There is a small step cut into the left of the plinth. The final pieces need one unbroken rim.</li><li>The harbour is squeezed to fit a round base. That is normal for a miniature, and it is why it reads as a model.</li></ul>
+      </div>
+      <div class="note"><b>Honest verdict:</b> good enough to go with the main concept. It does not look like a cheap AI render.</div>
+    </div>
+  </div>
+</div></section>
+
+<!-- 6 REELS -->
+<section id="reels"><div class="wrap">
+  <h2>6. Every reel, one row each</h2>
+  <p class="lede">I found 25 reel files in the project. I had watched 20 of them this morning. Today there were five more in the "new reels 25 dec" folder, which I watched at four frames a second, and ten a second around the changes. I also went back through one change in each of the older 20 at ten frames a second to time it.</p>
+  <div class="note"><b>Two things for you to check.</b><br>1. Your file talks about "reel 11" and "sheet 11, Sculpture stage". There is no sheet 11 in the <code>design-refs</code> folder, only 01 to 10. I believe the reel you mean is the collectible figures one (row 19), because it ends by pointing to Brand Motion. If you meant a different reel, it is not in the folder.<br>2. Row 21 is the same reel as row 14, added twice.</div>
+  <div class="scroll"><table>
+    <tr><th>#</th><th>File (first 8 letters)</th><th>What it is</th><th>What moves</th><th>Front / behind</th><th>Change takes</th><th>Used for</th></tr>
+    <tr><td>1</td><td>2a76f010</td><td>Energy cans</td><td>Can turns on a lit base while the word and colour swap</td><td>Can in front, giant word behind</td><td>about 0.5 s</td><td>Hero (already there)</td></tr>
+    <tr><td>2</td><td>39378dbc</td><td>Hoodies on a rail</td><td>Side-on garments slide; the active one turns to face you</td><td>Active item in front, rail behind</td><td>about 0.4 s</td><td>Professions (built, stays)</td></tr>
+    <tr><td>3</td><td>405c7690</td><td>Pasta plates</td><td>A colour panel wipes across, the plate lands after it</td><td>Plate over a flat colour and a word</td><td>0.3 to 0.4 s</td><td>Visa stage: colour first, object after</td></tr>
+    <tr><td>4</td><td>5ba17674</td><td>Textura AI</td><td>A glowing 3D shape drifts</td><td>Shape over a purple glow</td><td>slow drift</td><td>Not used: purple and glow are what you asked me to remove</td></tr>
+    <tr><td>5</td><td>6dc92892</td><td>Mint agency</td><td>Words in a line swap and light up; sheets slide over each other</td><td>New sheet over the old one</td><td>0.3 s a word</td><td>Integrity (words light up); Contact into Footer</td></tr>
+    <tr><td>6</td><td>7e855781</td><td>Froth drinks</td><td>A wave of colour floods the screen, then drains</td><td>Wave in front of everything</td><td>0.5 s up, 0.4 s held, 0.4 s down</td><td>Hero: how the colour follows the country</td></tr>
+    <tr><td>7</td><td>9145343e</td><td>Sushi</td><td>Dark plates slide, big words rise line by line</td><td>Plate over a word</td><td>about 0.4 s</td><td>Visa stage: text arrives after the object</td></tr>
+    <tr><td>8</td><td>b20514ff</td><td>Bowl food</td><td>A word fills with a photo, which opens to full screen</td><td>Photo inside letters</td><td>0.6 to 0.8 s</td><td>Your destination awaits (built, stays)</td></tr>
+    <tr><td>9</td><td>bc84ea0a</td><td>Pizza</td><td>Same pizza, new topping and colour each step</td><td>Object over word</td><td>0.3 to 0.4 s</td><td>Migration pathway: one scene that builds stage by stage</td></tr>
+    <tr><td>10</td><td>ca452744</td><td>Pendulum headlines</td><td>A swinging object wipes one headline into the next</td><td>Object in front of text</td><td>about 0.6 s a swing</td><td>Pendulum plane (built, stays)</td></tr>
+    <tr><td>11</td><td>cf50e8fe</td><td>Clinic</td><td>Cards and counters over team photos</td><td>Cards over photos</td><td>0.4 s</td><td>Not used now: needs real team photos, and counting numbers are out</td></tr>
+    <tr><td>12</td><td>0262016f</td><td>KAGE temple</td><td>The camera pushes through giant letters into a night scene</td><td>Letters in front, scene behind, mist between</td><td>about 1 s</td><td>Hero into Proof (zoom through); Integrity (haze clearing)</td></tr>
+    <tr><td>13</td><td>678f163f</td><td>Atlas studio</td><td>A line draws through numbered stops; a dark panel grows to fill the screen</td><td>Line over sections</td><td>follows the scroll</td><td>Migration pathway route; Contact into Footer</td></tr>
+    <tr><td>14</td><td>bc121006</td><td>Skincare bottles</td><td>Old bottle slides off blurred, colour floods, new word and bottle rise</td><td>Bottle over word</td><td>0.5 to 0.6 s in all</td><td>Hero: old and new cross</td></tr>
+    <tr><td>15</td><td>d54ba036</td><td>Slick studio</td><td>A thick red line draws itself across the page</td><td>Line over text and cards</td><td>follows the scroll</td><td>Migration pathway: the route line</td></tr>
+    <tr><td>16</td><td>d7a70fc7</td><td>Abhi Café</td><td>Scroll moves through one film; one headline per stop</td><td>Text over film</td><td>holds at each stop</td><td>Your destination awaits: the slower pace and the holds</td></tr>
+    <tr><td>17</td><td>d7b6052a</td><td>Dubai cars</td><td>Night city film, then cars swap on a dark lit floor</td><td>Car in a pool of light, dark behind</td><td>about 0.3 s</td><td>Reviews (Kuwait at dusk as the setting); Visa stage lighting</td></tr>
+    <tr><td>18</td><td>115d843f</td><td>Strata sneakers</td><td>Shoe, word and colour swap; a giant brand word closes the page</td><td>Shoe over word</td><td>about 0.4 s</td><td>Footer: TRUVIA filling the width</td></tr>
+    <tr><td>19</td><td>289fe7d2</td><td>Collectible figures on plinths</td><td>The old figure slides left and fades as the new one arrives from the right; colour and word follow</td><td>Figure on a gold-rimmed plinth, halo and giant word behind, small blurred bits near the camera</td><td>figures cross in 0.2 to 0.3 s; all settled by 0.6 to 0.7 s</td><td>Visa pathways (the main concept); Hero timing</td></tr>
+    <tr><td>20</td><td>50e36b8f</td><td>Kyma drinks</td><td>Can, word and colour, as rows 1 and 6</td><td>Can over word</td><td>about 0.5 s</td><td>Nothing new: same idea as the hero</td></tr>
+    <tr><td>21</td><td>41ab5957</td><td>Skincare bottles (same reel as row 14)</td><td>As row 14. It also shows a phone doing the same change.</td><td>Bottle over word</td><td>0.5 to 0.6 s</td><td>Hero on phones: same effect, not a simpler one</td></tr>
+    <tr><td>22</td><td>7172766a</td><td>Tapas bar</td><td>A dish builds layer by layer as you scroll</td><td>Dish over a flat colour</td><td>about 0.3 s a layer</td><td>Migration pathway (with row 9). Its card grid: not used.</td></tr>
+    <tr><td>23</td><td>97c9eec3</td><td>Milkshakes</td><td>Glass stays in the middle while flavour and colour change</td><td>Glass over word</td><td>about 0.4 s</td><td>Nothing new: same idea as the hero</td></tr>
+    <tr><td>24</td><td>5981504c</td><td>Burger site, laptop and phone side by side</td><td>A colour panel wipes across with the word, the food lands after; later a bag packs itself as a form is filled</td><td>Food over word; on the phone the word is on top, food in the middle, text below</td><td>about 0.35 s</td><td>How every scene is recomposed for phones; Contact (the background answers what you choose)</td></tr>
+    <tr><td>25</td><td>69e9efe9</td><td>Dim sum table, laptop and phone side by side</td><td>A round table turns one step at a time and the headline changes with it</td><td>Table in front, numbers round its rim</td><td>about 0.5 s a step</td><td>Reviews ring (turning in steps); Footer (live clocks: it is driven by real time)</td></tr>
+  </table></div>
+</div></section>
+
+<!-- 7 SITES -->
+<section id="sites"><div class="wrap">
+  <h2>7. MotionSites and Brand Motion</h2>
+  <p class="lede">I looked at the pages you listed. I did not sign up, pay, or download anything. I take the motion and pacing only.</p>
+  <div class="scroll"><table>
+    <tr><th style="width:22%">Page</th><th style="width:38%">What it does</th><th>What I take from it</th></tr>
+    <tr><td>MotionSites: Dune Skier (paid)</td><td>A small 3D planet. The camera dives to a skier, follows him, then pulls back out as you scroll.</td><td>The shape of the backup visa concept: wide view, dive, follow, pull back. Also the rule that the camera never cuts, it travels.</td></tr>
+    <tr><td>MotionSites: Card Tunnel (paid)</td><td>Dozens of cards hang in deep space around you; one comes forward, sharp and large, with its text beside it.</td><td>Reviews: the ring sits in real depth, the front card is sharp and lit, the rest fall back and darken.</td></tr>
+    <tr><td>MotionSites: Breathwork particles (free)</td><td>Shapes made of thousands of live points. They dissolve into the next shape on scroll and drift away from the cursor.</td><td>This is the Why Truvia idea, and it proves it runs in a browser. I will write our own version for the 2,000 points of gold; I have not taken its code.</td></tr>
+    <tr><td>Brand Motion: store previews</td><td>One object per site (a toy on a glowing plinth, a giant tooth with tiny workers, a can in a splash), each with a huge word behind it and text that changes sides as you scroll.</td><td>The plinth with a lit rim, and the way the object turns a little as the text changes. Their prompts and source are paid, so I only looked at the previews.</td></tr>
+  </table></div>
+</div></section>
+
+<!-- 8 CREDITS -->
+<section id="credits"><div class="wrap">
+  <h2>8. Higgsfield estimate</h2>
+  <p class="lede">You have 251 credits. Your limit for this round is 170. My plan uses about 26, with no video.</p>
+  <div class="scroll"><table>
+    <tr><th>What</th><th>Why</th><th>Credits</th></tr>
+    <tr><td>Test sculpture, Sydney (done)</td><td>To judge the idea</td><td>0.75</td></tr>
+    <tr><td>Five final sculptures, up to three tries each</td><td>Same camera, plinth and light on all five; the Sydney one is remade to match</td><td>up to 11.25</td></tr>
+    <tr><td>Larger copies of the five chosen ones, if laptops need them</td><td>Sharpness on big screens</td><td>about 10</td></tr>
+    <tr><td>Cut-outs: new Australia landmark, new Canada landmark, the kangaroo</td><td>Layering in the hero and the FAQ</td><td>about 4 (I will check the price first)</td></tr>
+    <tr><td><b>Planned total</b></td><td></td><td><b>about 26</b></td></tr>
+    <tr><td>Not planned: one 5-second video</td><td>Only if no real footage exists for the clouds or the Kuwait skyline. I would ask you first.</td><td>about 80</td></tr>
+  </table></div>
+  <div class="note">Clouds, the Kuwait City skyline, and all places and people come from real photos and footage, never from Higgsfield. I will send you the price and the purpose before every paid batch.</div>
+</div></section>
+
+<!-- 9 FLAGS -->
+<section id="flags"><div class="wrap">
+  <h2>9. Things to tell you</h2>
+  <ul class="tight" style="max-width:80ch">
+    <li><b>Colour.</b> Your file says to go back to the brand colours, so the emerald, espresso and burgundy samples are withdrawn and removed from this new test link.</li>
+    <li><b>Visa figures.</b> You are right that the numbers count up and show wrong values on the way, for example "+3 pts" on the 190. In the rebuild every figure shows its true value from the first frame.</li>
+    <li><b>Things I will need from you later:</b> a real photo of your office for the address scene, and your choice on any Canada or New Zealand licence wording.</li>
+    <li><b>A real Kuwait City skyline at dusk</b> for the reviews scene has to be a real photograph or film. I will show you candidates in step 3.</li>
+    <li><b>Analytics.</b> Google Analytics and the Meta Pixel are already switched off on test links. I will check it again before each preview.</li>
+    <li><b>This page</b> and the test pictures are removed before anything goes live.</li>
+  </ul>
+  <div class="ask"><b>To start step 2 I need five answers:</b> the heading font (A, B or C), the Australia photo (A, B or C), the three headline lines, sculptures or flight, and Adelaide for the 186.</div>
+</div></section>
+
+<script src="assets/vendor/gsap.min.js"></script>
+<script>
+(function () {
+  var V = [
+    { n: '189', k: 'Sydney', t: 'Skilled Independent Visa', c: '#0D2743', real: true },
+    { n: '190', k: 'Melbourne', t: 'State Nominated Visa', c: '#0F3237' },
+    { n: '491', k: 'Perth', t: 'Regional Skilled Visa', c: '#45300F' },
+    { n: '482', k: 'Brisbane', t: 'Employer Sponsored Work Visa', c: '#24341F' },
+    { n: '186', k: 'Adelaide', t: 'Employer Nomination Scheme (ENS)', c: '#2A3036' }
+  ];
+  var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches || !window.gsap;
+  var stages = [].slice.call(document.querySelectorAll('[data-stage]')), at = 0, busy = false;
+  function obj(v) {
+    var o = document.createElement('div');
+    o.className = 'o' + (v.real ? '' : ' ghost');
+    o.innerHTML = '<img src="uploads/direction/sculpt-189-test-1100.png" alt="">' + (v.real ? '' : '<i>' + v.k + ' model: not made yet</i>');
+    return o;
+  }
+  function text(s, v) {
+    s.querySelector('.k').textContent = 'Subclass ' + v.n + ' · ' + v.k;
+    s.querySelector('.t').textContent = v.t;
+    s.querySelector('.c').textContent = 'The facts for this visa go here, exactly as on your site today.';
+    [].forEach.call(s.querySelectorAll('.st-th button'), function (b, i) { b.classList.toggle('on', i === at); });
+  }
+  stages.forEach(function (s) {
+    var th = s.querySelector('.st-th');
+    V.forEach(function (v, i) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.textContent = v.n; b.setAttribute('aria-label', 'Show subclass ' + v.n);
+      b.addEventListener('click', function () { go(i, i > at ? 1 : -1); });
+      th.appendChild(b);
+    });
+    s.querySelector('.st-obj').appendChild(obj(V[0]));
+    s.style.setProperty('--c', V[0].c);
+    text(s, V[0]);
+    [].forEach.call(s.querySelectorAll('.st-ar button'), function (b) {
+      b.addEventListener('click', function () { go((at + (+b.dataset.d) + V.length) % V.length, +b.dataset.d); });
+    });
+    var x0 = null;
+    s.addEventListener('pointerdown', function (e) { x0 = e.clientX; });
+    s.addEventListener('pointerup', function (e) {
+      if (x0 === null) return;
+      var dx = e.clientX - x0; x0 = null;
+      if (Math.abs(dx) > 40) go((at + (dx < 0 ? 1 : -1) + V.length) % V.length, dx < 0 ? 1 : -1);
+    });
+  });
+  function go(i, dir) {
+    if (i === at || busy) return;
+    busy = true; at = i;
+    var v = V[i];
+    stages.forEach(function (s) {
+      var box = s.querySelector('.st-obj'), old = box.querySelector('.o'), nu = obj(v), num = s.querySelector('.st-num span'), tx = s.querySelector('.st-txt');
+      box.appendChild(nu);
+      if (still) { old.remove(); num.textContent = v.n; s.style.setProperty('--c', v.c); text(s, v); busy = false; return; }
+      /* the two sculptures cross: about 0.4 s */
+      gsap.to(old, { xPercent: -105 * dir, opacity: 0, duration: .4, ease: 'power2.in', onComplete: function () { old.remove(); } });
+      gsap.fromTo(nu, { xPercent: 105 * dir, opacity: 0 }, { xPercent: 0, opacity: 1, duration: .42, ease: 'power3.out', delay: .06 });
+      /* colour, number and text land just after: about 0.7 s */
+      gsap.to(s, { '--c': v.c, duration: .7, ease: 'power2.out' });
+      gsap.to(num, { yPercent: -18, opacity: 0, duration: .26, ease: 'power2.in', onComplete: function () {
+        num.textContent = v.n;
+        gsap.fromTo(num, { yPercent: 18, opacity: 0 }, { yPercent: 0, opacity: 1, duration: .4, ease: 'power3.out' });
+      } });
+      gsap.to(tx, { y: 10, opacity: 0, duration: .22, ease: 'power2.in', onComplete: function () {
+        text(s, v);
+        gsap.fromTo(tx, { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: .42, ease: 'power3.out', onComplete: function () { busy = false; } });
+      } });
+    });
+  }
+  /* Archivo: the width of the letters follows the scroll (laptop column only) */
+  var wd = [].slice.call(document.querySelectorAll('[data-wd]'));
+  if (wd.length && !still) {
+    var tick = false;
+    var set = function () {
+      tick = false;
+      var H = window.innerHeight;
+      wd.forEach(function (el) {
+        var r = el.getBoundingClientRect(), p = (H - r.top) / (H * .7);
+        p = Math.max(0, Math.min(1, p));
+        el.style.fontStretch = (125 - 19 * p).toFixed(1) + '%';
+      });
+    };
+    window.addEventListener('scroll', function () { if (!tick) { tick = true; requestAnimationFrame(set); } }, { passive: true });
+    set();
+  }
+})();
+</script>
+</body>
+</html>

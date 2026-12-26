@@ -121,6 +121,19 @@ No new picture, film or generated object was added for the roll-out. Every inner
 |---|---|---|
 | Anton | Giant words and section headings | SIL Open Font Licence 1.1 |
 | Poppins (400, 500, 600, 700) | Body text and interface | SIL Open Font Licence 1.1 |
+| Archivo (variable: weight 100 to 900, width 62% to 125%) | Round 2 heading option A, shown on `direction.html` only until the owner chooses | SIL Open Font Licence 1.1. From Google Fonts |
+| Clash Display (variable: weight 200 to 700) | Round 2 heading option B, shown on `direction.html` only until the owner chooses | ITF Free Font Licence, by Indian Type Foundry. From Fontshare. Free for commercial use; self-hosting on the licensee's own website is allowed |
+| Boska (variable: weight 200 to 900, roman) | Round 2 heading option C, shown on `direction.html` only until the owner chooses | ITF Free Font Licence, by Indian Type Foundry. From Fontshare. Same terms as Clash Display |
+
+The two heading options that are not chosen are to be deleted from `assets/fonts/`.
+
+## Round 2 working files (test link only, remove before go-live)
+
+| File | What it is | Source |
+|---|---|---|
+| `direction.html` | Step 1 direction page for the owner: font options, photo candidates, wording, visa storyboards, reel table | Written for this project. Not linked from any page, `noindex` |
+| `uploads/direction/sculpt-189-test-*.png` | One test miniature of Sydney on a plinth, for the visa pathways concept | Generated with Higgsfield on 26 Dec 2026 as a single object on a transparent background (0.75 credits). A clearly miniature model, as the round 2 brief allows. Not a final asset |
+| Three Australia hero candidates | Shown on `direction.html` straight from Unsplash, not stored in the repo | Unsplash photos `M7xPhPxyV2Y`, `JmuyB_LibRo`, `J5IHHz-q9RU` (Unsplash Licence). Photographer names to be recorded here when one is chosen and downloaded |
 
 ## Code libraries (self-hosted in `assets/vendor/`)
 
