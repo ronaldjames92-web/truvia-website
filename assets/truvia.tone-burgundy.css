@@ -14,11 +14,11 @@
 @font-face{font-family:'Manrope';src:url(fonts/poppins-700.woff2) format('woff2');font-weight:750 900;font-style:normal;font-display:swap;}
 
 :root{
-  --tv-paper:#EBE8E8;          /* page background */
-  --tv-blue:#2F486D;
+  --tv-paper:#F1ECE2;          /* page background */
+  --tv-blue:#63313E;
   --tv-gold:#9E8548;           /* small accents and the main button only */
-  --tv-navy:#0E1116;
-  --tv-au:#0E1116; --tv-au-acc:#F1B7A6;   /* Australia: dusk rose on navy */
+  --tv-navy:#2A0D14;
+  --tv-au:#2A0D14; --tv-au-acc:#F1B7A6;   /* Australia: dusk rose on navy */
   --tv-ca:#06262E; --tv-ca-acc:#8FD8D0;   /* Canada: deep teal */
   --tv-nz:#0B2419; --tv-nz-acc:#C3D88E;   /* New Zealand: forest green */
   --tv-ease:cubic-bezier(.16,1,.3,1);
@@ -53,7 +53,7 @@ html.lenis,html.lenis body{height:auto;}
 @supports(height:100svh){.jn{--jl:calc((100svh - var(--jn-b))*(1 - var(--jq)));}}
 .jn::after{content:"";display:block;height:var(--jc);pointer-events:none;}
 .jn>.jn-s{position:sticky;top:calc(var(--jn-nav) + var(--jc) - var(--jh,0px));}
-.jn-dim{position:absolute;left:0;right:0;bottom:0;height:var(--jc);z-index:60;background:#050507;opacity:0;pointer-events:none;will-change:opacity;}
+.jn-dim{position:absolute;left:0;right:0;bottom:0;height:var(--jc);z-index:60;background:#0C0607;opacity:0;pointer-events:none;will-change:opacity;}
 .jn-top{position:relative;}
 /* while the scroll scenes are being measured the sections sit where they naturally fall */
 html.jn-measure .jn>.jn-s{position:relative;top:auto;}

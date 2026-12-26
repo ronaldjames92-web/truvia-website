@@ -96,7 +96,7 @@
       cv.width = Math.round(W * d); cv.height = Math.round(H * d);
       var cs = getComputedStyle(w), px = parseFloat(cs.fontSize);
       cx.setTransform(d, 0, 0, d, 0, 0);
-      cx.globalCompositeOperation = 'source-over'; cx.fillStyle = '#090B0E'; cx.fillRect(0, 0, W, H);
+      cx.globalCompositeOperation = 'source-over'; cx.fillStyle = '#1B080D'; cx.fillRect(0, 0, W, H);
       cx.font = '400 ' + px + 'px ' + cs.fontFamily; cx.textBaseline = 'alphabetic'; cx.textAlign = 'left';
       var m = cx.measureText(word), asc = m.fontBoundingBoxAscent || px * .92;
       /* the hidden word is laid out by the page; the cut-out is drawn exactly where it sits (offsets ignore the rise) */

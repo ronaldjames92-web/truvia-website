@@ -64,11 +64,11 @@
   var route = nav.classList.contains('tn-route');
   /* each section's scene: the photo, the giant word and the cut-out its own page opens with */
   var SC = {
-    'about': { w: 'About', c: '19,20,21', bg: 'uploads/pexels-federicoabisphotography-15571947-8b41f16e.jpg', lf: 'uploads/hero/leaf-au.webp', css: '--wt:20cqh;--oy:42%;' },
-    'australia-migration': { w: 'Australia', c: '19,20,21', bg: 'uploads/hero/au-bg-1200.webp', fg: 'uploads/hero/au-fg-1200.webp', css: '--wt:19cqh;--ox:22%;' },
+    'about': { w: 'About', c: '36,27,19', bg: 'uploads/pexels-federicoabisphotography-15571947-8b41f16e.jpg', lf: 'uploads/hero/leaf-au.webp', css: '--wt:20cqh;--oy:42%;' },
+    'australia-migration': { w: 'Australia', c: '36,27,19', bg: 'uploads/hero/au-bg-1200.webp', fg: 'uploads/hero/au-fg-1200.webp', css: '--wt:19cqh;--ox:22%;' },
     'canada-immigration': { w: 'Canada', c: '6,38,46', bg: 'uploads/hero/ca-bg-1200.webp', fg: 'uploads/hero/ca-fg-1200.webp', css: '--wt:13cqh;--ox:40%;' },
-    'training': { w: 'Training', c: '47,72,109', ob: 'uploads/tools/headphones-front-760.webp', css: '--wt:27cqh;--tr:16%;--tb:5%;--tk:1.1;' },
-    'other-services': { w: 'Services', c: '19,20,21', bg: 'uploads/pexels-donovan-kelly-110228397-26834512.jpg', lf: 'uploads/hero/leaf-au.webp', css: '--wt:20cqh;--la:10deg;--lr:8%;--lb:-44%;' }
+    'training': { w: 'Training', c: '95,75,58', ob: 'uploads/tools/headphones-front-760.webp', css: '--wt:27cqh;--tr:16%;--tb:5%;--tk:1.1;' },
+    'other-services': { w: 'Services', c: '36,27,19', bg: 'uploads/pexels-donovan-kelly-110228397-26834512.jpg', lf: 'uploads/hero/leaf-au.webp', css: '--wt:20cqh;--la:10deg;--lr:8%;--lb:-44%;' }
   };
   /* the tool of the job: it floats into the scene while its link is pointed at (name: height as % of the scene) */
   var TOOL = {
@@ -127,7 +127,7 @@
     var wraps = box.querySelectorAll('.dd-wrap'), pending = [];
     each(wraps, function (w, n) {
       var top = w.querySelector('.nav-link'), p = w.querySelector('.dd-panel'); if (!top || !p) return;
-      var s = SC[key(top)] || { w: (top.textContent || '').trim(), c: '19,20,21' };
+      var s = SC[key(top)] || { w: (top.textContent || '').trim(), c: '36,27,19' };
       var pl = d.createElement('div'); pl.className = 'tn-pl' + (p.classList.contains('dd-wide') ? ' is-wide' : '');
       var at = Array.prototype.indexOf.call(box.children, w) + 1; pl.setAttribute('data-n', (at < 10 ? '0' : '') + at);
       while (p.firstChild) pl.appendChild(p.firstChild);

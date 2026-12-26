@@ -491,7 +491,7 @@
     var rest = function (j) { return 'translate3d(0,' + (dy0[j] * 100).toFixed(3) + '%,0) scale(' + s0[j] + ')'; };
     mov.forEach(function (m, j) { if (m) m.style.transform = rest(j); });
     var words = items.map(function (li) { return (li.getAttribute('data-word') || '').split('|'); });
-    var cs = getComputedStyle(r), fam = cs.getPropertyValue('--tv-display') || "'Anton',sans-serif", navy = cs.backgroundColor || '#131415';
+    var cs = getComputedStyle(r), fam = cs.getPropertyValue('--tv-display') || "'Anton',sans-serif", navy = cs.backgroundColor || '#0C2B20';
     var W = 0, HH = 0, dpr = 1, lay = [], st = { p: 0 }, was = [], tick = -1;
     var H = function () { return stage.offsetHeight; };
 
@@ -563,7 +563,7 @@
       ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic'; ctx.lineJoin = 'round';
       ctx.translate(L.ox, L.oy + dy); ctx.scale(s, s); ctx.translate(-L.ox, -L.oy);
       if (small && line > .01) {
-        ctx.strokeStyle = 'rgba(235,232,232,' + (.3 * line).toFixed(3) + ')'; ctx.lineWidth = 2 / s;
+        ctx.strokeStyle = 'rgba(241,236,226,' + (.3 * line).toFixed(3) + ')'; ctx.lineWidth = 2 / s;
         for (i = 0; i < L.lines.length; i++) { l = L.lines[i]; ctx.font = '400 ' + l.size + 'px ' + fam; ctx.strokeText(l.t, l.x, l.y); }
       }
       ctx.globalCompositeOperation = 'destination-out'; ctx.fillStyle = '#000';
