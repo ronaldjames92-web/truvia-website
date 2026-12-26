@@ -635,13 +635,14 @@
       trigger: pin, start: 'top top+=' + NAV, scrub: .45, invalidateOnRefresh: true,
       end: function () { return '+=' + Math.max(200, pin.offsetHeight - 2 * H()); }
     } });
-    /* the six places, then the closing line over the last one while the camera keeps pushing in */
+    /* the six places, then the closing line over the last one while the camera keeps pushing in; the line is
+       whole well before the end, so it is read before the next section starts to cover it */
     var LAST = N - 1 + ZO + .02, show = function () { draw(st.p); };
     tl.fromTo(st, { p: 0 }, { p: LAST, duration: 1, onUpdate: show }, 0)
-      .fromTo(st, { p: LAST }, { p: N - 1 + END, duration: .13, immediateRender: false, onUpdate: show }, 1);
-    if (veil) tl.fromTo(veil, { opacity: 0 }, { opacity: .56, duration: .075, ease: 'power1.inOut' }, 1);
-    if (footLines.length) { g.set(footLines, { yPercent: 108 }); tl.to(footLines, { yPercent: 0, duration: .06, stagger: .016, ease: 'power3.out' }, 1.03); }
-    if (near) tl.fromTo(near, { yPercent: mq('(max-width: 860px)') ? 22 : 74, rotate: -22 }, { yPercent: 0, rotate: -8, duration: 1.13 }, 0);
+      .fromTo(st, { p: LAST }, { p: N - 1 + END, duration: .2, immediateRender: false, onUpdate: show }, 1);
+    if (veil) tl.fromTo(veil, { opacity: 0 }, { opacity: .56, duration: .07, ease: 'power1.inOut' }, 1);
+    if (footLines.length) { g.set(footLines, { yPercent: 108 }); tl.to(footLines, { yPercent: 0, duration: .055, stagger: .014, ease: 'power3.out' }, 1.015); }
+    if (near) tl.fromTo(near, { yPercent: mq('(max-width: 860px)') ? 22 : 74, rotate: -22 }, { yPercent: 0, rotate: -8, duration: 1.2 }, 0);
     redo();
     ST.addEventListener('refresh', redo);
     if (document.fonts && document.fonts.load) document.fonts.load('400 100px ' + fam).then(redo, function () {});

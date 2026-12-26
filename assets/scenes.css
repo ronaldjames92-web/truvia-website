@@ -449,7 +449,7 @@
 .lf:not(.is-js) .lf-phs figcaption{padding-top:10px;}
 .lf:not(.is-js) .lf-foot{margin-top:28px;}
 /* with the motion: the scene is held; a navy sheet with the name cut out of it lies over each photograph */
-.lf.is-js .lf-pin{height:calc(var(--len,4.2)*100vh);}
+.lf.is-js .lf-pin{height:calc(var(--len,4.3)*100vh);}
 .lf.is-js .lf-stage{position:sticky;top:var(--navh);height:calc(100vh - var(--navh));height:calc(100svh - var(--navh));}
 .lf.is-js .lf-phs li{position:absolute;inset:0;overflow:hidden;visibility:hidden;background:#0d2038;}
 .lf.is-js .lf-phs li:first-child{visibility:visible;}
@@ -477,7 +477,7 @@
   .lf-phs figcaption span{font-size:12px;margin-top:3px;}
   .lf:not(.is-js) .lf-stage{padding:48px 22px;}
   .lf:not(.is-js) .lf-phs{grid-template-columns:1fr 1fr;gap:20px 12px;}
-  .lf.is-js .lf-pin{height:calc(var(--lenm,4.2)*100vh);}
+  .lf.is-js .lf-pin{height:calc(var(--lenm,4.3)*100vh);}
   .lf.is-js .lf-head{left:22px;right:22px;top:26px;}
   .lf.is-js .lf-foot{left:22px;right:22px;bottom:112px;}
   .lf.is-js .lf-phs figcaption{left:22px;bottom:64px;}
