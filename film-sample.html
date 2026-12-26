@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Sample: the film journey | Truvia Consultants</title>
+<meta name="theme-color" content="#0A1A30">
+<link rel="icon" href="/favicon.ico?v=2" sizes="any">
+<!-- A sample for the owner to judge one idea. Not linked from any page, not in the sitemap, no tracking.
+     Remove this file before the redesign goes live. -->
+<style>
+@font-face{font-family:'Anton';src:url(assets/fonts/anton-400.woff2) format('woff2');font-weight:400;font-style:normal;font-display:block}
+@font-face{font-family:'Poppins';src:url(assets/fonts/poppins-400.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Poppins';src:url(assets/fonts/poppins-600.woff2) format('woff2');font-weight:600;font-style:normal;font-display:swap}
+:root{--paper:#EBE8E8;--blue:#2F486D;--gold:#9E8548;--gold-l:#D8BE7C;--navy:#0A1A30;
+  --display:'Anton','Arial Narrow',Impact,sans-serif;--body:'Poppins',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --pad:clamp(20px,4.6vw,84px)}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--navy);font-family:var(--body);-webkit-font-smoothing:antialiased}
+p,h1,h2{margin:0}
+
+/* the calm screens before and after the film */
+.note{min-height:86vh;min-height:86svh;display:flex;flex-direction:column;justify-content:flex-end;padding:var(--pad);padding-bottom:clamp(48px,9vh,110px)}
+.note-k{font-size:13px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--blue)}
+.note h1,.note h2{font-family:var(--display);font-weight:400;text-transform:uppercase;line-height:.92;font-size:clamp(52px,9vw,150px);margin:.14em 0 .22em;letter-spacing:.005em}
+.note p.note-p{max-width:34em;font-size:clamp(15px,1.25vw,18px);line-height:1.6;color:#33415A}
+.note-go{margin-top:clamp(28px,5vh,56px);display:inline-flex;align-items:center;gap:14px;font-size:13px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--navy)}
+.note-go i{display:block;width:1px;height:54px;background:var(--navy);transform-origin:top;animation:drop 2.2s cubic-bezier(.65,0,.35,1) infinite}
+@keyframes drop{0%{transform:scaleY(0)}45%{transform:scaleY(1);transform-origin:top}55%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.note.end{min-height:70vh;min-height:70svh;justify-content:center}
+.note.end h2{font-size:clamp(40px,6vw,96px)}
+
+/* ── the film journey ── */
+.fj{position:relative;background:var(--navy);color:var(--paper)}
+.fj-pin{position:relative}
+.fj-ch{position:relative;height:100vh;height:100svh;overflow:hidden}
+.fj-m,.fj-f{position:absolute;inset:0}
+.fj-f img,.fj-f video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.fj-f video{opacity:0;transition:opacity .6s ease}
+.fj-f video.is-on{opacity:1}
+.fj-m::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(to top,rgba(10,26,48,.82) 0%,rgba(10,26,48,.46) 26%,rgba(10,26,48,0) 58%)}
+.fj-t{position:absolute;left:var(--pad);right:var(--pad);bottom:clamp(78px,12vh,132px);transform-origin:26% 78%}
+.fj-k{font-size:13px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-l);margin-bottom:1.1em}
+.fj-big{font-family:var(--display);font-weight:400;text-transform:uppercase;line-height:.92;font-size:clamp(54px,10.2vw,186px);letter-spacing:.004em}
+.fj-big .l{display:block;overflow:hidden;padding-top:.06em;margin-top:-.06em}
+.fj-big .l>span{display:block}
+.fj-w{font-family:var(--display);font-weight:400;text-transform:uppercase;line-height:1;font-size:19vw;white-space:nowrap;display:inline-block;transform-origin:0 100%;margin-bottom:-.09em}
+.fj-w .c{display:inline-block;overflow:hidden;vertical-align:bottom;padding-top:.05em}
+.fj-w .c>i{display:inline-block;font-style:normal}
+.fj-veil{position:absolute;inset:0;background:var(--navy);opacity:.5;pointer-events:none}
+.fj-close{font-size:clamp(38px,7.1vw,128px)}
+.fj-close b{font-weight:400;color:var(--gold-l)}
+.fj-end{bottom:auto;top:clamp(28px,8vh,90px)}
+.fj-end .fj-link{margin-top:clamp(22px,4vh,40px)}
+html.fj-live .fj-end{top:auto;bottom:clamp(78px,12vh,132px)}
+.fj-link{flex:none;display:inline-flex;align-items:center;min-height:48px;padding:0 26px;border-radius:999px;background:var(--gold);color:#fff;font-size:14px;font-weight:600;letter-spacing:.04em;text-decoration:none;transition:transform .25s cubic-bezier(.16,1,.3,1),background .25s}
+.fj-link:hover{transform:translateY(-2px);background:#AD9352}
+.fj-link:active{transform:translateY(0) scale(.98)}
+.fj-link:focus-visible{outline:2px solid var(--paper);outline-offset:3px}
+.fj-hud{display:none}
+
+/* live: the four films share one held screen */
+html.fj-live .fj-pin{height:100vh;height:100svh;overflow:hidden}
+html.fj-live .fj-ch{position:absolute;inset:0;height:auto}
+html.fj-live .fj-f{will-change:transform}
+html.fj-live .fj-ch+.fj-ch .fj-m{
+  -webkit-mask-image:radial-gradient(circle at var(--mx,50%) var(--my,50%),#000 calc(var(--r,0px)*.74),transparent var(--r,0px));
+          mask-image:radial-gradient(circle at var(--mx,50%) var(--my,50%),#000 calc(var(--r,0px)*.74),transparent var(--r,0px))}
+html.fj-live .fj-ch+.fj-ch .fj-m.is-open{-webkit-mask-image:none;mask-image:none}
+html.fj-live .fj-hud{display:flex;position:absolute;z-index:9;left:var(--pad);right:var(--pad);bottom:clamp(26px,4.4vh,44px);align-items:center;gap:16px;
+  font-size:12px;font-weight:600;letter-spacing:.16em;color:rgba(235,232,232,.78);font-variant-numeric:tabular-nums}
+.fj-hud b{font-weight:600;color:var(--paper);min-width:1.6em}
+.fj-hud i{flex:1;height:1px;background:rgba(235,232,232,.28);position:relative;overflow:hidden}
+.fj-hud u{position:absolute;inset:0;background:var(--gold-l);transform:scaleX(0);transform-origin:0 50%}
+@media (max-width:860px){
+  .fj-t,html.fj-live .fj-end{bottom:clamp(70px,11vh,110px)}
+}
+</style>
+</head>
+<body>
+<main>
+
+<section class="note">
+  <p class="note-k">Sample for your approval</p>
+  <h1>The film<br>journey</h1>
+  <p class="note-p">Scroll down slowly. Every film here is real footage already on your site. Nothing on the real pages has changed.</p>
+  <span class="note-go" aria-hidden="true"><i></i>Scroll</span>
+</section>
+
+<section class="fj" id="fj" aria-labelledby="fj-h">
+  <div class="fj-pin">
+
+    <div class="fj-ch" data-fx=".23" data-fy=".25">
+      <div class="fj-m"><div class="fj-f">
+        <img src="uploads/scenes/gsm-hero-1600.webp" srcset="uploads/scenes/gsm-hero-800.webp 800w, uploads/scenes/gsm-hero-1600.webp 1600w" sizes="100vw" width="1600" height="900" alt="Central Sydney and the Opera House from the air" decoding="async">
+        <video muted loop playsinline preload="none" tabindex="-1" disablepictureinpicture aria-hidden="true" data-src="uploads/video/gsm-hero-hi.mp4" data-src-s="uploads/video/gsm-hero-lo.mp4"></video>
+      </div></div>
+      <div class="fj-t">
+        <p class="fj-k">Your Destination Awaits</p>
+        <h2 class="fj-big" id="fj-h"><span class="l"><span>Life is better</span></span><span class="l"><span>down under.</span></span></h2>
+      </div>
+    </div>
+
+    <div class="fj-ch" data-fx=".67" data-fy=".40">
+      <div class="fj-m"><div class="fj-f">
+        <img src="uploads/scenes/pw-189-1600.webp" srcset="uploads/scenes/pw-189-800.webp 800w, uploads/scenes/pw-189-1600.webp 1600w" sizes="100vw" width="1600" height="900" alt="Ferries crossing Sydney Harbour in front of the Opera House" loading="lazy" decoding="async">
+        <video muted loop playsinline preload="none" tabindex="-1" disablepictureinpicture aria-hidden="true" data-src="uploads/video/pw-189-hi.mp4" data-src-s="uploads/video/pw-189-lo.mp4"></video>
+      </div></div>
+      <div class="fj-t"><p class="fj-w">Sydney</p></div>
+    </div>
+
+    <div class="fj-ch" data-fx=".72" data-fy=".64">
+      <div class="fj-m"><div class="fj-f">
+        <img src="uploads/scenes/pw-190-1600.webp" srcset="uploads/scenes/pw-190-800.webp 800w, uploads/scenes/pw-190-1600.webp 1600w" sizes="100vw" width="1600" height="900" alt="The towers of central Melbourne seen from a city park" loading="lazy" decoding="async">
+        <video muted loop playsinline preload="none" tabindex="-1" disablepictureinpicture aria-hidden="true" data-src="uploads/video/pw-190-hi.mp4" data-src-s="uploads/video/pw-190-lo.mp4"></video>
+      </div></div>
+      <div class="fj-t"><p class="fj-w">Melbourne</p></div>
+    </div>
+
+    <div class="fj-ch" data-fx=".62" data-fy=".62">
+      <div class="fj-m"><div class="fj-f">
+        <img src="uploads/scenes/pw-491-1600.webp" srcset="uploads/scenes/pw-491-800.webp 800w, uploads/scenes/pw-491-1600.webp 1600w" sizes="100vw" width="1600" height="900" alt="The towers of central Perth above Elizabeth Quay" loading="lazy" decoding="async">
+        <video muted loop playsinline preload="none" tabindex="-1" disablepictureinpicture aria-hidden="true" data-src="uploads/video/pw-491-hi.mp4" data-src-s="uploads/video/pw-491-lo.mp4"></video>
+      </div></div>
+      <div class="fj-veil"></div>
+      <div class="fj-t"><p class="fj-w">Perth</p></div>
+      <div class="fj-t fj-end">
+        <p class="fj-big fj-close"><span class="l"><span>Where your new life begins —</span></span><span class="l"><span><b>Australia awaits.</b></span></span></p>
+        <a class="fj-link" href="australia-migration">All pathways</a>
+      </div>
+    </div>
+
+    <div class="fj-hud" aria-hidden="true"><b>01</b><i><u></u></i><span>04</span></div>
+  </div>
+</section>
+
+<section class="note end">
+  <p class="note-k">End of the sample</p>
+  <h2>That is the idea.</h2>
+  <p class="note-p">On the home page this would take the place of the scene that carries the same words today.</p>
+</section>
+
+</main>
+
+<script src="assets/vendor/gsap.min.js"></script>
+<script src="assets/vendor/ScrollTrigger.min.js"></script>
+<script src="assets/vendor/lenis.min.js"></script>
+<script>
+(function () {
+  var d = document, root = d.getElementById('fj'), g = window.gsap, ST = window.ScrollTrigger;
+  var mq = function (q) { return !!(window.matchMedia && window.matchMedia(q).matches); };
+  /* no script, or reduced motion: the four films stay stacked as still pictures with their words */
+  if (!root || !g || !ST || mq('(prefers-reduced-motion: reduce)')) return;
+  g.registerPlugin(ST);
+  ST.config({ ignoreMobileResize: true });
+  d.documentElement.classList.add('fj-live');
+
+  var all = function (s, el) { return Array.prototype.slice.call((el || root).querySelectorAll(s)); };
+  var clamp = function (v) { return Math.max(0, Math.min(1, v)); };
+  var wide = mq('(min-width: 861px)'), fine = mq('(hover: hover) and (pointer: fine)');
+  var conn = navigator.connection || {}, slow = !!conn.saveData || /2g/.test(conn.effectiveType || '');
+
+  var lenis = null;
+  if (wide && fine && window.Lenis) {
+    try {
+      lenis = new window.Lenis({ duration: 1.05, autoRaf: false });
+      lenis.on('scroll', ST.update);
+      g.ticker.add(function (t) { lenis.raf(t * 1000); });
+      g.ticker.lagSmoothing(0);
+    } catch (e) { lenis = null; }
+  }
+
+  var pin = root.querySelector('.fj-pin'), chs = all('.fj-ch'), N = chs.length;
+  var films = chs.map(function (c) { return c.querySelector('.fj-f'); });
+  var masks = chs.map(function (c) { return c.querySelector('.fj-m'); });
+  var texts = chs.map(function (c) { return c.querySelector('.fj-t'); });
+  var vids  = chs.map(function (c) { return c.querySelector('video'); });
+  var words = chs.map(function (c) { return c.querySelector('.fj-w'); });
+  var hudN = root.querySelector('.fj-hud b'), hudBar = root.querySelector('.fj-hud u');
+
+  /* each place name is cut into letters that rise from behind a ledge */
+  var chars = words.map(function (w) {
+    if (!w) return [];
+    var txt = w.textContent; w.setAttribute('aria-label', txt); w.textContent = '';
+    return txt.split('').map(function (ch) {
+      var c = d.createElement('span'), i = d.createElement('i');
+      c.className = 'c'; c.setAttribute('aria-hidden', 'true'); i.textContent = ch; c.appendChild(i); w.appendChild(c); return i;
+    });
+  });
+
+  /* where the camera heads in each film, kept on screen however the film is cropped; and each name sized to the screen */
+  var W = 0, H = 0, R = 0, geo = [];
+  function layout() {
+    W = pin.clientWidth; H = pin.clientHeight; R = Math.sqrt(W * W + H * H);
+    var dw = Math.max(W, H * 16 / 9), dh = Math.max(H, W * 9 / 16);
+    chs.forEach(function (c, i) {
+      var fx = parseFloat(c.getAttribute('data-fx')), fy = parseFloat(c.getAttribute('data-fy'));
+      var px = dw > W + 1 ? clamp((fx * dw - W / 2) / (dw - W)) : .5, py = dh > H + 1 ? clamp((fy * dh - H / 2) / (dh - H)) : .5;
+      var pos = (px * 100).toFixed(2) + '% ' + (py * 100).toFixed(2) + '%';
+      all('img,video', c).forEach(function (m) { m.style.objectPosition = pos; });
+      geo[i] = { x: fx * dw - (dw - W) * px, y: fy * dh - (dh - H) * py };
+      films[i].style.transformOrigin = geo[i].x.toFixed(1) + 'px ' + geo[i].y.toFixed(1) + 'px';
+      if (i) { masks[i].style.setProperty('--mx', geo[i - 1].x.toFixed(1) + 'px'); masks[i].style.setProperty('--my', geo[i - 1].y.toFixed(1) + 'px'); }
+    });
+    var room = texts[1].clientWidth;
+    words.forEach(function (w) {
+      if (!w) return;
+      w.style.fontSize = '100px';
+      var at100 = w.getBoundingClientRect().width / (g.getProperty(w, 'scaleX') || 1);
+      w.style.fontSize = Math.floor(Math.min(100 * room / at100, H * .38)) + 'px';
+    });
+  }
+
+  /* the next film opens as a soft circle from the point the camera is flying into */
+  var iris = chs.map(function () { return { p: 0 }; });
+  function paint(i) {
+    var m = masks[i], p = iris[i].p;
+    if (p >= .999) { m.classList.add('is-open'); return; }
+    m.classList.remove('is-open');
+    m.style.setProperty('--r', (p * R / .74).toFixed(1) + 'px');
+  }
+
+  /* films: only what is on screen (or about to be) is fetched and playing */
+  function load(i) {
+    var v = vids[i]; if (!v || v.getAttribute('src')) return;
+    v.addEventListener('playing', function () { v.classList.add('is-on'); }, { once: true });
+    v.src = v.getAttribute(!wide || slow ? 'data-src-s' : 'data-src'); v.load();
+  }
+  var near = false, tIn = [], tOut = [], tSwap = [];
+  function films_at(t) {
+    vids.forEach(function (v, i) {
+      if (!v) return;
+      if (near && t >= tIn[i] - 1.1) load(i);
+      var on = near && t >= tIn[i] - .15 && t <= tOut[i] + .05;
+      if (on && v.getAttribute('src')) { if (v.paused) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } }
+      else if (!v.paused) v.pause();
+    });
+  }
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) { near = es[0].isIntersecting; films_at(tl ? tl.time() : 0); }, { rootMargin: '80% 0px 80% 0px' }).observe(root);
+  } else near = true;
+
+  layout();
+  ST.addEventListener('refreshInit', layout);
+
+  /* ── the journey: hold, push into the picture, come out in the next place ── */
+  var HOLD0 = .55, HOLD = 1, LAST = 1.7, X = .95, t = 0, cur = -1;
+  var tl = g.timeline({ defaults: { ease: 'none' }, paused: true });
+  for (var i = 0; i < N; i++) (function (i) {
+    var hold = i === 0 ? HOLD0 : i === N - 1 ? LAST : HOLD;
+    tIn[i] = i ? t - X : -9;
+    tl.fromTo(films[i], { scale: 1 }, { scale: 1.1, duration: hold }, t);
+    if (words[i]) tl.fromTo(words[i], { scale: 1 }, { scale: 1.035, duration: hold }, t);
+    t += hold;
+    if (i === N - 1) { tOut[i] = 99; return; }
+    tOut[i] = t + X;
+    tSwap.push(t + X * .6);
+    /* fly into the picture and through the words */
+    tl.fromTo(films[i], { scale: 1.1 }, { scale: 2.7, duration: X, ease: 'power2.in', immediateRender: false }, t);
+    tl.fromTo(texts[i], { scale: 1, autoAlpha: 1 }, { scale: 1.75, autoAlpha: 0, duration: X * .52, ease: 'power2.in', immediateRender: false }, t);
+    /* the next place opens from that point */
+    tl.fromTo(iris[i + 1], { p: 0 }, { p: 1, duration: X * .74, ease: 'power1.in', onUpdate: function () { paint(i + 1); } }, t + X * .26);
+    tl.fromTo(chars[i + 1], { yPercent: 104 }, { yPercent: 0, duration: .36, stagger: .032, ease: 'power3.out' }, t + X * .66);
+    t += X;
+  })(i);
+  /* the closing line and the button arrive with the last place */
+  var veil = root.querySelector('.fj-veil'), end = root.querySelector('.fj-end'), endLines = all('.l > span', end), endBtn = end.querySelector('.fj-link'), c0 = t - LAST + .72;
+  tl.to(chars[N - 1], { yPercent: -104, duration: .3, stagger: .028, ease: 'power2.in', immediateRender: false }, c0)
+    .fromTo(veil, { opacity: 0 }, { opacity: .58, duration: .6, ease: 'power1.inOut' }, c0)
+    .fromTo(endLines, { yPercent: 108 }, { yPercent: 0, duration: .4, stagger: .1, ease: 'power3.out' }, c0 + .28)
+    .fromTo(endBtn, { autoAlpha: 0, y: 22 }, { autoAlpha: 1, y: 0, duration: .26, ease: 'power3.out' }, c0 + .6);
+  for (var k = 1; k < N; k++) paint(k);
+
+  function frame() {
+    var now = tl.time(), n = 0;
+    for (var j = 0; j < tSwap.length; j++) if (now >= tSwap[j]) n++;
+    if (n !== cur) { cur = n; hudN.textContent = '0' + (n + 1); }
+    hudBar.style.transform = 'scaleX(' + tl.progress().toFixed(4) + ')';
+    films_at(now);
+  }
+  tl.eventCallback('onUpdate', frame);
+
+  /* the opening words rise once as the film comes into view; the film itself settles as it arrives */
+  var lines = all('#fj-h .l > span');
+  g.set(lines, { yPercent: 108 });
+  g.set('.fj-k', { autoAlpha: 0 });
+  ST.create({ trigger: root, start: 'top 62%', once: true, onEnter: function () {
+    g.to('.fj-k', { autoAlpha: 1, duration: .6, ease: 'power2.out' });
+    g.to(lines, { yPercent: 0, duration: 1, stagger: .09, ease: 'expo.out' });
+  } });
+  g.fromTo(masks[0], { scale: 1.14 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: root, start: 'top bottom', end: 'top top', scrub: true } });
+
+  ST.create({ trigger: pin, start: 'top top', end: '+=300%', pin: true, anticipatePin: 1, animation: tl, scrub: lenis ? true : .5, invalidateOnRefresh: true });
+  frame();
+
+  if (d.fonts && d.fonts.ready) d.fonts.ready.then(function () { ST.refresh(); });
+  window.addEventListener('load', function () { ST.refresh(); });
+})();
+</script>
+</body>
+</html>
