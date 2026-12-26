@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- WORKING PAGE ONLY: one test frame of the visa "flight across Australia" for the owner to judge the look. Not linked from any page. Remove before go-live.
+     The map pictures load straight from NASA and from the open terrain-tile set; nothing generated. For the real build they will be stored in the repo. -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Truvia: visa flight, test frame</title>
+<style>
+@font-face{font-family:'Poppins';src:url(assets/fonts/poppins-400.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Poppins';src:url(assets/fonts/poppins-500.woff2) format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:'Poppins';src:url(assets/fonts/poppins-600.woff2) format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:'Archivo';src:url(assets/fonts/archivo-var.woff2) format('woff2');font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+:root{--paper:#EBE8E8;--blue:#2F486D;--gold:#9E8548;--goldl:#D8BE7C;--navy:#0A1A30;--deep:#050D1A}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--deep);color:#fff;font:400 16px/1.6 Poppins,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.fl{position:relative;height:100vh;height:100svh;min-height:560px;overflow:hidden;background:var(--deep);touch-action:pan-y}
+.fl canvas{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity 1.2s ease}
+.fl.ready canvas{opacity:1}
+.fl-shade{position:absolute;inset:0;pointer-events:none;background:
+  linear-gradient(180deg,rgba(5,13,26,.72) 0%,rgba(5,13,26,0) 24%,rgba(5,13,26,0) 58%,rgba(5,13,26,.82) 100%),
+  radial-gradient(120% 90% at 50% 45%,rgba(5,13,26,0) 55%,rgba(5,13,26,.55) 100%)}
+.fl-side{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .7s ease;background:linear-gradient(90deg,rgba(5,13,26,.82) 0%,rgba(5,13,26,.5) 26%,rgba(5,13,26,0) 52%)}
+.fl.stopped .fl-side{opacity:1}
+.fl-load{position:absolute;left:0;right:0;top:50%;text-align:center;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.6);transition:opacity .5s}
+.fl.ready .fl-load{opacity:0}
+.fl-head{position:absolute;left:clamp(20px,4.5vw,64px);right:clamp(20px,4.5vw,64px);top:clamp(22px,5vh,56px);margin:0;font:800 clamp(22px,3.3vw,50px)/1 Archivo,sans-serif;font-stretch:118%;text-transform:uppercase;letter-spacing:-.012em;max-width:17ch}
+.fl-head em{font-style:normal;color:var(--goldl)}
+/* city markers: placed by script on the real position of each city */
+.mk{position:absolute;left:0;top:0;pointer-events:none;will-change:transform;opacity:0;transition:opacity .5s}
+.fl.ready .mk{opacity:1}
+.mk i{position:absolute;left:-5px;top:-5px;width:10px;height:10px;border-radius:50%;background:var(--goldl);box-shadow:0 0 0 1px rgba(5,13,26,.6)}
+.mk i::after{content:"";position:absolute;inset:-9px;border-radius:50%;border:1px solid rgba(216,190,124,.7)}
+.mk p{position:absolute;left:16px;top:-13px;margin:0;white-space:nowrap;font:500 12px/1.2 Poppins;letter-spacing:.04em;text-shadow:0 1px 8px rgba(5,13,26,.9)}
+.mk p b{display:block;font:800 15px/1 Archivo;font-stretch:112%;color:var(--goldl);margin-bottom:3px}
+.mk.l p{left:auto;right:16px;text-align:right}
+.mk.dim{opacity:0 !important}
+/* the stop: number and visa name */
+.fl-stop{position:absolute;left:clamp(20px,4.5vw,64px);bottom:clamp(96px,17vh,150px);max-width:min(40ch,44vw);opacity:0;transform:translateY(14px);transition:opacity .45s ease,transform .6s cubic-bezier(.2,.7,.2,1)}
+.fl-stop.on{opacity:1;transform:none}
+.fl-stop .n{font:900 clamp(84px,15vw,230px)/.78 Archivo,sans-serif;font-stretch:125%;letter-spacing:-.035em;margin:0 0 14px -.04em;color:#fff}
+.fl-stop .k{font:500 12px/1 Poppins;letter-spacing:.18em;text-transform:uppercase;color:var(--goldl);margin:0 0 8px}
+.fl-stop .t{font:800 clamp(18px,2.1vw,30px)/1.02 Archivo;font-stretch:112%;text-transform:uppercase;margin:0 0 8px}
+.fl-stop .c{font-size:14px;line-height:1.5;margin:0;color:rgba(255,255,255,.82)}
+.fl-nav{position:absolute;left:50%;bottom:clamp(22px,4.5vh,44px);transform:translateX(-50%);display:flex;gap:8px}
+.fl-nav button{min-width:54px;height:44px;padding:0 10px;border:1px solid rgba(255,255,255,.38);background:rgba(5,13,26,.5);color:#fff;font:600 13px/1 Poppins;cursor:pointer}
+.fl-nav button.on{background:var(--gold);border-color:var(--gold)}
+.fl-nav button:focus-visible{outline:2px solid var(--goldl);outline-offset:2px}
+.notes{background:var(--paper);color:#16202E;padding:clamp(36px,6vw,80px) clamp(20px,4.5vw,64px)}
+.notes h2{font:800 clamp(22px,3vw,38px)/1.02 Archivo;font-stretch:112%;text-transform:uppercase;margin:0 0 14px;color:var(--navy)}
+.notes ul{margin:0 0 22px;padding-left:20px;max-width:78ch}
+.notes li{margin:0 0 8px}
+.notes .ask{background:var(--navy);color:#fff;padding:16px 20px;max-width:78ch}
+.notes .ask b{color:var(--goldl)}
+@media (max-width:760px){
+  .fl-head{font-stretch:92%;font-size:26px;max-width:14ch}
+  .fl-side{background:linear-gradient(0deg,rgba(5,13,26,.9) 0%,rgba(5,13,26,.6) 30%,rgba(5,13,26,0) 56%)}
+  .fl-stop{left:20px;right:20px;max-width:none;bottom:92px}
+  .fl-stop .n{font-size:108px;font-stretch:100%;margin-bottom:10px}
+  .fl-stop .t{font-size:21px;font-stretch:92%}
+  .fl-stop .c{font-size:13px}
+  .fl-nav{gap:6px;bottom:22px}
+  .fl-nav button{min-width:48px;padding:0 6px;font-size:12px}
+  .mk p{font-size:11px}
+  .mk p b{font-size:13px}
+}
+@media (prefers-reduced-motion:reduce){.fl canvas,.mk,.fl-stop{transition:none}}
+</style>
+</head>
+<body>
+
+<section class="fl" id="fl" aria-label="Test frame: flight across Australia">
+  <canvas id="flc"></canvas>
+  <div class="fl-shade"></div>
+  <div class="fl-side"></div>
+  <p class="fl-load" id="fll">Loading the map</p>
+  <h1 class="fl-head">Australia PR. <em>We know every pathway.</em></h1>
+  <div id="mks"></div>
+  <div class="fl-stop" id="stop"><p class="n"></p><p class="k"></p><p class="t"></p><p class="c">The facts for this visa go here, exactly as on your site today.</p></div>
+  <div class="fl-nav" id="nav" role="group" aria-label="Choose a visa"></div>
+</section>
+
+<section class="notes">
+  <h2>What you are looking at</h2>
+  <ul>
+    <li><b>The land and sea</b> are NASA's Blue Marble satellite photographs of the real Australia.</li>
+    <li><b>The hills</b> are real land heights (open terrain data), raised so they catch the light. Australia is a very flat country, so the relief is gentle everywhere except the east coast ranges and Tasmania.</li>
+    <li><b>The gold lights</b> are NASA's real night-time photographs of city lights. Nothing is drawn: each glow is where people actually live.</li>
+    <li><b>The light</b> is set by me: late sun in the west, dusk arriving in the east.</li>
+    <li><b>Still rough:</b> the wording, the camera path between cities and the exact colours. Close to a city the satellite picture runs out of detail, which is where a real aerial photograph of that city would open.</li>
+  </ul>
+  <div class="ask"><b>Your call:</b> is this the right look to build the visa section on?</div>
+</section>
+
+<script src="assets/vendor/gsap.min.js"></script>
+<script>
+(function () {
+  var wrap = document.getElementById('fl'), cv = document.getElementById('flc'), loadEl = document.getElementById('fll');
+  var gl = cv.getContext('webgl', { antialias: true, alpha: false, powerPreference: 'high-performance' });
+  if (!gl) { loadEl.textContent = 'This browser cannot show the 3D map'; return; }
+  var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var small = Math.min(window.innerWidth, window.innerHeight) < 600;
+
+  /* the square of the world we use: 5 x 5 map tiles at zoom 5, columns 25 to 29, rows 16 to 20 */
+  var R = 20037508.342789244, TILE = 2 * R / 32, X0 = -R + 25 * TILE, Y1 = R - 16 * TILE, SPAN = 5 * TILE;
+  var BBOX = [X0, Y1 - SPAN, X0 + SPAN, Y1].map(function (v) { return v.toFixed(2); }).join(',');
+  var texSize = Math.min(small ? 2048 : 4096, gl.getParameter(gl.MAX_TEXTURE_SIZE));
+  function wms(layer, px) {
+    return 'https://gibs.earthdata.nasa.gov/wms/epsg3857/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&LAYERS=' + layer +
+      '&STYLES=&SRS=EPSG:3857&BBOX=' + BBOX + '&WIDTH=' + px + '&HEIGHT=' + px + '&FORMAT=image/jpeg';
+  }
+  function img(src) {
+    return new Promise(function (ok, no) { var i = new Image(); i.crossOrigin = 'anonymous'; i.onload = function () { ok(i); }; i.onerror = function () { no(new Error(src)); }; i.src = src; });
+  }
+  function world(lon, lat) {
+    var xm = lon * R / 180, ym = Math.log(Math.tan((90 + lat) * Math.PI / 360)) * R / Math.PI;
+    return [((xm - X0) / SPAN) * 2 - 1, ((Y1 - ym) / SPAN) * 2 - 1];
+  }
+
+  var V = [
+    { n: '189', city: 'Sydney', t: 'Skilled Independent Visa', ll: [151.21, -33.87], az: 16 },
+    { n: '190', city: 'Melbourne', t: 'State Nominated Visa', ll: [144.96, -37.81], az: 7, left: 1 },
+    { n: '491', city: 'Perth', t: 'Regional Skilled Visa', ll: [115.86, -31.95], az: -18 },
+    { n: '482', city: 'Brisbane', t: 'Employer Sponsored Work Visa', ll: [153.03, -27.47], az: 20 },
+    { n: '186', city: 'Adelaide', t: 'Employer Nomination Scheme (ENS)', ll: [138.60, -34.93], az: -5, left: 1 }
+  ];
+  V.forEach(function (v) { v.w = world(v.ll[0], v.ll[1]); });
+  var CEN = world(134.2, -26.5);
+
+  /* ---------- heights: real terrain tiles, read once ---------- */
+  var HN = 1280, H = null;
+  function loadHeights() {
+    var c = document.createElement('canvas'); c.width = c.height = HN;
+    var x = c.getContext('2d', { willReadFrequently: true }), jobs = [];
+    for (var ty = 0; ty < 5; ty++) for (var tx = 0; tx < 5; tx++) (function (tx, ty) {
+      jobs.push(img('https://s3.amazonaws.com/elevation-tiles-prod/terrarium/5/' + (25 + tx) + '/' + (16 + ty) + '.png').then(function (i) { x.drawImage(i, tx * 256, ty * 256); }));
+    })(tx, ty);
+    return Promise.all(jobs).then(function () {
+      var d = x.getImageData(0, 0, HN, HN).data; H = new Float32Array(HN * HN);
+      for (var k = 0, p = 0; k < H.length; k++, p += 4) H[k] = d[p] * 256 + d[p + 1] + d[p + 2] / 256 - 32768;
+    });
+  }
+  function hAt(u, v) {
+    var x = Math.max(0, Math.min(HN - 1.001, u * (HN - 1))), y = Math.max(0, Math.min(HN - 1.001, v * (HN - 1)));
+    var x0 = x | 0, y0 = y | 0, fx = x - x0, fy = y - y0, i = y0 * HN + x0;
+    return (H[i] * (1 - fx) + H[i + 1] * fx) * (1 - fy) + (H[i + HN] * (1 - fx) + H[i + HN + 1] * fx) * fy;
+  }
+  var LIFT = 55, CURVE = 0.085;
+  function yAt(x, z) {
+    var h = Math.max(0, hAt(x * .5 + .5, z * .5 + .5));
+    return h * LIFT / (SPAN / 2) - CURVE * ((x - CEN[0]) * (x - CEN[0]) + (z - CEN[1]) * (z - CEN[1]));
+  }
+  var NN = 2048;                                              /* power of two, so the texture can be mip-mapped */
+  function normalTex() {
+    var out = new Uint8Array(NN * NN * 4), st = 1 / HN, k = 30 / (2 * SPAN / HN);
+    for (var y = 0; y < NN; y++) for (var x = 0; x < NN; x++) {
+      var u = (x + .5) / NN, v = (y + .5) / NN, h = hAt(u, v);
+      var dx = (Math.max(0, hAt(u + st, v)) - Math.max(0, hAt(u - st, v))) * k, dz = (Math.max(0, hAt(u, v + st)) - Math.max(0, hAt(u, v - st))) * k;
+      var l = 1 / Math.sqrt(dx * dx + 1 + dz * dz), o = (y * NN + x) * 4;
+      out[o] = (-dx * l * .5 + .5) * 255; out[o + 1] = (l * .5 + .5) * 255; out[o + 2] = (-dz * l * .5 + .5) * 255;
+      out[o + 3] = Math.max(0, Math.min(1, (h + 4) / 10)) * 255;
+    }
+    return out;
+  }
+
+  /* ---------- WebGL ---------- */
+  function sh(type, src) { var s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s; }
+  var prog = gl.createProgram();
+  gl.attachShader(prog, sh(gl.VERTEX_SHADER,
+    'attribute vec3 aPos;uniform mat4 uMVP;varying vec2 vUv;varying vec3 vW;' +
+    'void main(){vUv=aPos.xz*.5+.5;vW=aPos;gl_Position=uMVP*vec4(aPos,1.);}'));
+  gl.attachShader(prog, sh(gl.FRAGMENT_SHADER,
+    'precision highp float;uniform sampler2D uDay,uNight,uNrm;uniform vec3 uCam;uniform vec2 uCen;uniform float uFar;varying vec2 vUv;varying vec3 vW;' +
+    'void main(){' +
+    'vec4 nt=texture2D(uNrm,vUv);vec3 n=normalize(nt.xyz*2.-1.);float land=nt.a;' +
+    'vec3 day=pow(texture2D(uDay,vUv).rgb,vec3(2.2));' +
+    'vec3 L=normalize(vec3(-.82,.40,.22));float ndl=max(dot(n,L),0.);' +
+    'float dusk=smoothstep(-.70,.80,vW.x);' +                                   /* west = late sun, east = dusk */
+    'vec3 sun=mix(vec3(2.6,2.05,1.45),vec3(.95,.86,1.05),dusk);' +
+    'vec3 amb=mix(vec3(.42,.44,.52),vec3(.15,.20,.32),dusk);' +
+    'vec3 landC=day*(amb+sun*ndl*1.55);' +
+    'vec3 seaC=mix(vec3(.006,.022,.062),day*.30,.55)*mix(1.5,.75,dusk);' +
+    'vec3 col=mix(seaC,landC,land);' +
+    'vec3 nt2=texture2D(uNight,vUv).rgb;float nl=max(nt2.r,nt2.g);' +
+    'float lights=smoothstep(.22,.80,nl)*land;' +
+    'vec3 nb=texture2D(uNight,vUv,2.5).rgb;float glow=smoothstep(.10,.55,max(nb.r,nb.g))*land;' +   /* a soft halo from the same real lights */
+    'col+=vec3(1.,.64,.24)*(lights*(.22+.95*dusk)+glow*(.06+.42*dusk));' +
+    'float fog=smoothstep(uFar*.42,uFar,length(vW-uCam));' +
+    'col=mix(col,vec3(.004,.012,.034),fog*.85);' +
+    'float e=min(min(vUv.x,1.-vUv.x),min(vUv.y,1.-vUv.y));' +
+    'float r=length(vW.xz-uCen-vec2(0.,.06));' +
+    'col=mix(vec3(.00018,.00144,.0066),col,smoothstep(0.,.12,e)*smoothstep(1.12,.62,r));' +                /* melts into the page colour at the edge of the map */
+    'gl_FragColor=vec4(pow(col,vec3(1./2.2)),1.);}'));
+  gl.linkProgram(prog); gl.useProgram(prog);
+  var U = {}; ['uMVP', 'uDay', 'uNight', 'uNrm', 'uCam', 'uCen', 'uFar'].forEach(function (n) { U[n] = gl.getUniformLocation(prog, n); });
+  var aniso = gl.getExtension('EXT_texture_filter_anisotropic');
+  function tex(unit, src, w, h) {
+    var t = gl.createTexture(); gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, t);
+    if (w) gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, w, h, 0, gl.RGBA, gl.UNSIGNED_BYTE, src);
+    else gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, src);
+    gl.generateMipmap(gl.TEXTURE_2D);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    if (aniso) gl.texParameterf(gl.TEXTURE_2D, aniso.TEXTURE_MAX_ANISOTROPY_EXT, Math.min(8, gl.getParameter(aniso.MAX_TEXTURE_MAX_ANISOTROPY_EXT)));
+  }
+  var count = 0;
+  function mesh() {
+    var N = 220, pos = new Float32Array(N * N * 3), idx = new Uint16Array((N - 1) * (N - 1) * 6), p = 0, q = 0;
+    for (var j = 0; j < N; j++) for (var i = 0; i < N; i++) { var x = i / (N - 1) * 2 - 1, z = j / (N - 1) * 2 - 1; pos[p++] = x; pos[p++] = yAt(x, z); pos[p++] = z; }
+    for (j = 0; j < N - 1; j++) for (i = 0; i < N - 1; i++) { var a = j * N + i; idx[q++] = a; idx[q++] = a + N; idx[q++] = a + 1; idx[q++] = a + 1; idx[q++] = a + N; idx[q++] = a + N + 1; }
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, pos, gl.STATIC_DRAW);
+    var loc = gl.getAttribLocation(prog, 'aPos'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 3, gl.FLOAT, false, 0, 0);
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, idx, gl.STATIC_DRAW);
+    count = idx.length;
+  }
+
+  /* ---------- camera ---------- */
+  function persp(f, a, n, fr) { var t = 1 / Math.tan(f / 2); return [t / a, 0, 0, 0, 0, t, 0, 0, 0, 0, (fr + n) / (n - fr), -1, 0, 0, 2 * fr * n / (n - fr), 0]; }
+  function look(e, c) {
+    var z = [e[0] - c[0], e[1] - c[1], e[2] - c[2]], l = Math.hypot(z[0], z[1], z[2]); z = [z[0] / l, z[1] / l, z[2] / l];
+    var x = [z[2], 0, -z[0]]; l = Math.hypot(x[0], x[2]); x = [x[0] / l, 0, x[2] / l];
+    var y = [z[1] * x[2], z[2] * x[0] - z[0] * x[2], -z[1] * x[0]];
+    return [x[0], y[0], z[0], 0, x[1], y[1], z[1], 0, x[2], y[2], z[2], 0, -(x[0] * e[0] + x[2] * e[2]), -(y[0] * e[0] + y[1] * e[1] + y[2] * e[2]), -(z[0] * e[0] + z[1] * e[1] + z[2] * e[2]), 1];
+  }
+  function mul(a, b) { var o = new Float32Array(16); for (var c = 0; c < 4; c++) for (var r = 0; r < 4; r++) o[c * 4 + r] = a[r] * b[c * 4] + a[4 + r] * b[c * 4 + 1] + a[8 + r] * b[c * 4 + 2] + a[12 + r] * b[c * 4 + 3]; return o; }
+
+  var W = 1, Hh = 1, portrait = false, fov = 0.6;
+  var cam = { tx: CEN[0], tz: CEN[1], d: 2, p: 46, a: 0 }, at = -1, ptr = { x: 0, y: 0 }, ptrS = { x: 0, y: 0 };
+  function view(i) {
+    var AUS = 1.46;                                           /* width of Australia in map units */
+    var dOver = AUS / ((portrait ? .86 : .64) * 2 * Math.tan(fov / 2) * (W / Hh));
+    if (i < 0) return { tx: CEN[0], tz: CEN[1] + (portrait ? .10 : .06), d: dOver, p: portrait ? 62 : 44, a: 0 };
+    var v = V[i], d = dOver * (portrait ? .46 : .40);
+    return { tx: v.w[0] - (portrait ? 0 : .13 * d), tz: v.w[1] + (portrait ? .16 * d : .02), d: d, p: 33, a: portrait ? v.az * .5 : v.az };
+  }
+  function size() {
+    var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    W = wrap.clientWidth; Hh = wrap.clientHeight; portrait = W / Hh < .8; fov = (portrait ? 46 : 34) * Math.PI / 180;
+    cv.width = Math.round(W * dpr); cv.height = Math.round(Hh * dpr); gl.viewport(0, 0, cv.width, cv.height);
+    marks.forEach(function (m, i) { m.classList.toggle('l', portrait ? V[i].w[0] > CEN[0] : !!V[i].left); });   /* labels turn inwards on a narrow screen */
+    var t = view(at); if (window.gsap) gsap.killTweensOf(cam); for (var k in t) cam[k] = t[k];
+  }
+  var marks = [];
+  function draw(time) {
+    var drift = still ? 0 : Math.sin(time * .00016) * 1.6;
+    ptrS.x += (ptr.x - ptrS.x) * .05; ptrS.y += (ptr.y - ptrS.y) * .05;
+    var a = (cam.a + drift + ptrS.x * 3.5) * Math.PI / 180, p = (cam.p - ptrS.y * 2.2) * Math.PI / 180;
+    var tgt = [cam.tx, 0, cam.tz];
+    var eye = [tgt[0] + cam.d * Math.sin(a) * Math.cos(p), cam.d * Math.sin(p), tgt[2] + cam.d * Math.cos(a) * Math.cos(p)];
+    var mvp = mul(persp(fov, W / Hh, .05, 20), look(eye, tgt));
+    gl.clearColor(.020, .051, .102, 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+    gl.uniformMatrix4fv(U.uMVP, false, mvp); gl.uniform3fv(U.uCam, eye); gl.uniform1f(U.uFar, cam.d * 2.4 + 1.2);
+    gl.drawElements(gl.TRIANGLES, count, gl.UNSIGNED_SHORT, 0);
+    for (var i = 0; i < V.length; i++) {
+      var x = V[i].w[0], z = V[i].w[1], y = V[i].y;
+      var cw = mvp[3] * x + mvp[7] * y + mvp[11] * z + mvp[15];
+      var sx = ((mvp[0] * x + mvp[4] * y + mvp[8] * z + mvp[12]) / cw * .5 + .5) * W, sy = (1 - ((mvp[1] * x + mvp[5] * y + mvp[9] * z + mvp[13]) / cw * .5 + .5)) * Hh;
+      marks[i].style.transform = 'translate3d(' + sx.toFixed(1) + 'px,' + sy.toFixed(1) + 'px,0)';
+    }
+  }
+
+  /* ---------- the stops ---------- */
+  var stop = document.getElementById('stop'), nav = document.getElementById('nav'), mks = document.getElementById('mks'), btns = [];
+  V.forEach(function (v, i) {
+    var m = document.createElement('div'); m.className = 'mk' + (v.left ? ' l' : '');
+    m.innerHTML = '<i></i><p><b>' + v.n + '</b>' + v.city + '</p>'; mks.appendChild(m); marks.push(m);
+  });
+  [{ n: 'All' }].concat(V).forEach(function (v, k) {
+    var b = document.createElement('button'); b.type = 'button'; b.textContent = v.n;
+    b.setAttribute('aria-label', k ? 'Fly to subclass ' + v.n + ', ' + v.city : 'Show the whole country');
+    b.addEventListener('click', function () { go(k - 1); }); nav.appendChild(b); btns.push(b);
+  });
+  function paint() {
+    btns.forEach(function (b, k) { b.classList.toggle('on', k - 1 === at); });
+    marks.forEach(function (m, i) { m.classList.toggle('dim', at >= 0 && i !== at); });
+    wrap.classList.toggle('stopped', at >= 0);
+    if (at < 0) { stop.classList.remove('on'); return; }
+    var v = V[at];                                             /* the number is written once, with its final value */
+    stop.querySelector('.n').textContent = v.n; stop.querySelector('.k').textContent = 'Subclass ' + v.n + ' · ' + v.city;
+    stop.querySelector('.t').textContent = v.t; stop.classList.add('on');
+  }
+  function go(i) {
+    if (i === at) return;
+    var far = at >= 0 && i >= 0;                               /* city to city: lift a little on the way */
+    at = i; stop.classList.remove('on');
+    var t = view(i);
+    if (still || !window.gsap) { for (var k in t) cam[k] = t[k]; paint(); return; }
+    gsap.killTweensOf(cam);
+    if (far) {
+      var mid = view(-1), tl = gsap.timeline({ onComplete: paint });
+      tl.to(cam, { d: t.d + (mid.d - t.d) * .45, p: 40, duration: .9, ease: 'power2.inOut' }, 0)
+        .to(cam, { tx: t.tx, tz: t.tz, a: t.a, duration: 1.8, ease: 'power3.inOut' }, 0)
+        .to(cam, { d: t.d, p: t.p, duration: .9, ease: 'power2.inOut' }, .9);
+    } else gsap.to(cam, { tx: t.tx, tz: t.tz, d: t.d, p: t.p, a: t.a, duration: 1.7, ease: 'power3.inOut', onComplete: paint });
+    btns.forEach(function (b, k) { b.classList.toggle('on', k - 1 === at); });
+    marks.forEach(function (m, k) { m.classList.toggle('dim', at >= 0 && k !== at); });
+  }
+  var sx0 = null;
+  wrap.addEventListener('pointerdown', function (e) { sx0 = e.target.closest('button') ? null : e.clientX; });
+  wrap.addEventListener('pointerup', function (e) {
+    if (sx0 === null) return; var dx = e.clientX - sx0; sx0 = null;
+    if (Math.abs(dx) > 50) go(dx < 0 ? (at + 1 > 4 ? -1 : at + 1) : (at - 1 < -1 ? 4 : at - 1));
+  });
+  wrap.addEventListener('pointermove', function (e) { if (e.pointerType === 'mouse') { ptr.x = e.clientX / W - .5; ptr.y = e.clientY / Hh - .5; } });
+  window.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowRight') go(at + 1 > 4 ? -1 : at + 1); else if (e.key === 'ArrowLeft') go(at - 1 < -1 ? 4 : at - 1);
+  });
+
+  /* ---------- start ---------- */
+  var visible = true, raf = 0;
+  function loop(t) { raf = 0; if (!visible || document.hidden) return; draw(t); raf = requestAnimationFrame(loop); }
+  function kick() { if (!raf) raf = requestAnimationFrame(loop); }
+  Promise.all([loadHeights(), img(wms('BlueMarble_ShadedRelief_Bathymetry', texSize)), img(wms('VIIRS_Black_Marble', texSize))]).then(function (r) {
+    gl.enable(gl.DEPTH_TEST);
+    tex(0, r[1]); tex(1, r[2]); tex(2, normalTex(), NN, NN);
+    gl.uniform2f(U.uCen, CEN[0], CEN[1]); gl.uniform1i(U.uDay, 0); gl.uniform1i(U.uNight, 1); gl.uniform1i(U.uNrm, 2);
+    mesh(); V.forEach(function (v) { v.y = yAt(v.w[0], v.w[1]) + .004; });
+    size(); paint(); draw(0); wrap.classList.add('ready');
+    window.addEventListener('resize', function () { size(); kick(); });
+    new IntersectionObserver(function (en) { visible = en[0].isIntersecting; if (visible) kick(); }).observe(wrap);
+    document.addEventListener('visibilitychange', kick);
+    kick();
+    window.__fl = { go: go, cam: cam, cost: function (n) { var t0 = performance.now(); for (var i = 0; i < n; i++) draw(i * 16); gl.finish(); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4)); return (performance.now() - t0) / n; } };
+  }).catch(function (e) { loadEl.textContent = 'The map pictures did not load. Please reload the page.'; if (window.console) console.warn(e); });
+})();
+</script>
+</body>
+</html>
