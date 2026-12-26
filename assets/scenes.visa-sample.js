@@ -223,7 +223,7 @@
     var rise = function (tl, p, at) {
       var vid = $('.pw-vid', p), num = $$('.pw-n', p), near = $('.pw-near', p);
       if (vid) tl.fromTo(vid, { yPercent: -6, scale: 1.14 }, { yPercent: 0, scale: 1, duration: 1 }, at);
-      if (num.length) tl.fromTo(num, { yPercent: 16 }, { yPercent: 0, duration: 1 }, at);
+      if (num.length) tl.fromTo(num, { yPercent: function () { var a = num[0].offsetParent; return a ? -Math.max(0, num[0].offsetTop - a.offsetHeight * .07) / num[0].offsetHeight * 100 : 16; } }, { yPercent: 0, duration: 1 }, at);
       if (near) tl.fromTo(near, { yPercent: 70 }, { yPercent: -12, duration: 1 }, at);
     };
     var tl = g.timeline({ defaults: { ease: 'none' }, scrollTrigger: {
