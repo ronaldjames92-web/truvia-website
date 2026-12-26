@@ -312,7 +312,8 @@ body{background:var(--deep);color:#fff;font:400 16px/1.6 Poppins,system-ui,sans-
   var visible = true, raf = 0;
   function loop(t) { raf = 0; if (!visible || document.hidden) return; draw(t); raf = requestAnimationFrame(loop); }
   function kick() { if (!raf) raf = requestAnimationFrame(loop); }
-  Promise.all([loadHeights(), img(wms('BlueMarble_ShadedRelief_Bathymetry', texSize)), img(wms('VIIRS_Black_Marble', texSize))]).then(function (r) {
+  function pic(layer, sizes) { var i = 0; function next(err) { return i >= sizes.length ? Promise.reject(err) : img(wms(layer, sizes[i++])).catch(next); } return next(); }
+  Promise.all([loadHeights(), pic('BlueMarble_ShadedRelief_Bathymetry', [texSize, 2048, texSize]), pic('VIIRS_Black_Marble', [2048, 4096, 1024, 2048])]).then(function (r) {
     gl.enable(gl.DEPTH_TEST);
     tex(0, r[1]); tex(1, r[2]); tex(2, normalTex(), NN, NN);
     gl.uniform2f(U.uCen, CEN[0], CEN[1]); gl.uniform1i(U.uDay, 0); gl.uniform1i(U.uNight, 1); gl.uniform1i(U.uNrm, 2);
