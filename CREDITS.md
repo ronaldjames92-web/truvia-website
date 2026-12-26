@@ -132,7 +132,7 @@ The two heading options that are not chosen are to be deleted from `assets/fonts
 | File | What it is | Source |
 |---|---|---|
 | `direction.html` | Step 1 direction page for the owner: font options, photo candidates, wording, visa storyboards, reel table | Written for this project. Not linked from any page, `noindex` |
-| `uploads/direction/sculpt-189-test-*.png` | One test miniature of Sydney on a plinth, for the visa pathways concept | Generated with Higgsfield on 26 Dec 2026 as a single object on a transparent background (0.75 credits). A clearly miniature model, as the round 2 brief allows. Not a final asset |
+| (removed) test miniature of Sydney | Generated with Higgsfield on 26 Dec 2026 (0.75 credits) to test a visa pathways idea | **Rejected by the owner the same day as AI-made and deleted from the repo. Do not make or use generated miniatures** |
 | Three Australia hero candidates | Shown on `direction.html` straight from Unsplash, not stored in the repo | Unsplash photos `M7xPhPxyV2Y`, `JmuyB_LibRo`, `J5IHHz-q9RU` (Unsplash Licence). Photographer names to be recorded here when one is chosen and downloaded |
 
 ## Code libraries (self-hosted in `assets/vendor/`)
