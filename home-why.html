@@ -232,7 +232,7 @@ src="https://www.facebook.com/tr?id=1937357283786150&ev=PageView&noscript=1"
   <script src="assets/motion.js?v=9" defer></script>
   <script src="assets/hero.js?v=9" defer></script>
   <script src="assets/rail.js?v=6" defer></script>
-  <script src="assets/scenes.js?v=28" defer></script>
+  <script src="assets/scenes.why-sample.js?v=2" defer></script>
   <style>
     @media(max-width:900px){.mara-chip{display:none !important;}}
     @media(max-width:860px){ #hero h1{ font-size:clamp(28px,9.6vw,52px) !important; letter-spacing:-1.5px !important; } }
@@ -444,58 +444,33 @@ src="https://www.facebook.com/tr?id=1937357283786150&ev=PageView&noscript=1"
   }
 </style>
 
-<!-- SAMPLE PAGE ONLY: the home page with "Why choose Truvia" rebuilt as 2,000 points of light, for the owner to judge. Not linked from any page. Remove before go-live. -->
+<!-- SAMPLE PAGE ONLY: the home page with more motion on the "Why choose Truvia" cards, for the owner to judge. Not linked from any page. Remove before go-live. -->
 <meta name="robots" content="noindex,nofollow">
 <style>
-/* ── sample: Why choose Truvia as 2,000 points of gold light (this page only) ── */
-.sc.wl{background:#050D1A;color:#fff;padding:0 !important;--navh:var(--tnh,68px);}
-/* the plain version (no script, or "reduce motion" on): the heading, then the five reasons as a readable list */
-.wl-stage{position:relative;overflow:hidden;padding:76px clamp(24px,4vw,56px);}
-.wl-cv{display:none;position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;}
-.wl.wl-still .wl-cv{display:block;opacity:.4;}
-.wl-intro,.wl-rows{position:relative;z-index:2;}
-.wl-k{margin:0 0 14px;color:#D8BE7C;}
-.wl-h{margin:0;color:#fff;font-size:clamp(36px,min(5vw,9.6vh),84px);}
-.wl-lead{margin:22px 0 0;max-width:540px;font-size:17px;line-height:1.62;color:rgba(255,255,255,.9);}
-.wl-cap{margin:20px 0 0;font-size:12.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#D8BE7C;}
-.wl-rows{list-style:none;margin:60px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:46px 40px;}
-.wl-rows i{display:block;font:400 18px/1 var(--tv-display);font-style:normal;letter-spacing:.1em;color:#D8BE7C;}
-.wl-rows h3{margin:12px 0 14px;font:400 clamp(30px,min(3.6vw,7vh),56px)/1 var(--tv-display);text-transform:uppercase;letter-spacing:.004em;color:#fff;}
-.wl-rows h3 a{color:inherit;text-decoration:none;}
-.wl-nb{white-space:nowrap;}
-.wl-ar{display:inline-block;font:500 .42em/1 var(--tv-body);vertical-align:.62em;margin-left:.12em;color:#D8BE7C;}
-.wl-rows p{margin:0;max-width:500px;font-size:16px;line-height:1.62;color:rgba(255,255,255,.88);}
-.wl-rows p.wl-only{margin:0 0 10px;font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#D8BE7C;}
-.wl-rows p.wl-only b{font-weight:600;}
-@media(hover:hover) and (pointer:fine){.wl-rows h3 a:hover{color:#D8BE7C;}}
-
-/* the scene: one held screen. The words sit on the left, the lights make their shape on the right */
-.wl.is-js .wl-pin{height:660vh;}
-.wl.is-js .wl-stage{position:sticky;top:var(--navh,68px);height:calc(100vh - var(--navh,68px));height:calc(100svh - var(--navh,68px));min-height:540px;padding:0;
-  background:radial-gradient(90% 80% at 69% 50%,#10233F 0%,#0A1A30 42%,#050D1A 100%);}
-.wl.is-js .wl-cv{display:block;}
-.wl.is-js .wl-rows{position:static;margin:0;display:block;}
-.wl.is-js .wl-ch{position:absolute;z-index:2;left:clamp(24px,4vw,56px);top:50%;width:min(540px,38%);transform:translateY(-50%);pointer-events:none;}
-.wl.is-js .wl-intro{width:min(700px,50%);}
-.wl.is-js .wl-ch>*{opacity:0;transform:translateY(24px);transition:opacity .4s ease,transform .5s var(--tv-ease);}
-.wl.is-js .wl-ch.on{pointer-events:auto;}
-.wl.is-js .wl-ch.on>*{opacity:1;transform:none;transition:opacity .75s ease .18s,transform 1s var(--tv-ease) .18s;}
-.wl.is-js .wl-ch.on>:nth-child(2){transition-delay:.26s;}
-.wl.is-js .wl-ch.on>:nth-child(3){transition-delay:.34s;}
-.wl.is-js .wl-ch.on>:nth-child(4){transition-delay:.42s;}
+/* ── sample: Why choose Truvia, the same cards with more motion (this page only) ──
+   The MARA card and the four photographs become one stack of cards. The next ones stand behind the front card,
+   a finished card lifts away, figures and titles rise letter by letter and line by line. */
+.wy.is-js .wyx-deck{grid-column:2;grid-row:1 / 3;position:relative;z-index:2;min-height:0;margin:calc(var(--fs)*.5) 0 clamp(8px,1.8vh,20px);
+  perspective:1600px;--pk:clamp(14px,1.5vw,24px);--tx:0;--ty:0;}
+.wyx-card{position:absolute;left:0;top:0;bottom:0;right:calc(var(--pk)*2);transform-origin:24% 100%;will-change:transform,opacity;--w:0;}
+.wyx-tilt{position:absolute;left:0;top:0;right:0;bottom:0;
+  transform:rotateX(calc(var(--ty)*var(--w)*-2.6deg)) rotateY(calc(var(--tx)*var(--w)*3.4deg));}
+.wy.is-js .wyx-card .wy-pic{position:absolute;left:0;top:0;right:0;bottom:0;height:auto;margin:0;will-change:auto;
+  box-shadow:0 34px 60px -34px rgba(10,26,48,.6),0 10px 22px -14px rgba(10,26,48,.35);}
+.wy.is-js .wyx-card:not(.wyx-seal) .wy-pic::after{content:"";position:absolute;left:0;top:0;right:0;bottom:0;background:linear-gradient(180deg,rgba(10,26,48,.8),rgba(10,26,48,.3) 38%,rgba(10,26,48,0) 66%);}
+.wy.is-js .wyx-tilt>.wy-fig{position:absolute;left:var(--fx);top:0;margin:0;}
+.wy.is-js .wyx-card .wy-fig{translate:calc(var(--tx)*var(--w)*9px) calc(var(--ty)*var(--w)*6px);}
+.wy.is-js .wyx-card .wy-pic img{translate:calc(var(--tx)*var(--w)*-12px) calc(var(--ty)*var(--w)*-9px);will-change:transform;}
+.wyx-dim{position:absolute;left:0;top:0;right:0;bottom:0;z-index:5;background:#0A1A30;opacity:0;pointer-events:none;}
+/* the photographs never sit quite still */
+.wy.wyx-live .wyx-card .wy-pic img{animation:wyx-kb 17s ease-in-out infinite alternate;}
+.wy.wyx-live .wyx-card:nth-child(odd) .wy-pic img{animation-duration:21s;animation-direction:alternate-reverse;}
+@keyframes wyx-kb{from{scale:1;}to{scale:1.07;}}
+.wyx .wyx-l{display:block;will-change:transform;}
+.wyx .wy-tx i,.wyx .wy-tx a{will-change:transform;}
+.wy.is-js.wyx .wy-tx{will-change:auto;}
 @media(max-width:860px){
-  .wl-stage{padding:56px 22px;}
-  .wl-h{font-size:clamp(32px,9.4vw,44px);}
-  .wl-lead{font-size:15.5px;margin-top:16px;}
-  .wl-cap{font-size:11px;margin-top:14px;}
-  .wl-rows p{font-size:15px;line-height:1.56;}
-  .wl-rows h3{font-size:clamp(28px,8.6vw,40px);margin:8px 0 10px;}
-  /* on a phone the lights take the top of the screen and the words the lower part */
-  .wl.is-js .wl-stage{background:radial-gradient(120% 60% at 50% 26%,#10233F 0%,#0A1A30 46%,#050D1A 100%);}
-  /* the header slides away on a phone, so the scene takes the whole screen */
-  .sc.wl{--navh:0px;}
-  .wl.is-js .wl-ch{left:22px;right:22px;width:auto;top:54%;transform:none;}
-  .wl.is-js .wl-intro{width:auto;top:42%;}
+  .wy.is-js .wyx-deck{grid-column:1;grid-row:2;height:clamp(78px,calc(var(--sh)*.38 - 70px),230px);margin:calc(var(--fs)*.5 + 6px) 0 0;--pk:9px;}
 }
 </style>
 </head>
@@ -1045,258 +1020,38 @@ src="https://www.facebook.com/tr?id=1937357283786150&ev=PageView&noscript=1"
   </div>
 </section>
 
-<!-- ══════════ 8 · WHY TRUVIA (SAMPLE: 2,000 points of gold light) ══════════
-     One held screen. 2,000 points of light, one for each client, make a new shape for each reason as the page scrolls:
-     the outline of Australia, "2,000+", one light, a ring that closes, an English and an Arabic letter.
-     The heading and the five reasons are plain HTML; the script after the section only draws the points. -->
-<section class="sc wl" id="why" data-tv data-join="0" aria-labelledby="why-h">
-  <div class="wl-pin" id="why-mara">
-    <div class="wl-stage">
-      <canvas class="wl-cv" aria-hidden="true"></canvas>
-      <div class="wl-ch wl-intro">
-        <p class="sc-k wl-k">Why Choose Truvia</p>
-        <h2 class="sc-h wl-h" id="why-h">Built on integrity.<br>Delivered with<br>precision.</h2>
-        <p class="wl-lead">Most agencies file paperwork. We build futures — with the credentials, the experience, and the personal commitment to prove it.</p>
-        <p class="wl-cap">2,000 lights. One for every client we have guided.</p>
+<!-- ══════════ 8 · WHY TRUVIA + MARA ══════════
+     One held screen. The promise and the MARA registration open it; the four reasons then take the screen one at a time, each
+     with a giant figure that sits half on its photograph. A gold route runs along the foot from stop to stop
+     with the Truvia plane at its tip, and leaves at the bottom edge for the next scene. -->
+<section class="sc wy" id="why" data-tv data-join="0" aria-labelledby="why-h">
+  <div class="wy-pin" id="why-mara">
+    <div class="wy-stage">
+      <div class="wy-head">
+        <p class="sc-k wy-k">Why Choose Truvia</p>
+        <h2 class="sc-h wy-h" id="why-h">Built on integrity.<br>Delivered with<br>precision.</h2>
       </div>
-      <ol class="wl-rows">
-        <li class="wl-ch"><i aria-hidden="true">01</i><h3><a href="https://www.mara.gov.au" target="_blank" rel="noopener">MARA Registered <span class="wl-nb">Agent<span class="wl-ar">↗</span></span></a></h3><p class="wl-only"><b>Kuwait's Only MARA-Registered Consultancy</b></p><p>MARA (Migration Agents Registration Authority) is the Australian Government's official body for licensed immigration agents. Only MARA-registered agents can legally represent you for Australian visa applications.</p></li>
-        <li class="wl-ch"><i aria-hidden="true">02</i><h3>Proven Track Record</h3><p>More than 2,000 clients guided over 12+ years, built on careful case selection, meticulous preparation, and strategic guidance. Our results speak for themselves.</p></li>
-        <li class="wl-ch"><i aria-hidden="true">03</i><h3>Dedicated Case Manager</h3><p>One expert manages your file from assessment to visa grant — no handoffs. Direct WhatsApp access throughout your entire journey.</p></li>
-        <li class="wl-ch"><i aria-hidden="true">04</i><h3>100% Transparent</h3><p>Every fee, timeline, and risk disclosed upfront. We explain what we cannot guarantee so you always make fully informed decisions.</p></li>
-        <li class="wl-ch"><i aria-hidden="true">05</i><h3>Bilingual &amp; Fast</h3><p>Fully bilingual Arabic and English. Our streamlined digital process prepares applications faster and with fewer errors than any competitor.</p></li>
+      <div class="wy-ch wy-mara">
+        <div class="wy-tx"><p class="wy-lead">Most agencies file paperwork. We build futures — with the credentials, the experience, and the personal commitment to prove it.</p></div>
+        <div class="wy-pic wy-seal"><b>Kuwait's Only MARA-Registered Consultancy</b></div>
+        <span class="wy-fig" aria-hidden="true">MARA</span>
+      </div>
+      <div class="wy-ch wy-mara">
+        <div class="wy-tx">
+          <a href="https://www.mara.gov.au" target="_blank" rel="noopener">MARA Registered Agent ↗</a>
+          <p>MARA (Migration Agents Registration Authority) is the Australian Government's official body for licensed immigration agents. Only MARA-registered agents can legally represent you for Australian visa applications.</p>
+        </div>
+      </div>
+      <ol class="wy-rows">
+          <li class="wy-ch"><div class="wy-tx"><i aria-hidden="true">01</i><h3>Proven Track Record</h3><p>More than 2,000 clients guided over 12+ years, built on careful case selection, meticulous preparation, and strategic guidance. Our results speak for themselves.</p></div><div class="wy-pic"><img src="uploads/scenes/why-1-800.webp" srcset="uploads/scenes/why-1-800.webp 800w, uploads/scenes/why-1-1400.webp 1400w" sizes="(max-width:860px) 100vw, 46vw" alt="" width="1400" height="600" loading="lazy" decoding="async"></div><span class="wy-fig" aria-hidden="true">2,000+</span></li>
+          <li class="wy-ch"><div class="wy-tx"><i aria-hidden="true">02</i><h3>Dedicated Case Manager</h3><p>One expert manages your file from assessment to visa grant — no handoffs. Direct WhatsApp access throughout your entire journey.</p></div><div class="wy-pic"><img src="uploads/scenes/why-2-800.webp" srcset="uploads/scenes/why-2-800.webp 800w, uploads/scenes/why-2-1400.webp 1400w" sizes="(max-width:860px) 100vw, 46vw" alt="" width="1400" height="600" loading="lazy" decoding="async"></div><span class="wy-fig" aria-hidden="true">ONE</span></li>
+          <li class="wy-ch"><div class="wy-tx"><i aria-hidden="true">03</i><h3>100% Transparent</h3><p>Every fee, timeline, and risk disclosed upfront. We explain what we cannot guarantee so you always make fully informed decisions.</p></div><div class="wy-pic"><img src="uploads/scenes/why-3-800.webp" srcset="uploads/scenes/why-3-800.webp 800w, uploads/scenes/why-3-1400.webp 1400w" sizes="(max-width:860px) 100vw, 46vw" alt="" width="1400" height="600" loading="lazy" decoding="async"></div><span class="wy-fig" aria-hidden="true">100%</span></li>
+          <li class="wy-ch"><div class="wy-tx"><i aria-hidden="true">04</i><h3>Bilingual &amp; Fast</h3><p>Fully bilingual Arabic and English. Our streamlined digital process prepares applications faster and with fewer errors than any competitor.</p></div><div class="wy-pic"><img src="uploads/scenes/why-4-800.webp" srcset="uploads/scenes/why-4-800.webp 800w, uploads/scenes/why-4-1400.webp 1400w" sizes="(max-width:860px) 100vw, 46vw" alt="" width="1400" height="600" loading="lazy" decoding="async"></div><span class="wy-fig" aria-hidden="true">AR + EN</span></li>
       </ol>
+      <div class="wy-route" aria-hidden="true"><svg class="wy-plane" viewBox="0 0 100 100" width="48" height="48"><path fill="currentColor" transform="rotate(90 50 50)" d="M50 3c3.6 0 6 6.6 6 14v20l39 24.5v8.2L56 58.5V80l11.5 9.2V95L50 90.2 32.500 95v-5.800L44 80V58.500L5 69.700v-8.200L44 37V17c0-7.400 2.400-14 6-14z"/></svg></div>
     </div>
   </div>
 </section>
-<script>
-/* sample: Why choose Truvia. 2,000 points of gold light, one for each client. The same points make a new shape for each
-   reason as the page scrolls: a field, the outline of Australia, "2,000+", one light, a ring that closes, and an Arabic and
-   an English letter. The words are plain HTML; this only draws the points. Without WebGL the section stays a plain list. */
-(function () {
-  var sec = document.getElementById('why'); if (!sec || !sec.classList.contains('wl')) return;
-  var pin = sec.querySelector('.wl-pin'), stage = sec.querySelector('.wl-stage'), cv = sec.querySelector('.wl-cv'),
-      chs = [].slice.call(sec.querySelectorAll('.wl-ch')), intro = sec.querySelector('.wl-intro');
-  if (!pin || !stage || !cv || chs.length !== 6) return;
-  var reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-  var gl = null;
-  try { gl = cv.getContext('webgl', { alpha: true, antialias: false, premultipliedAlpha: true }); } catch (e) {}
-  if (!gl) return;
-
-  var N = 2000, STATES = 6;
-  /* a fixed random sequence, so the picture is the same on every visit and after every resize */
-  var sd = 20261227;
-  function rnd() { sd |= 0; sd = sd + 0x6D2B79F5 | 0; var t = Math.imul(sd ^ sd >>> 15, 1 | sd); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }
-  function gauss() { var u = 0, v = 0; while (!u) u = rnd(); while (!v) v = rnd(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(6.2831853 * v); }
-
-  var VS = 'attribute vec3 aA,aB,aS;uniform vec2 uRes,uM;uniform float uT,uSt,uSw,uTime,uDpr,uMOn;varying float vA,vC;' +
-    'void main(){float tt=clamp(uT*(1.+uSt)-aB.z*uSt,0.,1.);tt=tt*tt*tt*(tt*(tt*6.-15.)+10.);' +
-    'vec2 d=aB.xy-aA.xy;vec2 p=aA.xy+d*tt+vec2(-d.y,d.x)*sin(tt*3.14159)*(aS.y-.5)*uSw;' +
-    'p+=vec2(sin(uTime*.55+aS.y*41.),cos(uTime*.47+aS.z*37.))*(1.+2.2*aS.x);' +
-    'vec2 m=p-uM;float md=length(m);p+=(m/(md+.001))*exp(-md*md/12100.)*30.*uMOn;' +
-    'gl_Position=vec4(p.x/uRes.x*2.-1.,1.-p.y/uRes.y*2.,0.,1.);' +
-    'gl_PointSize=(1.8+3.4*aS.x*aS.x)*uDpr;' +
-    'vA=(.42+.58*aS.x)*(.84+.16*sin(uTime*1.6+aS.z*61.));vC=aS.z;}';
-  var FS = 'precision mediump float;varying float vA,vC;' +
-    'void main(){float r=length(gl_PointCoord-.5)*2.;float a=smoothstep(1.,.5,r)*vA;' +
-    'vec3 c=mix(vec3(.74,.61,.33),vec3(1.,.9,.66),vC);gl_FragColor=vec4(c*a,a);}';
-  function sh(type, src) { var s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return gl.getShaderParameter(s, gl.COMPILE_STATUS) ? s : null; }
-  var pgm, loc = {}, bufS, bufT = [];
-  function setup() {
-    var v = sh(gl.VERTEX_SHADER, VS), f = sh(gl.FRAGMENT_SHADER, FS); if (!v || !f) return false;
-    pgm = gl.createProgram(); gl.attachShader(pgm, v); gl.attachShader(pgm, f); gl.linkProgram(pgm);
-    if (!gl.getProgramParameter(pgm, gl.LINK_STATUS)) return false;
-    gl.useProgram(pgm);
-    ['aA', 'aB', 'aS'].forEach(function (n) { loc[n] = gl.getAttribLocation(pgm, n); gl.enableVertexAttribArray(loc[n]); });
-    ['uRes', 'uM', 'uT', 'uSt', 'uSw', 'uTime', 'uDpr', 'uMOn'].forEach(function (n) { loc[n] = gl.getUniformLocation(pgm, n); });
-    bufS = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, bufS); gl.bufferData(gl.ARRAY_BUFFER, seeds, gl.STATIC_DRAW);
-    gl.vertexAttribPointer(loc.aS, 3, gl.FLOAT, false, 0, 0);
-    bufT = []; for (var i = 0; i < STATES; i++) bufT.push(gl.createBuffer());
-    gl.disable(gl.DEPTH_TEST); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE); gl.clearColor(0, 0, 0, 0);
-    return true;
-  }
-
-  /* each point's own size and brightness (x), and two more numbers for its path and colour */
-  var seeds = new Float32Array(N * 3), i;
-  for (i = 0; i < N * 3; i++) seeds[i] = rnd();
-  /* the points listed from brightest to faintest: the bright ones draw the edges of a shape, the faint ones fill it */
-  var bright = []; for (i = 0; i < N; i++) bright.push(i);
-  bright.sort(function (a, b) { return seeds[b * 3] - seeds[a * 3]; });
-
-  var W = 0, H = 0, dpr = 1, box = null, portrait = false;
-  /* Australia's coast, traced as longitude and latitude (mainland, then Tasmania) */
-  var AU = [[142.5,-10.7],[143.5,-12.6],[143.8,-14.3],[145.3,-15.3],[145.8,-16.9],[146.3,-18.8],[147.6,-19.5],[148.8,-20.5],[149.3,-21.5],[150.8,-22.7],[151,-23.8],[152.6,-24.9],[153.2,-25.9],[153.4,-27.5],[153.6,-28.7],[153,-30.6],[152.5,-32.2],[151.5,-33.3],[151.2,-34.1],[150.7,-35.3],[149.9,-37.1],[149.9,-37.6],[148.2,-37.9],[146.9,-38.7],[146.4,-39.1],[145.5,-38.5],[144.7,-38.3],[143.5,-38.9],[142.3,-38.4],[141,-38.1],[140,-37.4],[139.7,-36.2],[138.9,-35.6],[138.1,-35.7],[138.5,-34.8],[138,-34.2],[137.7,-35.1],[136.9,-35.3],[137.5,-34],[137.9,-33],[137.8,-32.5],[137.2,-33.7],[136,-34.8],[135.6,-34.9],[135.2,-33.8],[134.2,-33],[133.6,-32.1],[132.2,-32],[131.1,-31.5],[129,-31.7],[127.3,-32.3],[125.5,-32.6],[124,-33.5],[123.5,-33.9],[121.9,-33.9],[119.9,-34],[118,-35.1],[116.6,-35],[115.1,-34.4],[115,-33.6],[115.7,-33.3],[115.7,-31.6],[115,-30],[114.6,-28.5],[114.1,-27.3],[113.3,-26.2],[113.5,-25],[113.6,-23.6],[113.8,-22.3],[114.2,-21.8],[114.9,-21.7],[116.2,-20.9],[117.4,-20.7],[119.1,-20],[121,-19.5],[122.2,-18.2],[122.2,-17.2],[122.9,-16.4],[123.6,-17.3],[123.6,-16.3],[124.5,-15.5],[125.2,-14.6],[126.1,-14.2],[126.9,-13.8],[127.9,-14.6],[128.2,-15],[129.1,-14.9],[129.7,-14],[130.2,-13],[130.8,-12.4],[131.5,-12.2],[132.6,-12.1],[132.6,-11.3],[133.5,-11.8],[135,-12.1],[136,-12.2],[136.9,-12.2],[136.6,-13.2],[135.9,-13.6],[135.9,-14.6],[135.5,-15],[136.8,-15.9],[138,-16.6],[139.3,-17.4],[140.8,-17.5],[141.4,-16.2],[141.7,-14.9],[141.6,-13.4],[141.9,-12.2],[142.2,-11]];
-  var TAS = [[144.7,-40.7],[146.2,-41.1],[147.9,-40.8],[148.3,-41.3],[148.3,-42.2],[147.9,-43.2],[146.9,-43.6],[146,-43.5],[145.3,-42.6],[144.8,-41.5]];
-  function inside(x, y, poly) {
-    var c = false;
-    for (var a = 0, b = poly.length - 1; a < poly.length; b = a++) {
-      var xa = poly[a][0], ya = poly[a][1], xb = poly[b][0], yb = poly[b][1];
-      if ((ya > y) !== (yb > y) && x < (xb - xa) * (y - ya) / (yb - ya) + xa) c = !c;
-    }
-    return c;
-  }
-
-  function field() {
-    var out = new Float32Array(N * 3), r = null;
-    if (intro && !reduce) { var a = intro.getBoundingClientRect(), s = stage.getBoundingClientRect(); r = [a.left - s.left - 30, a.top - s.top - 30, a.right - s.left + 30, a.bottom - s.top + 30]; }
-    for (var k = 0; k < N; k++) {
-      var x = 0, y = 0;
-      for (var t = 0; t < 6; t++) { x = rnd() * W; y = rnd() * H; if (!r || x < r[0] || x > r[2] || y < r[1] || y > r[3] || rnd() < .12) break; }
-      out[k * 3] = x; out[k * 3 + 1] = y; out[k * 3 + 2] = rnd();
-    }
-    return out;
-  }
-  function australia() {
-    var out = new Float32Array(N * 3), kx = Math.cos(27 * Math.PI / 180);
-    var proj = function (p) { return [p[0] * kx, -p[1]]; }, polys = [AU.map(proj), TAS.map(proj)];
-    var x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
-    polys.forEach(function (pl) { pl.forEach(function (p) { x0 = Math.min(x0, p[0]); x1 = Math.max(x1, p[0]); y0 = Math.min(y0, p[1]); y1 = Math.max(y1, p[1]); }); });
-    var s = Math.min(box.w / (x1 - x0), box.h / (y1 - y0)), ox = box.cx - (x0 + x1) / 2 * s, oy = box.cy - (y0 + y1) / 2 * s;
-    var segs = [], total = 0;
-    polys.forEach(function (pl) { for (var a = 0; a < pl.length; a++) { var b = (a + 1) % pl.length, l = Math.hypot(pl[b][0] - pl[a][0], pl[b][1] - pl[a][1]); segs.push([pl[a], pl[b], total, l]); total += l; } });
-    var nCoast = Math.round(N * .64), si = 0;
-    for (var k = 0; k < N; k++) {
-      var id = bright[k], x, y;
-      if (k < nCoast) {
-        var d = rnd() * total; si = 0; while (si < segs.length - 1 && d > segs[si][2] + segs[si][3]) si++;
-        var g = segs[si], f = Math.max(0, Math.min(1, (d - g[2]) / g[3]));
-        x = (g[0][0] + (g[1][0] - g[0][0]) * f) * s + ox + gauss() * 1.3; y = (g[0][1] + (g[1][1] - g[0][1]) * f) * s + oy + gauss() * 1.3;
-      } else {
-        for (var t = 0; t < 60; t++) { x = x0 + rnd() * (x1 - x0); y = y0 + rnd() * (y1 - y0); if (inside(x, y, polys[0]) || inside(x, y, polys[1])) break; }
-        x = x * s + ox; y = y * s + oy;
-      }
-      out[id * 3] = x; out[id * 3 + 1] = y; out[id * 3 + 2] = rnd();
-    }
-    return out;
-  }
-  /* points inside the shape of some text: drawn once off screen, then read back. Returns positions in a box 0..aspect wide, 0..1 high */
-  var pad = document.createElement('canvas');
-  function glyphs(txt, font, n) {
-    var cw = 1100, ch = 420; pad.width = cw; pad.height = ch;
-    var c = pad.getContext('2d', { willReadFrequently: true }); c.clearRect(0, 0, cw, ch);
-    c.fillStyle = '#fff'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = font; c.fillText(txt, cw / 2, ch / 2);
-    var px = c.getImageData(0, 0, cw, ch).data, on = [], edge = [], x0 = cw, x1 = 0, y0 = ch, y1 = 0;
-    var lit = function (x, y) { return x >= 0 && y >= 0 && x < cw && y < ch && px[(y * cw + x) * 4 + 3] > 140; };
-    for (var y = 0; y < ch; y += 2) for (var x = 0; x < cw; x += 2) if (lit(x, y)) {
-      on.push(x, y); if (!lit(x - 3, y) || !lit(x + 3, y) || !lit(x, y - 3) || !lit(x, y + 3)) edge.push(x, y);
-      if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y;
-    }
-    var pts = [], hgt = Math.max(1, y1 - y0), nEdge = Math.round(n * .56);
-    if (!on.length || !edge.length) return { pts: [], asp: 1 };
-    for (var k = 0; k < n; k++) {
-      var src = k < nEdge ? edge : on, j = Math.floor(rnd() * src.length / 2) * 2, jit = k < nEdge ? 1.2 : 2;
-      pts.push((src[j] + (rnd() - .5) * jit - x0) / hgt, (src[j + 1] + (rnd() - .5) * jit - y0) / hgt);
-    }
-    return { pts: pts, asp: (x1 - x0) / hgt };
-  }
-  function place(out, g, ids, cx, cy, h) {   /* put a set of text points at a centre, h high: the brightest points take the edges */
-    if (!g.pts.length) return;
-    for (var k = 0; k < ids.length; k++) { var id = ids[k]; out[id * 3] = cx + (g.pts[k * 2] - g.asp / 2) * h; out[id * 3 + 1] = cy + (g.pts[k * 2 + 1] - .5) * h; out[id * 3 + 2] = rnd(); }
-  }
-  function number() {
-    var out = new Float32Array(N * 3), g = glyphs('2,000+', "400 250px Anton, Impact, 'Arial Narrow', sans-serif", N);
-    var h = Math.min(box.w / g.asp, box.h * .5); place(out, g, bright, box.cx, box.cy, h); return out;
-  }
-  function light() {
-    var out = new Float32Array(N * 3), R = Math.min(box.w, box.h) * .3;
-    for (var k = 0; k < N; k++) {
-      var id = bright[k], a = rnd() * 6.2831853, r = R * Math.pow(k / N, 3.2) + Math.abs(gauss()) * 2.2;
-      out[id * 3] = box.cx + Math.cos(a) * r; out[id * 3 + 1] = box.cy + Math.sin(a) * r; out[id * 3 + 2] = rnd();
-    }
-    return out;
-  }
-  function ring() {
-    var out = new Float32Array(N * 3), R = Math.min(box.w, box.h) * .43;
-    for (var k = 0; k < N; k++) { var f = rnd(), a = f * 6.2831853, rr = R + gauss() * 1.7; out[k * 3] = box.cx + Math.sin(a) * rr; out[k * 3 + 1] = box.cy - Math.cos(a) * rr; out[k * 3 + 2] = f; }
-    return out;
-  }
-  function letters() {
-    var out = new Float32Array(N * 3), ia = [], ib = [];
-    bright.forEach(function (id, k) { (k % 2 ? ib : ia).push(id); });
-    var en = glyphs('A', "400 300px Anton, Impact, 'Arial Narrow', sans-serif", ia.length);
-    var ar = glyphs('\u0639', "700 300px 'Geeza Pro','Noto Naskh Arabic','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif", ib.length);
-    var gap = .36, wide = en.asp + ar.asp + gap, h = Math.min(box.w / wide, box.h * .6), left = box.cx - wide * h / 2;
-    place(out, en, ia, left + en.asp * h / 2, box.cy, h);
-    place(out, ar, ib, left + (en.asp + gap + ar.asp / 2) * h, box.cy, h);
-    return out;
-  }
-
-  var targets = [], built = false;
-  function build() {
-    sd = 20261227 + 7;
-    W = stage.clientWidth; H = stage.clientHeight; dpr = Math.min(2, window.devicePixelRatio || 1); portrait = W < 861;
-    box = portrait ? { cx: W * .5, cy: H * .3, w: W * .84, h: H * .36 } : { cx: W * .69, cy: H * .5, w: W * .5, h: H * .72 };
-    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); gl.viewport(0, 0, cv.width, cv.height);
-    targets = reduce ? [field(), field()] : [field(), australia(), number(), light(), ring(), letters()];
-    targets.forEach(function (t, k) { gl.bindBuffer(gl.ARRAY_BUFFER, bufT[k]); gl.bufferData(gl.ARRAY_BUFFER, t, gl.STATIC_DRAW); });
-    gl.uniform2f(loc.uRes, W, H); gl.uniform1f(loc.uDpr, dpr);
-    seg = -1; built = true;
-  }
-
-  /* how far each shape's points arrive one after another (0 = all together), and how much their paths curve */
-  var STAG = [.5, .55, .3, .92, .5], SWIRL = [.3, .32, .22, .04, .3];
-  var seg = -1, prog = 0, shown = -1, last = 0, vis = false, raf = 0, top0 = 68, total = 1;
-  var mx = -999, my = -999, mOn = 0, mWant = 0, t0 = (window.performance || Date).now();
-  function measure() { top0 = parseFloat(getComputedStyle(stage).top) || 0; total = Math.max(1, pin.offsetHeight - stage.offsetHeight); }
-  function draw(k, t, time) {
-    if (k !== seg) {
-      seg = k;
-      gl.bindBuffer(gl.ARRAY_BUFFER, bufT[k]); gl.vertexAttribPointer(loc.aA, 3, gl.FLOAT, false, 0, 0);
-      gl.bindBuffer(gl.ARRAY_BUFFER, bufT[k + 1]); gl.vertexAttribPointer(loc.aB, 3, gl.FLOAT, false, 0, 0);
-      gl.uniform1f(loc.uSt, STAG[k]); gl.uniform1f(loc.uSw, SWIRL[k]);
-    }
-    gl.uniform1f(loc.uT, t); gl.uniform1f(loc.uTime, time); gl.uniform2f(loc.uM, mx, my); gl.uniform1f(loc.uMOn, mOn);
-    gl.clear(gl.COLOR_BUFFER_BIT); gl.drawArrays(gl.POINTS, 0, N);
-  }
-  function frame(now) {
-    raf = 0; if (!vis || !built) return;
-    var dt = Math.min(250, now - (last || now)); last = now;
-    var want = Math.max(0, Math.min(1, (top0 - pin.getBoundingClientRect().top) / total));
-    prog += (want - prog) * (1 - Math.exp(-dt / 120)); if (Math.abs(want - prog) < .00005) prog = want;
-    mOn += (mWant - mOn) * (1 - Math.exp(-dt / 260));
-    var f = prog * (STATES - 1), k = Math.min(STATES - 2, Math.floor(f)), u = f - k, t = Math.max(0, Math.min(1, (u - .27) / .58));
-    var act = t < .5 ? k : k + 1;
-    if (act !== shown) { shown = act; chs.forEach(function (c, j) { c.classList.toggle('on', j === act); }); }
-    draw(k, t, (now - t0) / 1000);
-    raf = requestAnimationFrame(frame);
-  }
-  function wake() { if (!raf && vis && built) { last = 0; raf = requestAnimationFrame(frame); } }
-
-  if (!setup()) return;
-  if (reduce) {            /* "reduce motion": the list stays as it is, with one still picture of the lights behind it */
-    sec.classList.add('wl-still');
-    var still = function () { build(); draw(0, 0, 0); };
-    still(); var tS = 0; window.addEventListener('resize', function () { clearTimeout(tS); tS = setTimeout(still, 250); });
-    return;
-  }
-  sec.classList.add('is-js');
-  chs[0].classList.add('on'); shown = 0;
-  var redo = function () { measure(); build(); wake(); };
-  redo();
-  if (document.fonts && document.fonts.load) document.fonts.load("400 100px Anton").then(redo, function () {});
-  var tR = 0, lastW = window.innerWidth, lastH = window.innerHeight;
-  window.addEventListener('resize', function () {
-    /* a phone's address bar sliding away changes the height a little: that alone does not redraw the shapes */
-    if (window.innerWidth === lastW && Math.abs(window.innerHeight - lastH) < 130) return;
-    lastW = window.innerWidth; lastH = window.innerHeight; clearTimeout(tR); tR = setTimeout(redo, 220);
-  });
-  if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { vis = es[0].isIntersecting; wake(); }, { rootMargin: '10% 0px' }).observe(stage);
-  else { vis = true; wake(); }
-  document.addEventListener('visibilitychange', function () { if (!document.hidden) wake(); });
-
-  /* the lights lean away from the pointer or the finger */
-  var at = function (x, y) { var r = stage.getBoundingClientRect(); mx = x - r.left; my = y - r.top; mWant = 1; };
-  stage.addEventListener('mousemove', function (e) { at(e.clientX, e.clientY); });
-  stage.addEventListener('mouseleave', function () { mWant = 0; });
-  stage.addEventListener('touchstart', function (e) { var t = e.touches[0]; if (t) at(t.clientX, t.clientY); }, { passive: true });
-  stage.addEventListener('touchmove', function (e) { var t = e.touches[0]; if (t) at(t.clientX, t.clientY); }, { passive: true });
-  ['touchend', 'touchcancel'].forEach(function (ev) { stage.addEventListener(ev, function () { mWant = 0; }, { passive: true }); });
-
-  cv.addEventListener('webglcontextlost', function (e) { e.preventDefault(); built = false; });
-  cv.addEventListener('webglcontextrestored', function () { if (setup()) redo(); });
-  window.__wl = { prog: function () { return prog; }, shown: function () { return shown; } };
-})();
-</script>
 
 <!-- ══════════ 9 · THE QUESTION ══════════
      The gold route comes in from the scene above. The Truvia plane flies it as the page scrolls: across the
