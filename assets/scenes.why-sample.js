@@ -828,207 +828,136 @@
           picture. The gold route along the foot is drawn from stop to stop as the page scrolls ── */
   function why() {
     var r = $('#why'); if (!r || !on) return;
-    var pin = $('.wy-pin', r), stage = $('.wy-stage', r), head = $('.wy-head', r), lead = $('.wy-lead', r);
-    if (!pin || !stage || !head || !lead) return;
+    var stage = $('.wy-stage', r), head = $('.wy-head', r), lead = $('.wy-lead', r);
+    if (!stage || !head || !lead) return;
     var mk = function (tag, cls, par) { var e = document.createElement(tag); if (cls) e.className = cls; if (par) par.appendChild(e); return e; };
+    var rd = function (v) { return Math.round(v * 10) / 10; };
     /* the reasons, read from the page as it is written */
-    var src = [], ma = $('.wy-mara .wy-tx a', r), mp = $('.wy-mara .wy-tx a + p', r);
-    if (ma && mp) src.push({ tag: 'MARA', kick: $('.wy-seal b', r), title: ma, p: mp, fig: $('.wy-mara .wy-fig', r) });
+    var src = [], ma = $('.wy-mara .wy-tx a', r), mp = $('.wy-mara .wy-tx a + p', r), seal = $('.wy-seal b', r);
+    if (ma && mp) src.push({ no: '', title: ma, p: mp, sub: seal ? seal.textContent : '', fig: $('.wy-mara .wy-fig', r), img: null });
     $$('.wy-rows .wy-ch', r).forEach(function (li) {
       var i = $('.wy-tx i', li), t = $('.wy-tx h3', li), p = $('.wy-tx p', li);
-      if (t && p) src.push({ tag: i ? i.textContent : '', kick: i, title: t, p: p, fig: $('.wy-fig', li) });
+      if (t && p) src.push({ no: i ? i.textContent : '', title: t, p: p, sub: '', fig: $('.wy-fig', li), img: $('.wy-pic img', li) });
     });
     var n = src.length; if (n < 3) return;
-    r.classList.add('is-js', 'wyq');
+    r.classList.add('wyr');
     $$('.wy-h br', r).forEach(function (b) { b.parentNode.insertBefore(document.createTextNode(' '), b); });
 
-    /* One real photograph of Sydney, cut into as many pieces as there are reasons. The pieces hang in a dark, lit space;
-       each turns to face the reader while its reason is told, and at the end they close into the whole picture. */
-    var bg = mk('div', 'wyq-bg'); stage.insertBefore(bg, stage.firstChild);
-    var figs = mk('div', 'wyq-figs', stage), space = mk('div', 'wyq-space', stage), rig = mk('div', 'wyq-rig', space), veil = mk('div', 'wyq-veil', stage), caps = mk('div', 'wyq-caps', stage);
-    caps.setAttribute('aria-hidden', 'true');
-    stage.appendChild(head);
-    var copy = mk('div', 'wyq-copy', stage), dots = mk('div', 'wyq-dots', stage); dots.setAttribute('aria-hidden', 'true');
-    figs.setAttribute('aria-hidden', 'true');
-    var letters = function (el) {
-      var t = el.textContent, out = []; el.textContent = '';
-      t.split('').forEach(function (ch) {
-        if (ch === ' ') { el.appendChild(document.createTextNode(' ')); return; }
-        var s = mk('span', '', el); s.textContent = ch; out.push(s);
-      });
-      return out;
-    };
-    var B = [], S = [];
-    var lb = mk('div', 'wyq-first', head); lb.appendChild(lead); B.push({ el: lb, title: lead, kick: null, p: null, M: [], F: [], was: '' });
+    /* A quiet list. The row you are on wakes up: its title darkens, a gold line runs across the top of it,
+       its figure fills with gold, and a small picture card stands up beside the title. */
+    var top = mk('div', 'wyr-top'); stage.insertBefore(top, stage.firstChild); top.appendChild(head);
+    var lw = mk('div', 'wyr-lead', top); lw.appendChild(lead);
+    var list = mk('ol', 'wyr-list', stage), R = [];
     src.forEach(function (o, k) {
-      var tx = mk('div', 'wyq-tx', copy), t = o.title, name = t.textContent.replace(/\s*\u2197\s*$/, '').replace(/\s+/g, ' ').trim(), cutable = t;
-      if (o.kick) { o.kick.className = 'wyq-k'; tx.appendChild(o.kick); }
-      if (t.tagName === 'A') {
-        t.textContent = name + '\u00a0'; mk('span', 'wyq-arr', t).textContent = '\u2197';
-        var h = mk('p', 'wyq-t', tx); h.appendChild(t); cutable = null;
-      } else { t.className = 'wyq-t'; tx.appendChild(t); }
-      o.p.className = 'wyq-p'; tx.appendChild(o.p);
-      B.push({ el: tx, title: cutable, whole: cutable ? null : t.parentNode, kick: o.kick, p: o.p, M: [], F: [], was: '' });
-      var f = o.fig, L = [];
-      if (f) { f.className = 'wyq-fig'; figs.appendChild(f); L = letters(f); }
-      var el = mk('div', 'wyq-slab', rig), bob = mk('div', 'wyq-bob', el), face = mk('div', 'wyq-face', bob);
-      mk('i', 'wyq-e wyq-el', bob); mk('i', 'wyq-e wyq-er', bob);
-      bob.style.animationDelay = (-k * 1.37) + 's';
-      var cap = mk('div', 'wyq-cap', caps); mk('b', '', cap).textContent = o.tag; mk('span', '', cap).textContent = name;
-      var dot = mk('span', '', dots); dot.textContent = o.tag;
-      S.push({ el: el, face: face, cap: cap, fig: f, L: L, dot: dot, was: '', fwas: '' });
-    });
-
-    var W = 0, H = 0, small = false, G = null, sized = '', splits = [], shown = false;
-    var SPD = { x: [.5, .605, .71, .815, .92], y: [-30, 26, -44, 18, -22], z: [-60, -170, -40, -210, -110], ry: [-24, -24, -24, -24, -24], rz: [-2, 1.5, -1, 2, -1.5] };
-    var SPP = { x: [-50, 40, -20, 55, -35], z: [-80, -200, -40, -160, -110], ry: [18, -20, 14, -16, 20], rz: [-2, 1.5, -1, 2, -1.5] };
-    var pick = function (a, i) { return a[i % a.length]; };
-    var show = function () {
-      if (shown || !W) return; shown = true;
-      var dpr = Math.min(window.devicePixelRatio || 1, 3), u = small ? 'uploads/scenes/why-all-p-1170.jpg' : (W * dpr > 2000 ? 'uploads/scenes/why-all-3840.jpg' : 'uploads/scenes/why-all-1920.jpg');
-      S.forEach(function (s) { s.face.style.backgroundImage = 'url(' + u + ')'; });
-    };
-    var lay = function () {
-      W = stage.clientWidth; H = stage.clientHeight; if (!W || !H) return;
-      var key = W + 'x' + H; if (key === sized) return; sized = key;
-      small = mq('(max-width: 860px)');
-      /* the picture covers the held screen; every piece shows its own share of it */
-      var ia = small ? 1170 / 1588 : 16 / 9, bw = Math.ceil(Math.max(W, H * ia)), bh = Math.ceil(bw / ia), ox = Math.round((bw - W) / 2), oy = Math.round((bh - H) * (small ? .5 : .62));
-      S.forEach(function (s, i) {
-        if (small) { s.sx = 0; s.sy = Math.round(i * H / n); s.w = W; s.h = Math.round((i + 1) * H / n) - s.sy + (i < n - 1 ? 1 : 0); }
-        else { s.sx = Math.round(i * W / n); s.sy = 0; s.w = Math.round((i + 1) * W / n) - s.sx + (i < n - 1 ? 1 : 0); s.h = H; }
-        s.el.style.width = s.w + 'px'; s.el.style.height = s.h + 'px';
-        s.face.style.backgroundSize = bw + 'px ' + bh + 'px'; s.face.style.backgroundPosition = (-(s.sx + ox)) + 'px ' + (-(s.sy + oy)) + 'px';
-        if (small) { s.cap.style.left = '22px'; s.cap.style.width = ''; s.cap.style.bottom = (H - s.sy - s.h + 12) + 'px'; }
-        else { s.cap.style.left = (s.sx + Math.round(s.w * .09)) + 'px'; s.cap.style.width = Math.round(s.w * .82) + 'px'; s.cap.style.bottom = ''; }
-        s.was = ''; s.fwas = '';
-      });
-      G = small ? { fx: W / 2, fy: H * .45, sy0: H * .64, sF: .8, sN: .5, sS: .56, R: W * .62, up: 70, upk: .5, dn: 62, dnk: .5, jit: 13, ph: H / n }
-                : { fx: W * .7, fy: H * .57, sy0: H * .57, sF: .7, sN: .5, sS: .5, R: W * .3, up: 78, upk: .66, dn: 58, dnk: .62, jit: 18, ph: H };
-      rig.style.transformOrigin = r1(G.fx) + 'px ' + r1(G.fy) + 'px';
-      space.style.perspectiveOrigin = r1(G.fx) + 'px ' + r1(G.fy) + 'px';
-      /* the giant figure stands behind the piece in front, with its foot hidden by the top edge of that piece */
-      var top = G.fy - G.ph * G.sF / 2, room = small ? W * .88 : W * .5, cap = small ? H * .17 : H * .21;
-      S.forEach(function (s) {
-        if (!s.fig) return;
-        s.fig.style.fontSize = '100px'; var em = Math.max(1, s.fig.offsetWidth) / 100, fs = Math.min(cap, room / em);
-        s.fig.style.fontSize = r1(fs) + 'px'; s.fig.style.left = r1(G.fx) + 'px'; s.fig.style.top = r1(small ? top - fs * .93 - 5 : top - fs * .8) + 'px';
-      });
-      if (small) copy.style.top = r1(G.fy + G.ph * G.sF / 2 + 18) + 'px'; else copy.style.top = '';
-      /* the words: titles and the promise are cut into lines so each line can rise on its own */
-      splits.forEach(function (s) { s.revert(); }); splits = [];
-      var cut = function (el) {
-        if (!el) return [];
-        if (!window.SplitText) return [el];
-        var s = new window.SplitText(el, { type: 'lines', linesClass: 'wyq-l' }); splits.push(s); return s.lines.length ? s.lines : [el];
-      };
-      B.forEach(function (b) {
-        b.M = (b.kick ? [b.kick] : []).concat(b.title ? cut(b.title) : (b.whole ? [b.whole] : [])); b.F = b.p ? [b.p] : []; b.was = '';
-      });
-      if (shown) { shown = false; show(); }
-    };
-    var out3 = function (t) { return 1 - Math.pow(1 - t, 3); };
-    var io = function (t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; };
-    var mix = function (a, b, t) { return a + (b - a) * t; };
-    var rise = function (el, y) {
-      y = Math.round(y);
-      el.style.transform = y ? 'translate3d(0,' + y + '%,0)' : '';
-      el.style.clipPath = y > 0 ? 'inset(0 0 ' + Math.min(100, y) + '% 0)' : y < 0 ? 'inset(' + Math.min(100, -y) + '% 0 0 0)' : '';
-    };
-    var st = { c: -1, q: 0, hold: 0 }, P = { x: 0, y: 0, tx: 0, ty: 0 }, D2R = Math.PI / 180, rwas = '', dwas = '';
-    var render = function () {
-      if (!G) return;
-      var c = st.c, q = st.q, tIn = clamp(c + 1, 0, 1), cf = clamp(c, 0, n - 1), tOut = clamp(c - (n - 1), 0, 1), k;
-      S.forEach(function (s, i) {
-        /* its place on the curved row: the piece in front faces the reader, the ones still to come wait to the right */
-        var d = i - cf, ad = Math.abs(d), bump = clamp(1 - ad, 0, 1);
-        var th = d >= 0 ? G.up * (1 - Math.pow(G.upk, d)) : -G.dn * (1 - Math.pow(G.dnk, -d));
-        var ax = G.fx + G.R * Math.sin(th * D2R), ay = G.fy + (i % 2 ? 1 : -1) * G.jit * (1 - bump), az = G.R * Math.cos(th * D2R) - G.R - 40 * ad;
-        /* before the first reason the pieces simply hang apart */
-        var sx = small ? G.fx + pick(SPP.x, i) : W * pick(SPD.x, i), sy = small ? G.sy0 + (i - (n - 1) / 2) * H * .078 : G.sy0 + pick(SPD.y, i);
-        var x = mix(sx, ax, tIn), y = mix(sy, ay, tIn), z = mix(pick(small ? SPP.z : SPD.z, i), az, tIn),
-            ry = mix(pick(small ? SPP.ry : SPD.ry, i), th - 9 * bump, tIn), rz = mix(pick(SPD.rz, i), (i - (n - 1) / 2) * 1.1 * (1 - bump), tIn),
-            sc = mix(G.sS, mix(G.sN, G.sF, bump), tIn), dim = mix(.1, Math.min(1, ad) * .55, tIn), t = 0;
-        if (tOut > 0) {   /* the end: every piece flies to its own place in the picture */
-          t = io(clamp(tOut * 1.45 - i * (.45 / (n - 1)), 0, 1));
-          x = mix(x, s.sx + s.w / 2, t); y = mix(y, s.sy + s.h / 2, t); z = mix(z, 0, t); ry = mix(ry, 0, t); rz = mix(rz, 0, t); sc = mix(sc, 1, t); dim = mix(dim, 0, t);
-        }
-        if (q > 0) { var qi = clamp(q * 1.5 - i * .1, 0, 1); z -= qi * qi * 900; y += qi * qi * 120; dim = mix(dim, .94, qi); }
-        var key = r1(x) + '|' + r1(y) + '|' + r1(z) + '|' + r1(ry) + '|' + Math.round(sc * 1000) + '|' + Math.round(dim * 100) + '|' + Math.round(t * 100);
-        if (s.was !== key) {
-          s.was = key;
-          s.el.style.transform = 'translate3d(' + r1(x - s.w / 2) + 'px,' + r1(y - s.h / 2) + 'px,' + r1(z) + 'px) rotateY(' + r1(ry) + 'deg) rotateZ(' + r1(rz) + 'deg) scale(' + Math.round(sc * 1000) / 1000 + ')';
-          s.face.style.setProperty('--dim', Math.round(dim * 100) / 100); s.face.style.setProperty('--ln', Math.round((1 - t) * 100) / 100);
-          s.cap.style.opacity = t > .78 ? Math.round((t - .78) / .22 * 100) / 100 : 0;
-        }
-        /* its figure */
-        if (s.fig) {
-          var fd = i - c, fa = clamp(1 - Math.abs(fd) * 1.8, 0, 1) * (1 - q), fk = Math.round(fa * 300) + '|' + (fd >= 0);
-          if (s.fwas !== fk) {
-            s.fwas = fk; s.fig.style.visibility = fa > 0 ? 'visible' : 'hidden';
-            var M = Math.max(1, s.L.length);
-            if (fa > 0) s.L.forEach(function (sp, m) { sp.style.transform = 'translate3d(0,' + r1((fd >= 0 ? 1 : -1) * (1 - out3(clamp(fa * 1.6 - (m / M) * .6, 0, 1))) * 104) + '%,0)'; });
-          }
-        }
-      });
-      var rk = Math.round(P.x * 200) + '|' + Math.round(P.y * 200) + '|' + Math.round(tOut * 200) + '|' + Math.round(st.hold * 200);
-      if (rk !== rwas) {
-        rwas = rk;
-        var live = 1 - tOut;
-        rig.style.transform = live > 0 ? 'rotateY(' + r1(P.x * 4 * live) + 'deg) rotateX(' + r1(-P.y * 3 * live) + 'deg)' : (st.hold ? 'scale(' + Math.round((1 + .03 * st.hold) * 1000) / 1000 + ')' : '');
-        rig.style.setProperty('--amp', r1((small ? 4 : 7) * live) + 'px');
-        veil.style.opacity = Math.round(tOut * 100) / 100;
-        dots.style.opacity = Math.round(live * 100) / 100; rig.classList.toggle('wyq-set', tOut > .999);
-        if (small) head.style.opacity = Math.round(clamp(1 - tOut * 3, 0, 1) * 100) / 100; else head.style.opacity = '';
+      var li = mk('li', 'wyr-row', list), rule = mk('i', 'wyr-rule', li); mk('i', 'wyr-ln', li);
+      var no = mk('span', 'wyr-no' + (o.no ? '' : ' is-dot'), li); no.textContent = o.no; no.setAttribute('aria-hidden', 'true');
+      var ti = mk('div', 'wyr-ti', li), t = o.title, fg;
+      if (t.tagName === 'A') { var hp = mk('p', 'wyr-t', ti); hp.appendChild(t); t = hp; } else { t.className = 'wyr-t'; ti.appendChild(t); }
+      if (o.sub) mk('p', 'wyr-sub', ti).textContent = o.sub;
+      var de = mk('div', 'wyr-de', li); o.p.className = 'wyr-p'; de.appendChild(o.p);
+      var cw = mk('div', 'wyr-cw', li), card = mk('div', 'wyr-card', cw); cw.setAttribute('aria-hidden', 'true');
+      if (o.img) {
+        o.img.sizes = '(max-width:1100px) 34vw, 15vw'; o.img.loading = 'eager'; card.appendChild(o.img);
+        fg = o.fig || mk('span'); fg.className = 'wyr-fg'; li.appendChild(fg);
+      } else {
+        /* the credential row: a navy plate with the word in gold, and a round link to the register at the end of the row */
+        var pl = mk('b', 'wyr-plate', card); pl.textContent = o.fig ? o.fig.textContent : 'MARA';
+        fg = mk('a', 'wyr-go', li); fg.href = o.title.href; fg.target = '_blank'; fg.rel = 'noopener'; fg.tabIndex = -1; fg.setAttribute('aria-hidden', 'true');
+        mk('span', '', fg).textContent = '\u2197';
       }
-      /* the words */
-      B.forEach(function (b, bi) {
-        k = bi - 1;
-        var d0 = bi ? k - c : (c < (n - 1) / 2 ? -1 - c : n - c), d = d0 > .09 ? d0 - .09 : d0 < -.09 ? d0 + .09 : 0, tk = Math.abs(d0) >= .5 ? 'x' : String(Math.round(d * 400));
-        if (b.was === tk) return; b.was = tk;
-        if (tk === 'x') { b.el.style.visibility = 'hidden'; return; }
-        b.el.style.visibility = 'visible';
-        var Mn = b.M.length;
-        b.M.forEach(function (el, m) { rise(el, d > 0 ? clamp((d - (Mn - 1 - m) * .03) * 470, 0, 104) : clamp((d + m * .028) * 470, -104, 0)); });
-        b.F.forEach(function (el) { el.style.opacity = r1(clamp(1 - Math.abs(d) * 3.6, 0, 1) * 100) / 100; el.style.transform = 'translate3d(0,' + r1(d * 40) + 'px,0)'; });
-      });
-      var now = c > -.5 && c < n - .5 ? Math.round(cf) : -1, dk = String(now);
-      if (dk !== dwas) { dwas = dk; S.forEach(function (s, i) { s.dot.classList.toggle('on', i === now); }); }
-    };
-    /* scroll: the pieces gather, each reason takes its turn and rests, then the picture closes */
-    var first = .04, wide = .11, gap = .15, fin = first + (n - 1) * gap + wide + .05, finW = .16, o = { p: 0 }, oq = { p: 0 };
-    var seek = function () {
-      var c = -1; for (var i = 0; i < n; i++) c += io(clamp((o.p - first - i * gap) / wide, 0, 1));
-      c += io(clamp((o.p - fin) / finW, 0, 1));
-      st.c = c; st.q = 1 - oq.p; st.hold = clamp((o.p - fin - finW) / Math.max(.001, 1 - fin - finW), 0, 1); render();
-    };
-    var redo = function () { lay(); seek(); };
-    g.to(oq, { p: 1, ease: 'power2.out', onUpdate: seek, scrollTrigger: { trigger: pin, start: 'top 85%', end: 'top top+=' + (NAV + 20), scrub: .5 } });
-    var tw = g.to(o, { p: 1, ease: 'none', onUpdate: seek, scrollTrigger: { trigger: pin, start: 'top top+=' + NAV, scrub: .5, invalidateOnRefresh: true,
-      end: function () { return '+=' + Math.max(1, pin.offsetHeight - stage.offsetHeight); },
-      onRefresh: redo } });
-    ST.create({ trigger: r, start: 'top bottom+=120%', end: 'bottom top', onToggle: function (self) { r.classList.toggle('wyq-live', self.isActive); if (self.isActive) show(); } });
-    redo();
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { sized = ''; redo(); });
-    S.forEach(function (s, i) {
-      s.dot.addEventListener('click', function () {
-        var t = tw.scrollTrigger; if (!t) return;
-        var y = t.start + (t.end - t.start) * (first + i * gap + wide + .01);
-        if (T.lenis && T.lenis.scrollTo) T.lenis.scrollTo(y, { duration: 1.1 }); else window.scrollTo({ top: y, behavior: 'smooth' });
-      });
+      g.set(card, { transformPerspective: 900, rotationX: 86, rotation: k % 2 ? 2.2 : -2.6, autoAlpha: 0 });
+      R.push({ el: li, rule: rule, no: no, ti: ti, t: t, de: de, fg: fg, cw: cw, card: card, img: o.img,
+        qx: g.quickTo(cw, 'x', { duration: .6, ease: 'power3' }), qy: g.quickTo(cw, 'y', { duration: .6, ease: 'power3' }) });
     });
-    /* under the pointer the whole group of pieces turns a few degrees, like something held up to look at */
-    if (mq('(hover: hover) and (pointer: fine)')) {
-      stage.addEventListener('pointermove', function (ev) {
-        var b = stage.getBoundingClientRect(); if (!b.width) return;
-        P.tx = clamp(((ev.clientX - b.left) / b.width - .5) * 2, -1, 1); P.ty = clamp(((ev.clientY - b.top) / b.height - .5) * 2, -1, 1);
+    var endRule = mk('i', 'wyr-rule wyr-end', list);
+    $$('.wy-ch,.wy-rows,.wy-route', stage).forEach(function (e) { if (e.parentNode) e.parentNode.removeChild(e); });
+    var dot = mk('i', 'wyr-dot', stage); dot.setAttribute('aria-hidden', 'true');
+
+    /* where each card stands: just past the end of its title on a wide screen, at the right of the title on a narrow one */
+    var small = false;
+    var lay = function () {
+      small = mq('(max-width: 1100px)');
+      R.forEach(function (o) {
+        var s = o.cw.style;
+        if (small) { s.left = ''; s.width = ''; s.visibility = ''; return; }
+        s.width = '';
+        var x = o.ti.offsetLeft + o.t.offsetWidth + 40, room = o.de.offsetLeft - 16 - x;
+        s.left = rd(x) + 'px';
+        if (room < o.cw.offsetWidth) s.width = Math.max(0, rd(room)) + 'px';
+        s.visibility = room < 104 ? 'hidden' : '';
       });
-      stage.addEventListener('pointerleave', function () { P.tx = P.ty = 0; });
-      g.ticker.add(function () {
-        if (Math.abs(P.tx - P.x) < .003 && Math.abs(P.ty - P.y) < .003) return;
-        P.x += (P.tx - P.x) * .06; P.y += (P.ty - P.y) * .06; render();
+    };
+
+    var act = -1;
+    var setOn = function (i) {
+      if (i === act) return;
+      var was = act, dir = was < 0 || i > was ? 1 : -1; act = i;
+      R.forEach(function (o, k) { o.el.classList.toggle('is-on', k === i); });
+      if (was >= 0) {
+        var a = R[was];
+        g.to(a.card, { rotationX: -84 * dir, autoAlpha: 0, duration: .34, ease: 'power2.in', overwrite: 'auto' });
+        a.qx(0); a.qy(0);
+      }
+      if (i >= 0) {
+        var b = R[i];
+        if (Number(g.getProperty(b.card, 'opacity')) < .03) g.set(b.card, { rotationX: 86 * dir });
+        g.to(b.card, { rotationX: 0, autoAlpha: 1, duration: .8, ease: 'back.out(1.5)', overwrite: 'auto' });
+        if (b.img) g.fromTo(b.img, { scale: 1.22 }, { scale: 1, duration: 1.5, ease: 'power2.out', overwrite: true });
+      }
+    };
+
+    /* which row is "on": the one under the pointer on a laptop; otherwise the one crossing the middle of the screen */
+    var P = { inn: false, x: 0, y: 0 }, fine = mq('(hover: hover) and (pointer: fine)');
+    var dx = g.quickTo(dot, 'x', { duration: .32, ease: 'power3' }), dy = g.quickTo(dot, 'y', { duration: .32, ease: 'power3' });
+    var showDot = function (v) { g.to(dot, { scale: v ? 1 : .2, autoAlpha: v ? 1 : 0, duration: .3, ease: 'power2.out', overwrite: 'auto' }); };
+    var idx = function (row) { for (var i = 0; i < n; i++) if (R[i].el === row) return i; return -1; };
+    var byScroll = function () {
+      var vh = window.innerHeight, b = list.getBoundingClientRect(), line = vh * .5, k = -1;
+      if (b.bottom < vh * .2 || b.top > vh * .84) return -1;
+      for (var i = 0; i < n; i++) { var rb = R[i].el.getBoundingClientRect(); if (line >= rb.top && line < rb.bottom) { k = i; break; } }
+      if (k < 0) k = line < b.top ? 0 : n - 1;
+      return k;
+    };
+    var follow = function (k) {
+      var o = R[k], rb = o.el.getBoundingClientRect(), mid = rb.left + o.cw.offsetLeft + o.cw.offsetWidth / 2;
+      o.qx(clamp((P.x - mid) * .1, -6, 26)); o.qy(clamp((P.y - (rb.top + rb.height / 2)) * .2, -12, 12));
+    };
+    var pick = function () {
+      if (P.inn) {
+        var e = document.elementFromPoint(P.x, P.y), row = e && e.closest ? e.closest('.wyr-row') : null, k = row ? idx(row) : -1;
+        var sb = stage.getBoundingClientRect(); dx(P.x - sb.left); dy(P.y - sb.top);
+        if (k >= 0) { setOn(k); if (!small) follow(k); return; }
+      }
+      setOn(byScroll());
+    };
+    if (fine) {
+      list.addEventListener('pointermove', function (ev) {
+        if (ev.pointerType && ev.pointerType !== 'mouse') return;
+        if (!P.inn) showDot(true);
+        P.inn = true; P.x = ev.clientX; P.y = ev.clientY; pick();
       });
+      list.addEventListener('pointerleave', function () { P.inn = false; showDot(false); R.forEach(function (o) { o.qx(0); o.qy(0); }); pick(); });
+    } else {
+      R.forEach(function (o, k) { o.el.addEventListener('click', function () { setOn(k); }); });
     }
+    R.forEach(function (o, k) { o.el.addEventListener('focusin', function () { setOn(k); }); });
+
+    /* the way in: the heading and the lines rise, each rule draws itself from the left, row after row */
+    var kEl = $('.wy-k', head), hEl = $('.wy-h', head), rules = R.map(function (o) { return o.rule; }).concat([endRule]);
+    g.set([kEl, hEl, lead], { autoAlpha: 0, y: 34 });
+    g.set(rules, { scaleX: 0 });
+    R.forEach(function (o) { g.set([o.no, o.ti, o.de, o.fg], { autoAlpha: 0, y: 28 }); });
+    var tl = g.timeline({ scrollTrigger: { trigger: stage, start: 'top 80%', once: true } });
+    tl.to([kEl, hEl, lead], { autoAlpha: 1, y: 0, duration: .9, ease: 'power3.out', stagger: .09 }, 0);
+    R.forEach(function (o, i) {
+      tl.to(o.rule, { scaleX: 1, duration: 1, ease: 'power3.out' }, .22 + i * .09);
+      tl.to([o.no, o.ti, o.de, o.fg], { autoAlpha: 1, y: 0, duration: .8, ease: 'power3.out', stagger: .04 }, .3 + i * .09);
+    });
+    tl.to(endRule, { scaleX: 1, duration: 1, ease: 'power3.out' }, .22 + n * .09);
+
+    ST.create({ trigger: list, start: 'top bottom', end: 'bottom top', onUpdate: pick, onToggle: pick, onRefresh: function () { lay(); pick(); } });
+    lay(); pick();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { lay(); });
   }
 
   /* ── 9 · the question: the plane swings on its thread and wipes one line into the other ── */
