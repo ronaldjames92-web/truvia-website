@@ -903,7 +903,7 @@
         else { s.cap.style.left = (s.sx + Math.round(s.w * .09)) + 'px'; s.cap.style.width = Math.round(s.w * .82) + 'px'; s.cap.style.bottom = ''; }
         s.was = ''; s.fwas = '';
       });
-      G = small ? { fx: W / 2, fy: H * .43, sy0: H * .64, sF: .8, sN: .52, sS: .56, R: W * .62, up: 70, upk: .5, dn: 62, dnk: .5, jit: 24, ph: H / n }
+      G = small ? { fx: W / 2, fy: H * .45, sy0: H * .64, sF: .8, sN: .5, sS: .56, R: W * .62, up: 70, upk: .5, dn: 62, dnk: .5, jit: 13, ph: H / n }
                 : { fx: W * .7, fy: H * .57, sy0: H * .57, sF: .7, sN: .5, sS: .5, R: W * .3, up: 78, upk: .66, dn: 58, dnk: .62, jit: 18, ph: H };
       rig.style.transformOrigin = r1(G.fx) + 'px ' + r1(G.fy) + 'px';
       space.style.perspectiveOrigin = r1(G.fx) + 'px ' + r1(G.fy) + 'px';
@@ -912,7 +912,7 @@
       S.forEach(function (s) {
         if (!s.fig) return;
         s.fig.style.fontSize = '100px'; var em = Math.max(1, s.fig.offsetWidth) / 100, fs = Math.min(cap, room / em);
-        s.fig.style.fontSize = r1(fs) + 'px'; s.fig.style.left = r1(G.fx) + 'px'; s.fig.style.top = r1(top - fs * .8) + 'px';
+        s.fig.style.fontSize = r1(fs) + 'px'; s.fig.style.left = r1(G.fx) + 'px'; s.fig.style.top = r1(small ? top - fs * .93 - 5 : top - fs * .8) + 'px';
       });
       if (small) copy.style.top = r1(G.fy + G.ph * G.sF / 2 + 18) + 'px'; else copy.style.top = '';
       /* the words: titles and the promise are cut into lines so each line can rise on its own */
@@ -984,7 +984,7 @@
       /* the words */
       B.forEach(function (b, bi) {
         k = bi - 1;
-        var d = bi ? k - c : (c < (n - 1) / 2 ? -1 - c : n - c), tk = Math.abs(d) >= .5 ? 'x' : String(Math.round(d * 400));
+        var d0 = bi ? k - c : (c < (n - 1) / 2 ? -1 - c : n - c), d = d0 > .09 ? d0 - .09 : d0 < -.09 ? d0 + .09 : 0, tk = Math.abs(d0) >= .5 ? 'x' : String(Math.round(d * 400));
         if (b.was === tk) return; b.was = tk;
         if (tk === 'x') { b.el.style.visibility = 'hidden'; return; }
         b.el.style.visibility = 'visible';
