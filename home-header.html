@@ -444,12 +444,13 @@ src="https://www.facebook.com/tr?id=1937357283786150&ev=PageView&noscript=1"
   }
 </style>
 
-<!-- SAMPLE (not linked, not indexed): the home page with the header as floating pieces instead of a bar. Everything else is the real home page. Version 12. -->
+<!-- SAMPLE (not linked, not indexed): the home page with the header as floating pieces instead of a bar. Everything else is the real home page. Version 16. -->
 <meta name="robots" content="noindex,nofollow">
 <style id="hd-sample">
 /* SAMPLE: the header as floating pieces, not a bar. The logo sits free on the page, the sections live in one glass
    capsule, the search, the credential and the button float on the right. Nothing spans the screen: the page shows
-   above, between and around them. The pathway line, its numbers and the hover scenes are unchanged. */
+   above, between and around them. The tabs are plain words in the body font: no line, no numbers. The hover
+   scenes are unchanged. */
 #navbar.tn.tn-route{--g-bg:rgba(10,26,48,.58);--g-ring:rgba(255,255,255,.17);--g-top:rgba(255,255,255,.22);--g-shadow:0 16px 36px -18px rgba(4,12,24,.6);
   border-bottom-color:transparent !important;pointer-events:none;}
 #navbar.tn.tn-route>*{pointer-events:auto;}
@@ -472,19 +473,29 @@ html.tn-js #navbar.tn.tn-route::after{height:150%;}
 #navbar.tn.tn-route .tn-logo>.hd-glass{inset:auto -14px;top:50%;height:52px;margin-top:-26px;border-radius:26px;opacity:0;}
 #navbar.tn.tn-route.is-solid:not(.is-open) .tn-logo>.hd-glass{opacity:1;}
 
+/* the line, its stops, the travelling marker and the small numbers are gone */
+#navbar.tn.tn-route .tn-links::before,#navbar.tn.tn-route .tn-links::after,#navbar.tn.tn-route .nav-link::before,#navbar.tn.tn-route .nav-link::after{content:none !important;}
+#navbar.tn.tn-route .tn-mark{display:none !important;}
+
 @media(min-width:861px){
   #navbar.tn.tn-route{padding:0 clamp(18px,2vw,30px) !important;}
   /* the capsule */
-  #navbar.tn.tn-route .tn-links{flex:0 1 auto;align-self:center;height:52px;margin:6px auto 0;padding:0 16px 0 20px;border-radius:26px;--ly:11px;}
-  #navbar.tn.tn-route .tn-links::before,#navbar.tn.tn-route .tn-links::after{left:22px;right:20px;}
-  #navbar.tn.tn-route .nav-link{padding-bottom:8px !important;}
+  #navbar.tn.tn-route .tn-links{flex:0 1 auto;align-self:center;height:50px;margin:6px auto 0;padding:0 7px;border-radius:25px;--np:14px;}
+  /* the tabs: plain words. One soft highlight rests on the page you are on and slides to the tab under the cursor */
+  #navbar.tn.tn-route .nav-link{padding:0 var(--np) !important;font-family:var(--tv-body) !important;font-weight:500;font-size:13.5px !important;letter-spacing:.005em;text-transform:none;text-shadow:none;opacity:.8;}
+  #navbar.tn.tn-route .nav-link[aria-current],#navbar.tn.tn-route .nav-link:hover,#navbar.tn.tn-route .dd-wrap:hover>.nav-link,#navbar.tn.tn-route .nav-link:focus-visible{opacity:1;}
+  #navbar.tn.tn-route .nav-link:focus-visible{outline-offset:-9px;border-radius:20px;}
+  .hd-hl{position:absolute;z-index:-1;left:0;top:50%;height:36px;margin-top:-18px;width:var(--hw,0px);border-radius:18px;pointer-events:none;opacity:0;
+    transform:translateX(var(--hx,0px));background:rgba(255,255,255,.13);box-shadow:inset 0 0 0 1px rgba(255,255,255,.09);}
+  .hd-hl.is-on{transition:transform .5s var(--tv-ease),width .5s var(--tv-ease),opacity .3s ease;}
   #navbar.tn.tn-route .tn-logo{margin-top:6px;margin-right:clamp(22px,calc(1.4vw + 12px),34px);}
   /* right side */
   #navbar.tn.tn-route .tn-side{gap:8px;margin-left:clamp(10px,1.4vw,22px);margin-top:6px;}
   #navbar.tn.tn-route .tn-side>.hd-glass{display:none;}
   #navbar.tn.tn-route .ss-trigger{position:relative;width:46px !important;height:46px;border-radius:50%;}
   #navbar.tn.tn-route .mara-chip,#navbar.tn.tn-route .tn-tel{position:relative;display:inline-flex;align-items:center;height:46px;padding:0 18px;border-radius:23px;color:#fff !important;}
-  #navbar.tn.tn-route .mara-chip{gap:9px;color:var(--tv-gold-l) !important;}
+  #navbar.tn.tn-route .mara-chip{gap:9px;color:var(--tv-gold-l) !important;font-size:12.5px;font-weight:500;letter-spacing:.01em;text-transform:none;}
+  #navbar.tn.tn-route .tn-tel{font-size:13px;font-weight:500;letter-spacing:.01em;}
   #navbar.tn.tn-route .mara-chip::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--tv-gold-l);box-shadow:0 0 0 3px rgba(216,190,124,.22);}
   /* credential and phone number share one capsule when both show */
   #navbar.tn.tn-route .mara-chip+.tn-tel{margin-left:-8px;padding-left:16px;border-radius:0 23px 23px 0;}
@@ -494,12 +505,14 @@ html.tn-js #navbar.tn.tn-route::after{height:150%;}
     -webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);box-shadow:inset 0 0 0 1px var(--g-ring),inset 0 1px 0 var(--g-top),var(--g-shadow);transition:background-color .5s ease,opacity .35s ease;}
   #navbar.tn.tn-route.is-open .ss-trigger::before,#navbar.tn.tn-route.is-open .mara-chip::after,#navbar.tn.tn-route.is-open .tn-tel::after{opacity:0;}
   /* the button: one gold pill */
-  #navbar.tn.tn-route .tn-cta{height:46px;padding:0 22px;border-radius:23px;box-shadow:0 14px 30px -16px rgba(4,12,24,.6),inset 0 1px 0 rgba(255,255,255,.35);}
+  #navbar.tn.tn-route .tn-cta{height:46px;padding:0 22px;border-radius:23px;font-size:13px;font-weight:600;letter-spacing:0;text-transform:none;box-shadow:0 14px 30px -16px rgba(4,12,24,.6),inset 0 1px 0 rgba(255,255,255,.35);}
 }
 @media(min-width:861px) and (max-width:1560px){#navbar.tn.tn-route .tn-tel{display:none;}#navbar.tn.tn-route .mara-chip{border-radius:23px !important;}}
-@media(min-width:861px) and (max-width:1500px){#navbar.tn.tn-route .tn-cta{padding:0 18px;}#navbar.tn.tn-route .ss-trigger{width:44px !important;height:44px;}#navbar.tn.tn-route .tn-cta,#navbar.tn.tn-route .mara-chip{height:44px;}}
+@media(min-width:861px) and (max-width:1500px){#navbar.tn.tn-route .tn-cta{padding:0 18px;font-size:13px;letter-spacing:0;}#navbar.tn.tn-route .ss-trigger{width:44px !important;height:44px;}#navbar.tn.tn-route .tn-cta,#navbar.tn.tn-route .mara-chip{height:44px;}}
 @media(min-width:861px) and (max-width:1400px){#navbar.tn.tn-route .mara-chip{display:none;}}
-@media(min-width:861px) and (max-width:1200px){#navbar.tn.tn-route .tn-links{padding:0 10px 0 14px;height:48px;}#navbar.tn.tn-route .tn-cta{padding:0 14px;height:42px;}#navbar.tn.tn-route .ss-trigger{width:42px !important;height:42px;}}
+@media(min-width:861px) and (max-width:1200px){#navbar.tn.tn-route .tn-links{padding:0 6px;height:48px;--np:11px;}#navbar.tn.tn-route .nav-link{font-size:13px !important;}.hd-hl{height:34px;margin-top:-17px;}#navbar.tn.tn-route .tn-cta{padding:0 14px;height:42px;}#navbar.tn.tn-route .ss-trigger{width:42px !important;height:42px;}}
+@media(min-width:861px) and (max-width:1040px){#navbar.tn.tn-route .tn-links{--np:9px;}#navbar.tn.tn-route .nav-link{font-size:12.5px !important;}}
+@media(min-width:861px) and (max-width:960px){#navbar.tn.tn-route .tn-links{--np:7px;padding:0 5px;}#navbar.tn.tn-route .nav-link{font-size:12px !important;}}
 
 /* phones: logo free on the left, search and menu together in one small glass capsule on the right */
 @media(max-width:860px){
@@ -514,8 +527,46 @@ html.tn-js #navbar.tn.tn-route::after{height:150%;}
   #navbar.tn.tn-route #mnav-btn span{width:20px;}
   /* sliding away on the way down: far enough that no shadow is left at the top edge */
   #navbar.tn.tn-route.tn-hide{transform:translateY(-170%);}
+  #navbar.tn.tn-route{transition-property:transform,opacity;}
+  body.tn-lock #navbar.tn.tn-route{opacity:0;pointer-events:none;}
+  body.tn-lock #navbar.tn.tn-route>*{pointer-events:none;}
+
+  /* the menu: a floating glass sheet that drops from the capsule, not a full navy screen. Plain words at a
+     reading size, no numbers, no dotted line. The page stays visible, dimmed, around it. */
+  #tn-menu.tn-route{inset:8px 8px auto 8px;max-height:calc(100vh - 16px);max-height:calc(100dvh - 16px);border-radius:26px;
+    background:rgba(10,26,48,.9);-webkit-backdrop-filter:blur(26px) saturate(160%);backdrop-filter:blur(26px) saturate(160%);
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.13),inset 0 1px 0 rgba(255,255,255,.22),0 30px 60px -22px rgba(4,12,24,.75),0 0 0 100vmax rgba(5,13,26,.5);
+    clip-path:none;opacity:0;transform:translateY(-10px) scale(.97);transform-origin:calc(100% - 34px) 28px;
+    transition:transform .3s ease,opacity .22s ease,visibility 0s linear .3s;}
+  #tn-menu.tn-route{scrollbar-width:none;}
+  #tn-menu.tn-route::-webkit-scrollbar{display:none;}
+  #tn-menu.tn-route.is-open{clip-path:none;opacity:1;transform:none;transition:transform .55s var(--tv-ease),opacity .28s ease,visibility 0s;}
+  #tn-menu.tn-route .tnm-head{height:62px;padding:0 10px 0 16px;}
+  #tn-menu.tn-route .tnm-head img{height:38px;}
+  #tn-menu.tn-route .tnm-x{width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.09);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);}
+  #tn-menu.tn-route .tnm-x::before,#tn-menu.tn-route .tnm-x::after{left:13px;right:13px;top:20.25px;height:1.5px;}
+  #tn-menu.tn-route .tnm-list{padding:0 18px;counter-reset:none;}
+  #tn-menu.tn-route .tnm-list::before,#tn-menu.tn-route .tnm-g::before,#tn-menu.tn-route .tnm-top::before{content:none;}
+  #tn-menu.tn-route .tnm-g{border-bottom-color:rgba(255,255,255,.1);transform:translateY(10px);}
+  #tn-menu.tn-route .tnm-g:last-child{border-bottom:0;}
+  #tn-menu.tn-route.is-open .tnm-g{transform:none;transition-delay:calc(.06s + var(--i,0)*.03s);}
+  #tn-menu.tn-route .tnm-top{display:flex;align-items:center;gap:0;height:50px;padding:0;font-family:var(--tv-body);font-weight:500;font-size:17px;line-height:1.2;letter-spacing:0;text-transform:none;}
+  #tn-menu.tn-route .tnm-tog{width:46px;margin-right:-12px;color:rgba(255,255,255,.72);}
+  #tn-menu.tn-route .tnm-tog::before,#tn-menu.tn-route .tnm-tog::after{width:13px;height:1.5px;margin:-.75px 0 0 -6.5px;}
+  #tn-menu.tn-route .tnm-g.is-open .tnm-tog{color:var(--tv-gold-l);}
+  #tn-menu.tn-route .tnm-sub{padding-left:0;}
+  #tn-menu.tn-route .tnm-sub a{padding:9px 0;font-size:14.5px;font-weight:400;}
+  #tn-menu.tn-route .tnm-sub a:last-child{padding-bottom:18px;}
+  #tn-menu.tn-route .tnm-sub a.is-in{padding-left:14px;}
+  #tn-menu .tnm-sc{height:clamp(120px,36vw,168px);margin:0 0 8px;border-radius:14px;overflow:hidden;}
+  #tn-menu .tnm-sc::after{border-radius:14px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);}
+  #tn-menu.tn-route .tnm-foot{grid-template-columns:1fr 1fr;gap:8px;padding:14px 16px calc(16px + env(safe-area-inset-bottom));}
+  #tn-menu.tn-route .tnm-foot a{height:46px;border-radius:23px;font-size:13px;letter-spacing:0;white-space:nowrap;}
+  #tn-menu.tn-route .tnm-foot .call{border:0;background:rgba(255,255,255,.09);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16);}
+  #tn-menu.tn-route.is-open .tnm-foot{transition-delay:.3s;}
 }
-@media(prefers-reduced-motion:reduce){.hd-glass{transition:none !important;}}
+@media(max-width:359px){#tn-menu.tn-route .tnm-foot{grid-template-columns:1fr;}}
+@media(prefers-reduced-motion:reduce){.hd-glass,.hd-hl{transition:none !important;}}
 
 /* ── the held scenes run up behind the header (laptop; on phones the header slides away instead) ──
    Each full-screen scene used to start under the bar, which left a band of flat colour behind it. Their pictures
@@ -538,8 +589,8 @@ html.tn-js .lf.is-js .lf-stage::before{content:"";position:absolute;z-index:4;le
 html.tn-js .jn-s>.jn-dim{height:calc(var(--jc) + var(--jn-nav));}
 </style>
 <script id="hd-sample-js">
-/* SAMPLE: the floating header. Adds the glass behind the capsule and the logo, and tells the header whether
-   the page behind it is light or dark, so the glass stays readable on both. */
+/* SAMPLE: the floating header. Adds the glass behind the capsule and the logo, the highlight that slides between
+   the tabs, and tells the header whether the page behind it is light or dark, so the glass stays readable. */
 (function () {
   'use strict';
   var d = document;
@@ -547,6 +598,48 @@ html.tn-js .jn-s>.jn-dim{height:calc(var(--jc) + var(--jn-nav));}
     var nav = d.getElementById('navbar'); if (!nav) return;
     var glass = function (box) { if (!box || box.querySelector(':scope > .hd-glass')) return; var g = d.createElement('i'); g.className = 'hd-glass'; g.setAttribute('aria-hidden', 'true'); box.appendChild(g); };
     glass(nav.querySelector('.tn-links')); glass(nav.querySelector('.tn-side')); glass(nav.querySelector('.tn-logo'));
+
+    /* the soft highlight in the capsule: rests on the page you are on, slides to the tab under the cursor, and
+       stays on a tab while its scene is open */
+    var box = nav.querySelector('.tn-links');
+    if (box) {
+      var hl = d.createElement('i'); hl.className = 'hd-hl'; hl.setAttribute('aria-hidden', 'true'); box.appendChild(hl);
+      var hov = null;
+      var put = function (a) {
+        if (!a || !a.offsetParent) { hl.style.opacity = '0'; return; }
+        var b = box.getBoundingClientRect(), r = a.getBoundingClientRect();
+        hl.style.setProperty('--hx', (r.left - b.left).toFixed(1) + 'px'); hl.style.setProperty('--hw', r.width.toFixed(1) + 'px'); hl.style.opacity = '1';
+      };
+      var sync = function () {
+        var o = box.querySelector('.dd-panel.open');
+        put(o ? o.parentNode.querySelector('.nav-link') : (hov || box.querySelector('.nav-link[aria-current]')));
+      };
+      [].slice.call(box.querySelectorAll('.nav-link')).forEach(function (a) {
+        a.addEventListener('mouseenter', function () { hov = a; put(a); });
+        a.addEventListener('focus', function () { hov = a; put(a); });
+        a.addEventListener('blur', function () { if (hov === a) hov = null; sync(); });
+      });
+      box.addEventListener('mouseleave', function () { hov = null; sync(); });
+      if (window.MutationObserver) new MutationObserver(sync).observe(nav, { attributes: true, attributeFilter: ['class'] });
+      window.addEventListener('resize', sync, { passive: true });
+      window.addEventListener('load', sync);
+      if (d.fonts && d.fonts.ready) d.fonts.ready.then(sync);
+      sync();
+      requestAnimationFrame(function () { requestAnimationFrame(function () { hl.classList.add('is-on'); }); });
+    }
+
+    /* phone menu: a touch on the dimmed page around the sheet closes it, and that touch does nothing else */
+    var eat = 0;
+    d.addEventListener('pointerdown', function (e) {
+      var m = d.getElementById('tn-menu'); if (!m || !m.classList.contains('is-open') || m.contains(e.target)) return;
+      var x = m.querySelector('.tnm-x'); if (!x) return;
+      eat = Date.now(); x.click();
+    }, true);
+    d.addEventListener('click', function (e) {
+      if (!eat || Date.now() - eat > 700) return;
+      var m = d.getElementById('tn-menu'); if (m && m.contains(e.target)) return;
+      eat = 0; e.preventDefault(); e.stopPropagation();
+    }, true);
 
     /* light or dark behind the logo. Each block of the page has one ground, read from its own colour; the few
        blocks that are film on a pale ground say so here, and so do the dark pictures inside pale blocks.
