@@ -946,7 +946,17 @@
     var slowNet = /(^|-)3g$/.test(conn.effectiveType || '') || (conn.downlink > 0 && conn.downlink < 4);
     var load = function () {
       if (loaded || conn.saveData || /(^|-)2g$/.test(conn.effectiveType || '')) return;
-      loaded = true; v.preload = 'auto'; v.src = 'uploads/video/' + (tallScreen ? 'why-m' : slowNet ? 'why-lo' : 'why-hi') + '.mp4'; v.load();
+      loaded = true;
+      var url = 'uploads/video/' + (tallScreen ? 'why-m' : slowNet ? 'why-lo' : 'why-hi') + '.mp4';
+      var start = function (src) { v.preload = 'auto'; v.src = src; v.load(); };
+      /* the whole film is fetched first and handed to the player from memory: scroll can then jump to any
+         moment of it at once, on any host (a film streamed straight from the host can only be jumped around in
+         when the host answers part-requests, and the test host does not) */
+      if (window.fetch && window.URL && URL.createObjectURL) {
+        fetch(url).then(function (res) { if (!res.ok) throw 0; return res.blob(); })
+          .then(function (bl) { start(URL.createObjectURL(bl.type ? bl : new Blob([bl], { type: 'video/mp4' }))); })
+          .catch(function () { start(url); });
+      } else start(url);
     };
     ST.create({ trigger: pin, start: 'top 280%', once: true, onEnter: load });
     g.to(vt, { t: 1, ease: 'none', onUpdate: seek, scrollTrigger: { trigger: pin, start: 'top 80%', end: 'bottom bottom', scrub: .6 } });
