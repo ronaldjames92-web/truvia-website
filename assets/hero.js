@@ -253,7 +253,7 @@
     var words = ORDER.map(function (d) { return scenes[d].word; });
     var leavesA = all('.dh-leaf-a'), leavesB = all('.dh-leaf-b');
     var ui = all('.dh-copy,.dh-side,.dh-bar,.dh-place');
-    var navH = function () { return T.navH ? T.navH() : 0; };
+    var navH = function () { return Math.max(0, (T.navH ? T.navH() : 0) - lift()); };
     var mm = gsap.matchMedia();
 
     // computers: the hero holds still for about one screen while the camera moves in
@@ -359,15 +359,18 @@
   // The section after the hero is pulled up by the hero's own height, so it lies exactly under the hero when the
   // hold ends. It stays cut to the opening until then (scrollScenes), so nothing of it shows early.
   var hold = null, under = null;
+  // where the hero's own box runs up behind the header (nav.css sets --dh-lift), the header's height is already
+  // inside the box: the hold starts at the top of the screen and the next section is pulled up by that much less
+  var lift = function () { return parseFloat(getComputedStyle(root).getPropertyValue('--dh-lift')) || 0; };
   if (!still && ScrollTrigger) gsap.matchMedia().add('(min-width: 861px)', function () {
     var nx = through ? root.nextElementSibling : null;
-    var setH = function () { if (nx) nx.style.setProperty('--dh-h', root.offsetHeight + 'px'); };
+    var setH = function () { if (nx) nx.style.setProperty('--dh-h', (root.offsetHeight - lift()) + 'px'); };
     if (nx) {
       under = nx; nx.classList.add('dh-under'); setH();
       if ((window.pageYOffset || 0) < 10) nx.style.clipPath = 'circle(0px at 50% 0px)';
       ScrollTrigger.addEventListener('refreshInit', setH);
     }
-    var mine = hold = ScrollTrigger.create({ trigger: root, start: function () { return 'top ' + (T.navH ? T.navH() : 0) + 'px'; },
+    var mine = hold = ScrollTrigger.create({ trigger: root, start: function () { return 'top ' + Math.max(0, (T.navH ? T.navH() : 0) - lift()) + 'px'; },
       end: '+=95%', pin: true, anticipatePin: 1, invalidateOnRefresh: true });
     return function () {
       if (hold === mine) hold = null;
