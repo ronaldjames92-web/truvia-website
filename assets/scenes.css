@@ -279,19 +279,22 @@
 .pw.is-js .pw-p.is-in .pw-copy>:nth-child(5){transition-delay:.28s;}
 @media(hover:hover) and (pointer:fine){.pw-go:hover{transform:translateY(-2px);}.pw-go:hover::after{transform:translateX(5px);}}
 @media(max-width:860px){
-  .pw-head{left:20px;right:20px;top:50px;flex-direction:column;align-items:flex-start;gap:12px;}
+  .pw-head{left:20px;right:20px;top:calc(var(--tnh,68px) + 48px);flex-direction:column;align-items:flex-start;gap:12px;}
   .pw-head .sc-k{margin-bottom:8px;font-size:11px;}
   /* on a phone the heading keeps to the sky and water on the left, clear of the Opera House sails */
   .pw-head>div{max-width:58%;}
   .pw-head .sc-h{font-size:clamp(25px,7.4vw,34px);}
-  .pw-head::before{content:"";position:absolute;z-index:-1;left:-20px;top:-50px;bottom:-40px;width:82%;pointer-events:none;
+  .pw-head::before{content:"";position:absolute;z-index:-1;left:-20px;top:calc(-1*var(--tnh,68px) - 50px);bottom:-40px;width:82%;pointer-events:none;
     background:linear-gradient(90deg,rgba(6,16,31,.6),rgba(6,16,31,.32) 58%,rgba(6,16,31,0));}
   .pw-head .sc-link{margin-top:0;font-size:13.5px;}
   .pw-stack{margin:0 -22px;}
-  .pw-p{height:min(calc(100svh - var(--navh)),740px);min-height:580px;}
+  /* phones: each panel runs right up to the top of the screen, behind the floating header. Held under the header, a pale
+     strip of the page showed above the film; any gap a very tall screen leaves is navy, not pale */
+  .pw{--navh:0px;background:var(--tv-navy);}
+  .pw-p{height:min(100svh,820px);min-height:580px;}
   .pw-in{display:flex;flex-direction:column;}
   .pw-art{position:relative;inset:auto;flex:1;min-height:0;}
-  .pw-vid::after{background:linear-gradient(0deg,rgb(var(--c)) 0%,rgba(var(--c),.34) 30%,rgba(var(--c),0) 58%),linear-gradient(180deg,rgba(var(--c),.72) 0%,rgba(var(--c),0) 32%);}
+  .pw-vid::after{background:linear-gradient(0deg,rgb(var(--c)) 0%,rgba(var(--c),.34) 30%,rgba(var(--c),0) 58%),linear-gradient(180deg,rgba(var(--c),.8) 0%,rgba(var(--c),.6) 22%,rgba(var(--c),0) 46%);}
   .pw-n{font-size:27vw;right:18px;bottom:14px;}
   .pw-near{display:none;}
   .pw-copy{position:relative;left:auto;bottom:auto;width:auto;padding:12px 22px 92px;}
@@ -302,6 +305,8 @@
   .pw-go{height:48px;}
   .pw-i{left:20px;top:18px;}
   .pw-loc{right:20px;top:18px;font-size:11.5px;}
+  /* in the stacked panels these sit under the floating header, which now lies over the film */
+  .pw-p .pw-i,.pw-p .pw-loc{top:calc(var(--tnh,68px) + 16px);}
 }
 /* extra motion on the visa film panels. Everything here needs the script (class pwx); without it the panels are as before */
 /* 1 · the subclass number is a window. A panel arrives dark, with its city showing only through the giant digits;
@@ -333,6 +338,7 @@
 .pw.is-js .pw-p.is-in .pwx-time{opacity:1;transform:none;transition:opacity .8s ease .12s,transform 1s var(--tv-ease) .12s;}
 @media(max-width:860px){
   .pwx-time{right:20px;top:36px;font-size:10.5px;}
+  .pw-p .pwx-time{top:calc(var(--tnh,68px) + 34px);}
 }
 @media(prefers-reduced-motion:reduce){.pw-p{position:relative;top:auto;}}
 
@@ -378,8 +384,12 @@
 }
 @media(max-width:860px){
   .hw-pin{padding:56px 0 48px;}
+  /* the photograph runs to both edges of the screen (the section's own side space would leave a plain strip each side) */
+  .hw-air{left:-22px;right:-22px;}
   .hw-big{right:-4px;top:16px;font-size:54vw;}
-  .hw-near{width:46vw;right:-20%;top:-5%;}
+  .hw-air ~ .hw-big{-webkit-text-stroke-color:rgba(255,255,255,.17);}
+  /* on a narrow screen the soft leaf lay over the end of the heading: here it stays in the corner above it, clear of every word */
+  .hw-near{width:34vw;right:-13%;top:-9%;}
   .hw-route{height:176px;margin-top:18px;}
   .hw-wp::after{display:none;}
   .hw-steps{grid-template-columns:minmax(0,1fr);gap:22px;margin-top:18px !important;}
@@ -393,6 +403,14 @@
   /* scene held (phones upright): the cards are moved by the scrolling, not by a sideways swipe */
   .hw.is-js.is-held .hw-steps{overflow-x:hidden;scroll-snap-type:none;}
   .hw.is-js.is-held .hw-steps li{scroll-snap-align:none;}
+  /* held, the scene sits under the header and ends above the foot of the screen: its photograph carries on behind
+     the header and down past the foot, so the whole screen is the picture and no plain band shows above or below it.
+     --up / --dn are how far it runs past the scene; the toning keeps its old strengths over the scene itself. */
+  .hw.is-js.is-held .hw-air{--up:calc(var(--tnh,68px) + 64px);--dn:260px;--in:calc(100% - var(--up) - var(--dn));top:calc(-1*var(--up));bottom:calc(-1*var(--dn));}
+  .sc.hw.is-js.is-held .hw-air img{top:0;height:100% !important;}
+  .hw.is-js.is-held .hw-air::after{background:linear-gradient(180deg,rgba(10,26,48,.78) 0,rgba(10,26,48,.78) var(--up),
+    rgba(10,26,48,.5) calc(var(--up) + var(--in)*.3),rgba(10,26,48,.36) calc(var(--up) + var(--in)*.46),rgba(10,26,48,.5) calc(var(--up) + var(--in)*.6),
+    rgba(10,26,48,.9) calc(var(--up) + var(--in)*.72),rgba(10,26,48,.95) calc(100% - var(--dn)),rgba(10,26,48,.95) 100%);}
 }
 @media(max-width:860px){
   /* a shorter screen (class set once by the script, so it never changes in the middle of a scroll) */

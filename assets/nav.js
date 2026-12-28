@@ -30,9 +30,7 @@
   var hero = d.getElementById('dhero'), sheet = hero && hero.querySelector('.dh-side');
   function overHero() {
     if (!hero || !phone() || !hero.classList.contains('is-held')) return false;
-    /* the paper list opens as a circle from the landmark: once it reaches the bar, the bar turns solid */
-    var r = sheet ? parseFloat(sheet.style.getPropertyValue('--r')) || 0 : 0, ly = sheet ? parseFloat(sheet.style.getPropertyValue('--ly')) || 0 : 0;
-    if (r > 1 && r > ly - nav.offsetHeight - 4) return false;
+    /* the pathway list that opens over the picture is on the same dark blue ground: the bar stays clear over it too */
     return hero.getBoundingClientRect().bottom > nav.offsetHeight + 8;
   }
   function hide(v) { if (v !== hidden) { hidden = v; nav.classList.toggle('tn-hide', v); } }
@@ -361,7 +359,7 @@
        blocks that are film on a pale ground say so here, and so do the dark pictures inside pale blocks.
        Where blocks overlap, the later one is the one on top (it slides over the one before). */
     var logo = nav.querySelector('.tn-logo');
-    var SET = { pathways: 'dark' }, PARTS = { '.rv-bg': 'dark', '.fq-ph': 'dark', '.dh-side': 'light' };
+    var SET = { pathways: 'dark' }, PARTS = { '.rv-bg': 'dark', '.fq-ph': 'dark' };
     var lum = function (c) { var m = /rgba?\(([^)]+)\)/.exec(c || ''); if (!m) return -1; var p = m[1].split(',').map(parseFloat); if (p.length > 3 && p[3] < .5) return -1; return (.2126 * p[0] + .7152 * p[1] + .0722 * p[2]) / 255; };
     /* the ground an element really shows: its own colour, or the first solid one behind it */
     var ground = function (e) { for (; e && e.nodeType === 1; e = e.parentNode) { var l = lum(getComputedStyle(e).backgroundColor); if (l >= 0) return l; } return 1; };

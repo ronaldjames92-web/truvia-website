@@ -177,6 +177,9 @@
     r.classList.add('is-js');
     var stack = $('.pw-stack', r), ps = $$('.pw-p', r), n = ps.length;
     if (!stack || n < 2) return;
+    /* where a panel comes to rest: under the header on a computer, at the very top of the screen on a phone
+       (there the film runs on behind the floating header: scenes.css sets --navh to match) */
+    var rest = function () { return mq('(max-width: 860px)') ? 0 : NAV; };
     /* the lighter film on phones and on a connection the browser reports as slow */
     var conn = navigator.connection || {}, slow = /(^|-)[23]g$/.test(conn.effectiveType || '') || (conn.downlink > 0 && conn.downlink < 4);
     var small = mq('(max-width: 860px)') || slow, save = !!conn.saveData,
@@ -216,7 +219,7 @@
       if (near) tl.fromTo(near, { yPercent: 70 }, { yPercent: -12, duration: 1 }, at);
     };
     var tl = g.timeline({ defaults: { ease: 'none' }, scrollTrigger: {
-      trigger: stack, start: 'top top+=' + NAV, scrub: .35, invalidateOnRefresh: true,
+      trigger: stack, start: function () { return 'top top+=' + rest(); }, scrub: .35, invalidateOnRefresh: true,
       end: function () { return '+=' + (stack.offsetHeight - ps[0].offsetHeight); },
       onUpdate: function (self) { pos = self.progress * (n - 1); sync(); }
     } });
@@ -227,7 +230,7 @@
       }
       if (i > 0) rise(tl, p, i - 1);
     });
-    rise(g.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: stack, start: 'top bottom', end: 'top top+=' + NAV, scrub: .35 } }), ps[0], 0);
+    rise(g.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: stack, start: 'top bottom', end: function () { return 'top top+=' + rest(); }, scrub: .35, invalidateOnRefresh: true } }), ps[0], 0);
     /* when the scrolling stops between two panels the page settles on one of them, so a panel is never left half
        covered and its film always plays. Any real move towards the next panel carries on to it (one notch of a
        mouse wheel is enough), so the page never pulls back against the hand */

@@ -228,8 +228,10 @@
   .dh-cta{grid-area:cta;position:relative;z-index:5;padding:20px var(--pad) 0;}
   .dh-subs{margin-top:0;}
   .dh-sub{font-size:15.5px;max-width:none;}
-  .dh-btns{margin-top:20px;flex-wrap:nowrap;gap:8px;}
-  .dh-btn{flex:1 1 auto;min-width:0;height:54px;padding:0 10px;font-size:14px;gap:6px;}
+  .dh-btns{margin-top:18px;flex-wrap:nowrap;gap:8px;}
+  .dh-btn{flex:1 1 auto;min-width:0;height:46px;padding:0 12px;border-radius:9px;font-size:13px;gap:6px;}
+  .dh-btn-1{box-shadow:0 10px 22px -12px rgba(0,0,0,.6);}
+  .dh-btn-2{border-width:1px;}
   .dh-bar{grid-area:bar;padding:20px var(--pad) 0;gap:0;}
   .dh-tabs{flex:1;gap:12px;}
   .dh-tab{flex:1 1 0;min-width:0;font-size:13px;white-space:nowrap;}
@@ -240,7 +242,8 @@
   .dh-row{padding:13px 0;font-size:15px;}
   .dh-row b{flex:0 0 46px;font-size:23px;}
   /* with the scene held (class set by the script): the pathway list is no longer under the scene but laid over it
-     on paper, and shown through the same opening that spreads from the landmark — so the camera arrives at the list.
+     on the site's graded blue, and shown through the same opening that spreads from the landmark — so the camera
+     arrives at the list. Title and links are one block in the middle of the screen, the links large enough for a thumb.
      Without the script, or with reduced motion, the list stays under the buttons as above. */
   /* the scene reaches the bottom of the tallest screen the phone can show (address bar away), so nothing else
      shows under it while it is held */
@@ -249,11 +252,18 @@
   .dh.is-held .dh-cta{padding-bottom:18px;}
   .dh.is-held .dh-side{position:absolute;grid-area:1/1/-1/-1;align-self:stretch;justify-self:stretch;inset:calc(-1*var(--tnh,68px)) 0 0 0;z-index:10;width:auto;
     padding:calc(var(--vt,0px) + var(--tnh,68px) + 20px) var(--pad) calc(var(--vb,0px) + 28px);align-content:center;
-    background:var(--dh-next,var(--tv-paper));clip-path:circle(var(--r,0px) at var(--lx,50%) var(--ly,40%));}
-  .dh.is-held .dh-list-t{color:var(--tv-blue);font-size:12px;margin-bottom:14px;}
-  .dh.is-held .dh-row{color:var(--tv-navy);border-top-color:rgba(10,26,48,.16);padding:17px 0;font-size:16.5px;}
-  .dh.is-held .dh-row b{color:var(--tv-blue);flex-basis:56px;font-size:29px;}
-  .dh.is-held .dh-side a:focus-visible{outline-color:var(--tv-navy);}
+    background-color:#2F486D;background-image:var(--tv-mid);background-size:240px 240px,auto,auto;
+    clip-path:circle(var(--r,0px) at var(--lx,50%) var(--ly,40%));
+    /* its own layer: the opening then only changes the layer's outline, the sheet is not drawn again on every frame */
+    transform:translateZ(0);will-change:clip-path;}
+  .dh.is-held .dh-list{align-self:center;}
+  .dh.is-held .dh-list-t{margin:0 0 clamp(18px,3.4vh,30px);max-width:7.4em;color:#fff;font-family:var(--tv-display);font-weight:400;
+    font-size:clamp(38px,11.8vw,56px);line-height:.96;letter-spacing:.012em;}
+  .dh.is-held .dh-row{color:#fff;border-top-color:rgba(255,255,255,.24);padding:clamp(14px,2.5vh,22px) 0;font-size:17px;}
+  .dh.is-held .dh-row:last-child{border-bottom:1px solid rgba(255,255,255,.24);}
+  .dh.is-held .dh-row b{color:var(--tv-gold-l);flex-basis:74px;font-size:clamp(30px,9vw,38px);}
+  .dh.is-held .dh-row svg{opacity:.9;}
+  .dh.is-held .dh-side a:focus-visible{outline-color:var(--tv-gold-l);}
 }
 @media (max-width:400px){
   .dh-btn-1 svg{display:none;}
