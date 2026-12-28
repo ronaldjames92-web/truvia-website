@@ -628,21 +628,67 @@
     var words = items.map(function (li) { return (li.getAttribute('data-word') || '').split('|'); });
     var cs = getComputedStyle(r), fam = cs.getPropertyValue('--tv-display') || "'Anton',sans-serif", navy = cs.backgroundColor || '#0A1A30';
     var W = 0, HH = 0, dpr = 1, lay = [], st = { p: 0 }, was = [], tick = -1;
-    /* a slow running line of the six place names along the foot: the one on screen is lit, the rest are outlines.
-       It belongs to the sheet, so it leaves as the letters open and returns with the next name */
-    var run = document.createElement('div'), track = document.createElement('div'), runOp = -1;
-    run.className = 'lf-run'; run.setAttribute('aria-hidden', 'true'); track.className = 'lf-run-t';
-    for (var rk = 0; rk < 4; rk++) words.forEach(function (ls, j) { var sp = document.createElement('span'); sp.textContent = ls.join(' '); sp.setAttribute('data-i', j); track.appendChild(sp); });
-    run.appendChild(track); stage.appendChild(run); r.classList.add('has-run');
-    var runItems = $$('span', track);
     /* depth: on a laptop the place behind the letters shifts a little against them as the pointer moves */
     if (mq('(hover: hover) and (pointer: fine)')) stage.addEventListener('pointermove', function (e) {
       var b = stage.getBoundingClientRect(); if (!b.width || !b.height) return;
       stage.style.setProperty('--mx', ((e.clientX - b.left) / b.width - .5).toFixed(3)); stage.style.setProperty('--my', ((e.clientY - b.top) / b.height - .5).toFixed(3));
     }, { passive: true });
-    /* the sheet the names are cut from: graded navy with a soft light from the upper left, and thinner behind the
-       name, so the place glows faintly through around its letters instead of the sheet being one flat fill */
-    var gSheet = null, gLift = null, gThin = null, glow = { x: 0, y: 0, rx: 1, ry: 1 };
+    /* the sheet the names are cut from is a finished backdrop, drawn once per size and reused every frame: brand blue
+       lit like a studio wall (one clear light, corners falling to deep navy), the fine lines of a globe turning in
+       from the lower right, and film grain. It is thinner behind the name, so the place glows faintly through. */
+    var bgc = null, gThin = null, glow = { x: 0, y: 0, rx: 1, ry: 1 };
+    function backdrop(small) {
+      var b = document.createElement('canvas'); b.width = cv.width; b.height = cv.height;
+      var c = b.getContext('2d'), g, i, j;
+      c.setTransform(dpr, 0, 0, dpr, 0, 0);
+      g = c.createLinearGradient(0, 0, W * .22, HH);
+      g.addColorStop(0, '#27426E'); g.addColorStop(.52, '#172C4F'); g.addColorStop(1, '#0B1B33');
+      c.fillStyle = g; c.fillRect(0, 0, W, HH);
+      /* the light */
+      var lx = W * (small ? .46 : .34), ly = HH * (small ? .36 : .42), R = Math.max(W * (small ? 1.05 : .6), HH * .72);
+      g = c.createRadialGradient(lx, ly, 0, lx, ly, R);
+      g.addColorStop(0, 'rgba(124,158,210,.74)'); g.addColorStop(.26, 'rgba(92,126,180,.5)'); g.addColorStop(.6, 'rgba(52,80,124,.18)'); g.addColorStop(1, 'rgba(47,72,109,0)');
+      c.fillStyle = g; c.fillRect(0, 0, W, HH);
+      /* a breath of the brand gold low on the right, so the blue is not one hue from edge to edge */
+      g = c.createRadialGradient(W * .96, HH * 1.04, 0, W * .96, HH * 1.04, Math.max(W * .5, HH * .7));
+      g.addColorStop(0, 'rgba(216,190,124,.13)'); g.addColorStop(.5, 'rgba(216,190,124,.04)'); g.addColorStop(1, 'rgba(216,190,124,0)');
+      c.fillStyle = g; c.fillRect(0, 0, W, HH);
+      /* the globe: parallels and meridians as hairlines, seen a little from above, fading towards the light */
+      var cx = W * (small ? .92 : .86), cy = HH * (small ? .93 : 1.0), GR = small ? W * 1.02 : Math.max(HH * .86, W * .44);
+      var tl = 24 * Math.PI / 180, ct = Math.cos(tl), sn = Math.sin(tl), rl = 34 * Math.PI / 180, cr = Math.cos(rl), sr = Math.sin(rl), la, lo, x, y, z, py, pen;   // leaning, so its pole is off the screen and only long arcs cross the scene
+      g = c.createRadialGradient(cx, cy, GR * .2, cx, cy, GR * 1.02);
+      g.addColorStop(0, 'rgba(176,202,238,.2)'); g.addColorStop(.7, 'rgba(176,202,238,.13)'); g.addColorStop(1, 'rgba(176,202,238,.05)');
+      c.strokeStyle = g; c.lineWidth = 1; c.globalAlpha = small ? .7 : 1; c.beginPath();
+      for (i = -4; i <= 4; i++) {
+        la = i * 18 * Math.PI / 180; pen = false;
+        for (j = 0; j <= 180; j++) {
+          lo = j * 2 * Math.PI / 180; x = Math.cos(la) * Math.sin(lo); y = Math.sin(la); z = Math.cos(la) * Math.cos(lo);
+          if (y * sn + z * ct < 0) { pen = false; continue; }
+          py = y * ct - z * sn; if (pen) c.lineTo(cx + GR * (x * cr + py * sr), cy - GR * (py * cr - x * sr)); else { c.moveTo(cx + GR * (x * cr + py * sr), cy - GR * (py * cr - x * sr)); pen = true; }
+        }
+      }
+      for (i = 0; i < 12; i++) {
+        lo = i * 15 * Math.PI / 180; pen = false;
+        for (j = 0; j <= 180; j++) {
+          la = j * 2 * Math.PI / 180; x = Math.cos(la) * Math.sin(lo); y = Math.sin(la); z = Math.cos(la) * Math.cos(lo);
+          if (y * sn + z * ct < 0) { pen = false; continue; }
+          py = y * ct - z * sn; if (pen) c.lineTo(cx + GR * (x * cr + py * sr), cy - GR * (py * cr - x * sr)); else { c.moveTo(cx + GR * (x * cr + py * sr), cy - GR * (py * cr - x * sr)); pen = true; }
+        }
+      }
+      c.stroke();
+      c.beginPath(); c.arc(cx, cy, GR, 0, Math.PI * 2); c.strokeStyle = 'rgba(176,202,238,.2)'; c.stroke(); c.globalAlpha = 1;
+      /* the corners fall away to deep navy */
+      g = c.createRadialGradient(W / 2, HH * .46, Math.min(W, HH) * .34, W / 2, HH * .46, Math.sqrt(W * W + HH * HH) * .62);
+      g.addColorStop(0, 'rgba(6,14,28,0)'); g.addColorStop(.6, 'rgba(6,14,28,.3)'); g.addColorStop(1, 'rgba(6,14,28,.72)');
+      c.fillStyle = g; c.fillRect(0, 0, W, HH);
+      /* film grain, one device pixel fine */
+      var n = document.createElement('canvas'); n.width = n.height = 160;
+      var nc = n.getContext('2d'), im = nc.createImageData(160, 160), d = im.data, v;
+      for (i = 0; i < d.length; i += 4) { v = Math.random(); d[i] = d[i + 1] = d[i + 2] = v > .5 ? 255 : 0; d[i + 3] = Math.abs(v - .5) * (small ? 34 : 46); }
+      nc.putImageData(im, 0, 0);
+      c.setTransform(1, 0, 0, 1, 0, 0); c.fillStyle = c.createPattern(n, 'repeat'); c.fillRect(0, 0, b.width, b.height);
+      return b;
+    }
     var H = function () { return stage.offsetHeight; };
     var small0 = function () { return W <= 860; };
 
@@ -662,14 +708,11 @@
         mov[j].style.transformOrigin = (fx * dw - (dw - W) * px).toFixed(1) + 'px ' + (fy * dh - (dh - HH) * py).toFixed(1) + 'px';
       });
       var sr = stage.getBoundingClientRect(), small = W <= 860;
-      var top = head.getBoundingClientRect().bottom - sr.top + HH * .03, bot = HH - (small ? Math.max(62, HH * .105) : Math.max(96, HH * .14));
+      var top = head.getBoundingClientRect().bottom - sr.top + HH * .03, bot = HH - Math.max(62, HH * .105);
       var zone = Math.max(120, bot - top), maxW = W * .9;
-      gSheet = ctx.createLinearGradient(0, 0, W * .14, HH);
-      gSheet.addColorStop(0, '#2C456E'); gSheet.addColorStop(.5, '#1D3256'); gSheet.addColorStop(1, '#10213D');
-      gLift = ctx.createRadialGradient(W * .1, 0, 0, W * .1, 0, Math.max(W * .62, HH * .8));
-      gLift.addColorStop(0, 'rgba(132,158,198,.3)'); gLift.addColorStop(.45, 'rgba(84,114,160,.14)'); gLift.addColorStop(1, 'rgba(47,72,109,0)');
+      bgc = backdrop(small);
       gThin = ctx.createRadialGradient(0, 0, 0, 0, 0, 1);
-      gThin.addColorStop(0, 'rgba(0,0,0,' + (small0() ? .2 : .3) + ')'); gThin.addColorStop(.55, 'rgba(0,0,0,' + (small0() ? .13 : .2) + ')'); gThin.addColorStop(1, 'rgba(0,0,0,0)');
+      gThin.addColorStop(0, 'rgba(0,0,0,' + (small0() ? .16 : .2) + ')'); gThin.addColorStop(.55, 'rgba(0,0,0,' + (small0() ? .1 : .12) + ')'); gThin.addColorStop(1, 'rgba(0,0,0,0)');
       glow = { x: W / 2, y: top + zone / 2, rx: W * (small0() ? .9 : .62), ry: Math.max(zone * .78, HH * .4) };
       var mw = 360, k = mw / W, mh = Math.max(40, Math.round(HH * k));
       var off = document.createElement('canvas'); off.width = mw; off.height = mh;
@@ -718,8 +761,9 @@
       var small = W <= 860, i, l;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.save(); ctx.beginPath(); ctx.rect(0, y0, W, HH - y0 + 1); ctx.clip();
-      ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = small ? .93 : .98; ctx.fillStyle = gSheet || navy; ctx.fillRect(0, 0, W, HH); ctx.globalAlpha = 1;
-      if (gLift) { ctx.fillStyle = gLift; ctx.fillRect(0, 0, W, HH); }
+      ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = small ? .94 : .98;
+      if (bgc) ctx.drawImage(bgc, 0, 0, W, HH); else { ctx.fillStyle = navy; ctx.fillRect(0, 0, W, HH); }
+      ctx.globalAlpha = 1;
       if (gThin) { ctx.globalCompositeOperation = 'destination-out'; ctx.translate(glow.x, glow.y + dy); ctx.scale(glow.rx, glow.ry); ctx.fillStyle = gThin; ctx.fillRect(-1, -1, 2, 2); }
       ctx.restore(); ctx.globalCompositeOperation = 'source-over';
       ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic'; ctx.lineJoin = 'round';
@@ -785,9 +829,7 @@
         }
       }
       var t = w > .5 ? i + 1 : i;
-      if (t !== tick) { tick = t; ticks.forEach(function (li, q) { li.classList.toggle('is-on', q === t); }); runItems.forEach(function (el) { el.classList.toggle('is-on', +el.getAttribute('data-i') === t); }); }
-      var ro = Math.round((w > 0 ? clamp((w - .55) / .45, 0, 1) : 1 - clamp((z - .08) / .18, 0, 1)) * 100) / 100;
-      if (ro !== runOp) { runOp = ro; run.style.opacity = ro; run.style.visibility = ro ? 'visible' : 'hidden'; }
+      if (t !== tick) { tick = t; ticks.forEach(function (li, q) { li.classList.toggle('is-on', q === t); }); }
       ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, cv.width, cv.height);
       if (w > 0) paint(i + 1, 1, HH * (1 - w), (1 - w) * HH * .07, 1);
       else if (z < 1) paint(i, Math.pow(lay[i] ? lay[i].S : 30, Math.pow(z, 1.35)), 0, 0, Math.max(0, 1 - z * 3.2));
