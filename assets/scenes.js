@@ -653,9 +653,9 @@
       var top = head.getBoundingClientRect().bottom - sr.top + HH * .03, bot = HH - Math.max(62, HH * .105);
       var zone = Math.max(120, bot - top), maxW = W * .9;
       gSheet = ctx.createLinearGradient(0, 0, W * .14, HH);
-      gSheet.addColorStop(0, '#0E2342'); gSheet.addColorStop(.46, '#0A1A30'); gSheet.addColorStop(1, '#060F1F');
+      gSheet.addColorStop(0, '#2C456E'); gSheet.addColorStop(.5, '#1D3256'); gSheet.addColorStop(1, '#10213D');
       gLift = ctx.createRadialGradient(W * .1, 0, 0, W * .1, 0, Math.max(W * .62, HH * .8));
-      gLift.addColorStop(0, 'rgba(74,104,150,.34)'); gLift.addColorStop(.45, 'rgba(47,72,109,.16)'); gLift.addColorStop(1, 'rgba(47,72,109,0)');
+      gLift.addColorStop(0, 'rgba(132,158,198,.3)'); gLift.addColorStop(.45, 'rgba(84,114,160,.14)'); gLift.addColorStop(1, 'rgba(47,72,109,0)');
       gThin = ctx.createRadialGradient(0, 0, 0, 0, 0, 1);
       gThin.addColorStop(0, 'rgba(0,0,0,' + (small0() ? .15 : .19) + ')'); gThin.addColorStop(.52, 'rgba(0,0,0,' + (small0() ? .09 : .11) + ')'); gThin.addColorStop(1, 'rgba(0,0,0,0)');
       glow = { x: W / 2, y: top + zone / 2, rx: W * (small0() ? .9 : .62), ry: Math.max(zone * .78, HH * .4) };
