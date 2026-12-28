@@ -302,3 +302,113 @@
   window.addEventListener('resize', function () { if (menuOpen && !phone()) close(false); });
   window.addEventListener('pageshow', function (e) { if (e.persisted) close(false); });
 })();
+
+/* >>> floating-header */
+/* ── the floating header ──
+   Adds the glass behind the capsule and the logo, the highlight that slides between
+   the tabs, and tells the header whether the page behind it is light or dark, so the glass stays readable. */
+(function () {
+  'use strict';
+  var d = document;
+  function go() {
+    var nav = d.getElementById('navbar'); if (!nav) return;
+    var glass = function (box) { if (!box || box.querySelector(':scope > .hd-glass')) return; var g = d.createElement('i'); g.className = 'hd-glass'; g.setAttribute('aria-hidden', 'true'); box.appendChild(g); };
+    glass(nav.querySelector('.tn-links')); glass(nav.querySelector('.tn-side')); glass(nav.querySelector('.tn-logo'));
+
+    /* the soft highlight in the capsule: rests on the page you are on, slides to the tab under the cursor, and
+       stays on a tab while its scene is open */
+    var box = nav.querySelector('.tn-links');
+    if (box) {
+      var hl = d.createElement('i'); hl.className = 'hd-hl'; hl.setAttribute('aria-hidden', 'true'); box.appendChild(hl);
+      var hov = null;
+      var put = function (a) {
+        if (!a || !a.offsetParent) { hl.style.opacity = '0'; return; }
+        var b = box.getBoundingClientRect(), r = a.getBoundingClientRect();
+        hl.style.setProperty('--hx', (r.left - b.left).toFixed(1) + 'px'); hl.style.setProperty('--hw', r.width.toFixed(1) + 'px'); hl.style.opacity = '1';
+      };
+      var sync = function () {
+        var o = box.querySelector('.dd-panel.open');
+        put(o ? o.parentNode.querySelector('.nav-link') : (hov || box.querySelector('.nav-link[aria-current]')));
+      };
+      [].slice.call(box.querySelectorAll('.nav-link')).forEach(function (a) {
+        a.addEventListener('mouseenter', function () { hov = a; put(a); });
+        a.addEventListener('focus', function () { hov = a; put(a); });
+        a.addEventListener('blur', function () { if (hov === a) hov = null; sync(); });
+      });
+      box.addEventListener('mouseleave', function () { hov = null; sync(); });
+      if (window.MutationObserver) new MutationObserver(sync).observe(nav, { attributes: true, attributeFilter: ['class'] });
+      window.addEventListener('resize', sync, { passive: true });
+      window.addEventListener('load', sync);
+      if (d.fonts && d.fonts.ready) d.fonts.ready.then(sync);
+      sync();
+      requestAnimationFrame(function () { requestAnimationFrame(function () { hl.classList.add('is-on'); }); });
+    }
+
+    /* phone menu: a touch on the dimmed page around the sheet closes it, and that touch does nothing else */
+    var eat = 0;
+    d.addEventListener('pointerdown', function (e) {
+      var m = d.getElementById('tn-menu'); if (!m || !m.classList.contains('is-open') || m.contains(e.target)) return;
+      var x = m.querySelector('.tnm-x'); if (!x) return;
+      eat = Date.now(); x.click();
+    }, true);
+    d.addEventListener('click', function (e) {
+      if (!eat || Date.now() - eat > 700) return;
+      var m = d.getElementById('tn-menu'); if (m && m.contains(e.target)) return;
+      eat = 0; e.preventDefault(); e.stopPropagation();
+    }, true);
+
+    /* light or dark behind the logo. Each block of the page has one ground, read from its own colour; the few
+       blocks that are film on a pale ground say so here, and so do the dark pictures inside pale blocks.
+       Where blocks overlap, the later one is the one on top (it slides over the one before). */
+    var logo = nav.querySelector('.tn-logo');
+    var SET = { pathways: 'dark' }, PARTS = { '.rv-bg': 'dark', '.fq-ph': 'dark', '.dh-side': 'light' };
+    var lum = function (c) { var m = /rgba?\(([^)]+)\)/.exec(c || ''); if (!m) return -1; var p = m[1].split(',').map(parseFloat); if (p.length > 3 && p[3] < .5) return -1; return (.2126 * p[0] + .7152 * p[1] + .0722 * p[2]) / 255; };
+    /* the ground an element really shows: its own colour, or the first solid one behind it */
+    var ground = function (e) { for (; e && e.nodeType === 1; e = e.parentNode) { var l = lum(getComputedStyle(e).backgroundColor); if (l >= 0) return l; } return 1; };
+    var blocks = [], parts = [], pageTone = 'light';
+    var collect = function () {
+      pageTone = ground(d.body) > .62 ? 'light' : 'dark';
+      blocks = [].slice.call(d.querySelectorAll('section, footer')).filter(function (e) { return !(e.parentNode.closest && e.parentNode.closest('section, footer')) && e.offsetHeight > 40; });
+      blocks.forEach(function (e) {
+        e._tone = e.getAttribute('data-tone') || SET[e.id] || (ground(e) > .62 ? 'light' : 'dark');
+      });
+      parts = [];
+      Object.keys(PARTS).forEach(function (sel) { [].slice.call(d.querySelectorAll(sel)).forEach(function (e) { var own = e.closest('section, footer'); parts.push({ el: e, tone: PARTS[sel], at: own ? blocks.indexOf(own) : -1 }); }); });
+    };
+    /* a part that opens through a growing circle only counts once the circle has reached the logo */
+    var shown = function (e, px, py) {
+      /* the centre can be written in pixels or as a share of the part's own size (the phone hero uses shares) */
+      var c = getComputedStyle(e).clipPath || '', m = /^circle\(([\d.]+)(px|%) at ([\d.-]+)(px|%) ([\d.-]+)(px|%)\)/.exec(c);
+      if (!m) return true;
+      var w = e.offsetWidth, h = e.offsetHeight;
+      var r = parseFloat(m[1]) * (m[2] === '%' ? Math.sqrt(w * w + h * h) / Math.SQRT2 / 100 : 1);
+      var cx = parseFloat(m[3]) * (m[4] === '%' ? w / 100 : 1), cy = parseFloat(m[5]) * (m[6] === '%' ? h / 100 : 1);
+      var dx = px - cx, dy = py - cy;
+      return Math.sqrt(dx * dx + dy * dy) < r;
+    };
+    var over = nav.classList.contains('tn-over');
+    var at = function (y) { var best = -1, i, q; for (i = 0; i < blocks.length; i++) { q = blocks[i].getBoundingClientRect(); if (q.top <= y && q.bottom > y) best = i; } return best; };
+    var sample = function () {
+      var r = logo ? logo.getBoundingClientRect() : { left: 20, width: 80 };
+      var x = r.left + r.width / 2, y = Math.round(nav.offsetHeight / 2), best = at(y), i, q;
+      /* nothing behind the header itself: on a page whose opening picture runs up behind it, that picture's
+         block is the one just below; on any other page it is the page's own ground */
+      if (best < 0 && over) best = at(nav.offsetHeight + 4);
+      /* a part counts unless a later block has slid over the block it belongs to */
+      for (i = 0; i < parts.length; i++) { if (parts[i].at < best) continue; q = parts[i].el.getBoundingClientRect(); if (q.width && q.top <= y && q.bottom > y && q.left <= x && q.right > x && shown(parts[i].el, x - q.left, y - q.top)) return parts[i].tone; }
+      return best < 0 ? pageTone : blocks[best]._tone;
+    };
+    var cur = '', last = 0, timer = 0;
+    var read = function () { last = Date.now(); var t = sample(); if (t !== cur) { cur = t; nav.setAttribute('data-tone', t); } };
+    var on = function () {
+      if (Date.now() - last > 110) requestAnimationFrame(read);
+      clearTimeout(timer); timer = setTimeout(read, 140);
+    };
+    collect(); read();
+    window.addEventListener('scroll', on, { passive: true });
+    window.addEventListener('resize', function () { collect(); on(); }, { passive: true });
+    window.addEventListener('load', function () { setTimeout(function () { collect(); read(); }, 600); });
+  }
+  if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', go); else go();
+})();
+/* <<< floating-header */

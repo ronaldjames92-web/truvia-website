@@ -62,3 +62,9 @@ html.jn-measure .jn>.jn-s{position:relative;top:auto;}
 /* an object that rides on the top edge of the incoming section, across the join */
 .jn-carry{display:none;}
 .jn>.jn-carry{display:block;position:absolute;z-index:2;top:0;pointer-events:none;height:auto;max-width:none;}
+
+/* >>> floating-header */
+/* while the next section slides over a held one, the held one darkens right up to the top of the screen, so no
+   paler strip is left behind the header */
+html.tn-js .jn-s>.jn-dim{height:calc(var(--jc) + var(--jn-nav));}
+/* <<< floating-header */

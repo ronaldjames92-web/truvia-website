@@ -875,3 +875,28 @@ html.jn-on #contact{border-radius:34px 34px 0 0;margin-top:-34px;}
   html.jn-on #rail,html.jn-on #testi-section,html.jn-on #faq{border-radius:24px 24px 0 0;}
   html.jn-on #contact{border-radius:24px 24px 0 0;margin-top:-24px;}
 }
+
+/* >>> floating-header */
+/* ── the held scenes run up behind the header (laptop; on phones the header slides away instead) ──
+   Each full-screen scene used to start under the bar, which left a band of flat colour behind it. Their pictures
+   and films now reach the top of the screen; nothing inside a scene moves. A scene still cuts off anything
+   that reaches past its sides, so the page never gains a sideways scroll. */
+@media(min-width:861px){
+  html.tn-js .pf3.is-js .pf3-stage{overflow:clip visible;clip-path:inset(calc(-1*var(--tnh)) 0 0 0);}
+  html.tn-js .pf3.is-js .pf3-film,html.tn-js .pf3.is-js .pf3-shade,html.tn-js .pf3.is-js .pf3-in>.pf3-doors{top:calc(-1*var(--tnh));}
+  html.tn-js .pw.is-js .pw-p{overflow:clip visible;clip-path:inset(calc(-1*var(--tnh)) 0 0 0);}
+  html.tn-js .pw.is-js .pw-vid{top:calc(-1*var(--tnh));}
+  html.tn-js .hw.is-js .hw-air{top:calc(-1*var(--tnh));}
+}
+/* the destination scene is drawn to the stage's own size, so it keeps its box: its top melts into the navy
+   above it instead of ending on a line */
+html.tn-js .lf.is-js .lf-stage{overflow:clip visible;clip-path:inset(calc(-1*var(--tnh)) 0 0 0);}
+html.tn-js .lf.is-js .lf-stage::before{content:"";position:absolute;z-index:4;left:0;right:0;top:calc(-1*var(--tnh));height:calc(var(--tnh) + 150px);pointer-events:none;
+  background:linear-gradient(180deg,var(--tv-navy) 0,var(--tv-navy) var(--tnh),rgba(10,26,48,.72) calc(var(--tnh) + 34px),rgba(10,26,48,.3) calc(var(--tnh) + 88px),rgba(10,26,48,0) 100%);}
+/* visa pages: the film beside each visa's details holds from the very top of the screen, behind the header,
+   instead of stopping under it; its place name moves down to stay clear of the header's pieces */
+@media(min-width:861px){
+  html.tn-js .vp{--navh:0px;}
+  html.tn-js .vp-film .pw-loc{top:calc(28px + var(--tnh,68px));}
+}
+/* <<< floating-header */
