@@ -4,6 +4,20 @@
    3. On phones the menu is one full navy screen, built from the links already in the page. */
 (function () {
   'use strict';
+  /* tn-resize-guard — phones: the browser's address bar slides away and back as the page is scrolled, and each time
+     the browser reports a "resize" although only the height changed. Every scene on the site then measured and drew
+     itself again in the middle of the scroll, which cost frames. Nothing on these pages depends on that height (the
+     scenes are sized in screen units that do not move with the bar), so on a phone a resize that leaves the width
+     as it was stops here. Turning the phone changes the width and goes through as before. This file is the first
+     script on every page, so this listener runs before all the others. */
+  (function () {
+    var w = window.innerWidth, touch = !!(window.matchMedia && window.matchMedia('(hover: none) and (pointer: coarse)').matches);
+    window.addEventListener('resize', function (e) {
+      var nw = window.innerWidth;
+      if (touch && nw === w && nw <= 860 && e.isTrusted) { e.stopImmediatePropagation(); return; }
+      w = nw;
+    }, true);
+  })();
   var d = document, root = d.documentElement, nav = d.getElementById('navbar');
   if (!nav || !nav.classList.contains('tn')) return;
   var mq = function (q) { return !!(window.matchMedia && window.matchMedia(q).matches); };

@@ -80,8 +80,18 @@
 
     /* a closed door is one share of the row (the column, on a phone) and the open one N shares; the words inside
        keep the open door's full size, so nothing re-wraps while a door moves */
+    /* phones: the stage is as tall as the screen with the address bar away. The strip that the bar covers while it
+       shows belongs to the last door, below its name, so every name and every proof stays clear of the bar */
+    var spare = function () {
+      if (!small) return 0;
+      var t = document.createElement('i'); t.style.cssText = 'position:absolute;visibility:hidden;width:0;height:100vh;height:calc(100lvh - 100svh)';
+      stage.appendChild(t); var h = t.offsetHeight; stage.removeChild(t);
+      return h > 0 && h < 200 ? h : 0;
+    };
     var size = function () {
-      var total = small ? wrap.clientHeight : wrap.clientWidth; if (!total) return;
+      var G = spare();
+      doors[last].style.flexBasis = G + 'px';
+      var total = (small ? wrap.clientHeight : wrap.clientWidth) - G; if (!(total > 0)) return;
       N = small ? Math.max(4, total / 70 - 2) : 6;
       wrap.style.setProperty('--cw', (total / (N + 2)).toFixed(1) + 'px');
       wrap.style.setProperty('--ow', (total * N / (N + 2)).toFixed(1) + 'px');
@@ -120,7 +130,8 @@
     };
     var o = { p: 0 };
     prog = g.to(o, { p: 1, ease: 'none', onUpdate: function () { p = o.p; apply(); },
-      scrollTrigger: { trigger: hold, start: function () { return 'top ' + (parseFloat(getComputedStyle(stage).top) || 0) + 'px'; }, end: 'bottom bottom', scrub: .3, invalidateOnRefresh: true } });
+      scrollTrigger: { trigger: hold, start: function () { return 'top ' + (parseFloat(getComputedStyle(stage).top) || 0) + 'px'; },
+        end: function () { return '+=' + Math.max(1, hold.offsetHeight - stage.offsetHeight); }, scrub: .3, invalidateOnRefresh: true } });
 
     /* the film: loaded ahead, playing only while the stage is seen */
     var v = $('video', film), conn = navigator.connection || {}, loaded = false, inView = false;
@@ -182,7 +193,8 @@
     var rest = function () { return mq('(max-width: 860px)') ? 0 : NAV; };
     /* the lighter film on phones and on a connection the browser reports as slow */
     var conn = navigator.connection || {}, slow = /(^|-)[23]g$/.test(conn.effectiveType || '') || (conn.downlink > 0 && conn.downlink < 4);
-    var small = mq('(max-width: 860px)') || slow, save = !!conn.saveData,
+    var phone = mq('(max-width: 860px)'), tall = phone && mq('(orientation: portrait)');
+    var small = phone || slow, save = !!conn.saveData,
         vids = ps.map(function (p) { return $('.pw-v', p); }), ready = [],
         inView = false, entered = false, pos = 0;
     var load = function (i) {
@@ -195,7 +207,8 @@
       /* once this film is running, fetch the next one, so it is ready before its panel arrives */
       v.addEventListener('playing', function () { if (i + 1 < n) load(i + 1); });
       v.preload = 'auto';
-      v.src = v.getAttribute(small ? 'data-src-s' : 'data-src');
+      /* a phone held upright gets the film cut tall for it, so the city fills the whole screen sharply */
+      v.src = (tall && v.getAttribute('data-src-m')) || v.getAttribute(small ? 'data-src-s' : 'data-src');
       v.load();
     };
     var play = function (i, yes) {
@@ -205,7 +218,10 @@
     };
     var sync = function () {
       for (var i = 0; i < n; i++) {
-        play(i, inView && pos > i - .6 && pos < i + .45);        // one film runs at a time: two at once made the scroll stutter
+        /* one film runs at a time: two at once made the scroll stutter. On a phone a film starts only once its panel has
+           all but arrived (its still is the film's own first frame, so nothing is seen to change): starting a film is
+           the heaviest thing a phone does here, and it must not fall in the middle of the slide */
+        play(i, inView && pos > i - (phone ? .12 : .6) && pos < i + (phone ? .5 : .45));
         if (inView && pos > i - 1.4 && pos < i + 1.2) load(i);   // the film in view and the next one, never the whole set at once
         var isIn = i === 0 ? entered : pos > i - .4;
         if (ps[i].classList.contains('is-in') !== isIn) { ps[i].classList.toggle('is-in', isIn); }
@@ -306,6 +322,8 @@
        number makes. Each digit is placed where the real digit sits, measured from the page */
     var NS = 'http://www.w3.org/2000/svg';
     function veils() {
+      /* phones: how tall each panel's words are, so the number and the shading sit just above them (scenes.css) */
+      ps.forEach(function (p) { var c = p.querySelector('.pw-copy'); if (c && c.offsetHeight) p.style.setProperty('--ch', c.offsetHeight + 'px'); });
       ps.forEach(function (p, k) {
         var no = p.querySelector('.pw-no'), art = p.querySelector('.pw-art'); if (!no || !art) return;
         var old = no.querySelector('.pwx-veil'); if (old) no.removeChild(old);
@@ -332,9 +350,22 @@
       ps.forEach(function (p, i) {
         var open = i === 0 ? open0 : pos > i - .1, near = Math.abs(pos - i) < 1.6;
         if (p.classList.contains('pwx-open') !== open) p.classList.toggle('pwx-open', open);
+        if (touchy) return;   // phones: see ready() below
         if (p.classList.contains('pwx-near') !== near) p.classList.toggle('pwx-near', near);
       });
     }
+    /* phones: a dark sheet is a large drawing, and drawing one in the middle of a slide costs frames. The sheets of the
+       panel in view and its neighbours are made ready while the page rests; a panel reached in one long flick simply
+       arrives without its sheet */
+    var touchy = mq('(max-width: 860px)'), tReady = 0;
+    function ready() {
+      var r = stack.getBoundingClientRect(), h = window.innerHeight, close = r.top < h * 2.5 && r.bottom > -h, pos = P.pos();
+      ps.forEach(function (p, i) {
+        var near = close && Math.abs(pos - i) < 1.6;
+        if (p.classList.contains('pwx-near') !== near) p.classList.toggle('pwx-near', near);
+      });
+    }
+    if (touchy) { window.addEventListener('scroll', function () { clearTimeout(tReady); tReady = setTimeout(ready, 180); }, { passive: true }); setTimeout(ready, 400); }
 
     /* 2 · the visa's name, line by line. Lines are measured again when the width changes */
     var heads = ps.map(function (p) { return p.querySelector('.pw-copy h3'); }), splits = [], lastW = 0;
@@ -352,7 +383,11 @@
       sec.classList.add('pwx-split');
     }
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { split(); veils(); }); else { split(); veils(); }
-    var tR = 0; window.addEventListener('resize', function () { clearTimeout(tR); tR = setTimeout(function () { split(); veils(); }, 200); });
+    var tR = 0, vW = window.innerWidth;
+    window.addEventListener('resize', function () {
+      if (window.innerWidth === vW) return;     // a phone's address bar sliding away changes only the height: nothing to re-make
+      clearTimeout(tR); tR = setTimeout(function () { vW = window.innerWidth; split(); veils(); }, 200);
+    });
 
     /* 3 · the hour in each city, now */
     var ZONE = { 'New South Wales': 'Australia/Sydney', 'Victoria': 'Australia/Melbourne', 'Western Australia': 'Australia/Perth', 'Queensland': 'Australia/Brisbane' };
@@ -494,7 +529,24 @@
         var s = steps[Math.max(k, 0)];
         g.to(list, { scrollLeft: Math.max(0, s.offsetLeft - list.offsetLeft + s.offsetWidth / 2 - list.clientWidth / 2), duration: .7, ease: 'power3.out', overwrite: true });
       };
-      /* held with its lower edge on the contact bar; a scene shorter than the screen sits just under the menu */
+      /* where the scene rests: just under the menu, or higher when it is taller than the room under the menu */
+      var rest = function () { return Math.min(NAV, room() - pinEl.offsetHeight); };
+      if (window.CSS && CSS.supports && CSS.supports('overflow', 'clip')) {
+        /* held by the browser itself, like the opening scene: it sticks inside a holder taller than it by the length
+           of the hold. A scene held by a script arrives a frame late on a phone, which showed as a jolt */
+        var box = document.createElement('div'); box.className = 'hw-hold';
+        pinEl.parentNode.insertBefore(box, pinEl); box.appendChild(pinEl); r.classList.add('is-stick');
+        var place = function () { pinEl.style.top = rest() + 'px'; };
+        place(); ST.addEventListener('refreshInit', place);
+        ST.create({ trigger: box, start: function () { return 'top ' + rest() + 'px'; },
+          end: function () { return '+=' + Math.max(1, box.offsetHeight - pinEl.offsetHeight); }, scrub: .5, animation: tl, invalidateOnRefresh: true });
+        return function () {
+          ST.removeEventListener('refreshInit', layout); ST.removeEventListener('refreshInit', place); onStep = null;
+          box.parentNode.insertBefore(pinEl, box); box.parentNode.removeChild(box); pinEl.style.top = '';
+          r.classList.remove('is-held', 'is-tight', 'is-stick'); list.scrollLeft = 0;
+        };
+      }
+      /* older phones: held by the script, with its lower edge on the foot of the screen */
       var from = function () {
         var box = /pin-spacer/.test(pinEl.parentNode.className) ? pinEl.parentNode : pinEl;
         return Math.round(box.getBoundingClientRect().top + (window.pageYOffset || 0) - Math.min(NAV, room() - pinEl.offsetHeight));

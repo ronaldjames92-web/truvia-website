@@ -174,7 +174,10 @@
 }
 @media (max-width:860px){
   /* mobile.js gives every section 22px side padding on phones: text keeps it, the rail breaks out to the screen edges */
-  .rk{--pad:0px;--gh:clamp(250px,40vh,330px);--gh:clamp(250px,40svh,330px);--railY:6px;--al:0;--oy:.25;--wy:.215;padding:40px 22px 32px;display:flex;flex-direction:column;}
+  /* the scene fills the tallest screen the phone can show (address bar away), so the next scene never shows under it:
+     the row of objects takes whatever height the heading and the words leave, and any spare room is shared out */
+  .rk{--pad:0px;--gh:clamp(250px,calc((100vh - 415px)/1.02),390px);--gh:clamp(250px,calc((100lvh - 415px)/1.02),390px);--railY:6px;--al:0;--oy:.25;--wy:.215;
+    padding:40px 22px 32px;display:flex;flex-direction:column;justify-content:space-between;min-height:100vh;min-height:100lvh;}
   .rk.js .rk-a::after{display:none;}
   .rk .rk-hang img{filter:drop-shadow(0 1px 2px rgba(10,26,48,.34)) drop-shadow(0 12px 14px rgba(10,26,48,.2));}
   .rk-h{font-size:clamp(28px,8.4vw,40px);}

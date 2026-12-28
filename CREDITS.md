@@ -53,6 +53,9 @@ computers (`-hi`, 1440p where the source is 4K, otherwise 1080p) and a 720p file
 `uploads/video/`; the still shown before the film starts is its own first frame
 (`uploads/scenes/pw-<number>-*.webp`). Nothing here is AI-generated.
 
+The five visa panel films also have a tall version for phones held upright (`uploads/video/pw-<number>-m.mp4`, with a still
+`uploads/scenes/pw-<number>-m.jpg`). Each is an upright crop of the same film listed below (same source, same licence), not a new film.
+
 | Used for | File(s) in the site | Source | Licence |
 |---|---|---|---|
 | Subclass 189: ferries crossing Sydney Harbour in front of the Opera House (4K source); the same film also plays inside the giant TRUVIA word in the home page footer | `uploads/video/pw-189-*.mp4` | Pixabay, video 13698 by pascalbeckmann — https://pixabay.com/videos/sydney-harbor-sydney-opera-house-13698/ | Pixabay Content Licence — https://pixabay.com/service/license-summary/ |

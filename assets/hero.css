@@ -200,7 +200,8 @@
 @media (max-width:860px){
   section#dhero.dh{
     --pad:22px;
-    --mh:clamp(290px,48vh,450px);--mh:clamp(290px,48svh,450px);
+    /* the photograph takes what the words and buttons under it leave, so both buttons are on the first screen of a short phone too */
+    --mh:clamp(290px,48vh,450px);--mh:clamp(200px,min(48svh,calc(100svh - 366px)),450px);
     height:auto;min-height:0;max-height:none;padding:0 !important;
     grid-template-columns:minmax(0,1fr);grid-template-rows:auto;
     grid-template-areas:"stage" "head" "bar" "cta" "side";
@@ -225,14 +226,18 @@
   .dh-copy{display:contents;}
   .dh-head{grid-area:head;position:relative;z-index:5;margin-top:-52px;padding:0 var(--pad);}
   .dh-h1{font-size:clamp(28px,8.4vw,40px);max-width:none;}
-  .dh-cta{grid-area:cta;position:relative;z-index:5;padding:20px var(--pad) 0;}
+  .dh-cta{grid-area:cta;position:relative;z-index:5;padding:clamp(16px,3.3svh,26px) var(--pad) 0;}
   .dh-subs{margin-top:0;}
   .dh-sub{font-size:15.5px;max-width:none;}
-  .dh-btns{margin-top:18px;flex-wrap:nowrap;gap:8px;}
-  .dh-btn{flex:1 1 auto;min-width:0;height:46px;padding:0 12px;border-radius:9px;font-size:13px;gap:6px;}
+  /* the two buttons are only as wide as their words and sit side by side at the left, like on a computer;
+     the finger still gets a 48px target (::after) */
+  .dh-btns{margin-top:clamp(16px,3.1svh,24px);flex-wrap:nowrap;gap:10px;justify-content:flex-start;}
+  .dh-btn{position:relative;flex:0 1 auto;min-width:0;height:40px;padding:0 16px;border-radius:8px;font-size:12.5px;letter-spacing:.005em;gap:7px;white-space:nowrap;}
+  .dh-btn::after{content:"";position:absolute;left:0;right:0;top:-4px;bottom:-4px;}
+  .dh-btn-1 svg{width:13px;height:13px;}
   .dh-btn-1{box-shadow:0 10px 22px -12px rgba(0,0,0,.6);}
   .dh-btn-2{border-width:1px;}
-  .dh-bar{grid-area:bar;padding:20px var(--pad) 0;gap:0;}
+  .dh-bar{grid-area:bar;padding:clamp(16px,3.3svh,26px) var(--pad) 0;gap:0;}
   .dh-tabs{flex:1;gap:12px;}
   .dh-tab{flex:1 1 0;min-width:0;font-size:13px;white-space:nowrap;}
   .dh-tab em{margin-right:6px;}
@@ -251,26 +256,41 @@
   .dh.is-held .dh-through{display:none;}
   .dh.is-held .dh-cta{padding-bottom:18px;}
   .dh.is-held .dh-side{position:absolute;grid-area:1/1/-1/-1;align-self:stretch;justify-self:stretch;inset:calc(-1*var(--tnh,68px)) 0 0 0;z-index:10;width:auto;
-    padding:calc(var(--vt,0px) + var(--tnh,68px) + 20px) var(--pad) calc(var(--vb,0px) + 28px);align-content:center;
+    padding:calc(var(--vt,0px) + var(--tnh,68px) + 20px) var(--pad) calc(var(--vb,0px) + 30px);align-content:end;
     background-color:#2F486D;background-image:var(--tv-mid);background-size:240px 240px,auto,auto;
     clip-path:circle(var(--r,0px) at var(--lx,50%) var(--ly,40%));
     /* its own layer: the opening then only changes the layer's outline, the sheet is not drawn again on every frame */
     transform:translateZ(0);will-change:clip-path;}
-  .dh.is-held .dh-list{align-self:center;}
-  .dh.is-held .dh-list-t{margin:0 0 clamp(18px,3.4vh,30px);max-width:7.4em;color:#fff;font-family:var(--tv-display);font-weight:400;
-    font-size:clamp(38px,11.8vw,56px);line-height:.96;letter-spacing:.012em;}
-  .dh.is-held .dh-row{color:#fff;border-top-color:rgba(255,255,255,.24);padding:clamp(14px,2.5vh,22px) 0;font-size:17px;}
-  .dh.is-held .dh-row:last-child{border-bottom:1px solid rgba(255,255,255,.24);}
-  .dh.is-held .dh-row b{color:var(--tv-gold-l);flex-basis:74px;font-size:clamp(30px,9vw,38px);}
+  /* behind the list: the destination's own photograph, toned into the same blue and fading out towards the list,
+     so the sheet is a place and not a flat colour. It is drawn once into the sheet's layer; nothing here repaints */
+  .dh.is-held .dh-side::before{content:"";position:absolute;left:0;right:0;top:0;height:66%;pointer-events:none;
+    background-color:#4A6A9A;background-size:cover;background-position:var(--px,50%) 38%;background-repeat:no-repeat;background-blend-mode:multiply;opacity:.92;
+    -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 34%,rgba(0,0,0,.55) 66%,transparent 100%);mask-image:linear-gradient(180deg,#000 0%,#000 34%,rgba(0,0,0,.55) 66%,transparent 100%);
+    transform:scale(var(--ps,1));transform-origin:50% 30%;}
+  #dhero.is-held[data-dest="au"] .dh-side::before{background-image:url(../uploads/hero/au-bg-1200.webp);--px:34%;}
+  #dhero.is-held[data-dest="ca"] .dh-side::before{background-image:url(../uploads/hero/ca-bg-1200.webp);--px:38%;}
+  #dhero.is-held[data-dest="nz"] .dh-side::before{background-image:url(../uploads/hero/nz-akl-bg-1200.webp);--px:45%;}
+  /* the list itself is the same small, quiet list as on a computer, set at the foot of the screen where the thumb is */
+  .dh.is-held .dh-list{position:relative;z-index:1;align-self:end;}
+  .dh.is-held .dh-list-t{margin:0 0 12px;max-width:none;color:var(--tv-gold-l);font-family:var(--tv-body);font-weight:600;
+    font-size:11px;line-height:1.3;letter-spacing:.16em;text-transform:uppercase;}
+  .dh.is-held .dh-row{color:#fff;border-top-color:rgba(255,255,255,.22);padding:14px 0;font-size:15px;gap:12px;}
+  .dh.is-held .dh-row:last-child{border-bottom:1px solid rgba(255,255,255,.22);}
+  .dh.is-held .dh-row b{color:var(--tv-gold-l);flex-basis:52px;font-size:24px;}
+  .dh.is-held .dh-row svg{width:13px;height:13px;}
+  /* the hold is the browser's own: the scene sticks inside a holder that is taller than it by the length of the hold
+     (hero.js sets where it sticks). A script-held scene arrives a frame late on a phone, which showed as a jolt */
+  .dh-hold::after{content:"";display:block;height:70vh;height:70svh;pointer-events:none;}
+  .dh-hold>section#dhero.dh.is-held{position:sticky;}
   .dh.is-held .dh-row svg{opacity:.9;}
   .dh.is-held .dh-side a:focus-visible{outline-color:var(--tv-gold-l);}
 }
-@media (max-width:400px){
+@media (max-width:376px){
   .dh-btn-1 svg{display:none;}
 }
 @media (max-width:360px){
   .dh-tab em{display:none;}
-  .dh-btn{font-size:13.5px;}
+  .dh-btn{padding:0 12px;font-size:12px;}
 }
 
 @media (prefers-reduced-motion:reduce){

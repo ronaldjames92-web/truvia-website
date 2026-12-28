@@ -320,7 +320,12 @@
         .to(leavesB, { scale: 2.4, xPercent: -50, yPercent: -30, opacity: 0, duration: 0.46, ease: 'power1.in' }, 0)
         .to(all('.dh-head,.dh-cta,.dh-bar,.dh-place'), { opacity: 0, y: -18, duration: 0.22 }, 0.28)
         .to(words, { opacity: 0, duration: 0.26 }, 0.3)
-        .fromTo(side, { '--r': '0px' }, { '--r': function () { return (through._R || 1200) + 'px'; }, duration: 0.48, ease: 'power2.in' }, 0.46);
+        .fromTo(side, { '--r': '0px' }, { '--r': function () { return (through._R || 1200) + 'px'; }, duration: 0.48, ease: 'power2.in' }, 0.46)
+        // behind the list the place settles back as the opening spreads, and the list arrives line by line
+        .fromTo(side, { '--ps': 1.16 }, { '--ps': 1, duration: 0.5, ease: 'power1.out' }, 0.46);
+      all('.dh-list').forEach(function (l) {
+        t.fromTo(l.querySelectorAll('.dh-list-t,.dh-row'), { y: 26, opacity: 0 }, { y: 0, opacity: 1, duration: 0.2, ease: 'power2.out', stagger: 0.025 }, 0.66);
+      });
     });
 
     // a phone held sideways: no room to hold the scene — a short push while it scrolls away
@@ -386,22 +391,31 @@
   if (!still && ScrollTrigger && side && through) gsap.matchMedia().add(HELD, function () {
     root.classList.add('is-held');
     var cta = root.querySelector('.dh-cta');
-    var from = function () {
-      var box = root.parentNode && /pin-spacer/.test(root.parentNode.className) ? root.parentNode : root;
-      var bar = document.getElementById('mbar'), nav = T.navH ? T.navH() : 0;
-      var seen = window.innerHeight - (bar ? bar.offsetHeight : 0);                       // screen above the contact bar
+    // The hold is the browser's own: the scene sticks inside a holder that is taller than it by the length of the
+    // hold (hero.css). A phone scrolls on its own thread, so a scene held by a script arrives a frame late there,
+    // which showed as a jolt where the hold begins and ends. Only the camera move is still tied to the scroll.
+    var box = document.createElement('div'); box.className = 'dh-hold';
+    root.parentNode.insertBefore(box, root); box.appendChild(root);
+    var mine = hold = { start: 0, end: 0 };
+    var measure = function () {
+      var nav = T.navH ? T.navH() : 0, seen = window.innerHeight;
       var top = Math.round(box.getBoundingClientRect().top + (window.pageYOffset || 0));
       var need = cta ? Math.min(root.offsetHeight, cta.offsetTop + cta.offsetHeight) : root.offsetHeight;   // down to the buttons
       var at = Math.max(0, top + need - seen);
+      root.style.top = (top - at) + 'px';                                                 // where the scene sticks
       // the list is kept inside the part of the scene that shows: clear of what is above the screen and under the bar
       side.style.setProperty('--vt', Math.max(0, at - top + nav) + 'px');
       side.style.setProperty('--vb', Math.max(0, top - at + root.offsetHeight - seen) + 'px');
-      return at;
+      mine.start = at; mine.end = at + Math.max(1, box.offsetHeight - root.offsetHeight);
     };
-    var mine = hold = ScrollTrigger.create({ trigger: root, start: from,
-      end: function () { return from() + Math.round(window.innerHeight * 0.7); },
-      pin: true, anticipatePin: 1, invalidateOnRefresh: true });
-    return function () { if (hold === mine) hold = null; root.classList.remove('is-held'); side.style.removeProperty('--r'); side.style.removeProperty('--vt'); side.style.removeProperty('--vb'); };
+    measure(); ScrollTrigger.addEventListener('refreshInit', measure);
+    return function () {
+      ScrollTrigger.removeEventListener('refreshInit', measure);
+      if (hold === mine) hold = null;
+      if (box.parentNode) { box.parentNode.insertBefore(root, box); box.parentNode.removeChild(box); }
+      root.style.top = ''; root.classList.remove('is-held');
+      side.style.removeProperty('--r'); side.style.removeProperty('--ps'); side.style.removeProperty('--vt'); side.style.removeProperty('--vb');
+    };
   });
 
   // the name is drawn in Anton: wait for it (briefly) so the letters do not change shape mid-rise
