@@ -828,136 +828,139 @@
           picture. The gold route along the foot is drawn from stop to stop as the page scrolls ── */
   function why() {
     var r = $('#why'); if (!r || !on) return;
-    var stage = $('.wy-stage', r), head = $('.wy-head', r), lead = $('.wy-lead', r);
-    if (!stage || !head || !lead) return;
+    var pin = $('.wy-pin', r), stage = $('.wy-stage', r), head = $('.wy-head', r), lead = $('.wy-lead', r);
+    if (!pin || !stage || !head || !lead) return;
     var mk = function (tag, cls, par) { var e = document.createElement(tag); if (cls) e.className = cls; if (par) par.appendChild(e); return e; };
-    var rd = function (v) { return Math.round(v * 10) / 10; };
     /* the reasons, read from the page as it is written */
-    var src = [], ma = $('.wy-mara .wy-tx a', r), mp = $('.wy-mara .wy-tx a + p', r), seal = $('.wy-seal b', r);
-    if (ma && mp) src.push({ no: '', title: ma, p: mp, sub: seal ? seal.textContent : '', fig: $('.wy-mara .wy-fig', r), img: null });
+    var src = [], ma = $('.wy-mara .wy-tx a', r), mp = $('.wy-mara .wy-tx a + p', r), seal = $('.wy-seal b', r), mf = $('.wy-mara .wy-fig', r);
+    if (ma && mp) src.push({ title: ma, p: mp, sub: seal ? seal.textContent : '', fig: mf ? mf.textContent : '' });
     $$('.wy-rows .wy-ch', r).forEach(function (li) {
-      var i = $('.wy-tx i', li), t = $('.wy-tx h3', li), p = $('.wy-tx p', li);
-      if (t && p) src.push({ no: i ? i.textContent : '', title: t, p: p, sub: '', fig: $('.wy-fig', li), img: $('.wy-pic img', li) });
+      var t = $('.wy-tx h3', li), p = $('.wy-tx p', li), f = $('.wy-fig', li);
+      if (t && p) src.push({ title: t, p: p, sub: '', fig: f ? f.textContent : '' });
     });
-    var n = src.length; if (n < 3) return;
-    r.classList.add('wyr');
-    $$('.wy-h br', r).forEach(function (b) { b.parentNode.insertBefore(document.createTextNode(' '), b); });
+    if (src.length < 3) return;
+    r.classList.add('wyf');
 
-    /* A quiet list. The row you are on wakes up: its title darkens, a gold line runs across the top of it,
-       its figure fills with gold, and a small picture card stands up beside the title. */
-    var top = mk('div', 'wyr-top'); stage.insertBefore(top, stage.firstChild); top.appendChild(head);
-    var lw = mk('div', 'wyr-lead', top); lw.appendChild(lead);
-    var list = mk('ol', 'wyr-list', stage), R = [];
-    src.forEach(function (o, k) {
-      var li = mk('li', 'wyr-row', list), rule = mk('i', 'wyr-rule', li); mk('i', 'wyr-ln', li);
-      var no = mk('span', 'wyr-no' + (o.no ? '' : ' is-dot'), li); no.textContent = o.no; no.setAttribute('aria-hidden', 'true');
-      var ti = mk('div', 'wyr-ti', li), t = o.title, fg;
-      if (t.tagName === 'A') { var hp = mk('p', 'wyr-t', ti); hp.appendChild(t); t = hp; } else { t.className = 'wyr-t'; ti.appendChild(t); }
-      if (o.sub) mk('p', 'wyr-sub', ti).textContent = o.sub;
-      var de = mk('div', 'wyr-de', li); o.p.className = 'wyr-p'; de.appendChild(o.p);
-      var cw = mk('div', 'wyr-cw', li), card = mk('div', 'wyr-card', cw); cw.setAttribute('aria-hidden', 'true');
-      if (o.img) {
-        o.img.sizes = '(max-width:1100px) 34vw, 15vw'; o.img.loading = 'eager'; card.appendChild(o.img);
-        fg = o.fig || mk('span'); fg.className = 'wyr-fg'; li.appendChild(fg);
-      } else {
-        /* the credential row: a navy plate with the word in gold, and a round link to the register at the end of the row */
-        var pl = mk('b', 'wyr-plate', card); pl.textContent = o.fig ? o.fig.textContent : 'MARA';
-        fg = mk('a', 'wyr-go', li); fg.href = o.title.href; fg.target = '_blank'; fg.rel = 'noopener'; fg.tabIndex = -1; fg.setAttribute('aria-hidden', 'true');
-        mk('span', '', fg).textContent = '\u2197';
-      }
-      g.set(card, { transformPerspective: 900, rotationX: 86, rotation: k % 2 ? 2.2 : -2.6, autoAlpha: 0 });
-      R.push({ el: li, rule: rule, no: no, ti: ti, t: t, de: de, fg: fg, cw: cw, card: card, img: o.img,
-        qx: g.quickTo(cw, 'x', { duration: .6, ease: 'power3' }), qy: g.quickTo(cw, 'y', { duration: .6, ease: 'power3' }) });
+    /* One held film. Scrolling moves the camera through it, and the reasons arrive one at a time: each rises
+       out of a mask, holds, then grows and fades as if it passed the camera. */
+    var tallScreen = window.innerWidth / window.innerHeight < .8, phone = mq('(max-width: 860px)');
+    var film = mk('div', 'wyf-film'), cam = mk('div', 'wyf-cam', film); film.setAttribute('aria-hidden', 'true');
+    /* on a tall screen the film is a wider cut than the screen: it starts on the sun and travels across to the tower */
+    var pan = mk('div', 'wyf-pan' + (tallScreen ? ' is-tall' : ''), cam);
+    var still = mk('img', '', pan); still.alt = ''; still.decoding = 'async';
+    still.src = 'uploads/scenes/' + (tallScreen ? 'why-film-m-1080' : 'why-film-1920') + '.jpg';
+    var v = mk('video', '', pan);
+    v.muted = true; v.defaultMuted = true; v.playsInline = true; v.preload = 'none'; v.tabIndex = -1;
+    v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('disablepictureinpicture', '');
+    mk('i', 'wyf-sh', film); mk('i', 'wyf-gr', film);
+    stage.insertBefore(film, stage.firstChild);
+
+    /* a heading becomes masked lines: the first stays white, the rest are quieter */
+    var lines = function (el, parts) {
+      el.textContent = '';
+      return parts.map(function (t, k) {
+        var m = mk('span', 'wyf-m' + (k ? ' wyf-l2' : ''), el), s = mk('span', '', m); s.textContent = t;
+        if (k < parts.length - 1) el.appendChild(document.createTextNode(' '));
+        return s;
+      });
+    };
+    var two = function (t) { t = t.replace(/\s+/g, ' ').trim(); var i = t.indexOf(' '); return i < 0 ? [t] : [t.slice(0, i), t.slice(i + 1)]; };
+    var beats = mk('div', 'wyf-beats', stage), B = [];
+
+    /* stop 0: the section's own heading and opening line */
+    (function () {
+      var b = mk('div', 'wyf-b', beats), inn = mk('div', 'wyf-in', b), k = $('.wy-k', head), h = $('.wy-h', head), parts = [''];
+      Array.prototype.slice.call(h.childNodes).forEach(function (nd) { if (nd.nodeName === 'BR') parts.push(''); else parts[parts.length - 1] += nd.textContent; });
+      parts = parts.map(function (t) { return t.replace(/\s+/g, ' ').trim(); }).filter(Boolean);
+      inn.appendChild(head); inn.appendChild(lead);
+      B.push({ el: b, inn: inn, ln: lines(h, parts), fd: [k, lead].filter(Boolean), fg: null });
+    })();
+    src.forEach(function (o) {
+      var b = mk('div', 'wyf-b', beats), fgs = null, first = two(o.title.textContent)[0];
+      /* a figure that only repeats the first word of its heading is left out where the two sit together (phones) */
+      if (o.fig) { var fg = mk('div', 'wyf-fg' + (o.fig.trim().toLowerCase() === first.toLowerCase() ? ' is-dup' : ''), b); fg.setAttribute('aria-hidden', 'true'); fgs = mk('span', '', fg); fgs.textContent = o.fig; }
+      var inn = mk('div', 'wyf-in', b), t = o.title, ln, fd = [];
+      if (t.tagName === 'A') { var hp = mk('p', 'wyf-t', inn); hp.appendChild(t); ln = lines(t, two(t.textContent)); }
+      else { t.className = 'wyf-t'; inn.appendChild(t); ln = lines(t, two(t.textContent)); }
+      if (o.sub) { var sb = mk('p', 'wyf-sub', inn); sb.textContent = o.sub; fd.push(sb); }
+      o.p.className = 'wyf-p'; inn.appendChild(o.p); fd.push(o.p);
+      B.push({ el: b, inn: inn, ln: ln, fd: fd, fg: fgs });
     });
-    var endRule = mk('i', 'wyr-rule wyr-end', list);
     $$('.wy-ch,.wy-rows,.wy-route', stage).forEach(function (e) { if (e.parentNode) e.parentNode.removeChild(e); });
-    var dot = mk('i', 'wyr-dot', stage); dot.setAttribute('aria-hidden', 'true');
+    var N = B.length, ticks = mk('div', 'wyf-ticks', stage), fills = []; ticks.setAttribute('aria-hidden', 'true');
+    for (var q = 1; q < N; q++) fills.push(mk('b', '', mk('i', '', ticks)));
 
-    /* where each card stands: just past the end of its title on a wide screen, at the right of the title on a narrow one */
-    var small = false;
-    var lay = function () {
-      small = mq('(max-width: 1100px)');
-      R.forEach(function (o) {
-        var s = o.cw.style;
-        if (small) { s.left = ''; s.width = ''; s.visibility = ''; return; }
-        s.width = '';
-        var x = o.ti.offsetLeft + o.t.offsetWidth + 40, room = o.de.offsetLeft - 16 - x;
-        s.left = rd(x) + 'px';
-        if (room < o.cw.offsetWidth) s.width = Math.max(0, rd(room)) + 'px';
-        s.visibility = room < 104 ? 'hidden' : '';
-      });
-    };
-
-    var act = -1;
-    var setOn = function (i) {
-      if (i === act) return;
-      var was = act, dir = was < 0 || i > was ? 1 : -1; act = i;
-      R.forEach(function (o, k) { o.el.classList.toggle('is-on', k === i); });
-      if (was >= 0) {
-        var a = R[was];
-        g.to(a.card, { rotationX: -84 * dir, autoAlpha: 0, duration: .34, ease: 'power2.in', overwrite: 'auto' });
-        a.qx(0); a.qy(0);
+    /* the stops, tied to the scroll: stop k owns the stretch from k to k+1 */
+    B.forEach(function (o) { g.set(o.ln, { yPercent: 112 }); g.set(o.fd, { opacity: 0, y: 26 }); if (o.fg) g.set(o.fg, { yPercent: 112 }); });
+    B[0].el.classList.add('is-on');
+    var cur = 0, tl = g.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: pin, start: 'top top', end: 'bottom bottom', scrub: .5,
+      onUpdate: function (self) {
+        var k = clamp(Math.floor(self.progress * N + .06), 0, N - 1); if (k === cur) return;
+        B[cur].el.classList.remove('is-on'); B[k].el.classList.add('is-on'); cur = k;
+      } } });
+    B.forEach(function (o, k) {
+      if (k > 0) {
+        var a = k - .04;
+        tl.to(o.ln, { yPercent: 0, duration: .27, ease: 'power3.out', stagger: .05 }, a);
+        tl.to(o.fd, { opacity: 1, y: 0, duration: .24, ease: 'power2.out', stagger: .045 }, a + .09);
+        if (o.fg) tl.to(o.fg, { yPercent: 0, duration: .27, ease: 'power3.out' }, a + .02);
+        tl.fromTo(fills[k - 1], { scaleX: 0 }, { scaleX: 1, duration: 1, ease: 'none' }, k);
       }
-      if (i >= 0) {
-        var b = R[i];
-        if (Number(g.getProperty(b.card, 'opacity')) < .03) g.set(b.card, { rotationX: 86 * dir });
-        g.to(b.card, { rotationX: 0, autoAlpha: 1, duration: .8, ease: 'back.out(1.5)', overwrite: 'auto' });
-        if (b.img) g.fromTo(b.img, { scale: 1.22 }, { scale: 1, duration: 1.5, ease: 'power2.out', overwrite: true });
+      if (k < N - 1) {
+        tl.to(o.inn, { opacity: 0, scale: phone ? 1.05 : 1.13, y: -24, duration: .17, ease: 'power2.in' }, k + .79);
+        if (o.fg) tl.to(o.fg, { yPercent: -112, duration: .17, ease: 'power2.in' }, k + .79);
       }
-    };
-
-    /* which row is "on": the one under the pointer on a laptop; otherwise the one crossing the middle of the screen */
-    var P = { inn: false, x: 0, y: 0 }, fine = mq('(hover: hover) and (pointer: fine)');
-    var dx = g.quickTo(dot, 'x', { duration: .32, ease: 'power3' }), dy = g.quickTo(dot, 'y', { duration: .32, ease: 'power3' });
-    var showDot = function (v) { g.to(dot, { scale: v ? 1 : .2, autoAlpha: v ? 1 : 0, duration: .3, ease: 'power2.out', overwrite: 'auto' }); };
-    var idx = function (row) { for (var i = 0; i < n; i++) if (R[i].el === row) return i; return -1; };
-    var byScroll = function () {
-      var vh = window.innerHeight, b = list.getBoundingClientRect(), line = vh * .5, k = -1;
-      if (b.bottom < vh * .2 || b.top > vh * .84) return -1;
-      for (var i = 0; i < n; i++) { var rb = R[i].el.getBoundingClientRect(); if (line >= rb.top && line < rb.bottom) { k = i; break; } }
-      if (k < 0) k = line < b.top ? 0 : n - 1;
-      return k;
-    };
-    var follow = function (k) {
-      var o = R[k], rb = o.el.getBoundingClientRect(), mid = rb.left + o.cw.offsetLeft + o.cw.offsetWidth / 2;
-      o.qx(clamp((P.x - mid) * .1, -6, 26)); o.qy(clamp((P.y - (rb.top + rb.height / 2)) * .2, -12, 12));
-    };
-    var pick = function () {
-      if (P.inn) {
-        var e = document.elementFromPoint(P.x, P.y), row = e && e.closest ? e.closest('.wyr-row') : null, k = row ? idx(row) : -1;
-        var sb = stage.getBoundingClientRect(); dx(P.x - sb.left); dy(P.y - sb.top);
-        if (k >= 0) { setOn(k); if (!small) follow(k); return; }
-      }
-      setOn(byScroll());
-    };
-    if (fine) {
-      list.addEventListener('pointermove', function (ev) {
-        if (ev.pointerType && ev.pointerType !== 'mouse') return;
-        if (!P.inn) showDot(true);
-        P.inn = true; P.x = ev.clientX; P.y = ev.clientY; pick();
-      });
-      list.addEventListener('pointerleave', function () { P.inn = false; showDot(false); R.forEach(function (o) { o.qx(0); o.qy(0); }); pick(); });
-    } else {
-      R.forEach(function (o, k) { o.el.addEventListener('click', function () { setOn(k); }); });
-    }
-    R.forEach(function (o, k) { o.el.addEventListener('focusin', function () { setOn(k); }); });
-
-    /* the way in: the heading and the lines rise, each rule draws itself from the left, row after row */
-    var kEl = $('.wy-k', head), hEl = $('.wy-h', head), rules = R.map(function (o) { return o.rule; }).concat([endRule]);
-    g.set([kEl, hEl, lead], { autoAlpha: 0, y: 34 });
-    g.set(rules, { scaleX: 0 });
-    R.forEach(function (o) { g.set([o.no, o.ti, o.de, o.fg], { autoAlpha: 0, y: 28 }); });
-    var tl = g.timeline({ scrollTrigger: { trigger: stage, start: 'top 80%', once: true } });
-    tl.to([kEl, hEl, lead], { autoAlpha: 1, y: 0, duration: .9, ease: 'power3.out', stagger: .09 }, 0);
-    R.forEach(function (o, i) {
-      tl.to(o.rule, { scaleX: 1, duration: 1, ease: 'power3.out' }, .22 + i * .09);
-      tl.to([o.no, o.ti, o.de, o.fg], { autoAlpha: 1, y: 0, duration: .8, ease: 'power3.out', stagger: .04 }, .3 + i * .09);
     });
-    tl.to(endRule, { scaleX: 1, duration: 1, ease: 'power3.out' }, .22 + n * .09);
+    tl.set({}, {}, N);
 
-    ST.create({ trigger: list, start: 'top bottom', end: 'bottom top', onUpdate: pick, onToggle: pick, onRefresh: function () { lay(); pick(); } });
-    lay(); pick();
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { lay(); });
+    /* the opening lines rise as the film arrives */
+    ST.create({ trigger: pin, start: 'top 52%', once: true, onEnter: function () {
+      g.to(B[0].ln, { yPercent: 0, duration: 1.15, ease: 'power4.out', stagger: .1 });
+      g.to(B[0].fd, { opacity: 1, y: 0, duration: .95, ease: 'power3.out', stagger: .1, delay: .18 });
+    } });
+
+    /* the camera: a slow push in for the whole length, and the film sits a little deeper than its frame while the scene rises */
+    g.fromTo(cam, { scale: phone ? 1.07 : 1.08 }, { scale: phone ? 1.16 : 1.2, ease: 'none', scrollTrigger: { trigger: pin, start: 'top bottom', end: 'bottom bottom', scrub: true } });
+    g.fromTo(cam, { yPercent: -3.4 }, { yPercent: 0, ease: 'none', immediateRender: false, scrollTrigger: { trigger: pin, start: 'top bottom', end: 'top top', scrub: true } });
+    if (tallScreen) g.fromTo(pan, { x: 0 }, { x: function () { return -Math.max(0, pan.offsetWidth - stage.offsetWidth); }, ease: 'sine.inOut',
+      scrollTrigger: { trigger: pin, start: 'top top', end: 'bottom bottom', scrub: .6, invalidateOnRefresh: true } });
+
+    /* the film follows the scroll. One seek at a time: the next is asked for only when the last has landed */
+    var conn = navigator.connection || {}, vt = { t: 0 }, dur = 0, ready = false, loaded = false;
+    var seek = function () {
+      if (!ready || v.seeking) return;
+      var want = vt.t * (dur - .1);
+      if (Math.abs(v.currentTime - want) > .021) { try { v.currentTime = want; } catch (e) {} }
+    };
+    var shown = function () { if (ready && v.readyState >= 2) v.classList.add('is-ready'); };
+    v.addEventListener('seeked', function () { shown(); seek(); });
+    v.addEventListener('loadeddata', shown);
+    v.addEventListener('loadedmetadata', function () {
+      dur = v.duration || 0; if (!(dur > 1)) return;
+      ready = true;
+      /* phones only decode a film once it has been started: start it and stop it straight away */
+      var p; try { p = v.play(); } catch (e) {}
+      if (p && p.then) p.then(function () { v.pause(); seek(); }, function () { seek(); }); else { v.pause(); seek(); }
+    });
+    /* a slow line gets the lighter cut; only "save data" or a 2g line keeps the still picture, which still pushes in and travels */
+    var slowNet = /(^|-)3g$/.test(conn.effectiveType || '') || (conn.downlink > 0 && conn.downlink < 4);
+    var load = function () {
+      if (loaded || conn.saveData || /(^|-)2g$/.test(conn.effectiveType || '')) return;
+      loaded = true; v.preload = 'auto'; v.src = 'uploads/video/' + (tallScreen ? 'why-m' : slowNet ? 'why-lo' : 'why-hi') + '.mp4'; v.load();
+    };
+    ST.create({ trigger: pin, start: 'top 280%', once: true, onEnter: load });
+    g.to(vt, { t: 1, ease: 'none', onUpdate: seek, scrollTrigger: { trigger: pin, start: 'top 80%', end: 'bottom bottom', scrub: .6 } });
+
+    /* the link inside a stop that is not on screen: go to its stop when the keyboard reaches it */
+    B.forEach(function (o, k) {
+      $$('a', o.inn).forEach(function (a) {
+        a.addEventListener('focus', function () {
+          var st = tl.scrollTrigger; if (!st || cur === k) return;
+          var y = Math.round(st.start + (st.end - st.start) * ((k + .5) / N));
+          if (T.lenis) T.lenis.scrollTo(y, { immediate: true }); else window.scrollTo(0, y);
+        });
+      });
+    });
   }
 
   /* ── 9 · the question: the plane swings on its thread and wipes one line into the other ── */
