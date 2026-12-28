@@ -628,6 +628,18 @@
     var words = items.map(function (li) { return (li.getAttribute('data-word') || '').split('|'); });
     var cs = getComputedStyle(r), fam = cs.getPropertyValue('--tv-display') || "'Anton',sans-serif", navy = cs.backgroundColor || '#0A1A30';
     var W = 0, HH = 0, dpr = 1, lay = [], st = { p: 0 }, was = [], tick = -1;
+    /* a slow running line of the six place names along the foot: the one on screen is lit, the rest are outlines.
+       It belongs to the sheet, so it leaves as the letters open and returns with the next name */
+    var run = document.createElement('div'), track = document.createElement('div'), runOp = -1;
+    run.className = 'lf-run'; run.setAttribute('aria-hidden', 'true'); track.className = 'lf-run-t';
+    for (var rk = 0; rk < 4; rk++) words.forEach(function (ls, j) { var sp = document.createElement('span'); sp.textContent = ls.join(' '); sp.setAttribute('data-i', j); track.appendChild(sp); });
+    run.appendChild(track); stage.appendChild(run); r.classList.add('has-run');
+    var runItems = $$('span', track);
+    /* depth: on a laptop the place behind the letters shifts a little against them as the pointer moves */
+    if (mq('(hover: hover) and (pointer: fine)')) stage.addEventListener('pointermove', function (e) {
+      var b = stage.getBoundingClientRect(); if (!b.width || !b.height) return;
+      stage.style.setProperty('--mx', ((e.clientX - b.left) / b.width - .5).toFixed(3)); stage.style.setProperty('--my', ((e.clientY - b.top) / b.height - .5).toFixed(3));
+    }, { passive: true });
     /* the sheet the names are cut from: graded navy with a soft light from the upper left, and thinner behind the
        name, so the place glows faintly through around its letters instead of the sheet being one flat fill */
     var gSheet = null, gLift = null, gThin = null, glow = { x: 0, y: 0, rx: 1, ry: 1 };
@@ -650,14 +662,14 @@
         mov[j].style.transformOrigin = (fx * dw - (dw - W) * px).toFixed(1) + 'px ' + (fy * dh - (dh - HH) * py).toFixed(1) + 'px';
       });
       var sr = stage.getBoundingClientRect(), small = W <= 860;
-      var top = head.getBoundingClientRect().bottom - sr.top + HH * .03, bot = HH - Math.max(62, HH * .105);
+      var top = head.getBoundingClientRect().bottom - sr.top + HH * .03, bot = HH - (small ? Math.max(62, HH * .105) : Math.max(96, HH * .14));
       var zone = Math.max(120, bot - top), maxW = W * .9;
       gSheet = ctx.createLinearGradient(0, 0, W * .14, HH);
       gSheet.addColorStop(0, '#2C456E'); gSheet.addColorStop(.5, '#1D3256'); gSheet.addColorStop(1, '#10213D');
       gLift = ctx.createRadialGradient(W * .1, 0, 0, W * .1, 0, Math.max(W * .62, HH * .8));
       gLift.addColorStop(0, 'rgba(132,158,198,.3)'); gLift.addColorStop(.45, 'rgba(84,114,160,.14)'); gLift.addColorStop(1, 'rgba(47,72,109,0)');
       gThin = ctx.createRadialGradient(0, 0, 0, 0, 0, 1);
-      gThin.addColorStop(0, 'rgba(0,0,0,' + (small0() ? .15 : .19) + ')'); gThin.addColorStop(.52, 'rgba(0,0,0,' + (small0() ? .09 : .11) + ')'); gThin.addColorStop(1, 'rgba(0,0,0,0)');
+      gThin.addColorStop(0, 'rgba(0,0,0,' + (small0() ? .2 : .3) + ')'); gThin.addColorStop(.55, 'rgba(0,0,0,' + (small0() ? .13 : .2) + ')'); gThin.addColorStop(1, 'rgba(0,0,0,0)');
       glow = { x: W / 2, y: top + zone / 2, rx: W * (small0() ? .9 : .62), ry: Math.max(zone * .78, HH * .4) };
       var mw = 360, k = mw / W, mh = Math.max(40, Math.round(HH * k));
       var off = document.createElement('canvas'); off.width = mw; off.height = mh;
@@ -712,8 +724,8 @@
       ctx.restore(); ctx.globalCompositeOperation = 'source-over';
       ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic'; ctx.lineJoin = 'round';
       ctx.translate(L.ox, L.oy + dy); ctx.scale(s, s); ctx.translate(-L.ox, -L.oy);
-      if (small && line > .01) {
-        ctx.strokeStyle = 'rgba(235,232,232,' + (.3 * line).toFixed(3) + ')'; ctx.lineWidth = 2 / s;
+      if (line > .01) {
+        ctx.strokeStyle = 'rgba(235,232,232,' + ((small ? .3 : .2) * line).toFixed(3) + ')'; ctx.lineWidth = (small ? 2 : 1.5) / s;
         for (i = 0; i < L.lines.length; i++) { l = L.lines[i]; ctx.font = '400 ' + l.size + 'px ' + fam; ctx.strokeText(l.t, l.x, l.y); }
       }
       ctx.globalCompositeOperation = 'destination-out'; ctx.fillStyle = '#000';
@@ -773,7 +785,9 @@
         }
       }
       var t = w > .5 ? i + 1 : i;
-      if (t !== tick) { tick = t; ticks.forEach(function (li, q) { li.classList.toggle('is-on', q === t); }); }
+      if (t !== tick) { tick = t; ticks.forEach(function (li, q) { li.classList.toggle('is-on', q === t); }); runItems.forEach(function (el) { el.classList.toggle('is-on', +el.getAttribute('data-i') === t); }); }
+      var ro = Math.round((w > 0 ? clamp((w - .55) / .45, 0, 1) : 1 - clamp((z - .08) / .18, 0, 1)) * 100) / 100;
+      if (ro !== runOp) { runOp = ro; run.style.opacity = ro; run.style.visibility = ro ? 'visible' : 'hidden'; }
       ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, cv.width, cv.height);
       if (w > 0) paint(i + 1, 1, HH * (1 - w), (1 - w) * HH * .07, 1);
       else if (z < 1) paint(i, Math.pow(lay[i] ? lay[i].S : 30, Math.pow(z, 1.35)), 0, 0, Math.max(0, 1 - z * 3.2));
