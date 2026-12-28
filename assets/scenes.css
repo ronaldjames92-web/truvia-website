@@ -909,3 +909,73 @@ html.tn-js .lf.is-js .lf-stage::before{content:"";position:absolute;z-index:4;le
 @keyframes lfDrift{from{transform:scale(1) translate3d(0,0,0);}to{transform:scale(1.09) translate3d(-1.6%,-1.1%,0);}}
 @media(prefers-reduced-motion:reduce){.lf.is-js .lf-phs picture{animation:none;}.lf.is-js .lf-phs figure{transition:none;transform:none;}}
 /* <<< life-alive */
+
+/* >>> why-film: "Why choose Truvia" as one held film. Scrolling flies the camera over Sydney at sunset and the five
+   reasons arrive one at a time, each with its own figure. Without the script, or with reduced motion, the plain
+   list styled further up this file is shown instead. Only transform and opacity move. */
+.wy.wyf{background:none;background-color:#081426;border-radius:0;padding:0;color:#fff;--sh:100vh;--gx:clamp(28px,5.1vw,88px);}
+@supports(height:100svh){.wy.wyf{--sh:100svh;}}
+.wy.wyf .wy-pin{height:calc(var(--sh)*5.6);}
+.wy.wyf .wy-stage{position:sticky;top:0;height:var(--sh);max-width:none;margin:0;padding:0;overflow:hidden;}
+
+/* the film, its shade and the grain the rest of the site's blue has */
+.wyf-film{position:absolute;inset:0;overflow:hidden;background:#081426;}
+.wyf-cam{position:absolute;inset:0;transform-origin:44% 42%;will-change:transform;}
+.wyf-pan{position:absolute;left:0;top:0;width:100%;height:100%;will-change:transform;}
+.wyf-pan.is-tall{width:auto;min-width:100%;aspect-ratio:3/4;}
+.sc .wyf-cam img,.wyf-cam video{position:absolute;left:0;top:0;width:100%;height:100% !important;max-width:none !important;object-fit:cover;display:block;}
+.wyf-cam video{opacity:0;transition:opacity .7s ease;}
+.wyf-cam video.is-ready{opacity:1;}
+.wyf-sh{position:absolute;inset:0;pointer-events:none;background:
+  linear-gradient(180deg,rgba(8,20,38,.56) 0%,rgba(8,20,38,0) 22%),
+  linear-gradient(0deg,rgba(8,20,38,.72) 0%,rgba(8,20,38,0) 42%),
+  linear-gradient(270deg,rgba(8,20,38,.86) 0%,rgba(8,20,38,.76) 24%,rgba(8,20,38,.4) 50%,rgba(8,20,38,0) 70%);}
+.wyf-gr{position:absolute;inset:0;pointer-events:none;background-image:var(--tv-grain);opacity:.75;}
+
+/* the words: one block per stop, all in the same place; only the one you are on is shown */
+.wyf-beats{position:absolute;inset:0;z-index:3;pointer-events:none;}
+.wyf-b{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:flex-end;padding:var(--tnh,68px) var(--gx) clamp(20px,4vh,48px);}
+.wyf-in{width:min(44vw,780px);transform-origin:0 50%;will-change:transform,opacity;}
+.wyf-b.is-on .wyf-in{pointer-events:auto;}
+.wyf-m{display:block;overflow:hidden;padding:.07em .06em .09em 0;margin:-.07em 0 -.09em;}
+.wyf-m>span{display:block;will-change:transform;}
+.wyf-l2{color:rgba(255,255,255,.5);}
+.wy.wyf .wy-k{margin:0 0 clamp(12px,1.4vw,22px) !important;color:var(--tv-gold-l);}
+.wy.wyf .wy-h,.wy.wyf .wyf-t{margin:0 !important;font-family:var(--tv-body);font-weight:700;text-transform:uppercase;line-height:.97;letter-spacing:-.035em;color:#fff;}
+.wy.wyf .wy-h{font-size:clamp(34px,min(4.3vw,8.4vh),80px);}
+.wy.wyf .wyf-t{font-size:clamp(38px,min(5vw,9.6vh),92px);}
+.wy.wyf .wyf-t a{color:inherit !important;text-decoration:none;border:0;padding:0;margin:0;font:inherit;display:block;}
+.wy.wyf .wyf-t a:focus-visible{outline:2px solid var(--tv-gold-l);outline-offset:6px;}
+.wy.wyf .wyf-sub{margin:clamp(14px,1.6vw,24px) 0 0 !important;font-size:clamp(11.5px,.92vw,14.5px);font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--tv-gold-l);}
+.wy.wyf .wyf-p,.wy.wyf .wy-lead{margin:clamp(16px,1.8vw,30px) 0 0 !important;max-width:31em;font-size:clamp(15px,1.14vw,18.5px);line-height:1.62;color:rgba(255,255,255,.86);}
+
+/* each stop's own figure, in gold, in the corner */
+.wyf-fg{position:absolute;left:var(--gx);bottom:clamp(30px,5.6vh,66px);overflow:hidden;line-height:1.08;padding-right:.08em;font-family:var(--tv-body);font-weight:600;font-size:clamp(46px,min(6vw,11vh),112px);letter-spacing:-.045em;white-space:nowrap;color:var(--tv-gold-l);}
+.wyf-fg>span{display:block;will-change:transform;}
+
+/* five short marks: the one you are on fills with gold as you go through it */
+.wyf-ticks{position:absolute;z-index:3;left:calc(100% - var(--gx) - min(44vw,780px));bottom:clamp(36px,6.2vh,74px);display:flex;gap:8px;pointer-events:none;}
+.wyf-ticks i{position:relative;display:block;width:clamp(26px,2.6vw,44px);height:2px;overflow:hidden;background:rgba(255,255,255,.28);}
+.wyf-ticks b{position:absolute;inset:0;background:var(--tv-gold-l);transform:scaleX(0);transform-origin:0 50%;will-change:transform;}
+
+/* phones and tall screens: the film is its own tall cut; the words sit on the dark city at the foot */
+@media(max-width:860px){
+  .wy.wyf{--gx:22px;padding-left:0 !important;padding-right:0 !important;}
+  .wy.wyf .wy-pin{height:calc(var(--sh)*5.2);}
+  .wyf-cam{transform-origin:50% 40%;}
+  .wyf-sh{background:
+    linear-gradient(180deg,rgba(8,20,38,.44) 0%,rgba(8,20,38,0) 18%),
+    linear-gradient(0deg,rgba(8,20,38,1) 0%,rgba(8,20,38,.92) 30%,rgba(8,20,38,.56) 52%,rgba(8,20,38,0) 72%),
+    rgba(10,26,48,.1);}
+  .wyf-b{justify-content:flex-end;align-items:stretch;padding:0 var(--gx) calc(64px + env(safe-area-inset-bottom,0px));}
+  .wyf-in{width:auto;}
+  .wy.wyf .wy-h{font-size:clamp(28px,9.2vw,42px);}
+  .wy.wyf .wyf-t{font-size:clamp(30px,10.2vw,46px);}
+  .wy.wyf .wyf-sub{font-size:11.5px;letter-spacing:.12em;}
+  .wy.wyf .wyf-p,.wy.wyf .wy-lead{font-size:14.5px;line-height:1.56;margin-top:14px !important;}
+  .wyf-fg{position:static;align-self:flex-start;margin:0 0 8px;font-size:clamp(30px,9vw,40px);}
+  .wyf-fg.is-dup{display:none;}
+  .wyf-ticks{left:var(--gx);bottom:calc(30px + env(safe-area-inset-bottom,0px));}
+  .wyf-ticks i{width:30px;}
+}
+/* <<< why-film */
