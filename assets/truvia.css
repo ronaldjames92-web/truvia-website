@@ -68,3 +68,84 @@ html.jn-measure .jn>.jn-s{position:relative;top:auto;}
    paler strip is left behind the header */
 html.tn-js .jn-s>.jn-dim{height:calc(var(--jc) + var(--jn-nav));}
 /* <<< floating-header */
+
+/* >>> graded-blue */
+/* ───────── graded blue (28 Dec 2026) ─────────
+   The brand blue and the navy are never one flat fill any more. Each blue area is a backdrop with a lit side that
+   falls away into the deep navy, plus a very fine grain so the fall-off reads like a photographed surface and never
+   bands. Only the brand colours are used: #2F486D, the navy #0A1A30, the deep navy, and the blue lifted with light.
+   The background-color stays set on every surface: the header reads it to choose its tone. */
+:root{
+  --tv-grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.2' numOctaves='2' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 .62 0 0 0 -.2'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)' opacity='.15'/%3E%3C/svg%3E");
+  /* the navy backdrop: light enters from the upper left, a faint return from the lower right */
+  --tv-deep:
+    var(--tv-grain),
+    radial-gradient(ellipse min(1180px,150vw) 720px at 4% -80px,rgba(74,104,150,.62) 0%,rgba(47,72,109,.34) 38%,rgba(47,72,109,0) 72%),
+    radial-gradient(ellipse min(900px,130vw) 620px at 104% calc(100% + 60px),rgba(47,72,109,.36) 0%,rgba(47,72,109,0) 66%),
+    linear-gradient(172deg,#0E2342 0%,#0A1A30 44%,#060F1F 100%);
+  /* the same backdrop lit from the upper right, so two navy sections in a row do not repeat */
+  --tv-deep-r:
+    var(--tv-grain),
+    radial-gradient(ellipse min(1180px,150vw) 720px at 96% -80px,rgba(74,104,150,.62) 0%,rgba(47,72,109,.34) 38%,rgba(47,72,109,0) 72%),
+    radial-gradient(ellipse min(900px,130vw) 620px at -4% calc(100% + 60px),rgba(47,72,109,.36) 0%,rgba(47,72,109,0) 66%),
+    linear-gradient(188deg,#0E2342 0%,#0A1A30 44%,#060F1F 100%);
+  /* lit from above the middle: for a centred headline */
+  --tv-deep-c:
+    var(--tv-grain),
+    radial-gradient(ellipse min(1100px,160vw) 560px at 50% -120px,rgba(86,116,162,.66) 0%,rgba(47,72,109,.36) 40%,rgba(47,72,109,0) 74%),
+    linear-gradient(180deg,#0D2140 0%,#0A1A30 52%,#060F1F 100%);
+  /* the brand blue as a passage, not a fill: lifted blue, through #2F486D, down into the navy */
+  --tv-mid:
+    var(--tv-grain),
+    radial-gradient(ellipse min(1080px,150vw) 700px at 16% 4%,rgba(132,158,198,.46) 0%,rgba(92,122,166,.22) 40%,rgba(47,72,109,0) 72%),
+    linear-gradient(158deg,#3D5A85 0%,#2F486D 30%,#1D3152 66%,#0F1F38 100%);
+}
+html .sc.pg-navy,html .sc.hw,html .sc.ct{background-color:var(--tv-navy);background-image:var(--tv-deep);background-size:240px 240px,auto,auto,auto;}
+/* every second navy block on a page is lit from the other side */
+html .sc.pg-navy~.sc.pg-navy{background-image:var(--tv-deep-r);}
+html .sc.pg-navy~.sc.pg-navy~.sc.pg-navy{background-image:var(--tv-deep);}
+html .sc.pcta{background-color:var(--tv-navy);background-image:var(--tv-deep-c);background-size:240px 240px,auto,auto;}
+html .sc.pth{background-color:var(--tv-navy);background-image:var(--tv-deep-r);background-size:240px 240px,auto,auto,auto;}
+html .sc.pth .pth-n{color:rgba(132,158,198,.14);}
+html .sc.pg-blue,html .sc.qw{background-color:var(--tv-blue);background-image:var(--tv-mid);background-size:240px 240px,auto,auto;}
+/* a navy section that leads straight into the closing call: no light at its lower edge, and the closing call is lit
+   from behind its headline, so the two read as one deep field with no hard line between them */
+html .sc.pg-navy+.sc.pcta{background-size:240px 240px,auto,auto;background-image:
+  var(--tv-grain),
+  radial-gradient(ellipse min(980px,150vw) 62% at 50% 46%,rgba(74,104,150,.5) 0%,rgba(47,72,109,.26) 42%,rgba(47,72,109,0) 74%),
+  linear-gradient(180deg,#060F1F 0%,#0A1A30 46%,#081528 100%);}
+html .sc.pg-navy:has(+ .sc.pcta){background-size:240px 240px,auto,auto;background-image:
+  var(--tv-grain),
+  radial-gradient(ellipse min(1180px,150vw) 720px at 4% -80px,rgba(74,104,150,.62) 0%,rgba(47,72,109,.34) 38%,rgba(47,72,109,0) 72%),
+  linear-gradient(172deg,#0E2342 0%,#0A1A30 44%,#060F1F 100%);}
+/* the coaching pages open on the brand blue with one object: the light now sits behind the object, and the side
+   that carries the headline falls to navy, so the white text has a calm, dark ground. --gy moves the light down
+   when the backdrop also covers the strip behind the header. */
+html .sc.ph-x{--gy:0px;}
+/* written for the section and for its strip, so each works out the light's place for its own box */
+html .sc.ph-x,html .sc.ph-x::before{--tv-obj:
+  var(--tv-grain),
+  radial-gradient(ellipse 46vw 78% at 30% calc(50% + var(--gy)/2),rgba(132,158,198,.5) 0%,rgba(84,114,160,.26) 42%,rgba(47,72,109,0) 74%),
+  linear-gradient(98deg,#27406A 0%,#2F486D 26%,#1F3457 58%,#0F2039 100%);}
+html .sc.ph-x{background-color:var(--tv-blue);background-image:var(--tv-obj);background-size:240px 240px,auto,auto;}
+@media(max-width:860px){
+  html .sc.ph-x,html .sc.ph-x::before{--tv-obj:
+    var(--tv-grain),
+    radial-gradient(ellipse 120vw min(46svh,380px) at 50% calc(min(27svh,225px) + var(--gy)),rgba(132,158,198,.52) 0%,rgba(84,114,160,.26) 44%,rgba(47,72,109,0) 76%),
+    linear-gradient(180deg,#2C456F 0%,#2F486D 22%,#1B2F50 58%,#0E1E37 100%);}
+}
+/* an opening section under the see-through header: the backdrop is drawn once across the section and the strip
+   behind the header together, so there is no seam and no second, squeezed copy of the light.
+   The calculator and salary openers draw it on one layer that reaches up behind the header. */
+html.tn-js #navbar.tn-over~main>.sc.pth:first-child{background-image:none;}
+html.tn-js #navbar.tn-over~main>.sc.pth:first-child::before{top:calc(-1*var(--tnh,68px));bottom:0;height:auto;z-index:-1;background-color:transparent;background-image:var(--tv-deep-r);background-size:240px 240px,auto,auto,auto;}
+/* the coaching openers hold a floating object, and with it iPhones will not draw anything outside the section's
+   own box. So here the box itself runs up behind the header, and what sits inside keeps its place. */
+html.tn-js #navbar.tn-over~main>.sc.ph-x:first-child{--gy:var(--tnh,68px);margin-top:calc(-1*var(--tnh,68px));padding-top:var(--tnh,68px);min-height:calc(min(calc(100svh - 68px),800px) + var(--tnh,68px));overflow:hidden;clip-path:none;}
+html.tn-js #navbar.tn-over~main>.sc.ph-x:first-child::before{content:none;}
+html.tn-js #navbar.tn-over~main>.sc.ph-x:first-child>.ph-word,html.tn-js #navbar.tn-over~main>.sc.ph-x:first-child>.ph-obj{top:calc(50% + var(--tnh,68px)/2);}
+@media(max-width:860px){
+  html.tn-js #navbar.tn-over~main>.sc.ph-x:first-child{min-height:0;}
+  html.tn-js #navbar.tn-over~main>.sc.ph-x:first-child>.ph-word,html.tn-js #navbar.tn-over~main>.sc.ph-x:first-child>.ph-obj{top:calc(min(27svh,225px) + var(--tnh,68px));}
+}
+/* <<< graded-blue */
