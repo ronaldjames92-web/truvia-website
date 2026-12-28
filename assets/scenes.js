@@ -628,7 +628,11 @@
     var words = items.map(function (li) { return (li.getAttribute('data-word') || '').split('|'); });
     var cs = getComputedStyle(r), fam = cs.getPropertyValue('--tv-display') || "'Anton',sans-serif", navy = cs.backgroundColor || '#0A1A30';
     var W = 0, HH = 0, dpr = 1, lay = [], st = { p: 0 }, was = [], tick = -1;
+    /* the sheet the names are cut from: graded navy with a soft light from the upper left, and thinner behind the
+       name, so the place glows faintly through around its letters instead of the sheet being one flat fill */
+    var gSheet = null, gLift = null, gThin = null, glow = { x: 0, y: 0, rx: 1, ry: 1 };
     var H = function () { return stage.offsetHeight; };
+    var small0 = function () { return W <= 860; };
 
     /* where each name sits, and the point inside one of its letters that the opening grows from */
     function measure() {
@@ -648,6 +652,13 @@
       var sr = stage.getBoundingClientRect(), small = W <= 860;
       var top = head.getBoundingClientRect().bottom - sr.top + HH * .03, bot = HH - Math.max(62, HH * .105);
       var zone = Math.max(120, bot - top), maxW = W * .9;
+      gSheet = ctx.createLinearGradient(0, 0, W * .14, HH);
+      gSheet.addColorStop(0, '#0E2342'); gSheet.addColorStop(.46, '#0A1A30'); gSheet.addColorStop(1, '#060F1F');
+      gLift = ctx.createRadialGradient(W * .1, 0, 0, W * .1, 0, Math.max(W * .62, HH * .8));
+      gLift.addColorStop(0, 'rgba(74,104,150,.34)'); gLift.addColorStop(.45, 'rgba(47,72,109,.16)'); gLift.addColorStop(1, 'rgba(47,72,109,0)');
+      gThin = ctx.createRadialGradient(0, 0, 0, 0, 0, 1);
+      gThin.addColorStop(0, 'rgba(0,0,0,' + (small0() ? .15 : .19) + ')'); gThin.addColorStop(.52, 'rgba(0,0,0,' + (small0() ? .09 : .11) + ')'); gThin.addColorStop(1, 'rgba(0,0,0,0)');
+      glow = { x: W / 2, y: top + zone / 2, rx: W * (small0() ? .9 : .62), ry: Math.max(zone * .78, HH * .4) };
       var mw = 360, k = mw / W, mh = Math.max(40, Math.round(HH * k));
       var off = document.createElement('canvas'); off.width = mw; off.height = mh;
       var ox = off.getContext('2d', { willReadFrequently: true });
@@ -694,7 +705,11 @@
       var L = lay[j]; if (!L) return;
       var small = W <= 860, i, l;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = small ? .87 : 1; ctx.fillStyle = navy; ctx.fillRect(0, y0, W, HH - y0 + 1); ctx.globalAlpha = 1;
+      ctx.save(); ctx.beginPath(); ctx.rect(0, y0, W, HH - y0 + 1); ctx.clip();
+      ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = small ? .93 : .98; ctx.fillStyle = gSheet || navy; ctx.fillRect(0, 0, W, HH); ctx.globalAlpha = 1;
+      if (gLift) { ctx.fillStyle = gLift; ctx.fillRect(0, 0, W, HH); }
+      if (gThin) { ctx.globalCompositeOperation = 'destination-out'; ctx.translate(glow.x, glow.y + dy); ctx.scale(glow.rx, glow.ry); ctx.fillStyle = gThin; ctx.fillRect(-1, -1, 2, 2); }
+      ctx.restore(); ctx.globalCompositeOperation = 'source-over';
       ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic'; ctx.lineJoin = 'round';
       ctx.translate(L.ox, L.oy + dy); ctx.scale(s, s); ctx.translate(-L.ox, -L.oy);
       if (small && line > .01) {
