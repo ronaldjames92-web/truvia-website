@@ -633,60 +633,44 @@
       var b = stage.getBoundingClientRect(); if (!b.width || !b.height) return;
       stage.style.setProperty('--mx', ((e.clientX - b.left) / b.width - .5).toFixed(3)); stage.style.setProperty('--my', ((e.clientY - b.top) / b.height - .5).toFixed(3));
     }, { passive: true });
-    /* the sheet the names are cut from is a finished backdrop, drawn once per size and reused every frame: brand blue
-       lit like a studio wall (one clear light, corners falling to deep navy), the fine lines of a globe turning in
-       from the lower right, and film grain. It is thinner behind the name, so the place glows faintly through. */
-    var bgc = null, gThin = null, glow = { x: 0, y: 0, rx: 1, ry: 1 };
-    function backdrop(small) {
+    /* the sheet the names are cut from is the same graded brand blue as the other blue sections of the site
+       (--tv-mid in truvia.css: lifted blue, through #2F486D, down into the navy, one soft light at the upper left,
+       and the site's own grain), drawn once per size and reused every frame. It is thinner behind the name, so
+       the place glows faintly through. Keep it in step with --tv-mid if that ever changes. */
+    var bgc = null, gThin = null, glow = { x: 0, y: 0, rx: 1, ry: 1 }, grain = null;
+    (function () {
+      var u = /url\((['"]?)(.*?)\1\)/.exec(getComputedStyle(document.documentElement).getPropertyValue('--tv-grain') || '');
+      if (!u) return;
+      var im = new Image();
+      im.onload = function () { grain = im; if (W && HH) redo(); };
+      im.src = u[2].replace(/\\(["'])/g, '$1');
+    })();
+    function backdrop() {
       var b = document.createElement('canvas'); b.width = cv.width; b.height = cv.height;
-      var c = b.getContext('2d'), g, i, j;
+      var c = b.getContext('2d'), g, k, t;
       c.setTransform(dpr, 0, 0, dpr, 0, 0);
-      g = c.createLinearGradient(0, 0, W * .22, HH);
-      g.addColorStop(0, '#27426E'); g.addColorStop(.52, '#172C4F'); g.addColorStop(1, '#0B1B33');
+      /* linear-gradient(158deg, ...) as CSS lays it out: through the middle of the box, corner to corner */
+      var an = 158 * Math.PI / 180, dx = Math.sin(an), dy = -Math.cos(an), len = Math.abs(W * dx) + Math.abs(HH * dy);
+      g = c.createLinearGradient(W / 2 - dx * len / 2, HH / 2 - dy * len / 2, W / 2 + dx * len / 2, HH / 2 + dy * len / 2);
+      g.addColorStop(0, '#3D5A85'); g.addColorStop(.3, '#2F486D'); g.addColorStop(.66, '#1D3152'); g.addColorStop(1, '#0F1F38');
       c.fillStyle = g; c.fillRect(0, 0, W, HH);
-      /* the light */
-      var lx = W * (small ? .46 : .34), ly = HH * (small ? .36 : .42), R = Math.max(W * (small ? 1.05 : .6), HH * .72);
-      g = c.createRadialGradient(lx, ly, 0, lx, ly, R);
-      g.addColorStop(0, 'rgba(124,158,210,.74)'); g.addColorStop(.26, 'rgba(92,126,180,.5)'); g.addColorStop(.6, 'rgba(52,80,124,.18)'); g.addColorStop(1, 'rgba(47,72,109,0)');
-      c.fillStyle = g; c.fillRect(0, 0, W, HH);
-      /* a breath of the brand gold low on the right, so the blue is not one hue from edge to edge */
-      g = c.createRadialGradient(W * .96, HH * 1.04, 0, W * .96, HH * 1.04, Math.max(W * .5, HH * .7));
-      g.addColorStop(0, 'rgba(216,190,124,.13)'); g.addColorStop(.5, 'rgba(216,190,124,.04)'); g.addColorStop(1, 'rgba(216,190,124,0)');
-      c.fillStyle = g; c.fillRect(0, 0, W, HH);
-      /* the globe: parallels and meridians as hairlines, seen a little from above, fading towards the light */
-      var cx = W * (small ? .92 : .86), cy = HH * (small ? .93 : 1.0), GR = small ? W * 1.02 : Math.max(HH * .86, W * .44);
-      var tl = 24 * Math.PI / 180, ct = Math.cos(tl), sn = Math.sin(tl), rl = 34 * Math.PI / 180, cr = Math.cos(rl), sr = Math.sin(rl), la, lo, x, y, z, py, pen;   // leaning, so its pole is off the screen and only long arcs cross the scene
-      g = c.createRadialGradient(cx, cy, GR * .2, cx, cy, GR * 1.02);
-      g.addColorStop(0, 'rgba(176,202,238,.2)'); g.addColorStop(.7, 'rgba(176,202,238,.13)'); g.addColorStop(1, 'rgba(176,202,238,.05)');
-      c.strokeStyle = g; c.lineWidth = 1; c.globalAlpha = small ? .7 : 1; c.beginPath();
-      for (i = -4; i <= 4; i++) {
-        la = i * 18 * Math.PI / 180; pen = false;
-        for (j = 0; j <= 180; j++) {
-          lo = j * 2 * Math.PI / 180; x = Math.cos(la) * Math.sin(lo); y = Math.sin(la); z = Math.cos(la) * Math.cos(lo);
-          if (y * sn + z * ct < 0) { pen = false; continue; }
-          py = y * ct - z * sn; if (pen) c.lineTo(cx + GR * (x * cr + py * sr), cy - GR * (py * cr - x * sr)); else { c.moveTo(cx + GR * (x * cr + py * sr), cy - GR * (py * cr - x * sr)); pen = true; }
-        }
+      /* radial-gradient(ellipse min(1080px,150vw) 700px at 16% 4%, ...) */
+      var rx = Math.min(1080, W * 1.5), ry = 700;
+      c.save(); c.translate(W * .16, HH * .04); c.scale(rx, ry);
+      g = c.createRadialGradient(0, 0, 0, 0, 0, 1);
+      g.addColorStop(0, 'rgba(132,158,198,.46)'); g.addColorStop(.4, 'rgba(92,122,166,.22)'); g.addColorStop(.72, 'rgba(47,72,109,0)'); g.addColorStop(1, 'rgba(47,72,109,0)');
+      c.fillStyle = g; c.fillRect(-W / rx, -HH / ry, 2 * W / rx + 1, 2 * HH / ry + 1); c.restore();
+      /* the colours along the top edge, for the strip that carries the backdrop up behind the header */
+      try {
+        var px = function (f) { var q = c.getImageData(Math.min(b.width - 1, Math.round(f * (b.width - 1))), 0, 1, 1).data; return 'rgb(' + q[0] + ',' + q[1] + ',' + q[2] + ')'; };
+        r.style.setProperty('--lf-top', 'linear-gradient(90deg,' + [0, .16, .4, .7, 1].map(function (f) { return px(f) + ' ' + (f * 100) + '%'; }).join(',') + ')');
+      } catch (e) {}
+      /* the site's grain, 240px to a tile */
+      if (grain) {
+        k = Math.round(240 * dpr); t = document.createElement('canvas'); t.width = t.height = k;
+        t.getContext('2d').drawImage(grain, 0, 0, k, k);
+        c.setTransform(1, 0, 0, 1, 0, 0); c.fillStyle = c.createPattern(t, 'repeat'); c.fillRect(0, 0, b.width, b.height);
       }
-      for (i = 0; i < 12; i++) {
-        lo = i * 15 * Math.PI / 180; pen = false;
-        for (j = 0; j <= 180; j++) {
-          la = j * 2 * Math.PI / 180; x = Math.cos(la) * Math.sin(lo); y = Math.sin(la); z = Math.cos(la) * Math.cos(lo);
-          if (y * sn + z * ct < 0) { pen = false; continue; }
-          py = y * ct - z * sn; if (pen) c.lineTo(cx + GR * (x * cr + py * sr), cy - GR * (py * cr - x * sr)); else { c.moveTo(cx + GR * (x * cr + py * sr), cy - GR * (py * cr - x * sr)); pen = true; }
-        }
-      }
-      c.stroke();
-      c.beginPath(); c.arc(cx, cy, GR, 0, Math.PI * 2); c.strokeStyle = 'rgba(176,202,238,.2)'; c.stroke(); c.globalAlpha = 1;
-      /* the corners fall away to deep navy */
-      g = c.createRadialGradient(W / 2, HH * .46, Math.min(W, HH) * .34, W / 2, HH * .46, Math.sqrt(W * W + HH * HH) * .62);
-      g.addColorStop(0, 'rgba(6,14,28,0)'); g.addColorStop(.6, 'rgba(6,14,28,.3)'); g.addColorStop(1, 'rgba(6,14,28,.72)');
-      c.fillStyle = g; c.fillRect(0, 0, W, HH);
-      /* film grain, one device pixel fine */
-      var n = document.createElement('canvas'); n.width = n.height = 160;
-      var nc = n.getContext('2d'), im = nc.createImageData(160, 160), d = im.data, v;
-      for (i = 0; i < d.length; i += 4) { v = Math.random(); d[i] = d[i + 1] = d[i + 2] = v > .5 ? 255 : 0; d[i + 3] = Math.abs(v - .5) * (small ? 34 : 46); }
-      nc.putImageData(im, 0, 0);
-      c.setTransform(1, 0, 0, 1, 0, 0); c.fillStyle = c.createPattern(n, 'repeat'); c.fillRect(0, 0, b.width, b.height);
       return b;
     }
     var H = function () { return stage.offsetHeight; };
@@ -710,7 +694,7 @@
       var sr = stage.getBoundingClientRect(), small = W <= 860;
       var top = head.getBoundingClientRect().bottom - sr.top + HH * .03, bot = HH - Math.max(62, HH * .105);
       var zone = Math.max(120, bot - top), maxW = W * .9;
-      bgc = backdrop(small);
+      bgc = backdrop();
       gThin = ctx.createRadialGradient(0, 0, 0, 0, 0, 1);
       gThin.addColorStop(0, 'rgba(0,0,0,' + (small0() ? .16 : .2) + ')'); gThin.addColorStop(.55, 'rgba(0,0,0,' + (small0() ? .1 : .12) + ')'); gThin.addColorStop(1, 'rgba(0,0,0,0)');
       glow = { x: W / 2, y: top + zone / 2, rx: W * (small0() ? .9 : .62), ry: Math.max(zone * .78, HH * .4) };

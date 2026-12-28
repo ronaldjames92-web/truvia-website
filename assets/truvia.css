@@ -109,11 +109,11 @@ html .sc.pth{background-color:var(--tv-navy);background-image:var(--tv-deep-r);b
 html .sc.pth .pth-n{color:rgba(132,158,198,.14);}
 html .sc.pg-blue,html .sc.qw{background-color:var(--tv-blue);background-image:var(--tv-mid);background-size:240px 240px,auto,auto;}
 /* the destination scene without motion (reduced motion, no JavaScript): the same graded navy behind its pictures */
-html .sc.lf:not(.is-js) .lf-stage{background-color:var(--tv-navy);background-image:var(--tv-deep);background-size:240px 240px,auto,auto,auto;}
-/* the destination scene with motion: its sheet is painted by the scene in a lifted blue, so the section's own
-   colour and the soft edge under the header use the same blue and no darker band shows where the scene begins */
-html .sc.lf.is-js{background-color:#22375B;}
-html.tn-js .sc.lf.is-js .lf-stage::before{background:linear-gradient(180deg,#22375B 0,#22375B var(--tnh),rgba(34,55,91,.72) calc(var(--tnh) + 34px),rgba(34,55,91,.3) calc(var(--tnh) + 88px),rgba(34,55,91,0) 100%);}
+html .sc.lf:not(.is-js) .lf-stage{background-color:var(--tv-blue);background-image:var(--tv-mid);background-size:240px 240px,auto,auto;}
+/* the destination scene with motion: its sheet is painted by the scene in the same graded blue as --tv-mid, and
+   the strip behind the header takes the colours of that sheet's top edge, so no band shows where the scene begins */
+html .sc.lf.is-js{background-color:var(--tv-blue);background-image:var(--lf-top,none);}   /* iPhone Safari shows the section itself behind the header, not the strip */
+html.tn-js .sc.lf.is-js .lf-stage::before{background:var(--lf-top,linear-gradient(90deg,#5876A2 0%,#5E79A3 16%,#3F5A86 55%,#2A4166 100%));-webkit-mask-image:linear-gradient(180deg,#000 0,#000 var(--tnh),rgba(0,0,0,.55) calc(var(--tnh) + 30px),transparent calc(var(--tnh) + 84px));mask-image:linear-gradient(180deg,#000 0,#000 var(--tnh),rgba(0,0,0,.55) calc(var(--tnh) + 30px),transparent calc(var(--tnh) + 84px));}
 /* a navy section that leads straight into the closing call: no light at its lower edge, and the closing call is lit
    from behind its headline, so the two read as one deep field with no hard line between them */
 html .sc.pg-navy+.sc.pcta{background-size:240px 240px,auto,auto;background-image:
