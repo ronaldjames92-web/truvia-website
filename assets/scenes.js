@@ -10,6 +10,18 @@
   var mq = function (q) { return !!(window.matchMedia && window.matchMedia(q).matches); };
   var clamp = function (v, a, b) { return v < a ? a : v > b ? b : v; };
   var NAV = 68;
+  /* phones: fetching a film and starting it are the heaviest single things this page asks of a phone, and when one
+     fell in the middle of a scroll the screen stood still for a moment (measured: up to a fifth of a second as a
+     door or a visa panel arrived). So on a phone a film is fetched and started only while the page is at rest;
+     until then its still picture, which is the film's own first frame, is what is seen. A film that is already
+     running is never stopped by this. On a computer nothing changes: still() is always true there. */
+  var touchy = mq('(max-width: 860px)'), moving = false, tMove = 0, atRest = [];
+  var still = function () { return !touchy || !moving; };
+  var onStill = function (fn) { if (touchy) atRest.push(fn); };
+  if (touchy) window.addEventListener('scroll', function () {
+    moving = true; clearTimeout(tMove);
+    tMove = setTimeout(function () { moving = false; atRest.forEach(function (f) { try { f(); } catch (e) {} }); }, 140);
+  }, { passive: true });
 
   /* ── 2 · proof: three doors over one film. The open door is wide and carries its word and proof; the closed
           ones are narrow and tinted. Scrolling opens them in turn, and a click on a closed door opens it too.
@@ -40,7 +52,8 @@
         nd.nodeValue.split('').forEach(function (ch) {
           var el = document.createElement('span');
           if (!/\d/.test(ch)) { el.className = 'pf-ch'; el.textContent = ch; vis.appendChild(el); return; }
-          var n = 12 + k * 7 + bi * 3, html = '';
+          /* each strip is one layer for the graphics chip: on a phone a strip of 39 numbers is far taller than the screen */
+          var n = touchy ? 6 + k * 2 + bi : 12 + k * 7 + bi * 3, html = '';
           for (var j = 0; j < n; j++) html += '<em>' + (((+ch - (n - 1 - j)) % 10 + 10) % 10) + '</em>';
           el.className = 'pf-d'; el.innerHTML = '<s>' + ch + '</s><u>' + html + '</u>';
           vis.appendChild(el);
@@ -142,17 +155,19 @@
     var shown = function () { return inView && !covered && (!lies() || !!T.through) && !document.hidden; };
     var sync = function () {
       if (!v || !loaded) return;
-      if (shown()) { var q = v.play(); if (q && q.catch) q.catch(function () {}); } else v.pause();
+      if (shown()) { if (v.paused && !still()) return; var q = v.play(); if (q && q.catch) q.catch(function () {}); } else v.pause();
     };
     if (v && !conn.saveData && 'IntersectionObserver' in window) {
       var slow = /(^|-)[23]g$/.test(conn.effectiveType || '') || (conn.downlink > 0 && conn.downlink < 4);
       v.muted = true; v.setAttribute('muted', '');
       v.addEventListener('playing', function () { v.classList.add('is-live'); });
       v.addEventListener('timeupdate', function () { if (v.duration) v.classList.toggle('is-fade', v.duration - v.currentTime < .8 || v.currentTime < .1); });
-      new IntersectionObserver(function (es, io) {
-        if (!es[0].isIntersecting) return; io.disconnect(); loaded = true;
+      var want = false, fetchIt = function () {
+        if (!want || loaded || !still()) return; loaded = true;
         v.preload = 'auto'; v.src = v.getAttribute(small || slow ? 'data-src-s' : 'data-src') || v.getAttribute('data-src'); v.load(); sync();
-      }, { rootMargin: '150% 0px' }).observe(stage);
+      };
+      new IntersectionObserver(function (es, io) { if (!es[0].isIntersecting) return; io.disconnect(); want = true; fetchIt(); }, { rootMargin: '150% 0px' }).observe(stage);
+      onStill(function () { fetchIt(); sync(); });
       /* it stops once the stage is half gone, so it never runs beside the first visa film below */
       new IntersectionObserver(function (es) { inView = es[0].intersectionRatio > .55; sync(); }, { threshold: [0, .3, .55, .7] }).observe(stage);
       document.addEventListener('visibilitychange', sync);
@@ -198,7 +213,7 @@
         vids = ps.map(function (p) { return $('.pw-v', p); }), ready = [],
         inView = false, entered = false, pos = 0;
     var load = function (i) {
-      var v = vids[i]; if (!v || ready[i] || save) return; ready[i] = true;
+      var v = vids[i]; if (!v || ready[i] || save || !still()) return; ready[i] = true;
       v.addEventListener('playing', function () { v.classList.add('is-live'); });
       /* the still behind the film is its own first frame, so fading out just before the end hides the loop point */
       v.addEventListener('timeupdate', function () {
@@ -213,7 +228,7 @@
     };
     var play = function (i, yes) {
       var v = vids[i]; if (!v || save) return;
-      if (yes) { load(i); if (v.paused) { var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); } }
+      if (yes) { load(i); if (v.paused && ready[i] && still()) { var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); } }
       else if (ready[i] && !v.paused) v.pause();
     };
     var sync = function () {
@@ -250,6 +265,8 @@
     /* when the scrolling stops between two panels the page settles on one of them, so a panel is never left half
        covered and its film always plays. Any real move towards the next panel carries on to it (one notch of a
        mouse wheel is enough), so the page never pulls back against the hand */
+    var want0 = false;
+    onStill(function () { if (want0) load(0); sync(); });
     T.pw = { trig: tl.scrollTrigger, ps: ps, n: n, pos: function () { return pos; } };
     var trig = tl.scrollTrigger, dir = 1, lastY = window.pageYOffset, touching = false, tWheel = 0, tScroll = 0;
     var settle = function () {
@@ -282,7 +299,7 @@
     /* the first film is fetched ahead of time, so it is already running when its panel arrives:
        on a computer shortly after the page has loaded, on a phone once the panels are two screens away */
     if (small) {
-      var near0 = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { near0.disconnect(); load(0); } }, { rootMargin: '220% 0px' });
+      var near0 = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { near0.disconnect(); want0 = true; load(0); } }, { rootMargin: '220% 0px' });
       near0.observe(stack);
     } else {
       var first = function () { setTimeout(function () { load(0); }, 1600); };
@@ -820,7 +837,7 @@
     var conn = navigator.connection || {}, close = false, seen = false, at = 0, rising = false, got = [];
     var slowNet = /(^|-)[23]g$/.test(conn.effectiveType || '') || (conn.downlink > 0 && conn.downlink < 4);
     function fetchFilm(j) {
-      if (got[j]) return; got[j] = 1;
+      if (got[j] || !still()) return; got[j] = 1;
       var im = imgs[j], v = vids[j];
       if (im && v) { im.loading = 'eager'; if (im.decode) im.decode().catch(function () {}); }
       if (!v || conn.saveData) return;
@@ -833,7 +850,7 @@
         if (close && j <= at + 1) fetchFilm(j);
         var v = vids[j]; if (!v) continue;
         var run = seen && !document.hidden && (j === at || (j === at + 1 && rising));
-        if (run && v.getAttribute('src')) { if (v.paused) { var q = v.play(); if (q && q.catch) q.catch(function () {}); } }
+        if (run && v.getAttribute('src')) { if (v.paused && still()) { var q = v.play(); if (q && q.catch) q.catch(function () {}); } }
         else if (!v.paused) v.pause();
       }
     }
@@ -841,6 +858,7 @@
       new IntersectionObserver(function (es) { close = es[0].isIntersecting; films(); }, { rootMargin: '150% 0px' }).observe(stage);
       new IntersectionObserver(function (es) { seen = es[0].isIntersecting; films(); }).observe(stage);
       document.addEventListener('visibilitychange', films);
+      onStill(films);
     }
 
     /* p runs from 0 to the number of places: the whole part is the place, the rest is how far through it */

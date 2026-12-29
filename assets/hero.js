@@ -311,7 +311,9 @@
           trigger: root,
           start: function () { return hold ? Math.max(0, hold.start) : 'top ' + navH() + 'px'; },
           end: function () { return hold ? hold.end : '+=70%'; },
-          scrub: true, invalidateOnRefresh: true, onRefreshInit: setOrigins,
+          // eased towards the finger, not locked to it: a phone scrolls on its own thread, so a locked scene
+          // shows every late frame as a jump; eased, a late frame is absorbed
+          scrub: 0.4, invalidateOnRefresh: true, onRefreshInit: setOrigins,
           onUpdate: function (self) { pushing = self.progress > 0.03; pause('push', pushing); }
         }
       });

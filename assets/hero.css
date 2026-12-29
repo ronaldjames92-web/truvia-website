@@ -262,11 +262,12 @@
     /* its own layer: the opening then only changes the layer's outline, the sheet is not drawn again on every frame */
     transform:translateZ(0);will-change:clip-path;}
   /* behind the list: the destination's own photograph, toned into the same blue and fading out towards the list,
-     so the sheet is a place and not a flat colour. It is drawn once into the sheet's layer; nothing here repaints */
+     so the sheet is a place and not a flat colour. It has a layer of its own: it is drawn once, and its slow settling
+     is then only that layer being resized by the graphics chip, never the photograph being drawn again */
   .dh.is-held .dh-side::before{content:"";position:absolute;left:0;right:0;top:0;height:66%;pointer-events:none;
     background-color:#4A6A9A;background-size:cover;background-position:var(--px,50%) 38%;background-repeat:no-repeat;background-blend-mode:multiply;opacity:.92;
     -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 34%,rgba(0,0,0,.55) 66%,transparent 100%);mask-image:linear-gradient(180deg,#000 0%,#000 34%,rgba(0,0,0,.55) 66%,transparent 100%);
-    transform:scale(var(--ps,1));transform-origin:50% 30%;}
+    transform:scale(var(--ps,1));transform-origin:50% 30%;will-change:transform;}
   #dhero.is-held[data-dest="au"] .dh-side::before{background-image:url(../uploads/hero/au-bg-1200.webp);--px:34%;}
   #dhero.is-held[data-dest="ca"] .dh-side::before{background-image:url(../uploads/hero/ca-bg-1200.webp);--px:38%;}
   #dhero.is-held[data-dest="nz"] .dh-side::before{background-image:url(../uploads/hero/nz-akl-bg-1200.webp);--px:45%;}
