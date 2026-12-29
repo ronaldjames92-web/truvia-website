@@ -368,6 +368,30 @@
   .pw-p .pwx-time{top:calc(var(--tnh,68px) + 34px);}
 }
 @media(prefers-reduced-motion:reduce){.pw-p{position:relative;top:auto;}}
+/* sample (?m=2, phones): the panels' moves as animations tied to the scroll itself, so the browser draws them in step
+   with the finger instead of the script drawing them a little behind it. Each panel is its own measure (--pwp) for
+   what arrives with it; the panel before it shrinks and dims by the measure of the one arriving (--pw2 ... --pw5) */
+@supports (animation-timeline:view()){
+  .pw-sda .pw-stack{timeline-scope:--pw2,--pw3,--pw4,--pw5;}
+  .pw-sda .pw-p{view-timeline-name:--pwp;view-timeline-axis:block;}
+  .pw-sda .pw-p:nth-of-type(2){view-timeline-name:--pwp,--pw2;}
+  .pw-sda .pw-p:nth-of-type(3){view-timeline-name:--pwp,--pw3;}
+  .pw-sda .pw-p:nth-of-type(4){view-timeline-name:--pwp,--pw4;}
+  .pw-sda .pw-p:nth-of-type(5){view-timeline-name:--pwp,--pw5;}
+  .pw-sda .pw-vid{animation:pwVid linear both;animation-timeline:--pwp;animation-range:entry 0% entry 100%;}
+  .pw-sda .pw-n{animation:pwNum linear both;animation-timeline:--pwp;animation-range:entry 0% entry 100%;}
+  .pw-sda .pw-p .pw-in{animation:pwOut linear both;animation-range:entry 0% entry 100%;}
+  .pw-sda .pw-p .pw-dim{animation:pwDim linear both;animation-range:entry 0% entry 100%;}
+  .pw-sda .pw-p:nth-of-type(1) .pw-in,.pw-sda .pw-p:nth-of-type(1) .pw-dim{animation-timeline:--pw2;}
+  .pw-sda .pw-p:nth-of-type(2) .pw-in,.pw-sda .pw-p:nth-of-type(2) .pw-dim{animation-timeline:--pw3;}
+  .pw-sda .pw-p:nth-of-type(3) .pw-in,.pw-sda .pw-p:nth-of-type(3) .pw-dim{animation-timeline:--pw4;}
+  .pw-sda .pw-p:nth-of-type(4) .pw-in,.pw-sda .pw-p:nth-of-type(4) .pw-dim{animation-timeline:--pw5;}
+  .pw-sda .pw-p:nth-of-type(5) .pw-in{animation:none;}
+}
+@keyframes pwVid{from{transform:translateY(-6%) scale(1.14);}to{transform:none;}}
+@keyframes pwNum{from{transform:translateY(var(--n0,16%));}to{transform:translateY(0);}}
+@keyframes pwOut{to{transform:scale(.93);}}
+@keyframes pwDim{to{opacity:.55;}}
 
 /* ───────── 5 · How it works: a flight route, one waypoint per stage ───────── */
 .hw{background:var(--tv-navy);color:#fff;overflow:hidden;}

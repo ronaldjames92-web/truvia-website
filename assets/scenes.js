@@ -218,6 +218,19 @@
     var small = phone || slow, save = !!conn.saveData,
         vids = ps.map(function (p) { return $('.pw-v', p); }), ready = [],
         inView = false, entered = false, pos = 0;
+    /* sample (address ends in ?m=2), on a phone whose browser can tie an animation to the scroll itself: the panels'
+       own moves are then CSS animations driven by the scroll (scenes.css: .pw-sda), drawn by the browser in step with
+       the finger. Safari draws a script's moves 60 times a second and scrolls 120 times a second on the larger
+       iPhones, so a script-moved scene always trails the page a little; the script here then only keeps count */
+    var sda = phone && /[?&]m=2(&|$)/.test(location.search) && !!(window.CSS && CSS.supports && CSS.supports('animation-timeline', 'view()'));
+    if (sda) r.classList.add('pw-sda');
+    var numStart = function () {
+      ps.forEach(function (p) {
+        var num = $$('.pw-n', p), a = num[0] && num[0].offsetParent; if (!a) return;
+        var px = -Math.max(0, num[0].offsetTop - a.offsetHeight * .07);
+        num.forEach(function (el) { el.style.setProperty('--n0', px + 'px'); });
+      });
+    };
     var load = function (i) {
       var v = vids[i]; if (!v || ready[i] || save || !still()) return; ready[i] = true;
       v.addEventListener('playing', function () { v.classList.add('is-live'); });
@@ -263,11 +276,12 @@
     ps.forEach(function (p, i) {
       if (i < n - 1) {
         var dim = document.createElement('i'); dim.className = 'pw-dim'; dim.setAttribute('aria-hidden', 'true'); p.appendChild(dim);
-        tl.to($('.pw-in', p), { scale: .93, duration: 1 }, i); tl.fromTo(dim, { opacity: 0 }, { opacity: .55, duration: 1 }, i);
+        if (!sda) { tl.to($('.pw-in', p), { scale: .93, duration: 1 }, i); tl.fromTo(dim, { opacity: 0 }, { opacity: .55, duration: 1 }, i); }
       }
-      if (i > 0) rise(tl, p, i - 1);
+      if (i > 0 && !sda) rise(tl, p, i - 1);
     });
-    rise(g.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: stack, start: 'top bottom', end: function () { return 'top top+=' + rest(); }, scrub: .35, invalidateOnRefresh: true } }), ps[0], 0);
+    if (sda) { tl.to({}, { duration: n - 1 }, 0); numStart(); ST.addEventListener('refresh', numStart); }
+    else rise(g.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: stack, start: 'top bottom', end: function () { return 'top top+=' + rest(); }, scrub: .35, invalidateOnRefresh: true } }), ps[0], 0);
     /* when the scrolling stops between two panels the page settles on one of them, so a panel is never left half
        covered and its film always plays. Any real move towards the next panel carries on to it (one notch of a
        mouse wheel is enough), so the page never pulls back against the hand */
