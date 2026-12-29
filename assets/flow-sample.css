@@ -163,6 +163,40 @@ html.jn-measure .hwj-i>.jn-s{position:relative;top:auto;}
   .jn.rkj.rkj2{--rka:calc(var(--jc) + var(--tnh,68px) + 64px);}
 }
 
+/* ── 1e · the join into the reviews: a zoom out of the last stage number, not a slide (the script sets .hwj3 on the
+   "how it works" holder, .rvj on the reviews holder, and puts .rvj-i between that holder and the section). The
+   scene stays on its last stage for one more screen (--lead3), held where its own hold leaves it (--hend); the
+   reviews lie in place over it for that screen, unseen, and come up out of the number's colour ── */
+.jn.hwj3 .hw>.jn-dim{display:none;}
+.jn.hwj3 .hwj-i::after{height:var(--lead3,var(--jc));background:var(--tv-navy);}
+.jn.hwj3 .hwj-i>.jn-s{top:var(--hend,calc(var(--jn-nav) + var(--jc) - var(--jh,0px)));}
+html.jn-measure .jn.hwj3 .hwj-i>.jn-s{top:auto;}
+/* the number may grow past the foot of the scene, and on a phone the sky reaches below it: only the sides are cut */
+@supports(overflow:clip){.jn.hwj3 .hw{overflow-x:clip;overflow-y:visible;}}
+.hwj3 .hwj-i.hwj-gone{visibility:hidden !important;}
+.sc .hw-big.hwj-n{color:var(--tv-paper);-webkit-text-stroke:0;opacity:0;visibility:hidden;}
+.hw-big.hwj-n b{opacity:1;}
+.hw-big.hwj-n span{display:inline-block;}
+.jn.rvj{pointer-events:none;margin-top:calc(-1*var(--hbot,100vh) - var(--lead3,100vh));}
+.jn.rvj .rv{pointer-events:auto;}
+.jn.rvj::after{height:var(--lead3,100vh);}
+.jn.rvj>.rvj-i{position:sticky;top:0;padding-top:var(--jn-nav);background:var(--tv-paper);}
+.rvj-i::after{content:"";display:block;height:var(--jc);pointer-events:none;}
+.rvj-i>.jn-s{position:sticky;top:calc(var(--jn-nav) + var(--jc) - var(--jh,0px));}
+.rvj-i.is-off{transform:translateY(150vh);}
+.rvj .rv-head{transform-origin:50% 100%;}
+html.jn-measure .jn.rvj{padding-top:var(--lead3,100vh);}
+html.jn-measure .jn.rvj::after{height:0;}
+html.jn-measure .jn.rvj>.rvj-i{position:relative;top:auto;transform:none;}
+html.jn-measure .rvj-i>.jn-s{position:relative;top:auto;}
+@media(min-width:861px){
+  /* the professions holder keeps its first child's margin to itself, so the page measures the same held or not */
+  .jn.rkj.rkj2{display:flow-root;}
+}
+@media(max-width:860px){
+  .jn.rvj>.rvj-i{padding-top:20px;}
+}
+
 /* ── 2 · the opening screen ── */
 /* the buttons of the professions view: full pills, a fine ring on the second one */
 .dh .dh-btn{border-radius:999px;}

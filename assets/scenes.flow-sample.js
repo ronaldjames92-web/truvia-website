@@ -848,6 +848,107 @@
     }
   }
 
+  /* ── 5b · sample: from "how it works" into the reviews. The reviews do not slide up over the scene any more.
+     The scene stays on its last stage for one more screen: its words leave, the picture is pushed into, and the
+     stage number, now solid, grows from inside its first digit until its colour is all there is. The reviews,
+     already in place over it, come up out of that colour. "How it works" itself is unchanged ── */
+  function revJoin() {
+    var P = T.pw, hw = $('#how'), rv = $('#testi-section'); if (!P || !hw || !rv || !on) return;
+    var hin = hw.parentNode, hwBox = hin.parentNode, rvBox = rv.parentNode;
+    if (!hin.classList.contains('hwj-i') || !rvBox.classList.contains('jn')) return;
+    var nx = hwBox.nextElementSibling;
+    while (nx && nx !== rvBox && !nx.classList.contains('jn')) nx = nx.nextElementSibling;
+    if (nx !== rvBox) return;
+    var pinEl = $('.hw-pin', hw), air = $('.hw-air', hw), big = $('.hw-big', hw), grid = $('.hw-grid', hw), near = $('.hw-near', hw),
+        head = $('.rv-head', rv), last = P.ps[P.n - 1];
+    if (!pinEl || !big || !grid) return;
+    var bs = $$('b', big), txt = bs.length ? (bs[bs.length - 1].textContent || '').replace(/\s+/g, '') : '';
+    if (!/^[0-9]{1,3}$/.test(txt)) return;
+    /* the last stage number again, solid, exactly over the outlined one: this is the one that grows */
+    var solid = document.createElement('div'); solid.className = 'hw-big hwj-n'; solid.setAttribute('aria-hidden', 'true');
+    var num = document.createElement('b');
+    txt.split('').forEach(function (c) { var d = document.createElement('span'); d.textContent = c; num.appendChild(d); });
+    solid.appendChild(num); big.parentNode.insertBefore(solid, big.nextSibling);
+    var rin = document.createElement('div'); rin.className = 'rvj-i is-off'; rvBox.insertBefore(rin, rv); rin.appendChild(rv);
+    hwBox.classList.add('hwj3'); rvBox.classList.add('rvj');
+    var phone = function () { return mq('(max-width: 860px)'); };
+    /* where the scene's own hold leaves it: its top edge on the screen, and from that the section's */
+    var pr = NAV, RUN = { 0: [.04, .415], 1: [.348, .923], 2: [.385, .799], 3: [.536, .931], 4: [.526, .89], 5: [.587, .961], 6: [.051, .465], 7: [.293, .688], 8: [.051, .425], 9: [.152, .982] }, S = 40;
+    var vars = function () {
+      var L = last.offsetHeight || window.innerHeight, a = pinEl.parentNode, hh = hw.offsetHeight, hend,
+          tied = a && a !== hw && (a.classList.contains('pin-spacer') || a.classList.contains('hw-hold'));
+      if (!phone()) pr = NAV;
+      else { var t = parseFloat(pinEl.style.top); pr = tied && isFinite(t) ? Math.round(t) : 0; }
+      if (tied) hend = Math.round(pr + pinEl.offsetHeight - (a.getBoundingClientRect().bottom - hw.getBoundingClientRect().top));
+      else hend = Math.round(Math.min(pr, window.innerHeight - hh));
+      hwBox.style.setProperty('--lead3', L + 'px'); rvBox.style.setProperty('--lead3', L + 'px');
+      hwBox.style.setProperty('--hend', hend + 'px'); rvBox.style.setProperty('--hbot', (hend + hh) + 'px');
+      /* the number grows from a point inside the upright of its first digit, so its colour spreads from there in
+         every direction; the picture is pushed into at the same point */
+      var d = num.firstChild, fs = parseFloat(getComputedStyle(solid).fontSize) || 200, ch = txt.charAt(0), run = RUN[ch] || [.3, .7],
+          dw = d.offsetWidth || fs * .45, ox = d.offsetLeft + dw * (run[0] + run[1]) / 2, oy = fs * .45,
+          hw2 = dw * (run[1] - run[0]) / 2, hv = fs * (ch === '1' ? .3 : .11),
+          px = solid.offsetLeft + num.offsetLeft + ox, py = pr + solid.offsetTop + num.offsetTop + oy,
+          W = window.innerWidth, H = Math.max(window.innerHeight, L);
+      g.set(num, { transformOrigin: ox.toFixed(1) + 'px ' + oy.toFixed(1) + 'px' });
+      if (air && air.offsetWidth && air.offsetHeight) air.style.transformOrigin = ((px - air.offsetLeft) / air.offsetWidth * 100).toFixed(1) + '% ' + ((py - pr - air.offsetTop) / air.offsetHeight * 100).toFixed(1) + '%';
+      S = Math.ceil(Math.max(Math.max(px, W - px) / hw2, Math.max(py, H - py) / hv) * 1.14);
+    };
+    vars(); ST.addEventListener('refreshInit', vars);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(vars);
+    var outs = [grid, big].concat(near ? [near] : []), clean = true, st = -1, as = 1, range = [0, 0];
+    g.set(rin, { autoAlpha: 0 });
+    var draw = function () {
+      var p = tl.progress();
+      if (p < .001) { if (!clean) { clean = true; g.set(outs, { clearProps: 'opacity,visibility' }); } } else clean = false;
+      var t = Math.max(0, Math.min(1, (p - .04) / .6)), v = Math.round((1 + .4 * t * t) * 1000) / 1000;
+      if (air && v !== as) { as = v; air.style.scale = v === 1 ? '' : v; }
+      var s = p > .97 ? 2 : p > .56 ? 1 : 0;
+      if (s !== st) {
+        st = s;
+        rin.classList.toggle('is-off', s < 1);       // until then the reviews are kept out of sight of their own arrival
+        hin.classList.toggle('hwj-gone', s > 1);     // the reviews cover everything: the scene under them is put away
+      }
+    };
+    var tl = g.timeline({ defaults: { ease: 'none' }, onUpdate: draw, scrollTrigger: {
+      trigger: rvBox, start: 'top top', end: function () { return '+=' + (last.offsetHeight || window.innerHeight); },
+      scrub: .35, invalidateOnRefresh: true, onRefresh: function (self) { range = [self.start, self.end]; draw(); }
+    } });
+    var jt = function (el, from, to, at, dur, ease) { if (!el || el.length === 0) return; to.duration = dur; to.ease = ease || 'none'; to.immediateRender = false; tl.fromTo(el, from, to, at); };
+    jt(grid, { autoAlpha: 1 }, { autoAlpha: 0 }, .01, .1);                  // the words leave first, so the number never lies over them
+    jt(near, { autoAlpha: .95 }, { autoAlpha: 0 }, .01, .08);
+    jt(big, { autoAlpha: 1 }, { autoAlpha: 0 }, .09, .05);
+    jt(solid, { autoAlpha: 0 }, { autoAlpha: 1 }, .07, .06);
+    jt(num, { scale: 1 }, { scale: function () { return S; } }, .12, .47, 'power3.in');
+    jt(rin, { autoAlpha: 0 }, { autoAlpha: 1 }, .6, .26, 'power1.inOut');   // they come only once the colour has all but filled the screen
+    jt(head, { scale: 1.05 }, { scale: 1 }, .6, .4, 'power3.out');           // and settle back as they arrive: the end of the same push
+    tl.to({}, { duration: 1 }, 0);
+    range = [tl.scrollTrigger.start, tl.scrollTrigger.end];
+    /* a scroll that stops inside the zoom carries on to the end the hand was heading for, as between the visa screens */
+    var dir = 1, lastY = window.pageYOffset, touching = false, tWheel = 0, tScroll = 0;
+    var settle = function () {
+      if (touching) return;
+      var a = range[0], b = range[1]; if (!(b > a)) return;
+      var L = T.lenis, y = L && typeof L.targetScroll === 'number' ? L.targetScroll : window.pageYOffset;
+      if (y <= a + 2 || y >= b - 2) return;
+      var f = (y - a) / (b - a), to = Math.round(dir > 0 ? (f > .035 ? b : a) : (f < .965 ? a : b));
+      if (L) L.scrollTo(to, { duration: .95, easing: function (t) { return 1 - Math.pow(1 - t, 3); } });
+      else window.scrollTo({ top: to, behavior: 'smooth' });
+    };
+    window.addEventListener('wheel', function (e) {
+      if (e.ctrlKey || !e.deltaY) return; dir = e.deltaY > 0 ? 1 : -1;
+      clearTimeout(tWheel); tWheel = setTimeout(settle, 130);
+    }, { passive: true });
+    window.addEventListener('scroll', function () {
+      var y = window.pageYOffset; if (y !== lastY) { if (!T.lenis) dir = y > lastY ? 1 : -1; lastY = y; }
+      clearTimeout(tScroll); tScroll = setTimeout(settle, 170);
+    }, { passive: true });
+    window.addEventListener('touchstart', function () { touching = true; clearTimeout(tScroll); }, { passive: true });
+    ['touchend', 'touchcancel'].forEach(function (ev) {
+      window.addEventListener(ev, function (e) { touching = e.touches && e.touches.length > 0; if (!touching) { clearTimeout(tScroll); tScroll = setTimeout(settle, 170); } }, { passive: true });
+    });
+  }
+
   /* ── 6 · client reviews: a ring you can turn; it waits while you read ── */
   function reviews() {
     var r = $('#testi-section'); if (!r || !on) return;
@@ -1479,7 +1580,7 @@
   /* ── 10 · questions: the photograph and its leaf (motion.js) ── */
   function faq() { if (T.faq) T.faq(); }
 
-  var run = [proof, pathways, pathwaysMore, railJoin, howJoin, how, reviews, life, why, ask, faq, contact, foot];
+  var run = [proof, pathways, pathwaysMore, railJoin, howJoin, how, revJoin, reviews, life, why, ask, faq, contact, foot];
   run.forEach(function (f) { try { f(); } catch (e) { if (window.console) console.error(e); } });
   if (on) window.addEventListener('load', function () { ST.sort(); ST.refresh(); });
 })();
