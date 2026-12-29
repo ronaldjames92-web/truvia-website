@@ -1032,6 +1032,115 @@
     new IntersectionObserver(function (es) { vis = es[0].isIntersecting; wake(); }, { rootMargin: '120px 0px' }).observe(ring);
   }
 
+  /* ── 6b · sample: from the reviews into "life in Australia". The scene does not slide up over the reviews any
+     more. The reviews stay on their last screen for one more screen: the cards and the words leave, and the camera
+     goes into the band of Sydney at dusk behind them until that picture is all there is. The Sydney scene, already
+     in place over it, comes up out of the picture. Both sections are otherwise unchanged ── */
+  function lifeJoin() {
+    var P = T.pw, rv = $('#testi-section'), lf = $('#life'); if (!P || !rv || !lf || !on) return;
+    var rin = rv.parentNode, rvBox = rin.parentNode;
+    if (!rin.classList.contains('rvj-i') || !rvBox.classList.contains('rvj') || rvBox.nextElementSibling !== lf) return;
+    var stage = $('.rv-stage', rv), bg = $('.rv-bg', rv), ring = $('.rv-ring', rv), line = $('.rv-line', rv),
+        lst = $('.lf-stage', lf), last = P.ps[P.n - 1];
+    if (!stage || !bg || !ring || !lst) return;
+    var deep = $$('.lf-phs, .lf-cv', lf);   // the film and the sheet over it: what settles back as the scene arrives, inside the stage's own edges
+    var box = document.createElement('div'); box.className = 'lfj'; box.style.zIndex = lf.style.zIndex || '';
+    var lin = document.createElement('div'); lin.className = 'lfj-i is-off';
+    var veil = document.createElement('i'); veil.className = 'lfj-f'; veil.setAttribute('aria-hidden', 'true');
+    lf.parentNode.insertBefore(box, lf); box.appendChild(veil); box.appendChild(lin); lin.appendChild(lf);
+    rvBox.classList.add('rvj2');
+    var placed = false;
+    var vars = function () {
+      var L = (last.offsetHeight || window.innerHeight) + 'px', t = parseFloat(getComputedStyle(lst).top);
+      rvBox.style.setProperty('--lead4', L); box.style.setProperty('--lead4', L);
+      box.style.setProperty('--rvh', rv.offsetHeight + 'px');
+      box.style.setProperty('--lpad', (isFinite(t) ? Math.round(t) : NAV) + 'px');
+      placed = false;
+    };
+    vars(); ST.addEventListener('refreshInit', vars);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(vars);
+    if (window.ResizeObserver) new ResizeObserver(function () { box.style.setProperty('--rvh', rv.offsetHeight + 'px'); }).observe(rv);
+    /* how far the band must grow to be the whole screen, from the point that brings its upper and lower edges to the
+       edges of the screen together. Measured where the reviews are held, at their own size */
+    var S = 2, parts = $$('.rv-head, .rv-cta', rv).concat([stage]);   // the whole screen of reviews moves as one: a camera going in
+    var place = function () {
+      parts.forEach(function (el) { el.style.scale = ''; });
+      var b = bg.getBoundingClientRect(), H = window.innerHeight, W = window.innerWidth;
+      if (!b.height) return;
+      var den = H + b.top - b.bottom, oy = den > 1 ? H * b.top / den : (b.top + b.bottom) / 2;
+      oy = Math.max(b.top + b.height * .2, Math.min(b.bottom - b.height * .2, oy));
+      S = Math.max(1.05, b.top > 0 ? oy / (oy - b.top) : 1, b.bottom < H ? (H - oy) / (b.bottom - oy) : 1);
+      S = Math.min(4, S);
+      parts.forEach(function (el) { var r = el.getBoundingClientRect(); el.style.transformOrigin = (W / 2 - r.left).toFixed(1) + 'px ' + (oy - r.top).toFixed(1) + 'px'; });
+    };
+    var outs = $$('.rv-head, .rv-nav, .rv-cta', rv), fades = outs.concat([ring]).concat(line ? [line] : []),
+        clean = true, st = -1, sv = 1, rs = 1, ls = 1, vo = 0, range = [0, 0];
+    var c01 = function (v) { return v < 0 ? 0 : v > 1 ? 1 : v; };
+    g.set(lin, { autoAlpha: 0 });
+    var draw = function () {
+      var p = tl.progress();
+      if (p < .001) {
+        if (!clean) {   // back on the reviews: everything this zoom set is taken off again
+          clean = true; placed = false; sv = rs = ls = 1; g.set(fades, { clearProps: 'opacity,visibility' });
+          parts.forEach(function (el) { el.style.scale = ''; el.style.transformOrigin = ''; }); ring.style.scale = ''; deep.forEach(function (el) { el.style.scale = ''; });
+        }
+      } else {
+        clean = false;
+        if (!placed) { place(); placed = true; sv = -1; }
+        var t = c01((p - .03) / .57), v = Math.round((1 + (S * 1.12 - 1) * Math.pow(t, 1.7)) * 10000) / 10000;   // the push gathers speed
+        if (v !== sv) { sv = v; parts.forEach(function (el) { el.style.scale = v === 1 ? '' : v; }); }
+        var u = c01((p - .02) / .15), w = Math.round((1 + .14 * u * u) * 1000) / 1000;                  // the cards come towards the camera as they go
+        if (w !== rs) { rs = w; ring.style.scale = w === 1 ? '' : w; }
+        var a = c01((p - .56) / .4), z = Math.round((1 + .06 * Math.pow(1 - a, 3)) * 10000) / 10000;   // the scene settles back as it arrives: the end of the same push
+        if (z !== ls) { ls = z; deep.forEach(function (el) { el.style.scale = z === 1 ? '' : z; }); }
+      }
+      /* the picture sinks into the blue of the scene's own sheet, and the scene comes up out of that blue */
+      var k = c01((p - .44) / .18), f = Math.round(k * k * (3 - 2 * k) * 50) / 50;
+      if (f !== vo) { vo = f; veil.style.opacity = f; }
+      var s = p > .97 ? 2 : p > .5 ? 1 : 0;
+      if (s !== st) {
+        st = s; box.classList.toggle('lfj-done', s > 1);
+        lin.classList.toggle('is-off', s < 1);       // until then the scene is kept out of sight of its own arrival
+        rin.classList.toggle('rvj-gone', s > 1);     // the scene covers everything: the reviews under it are put away
+      }
+    };
+    var tl = g.timeline({ defaults: { ease: 'none' }, onUpdate: draw, scrollTrigger: {
+      trigger: box, start: 'top top', end: function () { return '+=' + (last.offsetHeight || window.innerHeight); },
+      scrub: .35, invalidateOnRefresh: true, onRefresh: function (self) { range = [self.start, self.end]; }
+    } });
+    ST.addEventListener('refresh', function () { placed = false; draw(); });   // measured again once the page lies as it really does
+    var jt = function (el, from, to, at, dur, ease) { if (!el || el.length === 0) return; to.duration = dur; to.ease = ease || 'none'; to.immediateRender = false; tl.fromTo(el, from, to, at); };
+    jt(ring, { autoAlpha: 1 }, { autoAlpha: 0 }, .03, .14);
+    jt(outs, { autoAlpha: 1 }, { autoAlpha: 0 }, .06, .26);                  // the words thin out as they pass the camera
+    jt(line, { autoAlpha: 1 }, { autoAlpha: 0 }, .05, .2);
+    jt(lin, { autoAlpha: 0 }, { autoAlpha: 1 }, .56, .28, 'power1.inOut');   // it comes only once the picture has filled the screen
+    tl.to({}, { duration: 1 }, 0);
+    range = [tl.scrollTrigger.start, tl.scrollTrigger.end];
+    /* a scroll that stops inside the zoom carries on to the end the hand was heading for, as between the visa screens */
+    var dir = 1, lastY = window.pageYOffset, touching = false, tWheel = 0, tScroll = 0;
+    var settle = function () {
+      if (touching) return;
+      var a = range[0], b = range[1]; if (!(b > a)) return;
+      var L = T.lenis, y = L && typeof L.targetScroll === 'number' ? L.targetScroll : window.pageYOffset;
+      if (y <= a + 2 || y >= b - 2) return;
+      var f = (y - a) / (b - a), to = Math.round(dir > 0 ? (f > .035 ? b : a) : (f < .965 ? a : b));
+      if (L) L.scrollTo(to, { duration: .95, easing: function (t) { return 1 - Math.pow(1 - t, 3); } });
+      else window.scrollTo({ top: to, behavior: 'smooth' });
+    };
+    window.addEventListener('wheel', function (e) {
+      if (e.ctrlKey || !e.deltaY) return; dir = e.deltaY > 0 ? 1 : -1;
+      clearTimeout(tWheel); tWheel = setTimeout(settle, 130);
+    }, { passive: true });
+    window.addEventListener('scroll', function () {
+      var y = window.pageYOffset; if (y !== lastY) { if (!T.lenis) dir = y > lastY ? 1 : -1; lastY = y; }
+      clearTimeout(tScroll); tScroll = setTimeout(settle, 170);
+    }, { passive: true });
+    window.addEventListener('touchstart', function () { touching = true; clearTimeout(tScroll); }, { passive: true });
+    ['touchend', 'touchcancel'].forEach(function (ev) {
+      window.addEventListener(ev, function (e) { touching = e.touches && e.touches.length > 0; if (!touching) { clearTimeout(tScroll); tScroll = setTimeout(settle, 170); } }, { passive: true });
+    });
+  }
+
   /* ── 7 · life in Australia: one place at a time. A navy sheet with the place name cut out of it lies over
           each picture; scrolling opens the letters until the picture fills the screen, the camera pushes on,
           then the next sheet rises from below. Three of the places (Sydney, Melbourne, Perth) carry a real film
@@ -1580,7 +1689,7 @@
   /* ── 10 · questions: the photograph and its leaf (motion.js) ── */
   function faq() { if (T.faq) T.faq(); }
 
-  var run = [proof, pathways, pathwaysMore, railJoin, howJoin, how, revJoin, reviews, life, why, ask, faq, contact, foot];
+  var run = [proof, pathways, pathwaysMore, railJoin, howJoin, how, revJoin, reviews, lifeJoin, life, why, ask, faq, contact, foot];
   run.forEach(function (f) { try { f(); } catch (e) { if (window.console) console.error(e); } });
   if (on) window.addEventListener('load', function () { ST.sort(); ST.refresh(); });
 })();

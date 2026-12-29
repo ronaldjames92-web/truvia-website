@@ -197,6 +197,40 @@ html.jn-measure .rvj-i>.jn-s{position:relative;top:auto;}
   .jn.rvj>.rvj-i{padding-top:20px;}
 }
 
+/* ── 1f · the join into "life in Australia": the camera goes into the band of Sydney at dusk behind the review
+   cards, not a slide (the script sets .rvj2 on the reviews holder and wraps the scene in .lfj > .lfj-i). The
+   reviews stay on their last screen for one more screen (--lead4), their foot at the foot of the screen; the
+   scene lies in place over them for that screen, unseen, and comes up out of the picture ── */
+.jn.rvj{--rpt:var(--jn-nav);}
+.jn.rvj.rvj2{margin-bottom:0;}
+.jn.rvj2 .rv>.jn-dim{display:none;}
+.jn.rvj2 .rvj-i::after{height:var(--lead4,var(--jc));}
+.jn.rvj2 .rvj-i>.jn-s{top:min(var(--rpt),calc(100vh - var(--jh,0px)));}
+@supports(height:100svh){.jn.rvj2 .rvj-i>.jn-s{top:min(var(--rpt),calc(100svh - var(--jh,0px)));}}
+html.jn-measure .jn.rvj2 .rvj-i>.jn-s{top:auto;}
+.rvj2 .rvj-i.rvj-gone{visibility:hidden !important;}
+.lfj{position:relative;pointer-events:none;--rpt:var(--tnh,68px);--rend:min(var(--rpt),calc(100vh - var(--rvh,100vh)));
+  margin-top:calc(-1*(var(--rend) + var(--rvh,100vh)) - var(--lead4,100vh));}
+@supports(height:100svh){.lfj{--rend:min(var(--rpt),calc(100svh - var(--rvh,100svh)));}}
+.lfj .lf{pointer-events:auto;}
+.lfj::after{content:"";display:block;height:var(--lead4,100vh);pointer-events:none;}
+.lfj>.lfj-i{position:sticky;top:0;}
+/* the blue the picture sinks into: the recipe of every blue surface of the site, so the scene's sheet meets it */
+.lfj>.lfj-f{display:block;position:sticky;top:0;height:calc(100vh + 160px);margin-bottom:calc(-100vh - 160px);opacity:0;pointer-events:none;
+  background-color:var(--tv-blue);background-image:var(--tv-mid);background-size:240px 240px,auto,auto;}
+/* taller than the screen: iPhone Safari shows a little of the page below its own measure of the screen */
+@supports(height:100lvh){.lfj>.lfj-f{height:calc(100lvh + 160px);margin-bottom:calc(-100lvh - 160px);}}
+.lfj.lfj-done>.lfj-f{visibility:hidden;}
+/* the scene waits where it will be held: its stage under the header, its own blue behind the header */
+html .lfj-i>.sc.lf{padding-top:var(--lpad,68px);}
+.lfj-i.is-off{transform:translateY(150vh);}
+html.jn-measure .lfj{padding-top:var(--lead4,100vh);}
+html.jn-measure .lfj::after{height:0;}
+html.jn-measure .lfj>.lfj-i{position:relative;top:auto;transform:none;}
+@media(max-width:860px){
+  .jn.rvj,.lfj{--rpt:20px;}
+}
+
 /* ── 2 · the opening screen ── */
 /* the buttons of the professions view: full pills, a fine ring on the second one */
 .dh .dh-btn{border-radius:999px;}
