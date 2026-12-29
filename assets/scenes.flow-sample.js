@@ -1713,6 +1713,112 @@
     });
   }
 
+  /* ── 8b · sample: from "why Truvia" into the question. The question no longer slides up over the film as a
+     separate sheet. The film stays on its last screen for the same length of scroll: the last reason passes the
+     camera like the ones before it, and the camera lifts off the city, up past the tower into the evening sky,
+     until the sky is all there is. The sky deepens into the brand blue, and the question, already in place under
+     the menu, comes up out of that blue. Both sections are otherwise unchanged ── */
+  function askJoin() {
+    var wy = $('#why'), ak = $('#ask'); if (!wy || !ak || !on) return;
+    var whold = wy.parentNode, hold = ak.parentNode, wbox = whold.parentNode ? whold.parentNode.parentNode : null;
+    if (!whold.classList.contains('jn') || !hold.classList.contains('jn') || !wbox || !wbox.classList || !wbox.classList.contains('wyj') || wbox.nextElementSibling !== hold) return;
+    var stage = $('.wy-stage', wy), pan = $('.wyf-pan', wy), beats = $('.wyf-beats', wy), ticks = $('.wyf-ticks', wy);
+    if (!stage || !pan || !beats || !beats.lastElementChild || !wy.classList.contains('wyf')) return;
+    var last = beats.lastElementChild, inn = $('.wyf-in', last), fig = $('.wyf-fg', last), phone = mq('(max-width: 860px)');
+    var box = document.createElement('div'); box.className = 'akj'; box.style.zIndex = hold.style.zIndex || '';
+    var win = document.createElement('div'); win.className = 'akj-i';
+    var veil = document.createElement('i'); veil.className = 'akj-f'; veil.setAttribute('aria-hidden', 'true');
+    var under = document.createElement('i'); under.className = 'akj-u'; under.setAttribute('aria-hidden', 'true');
+    hold.parentNode.insertBefore(box, hold); box.appendChild(under); box.appendChild(veil); box.appendChild(win); win.appendChild(hold);
+    whold.classList.add('akj-out');
+    /* the picture and the film are scaled, not the strip that carries them: that strip also travels sideways on a
+       tall screen, and a scale put on it would multiply that travel */
+    var zt = $$('img, video', pan); if (!zt.length) return;
+    var placed = false, lead = 0;
+    var vars = function () {
+      var n = parseFloat(getComputedStyle(whold).getPropertyValue('--jn-nav')), wjc = parseFloat(getComputedStyle(whold, '::after').height), jc = parseFloat(getComputedStyle(hold, '::after').height);
+      n = isFinite(n) ? n : NAV; wjc = isFinite(wjc) && wjc > 0 ? wjc : Math.max(1, (stage.offsetHeight || window.innerHeight) - n);
+      lead = wjc;
+      box.style.setProperty('--anav', n + 'px');                 // where the question rests: under the menu
+      box.style.setProperty('--lead6', wjc + 'px');              // the screen of scroll the film waits on its last stop
+      box.style.setProperty('--aup', (2 * wjc + n) + 'px');      // how far above its own place the question is put, to be there when the wait begins
+      box.style.setProperty('--ajc', (isFinite(jc) ? jc : 0) + 'px');
+      box.style.setProperty('--aqh', ak.offsetHeight + 'px');    // the height of the question: the blue under it is laid to the same measure
+      placed = false;
+    };
+    vars(); ST.addEventListener('refreshInit', vars);
+    if (window.ResizeObserver) new ResizeObserver(function () { box.style.setProperty('--aqh', ak.offsetHeight + 'px'); }).observe(ak);
+    /* the point of sky the camera rises into, as a place on the film itself */
+    var S = phone ? 4.4 : 5;
+    var place = function () {
+      zt.forEach(function (el) { el.style.scale = ''; });
+      var sr = stage.getBoundingClientRect(), pr = pan.getBoundingClientRect(); if (!pr.width || !pr.height) return;
+      var px = sr.left + sr.width * (phone ? .5 : .6), py = sr.top + sr.height * (phone ? .07 : .1);
+      var o = ((px - pr.left) / pr.width * pan.offsetWidth).toFixed(1) + 'px ' + ((py - pr.top) / pr.height * pan.offsetHeight).toFixed(1) + 'px';
+      zt.forEach(function (el) { el.style.transformOrigin = o; });
+    };
+    var outs = [ticks, inn, fig].filter(Boolean), clean = true, st = -1, fv = 1, zs = 1, vo = 0, range = [0, 0];
+    var c01 = function (v) { return v < 0 ? 0 : v > 1 ? 1 : v; };
+    g.set(win, { autoAlpha: 0 });
+    var draw = function () {
+      var p = tl.progress();
+      if (p < .001) {
+        if (!clean) {   // back on the last reason: everything this lift set is taken off again
+          clean = true; placed = false; fv = zs = 1; g.set(outs, { clearProps: 'opacity,visibility,transform' });
+          zt.forEach(function (el) { el.style.scale = ''; el.style.transformOrigin = ''; }); ak.style.scale = '';
+        }
+      } else {
+        clean = false;
+        if (!placed) { place(); placed = true; fv = -1; }
+        /* the city falls away at an even pace: each stretch of scroll multiplies the film's size by the same amount */
+        var t = c01((p - .04) / .62), v = t <= 0 ? 1 : Math.round(Math.pow(S, Math.pow(t, 1.3)) * 1000) / 1000;
+        if (v !== fv) { fv = v; zt.forEach(function (el) { el.style.scale = v === 1 ? '' : v; }); }
+        var a = c01((p - .6) / .4), z = Math.round((1 + .06 * Math.pow(1 - a, 3)) * 10000) / 10000;   // the question settles back as it arrives: the end of the same lift
+        if (z !== zs) { zs = z; ak.style.scale = z === 1 ? '' : z; }
+      }
+      /* the sky takes on the blue of the page as it fills the screen */
+      var k = p < .001 ? 0 : c01((p - .36) / .26), f = Math.round(k * k * (3 - 2 * k) * 50) / 50;
+      if (f !== vo) { vo = f; veil.style.opacity = f; }
+      var s = p > .97 ? 2 : 0;
+      if (s !== st) { st = s; whold.classList.toggle('akj-gone', s > 1); }   // the blue covers everything: the film under it is put away
+    };
+    var tl = g.timeline({ defaults: { ease: 'none' }, onUpdate: draw, scrollTrigger: {
+      trigger: box, start: 'top top', end: function () { return '+=' + Math.max(1, lead); },
+      scrub: .35, invalidateOnRefresh: true, onRefresh: function (self) { range = [self.start, self.end]; }
+    } });
+    ST.addEventListener('refresh', function () { placed = false; draw(); });   // measured again once the page lies as it really does
+    var jt = function (el, from, to, at, dur, ease) { if (!el) return; to.duration = dur; to.ease = ease || 'none'; to.immediateRender = false; tl.fromTo(el, from, to, at); };
+    jt(ticks, { autoAlpha: 1 }, { autoAlpha: 0 }, .01, .1);
+    jt(inn, { opacity: 1, scale: 1, y: 0 }, { opacity: 0, scale: phone ? 1.05 : 1.13, y: -24 }, .02, .17, 'power2.in');   // the last reason leaves as the others did
+    jt(fig, { autoAlpha: 1, y: 0 }, { autoAlpha: 0, y: -28 }, .02, .15, 'power2.in');
+    jt(win, { autoAlpha: 0 }, { autoAlpha: 1 }, .6, .3, 'power1.inOut');     // the question comes only once the blue has filled the screen
+    tl.to({}, { duration: 1 }, 0);
+    range = [tl.scrollTrigger.start, tl.scrollTrigger.end];
+    /* a scroll that stops inside the lift carries on to the end the hand was heading for, as between the visa screens */
+    var dir = 1, lastY = window.pageYOffset, touching = false, tWheel = 0, tScroll = 0;
+    var settle = function () {
+      if (touching) return;
+      var a = range[0], b = range[1]; if (!(b > a)) return;
+      var L = T.lenis, y = L && typeof L.targetScroll === 'number' ? L.targetScroll : window.pageYOffset;
+      if (y <= a + 2 || y >= b - 2) return;
+      var f = (y - a) / (b - a), to = Math.round(dir > 0 ? (f > .035 ? b : a) : (f < .965 ? a : b));
+      if (L) L.scrollTo(to, { duration: .95, easing: function (t) { return 1 - Math.pow(1 - t, 3); } });
+      else window.scrollTo({ top: to, behavior: 'smooth' });
+    };
+    window.addEventListener('wheel', function (e) {
+      if (e.ctrlKey || !e.deltaY) return; dir = e.deltaY > 0 ? 1 : -1;
+      clearTimeout(tWheel); tWheel = setTimeout(settle, 130);
+    }, { passive: true });
+    window.addEventListener('scroll', function () {
+      var y = window.pageYOffset; if (y !== lastY) { if (!T.lenis) dir = y > lastY ? 1 : -1; lastY = y; }
+      clearTimeout(tScroll); tScroll = setTimeout(settle, 170);
+    }, { passive: true });
+    window.addEventListener('touchstart', function () { touching = true; clearTimeout(tScroll); }, { passive: true });
+    ['touchend', 'touchcancel'].forEach(function (ev) {
+      window.addEventListener(ev, function (e) { touching = e.touches && e.touches.length > 0; if (!touching) { clearTimeout(tScroll); tScroll = setTimeout(settle, 170); } }, { passive: true });
+    });
+  }
+
   /* ── 9 · the question: the plane swings on its thread and wipes one line into the other ── */
   function ask() {
     var r = $('#ask'); if (!r || !on) return;
@@ -1834,7 +1940,7 @@
   /* ── 10 · questions: the photograph and its leaf (motion.js) ── */
   function faq() { if (T.faq) T.faq(); }
 
-  var run = [proof, pathways, pathwaysMore, railJoin, howJoin, how, revJoin, reviews, lifeJoin, life, whyJoin, why, ask, faq, contact, foot];
+  var run = [proof, pathways, pathwaysMore, railJoin, howJoin, how, revJoin, reviews, lifeJoin, life, whyJoin, why, askJoin, ask, faq, contact, foot];
   run.forEach(function (f) { try { f(); } catch (e) { if (window.console) console.error(e); } });
   if (on) window.addEventListener('load', function () { ST.sort(); ST.refresh(); });
 })();
