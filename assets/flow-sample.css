@@ -1,0 +1,82 @@
+/* Sample only (home-flow.html, test branch): remove or fold into scenes.css / hero.css once the owner has decided.
+   1 · Precision, Integrity, Results as one zoom scene in the type and finish of the professions view.
+   2 · The opening screen: the same buttons and a deeper grade. */
+
+/* ── 1 · the zoom scene. The script (scenes.flow-sample.js) adds .pf4; without it the section is as before ── */
+.pf4.is-js .pf3-hold{height:calc(300vh - var(--navh));height:calc(300svh - var(--navh));}
+.sc.pf4.is-js img.pf3-leaf{display:none;}
+/* the film stays, lit like a stage: open where the word stands, falling away to the deep navy where the text is read */
+.pf4.is-js .pf3-shade{background:
+  var(--tv-grain),
+  linear-gradient(90deg,rgba(6,16,31,0) 40%,rgba(6,16,31,.7) 62%,rgba(6,16,31,.9) 78%),
+  radial-gradient(ellipse 50% 66% at 32% 48%,rgba(6,16,31,.3) 0%,rgba(6,16,31,.5) 48%,rgba(6,16,31,.8) 82%),
+  linear-gradient(180deg,rgba(6,16,31,.62) 0,rgba(6,16,31,0) 24%,rgba(6,16,31,0) 68%,rgba(6,16,31,.78) 100%);}
+.pf4-space{position:absolute;inset:0;z-index:4;}
+.pf3-in>.pf4-space{position:absolute;}
+@media(min-width:861px){html.tn-js .pf4.is-js .pf4-space{top:calc(-1*var(--tnh));}}
+
+/* the giant word, in depth behind everything that is read */
+.pf4-deep{position:absolute;z-index:0;left:33%;top:50%;width:0;height:0;pointer-events:none;will-change:transform,opacity;}
+@media(min-width:861px){html.tn-js .pf4.is-js .pf4-deep{top:calc(50% - var(--tnh)/2);}}
+.pf4-big{position:absolute;left:0;top:0;white-space:nowrap;font-family:var(--tv-display);font-weight:400;text-transform:uppercase;line-height:1;
+  font-size:min(27vw,60vh);letter-spacing:.01em;color:rgba(232,240,252,.17);-webkit-text-stroke:1.5px rgba(236,243,253,.62);user-select:none;-webkit-user-select:none;will-change:transform,opacity;}
+
+/* the text at the side: counter, title, proof. Same sizes and weights as the professions view */
+.pf4-panes{position:absolute;inset:0;pointer-events:none;}
+.pf4-pane{position:absolute;right:max(48px,calc((100vw - 1500px)/2));top:50%;transform:translateY(-50%);width:min(36vw,500px);visibility:hidden;}
+.pf4-pane.is-on{pointer-events:auto;}
+.pf4-n{margin:0 0 18px;font-size:12px;font-weight:600;letter-spacing:.16em;color:var(--tv-gold-l);}
+.pf4-t{margin:0 0 26px;font-family:var(--tv-display);font-weight:400;text-transform:uppercase;line-height:.96;letter-spacing:.008em;font-size:clamp(46px,5.4vw,88px);color:#fff;}
+.pf4-t span{display:block;overflow:hidden;padding:.03em 0;}
+.pf4-t i{display:block;font-style:normal;will-change:transform;}
+.pf4 .pf3-b{margin:0;}
+.pf4 .pf-notes{display:block;}
+.pf4 .pf-notes li{display:block;padding:15px 0 16px;border-top:1px solid rgba(255,255,255,.16);}
+.pf4 .pf-notes li:last-child{border-bottom:1px solid rgba(255,255,255,.16);}
+.pf4 .pf-notes b{font-size:19px;font-weight:600;letter-spacing:0;line-height:1.35;color:#fff;}
+.pf4 .pf-notes span{margin-top:3px;max-width:none;font-size:15px;line-height:1.6;color:rgba(255,255,255,.76);}
+.pf4 .pf-say{max-width:none;font-size:clamp(18px,1.5vw,22px);line-height:1.62;font-weight:400;letter-spacing:0;color:#fff;text-wrap:pretty;}
+.pf4 .pf-stats{grid-template-columns:1fr 1fr;column-gap:28px;row-gap:0;}
+.pf4 .pf-stats li{padding:14px 0 18px;border-top:1px solid rgba(255,255,255,.16);}
+.pf4 .pf-stats li b{font-size:clamp(44px,4.5vw,74px);}
+.pf4 .pf-stats li>span{margin-top:2px;font-size:12px;letter-spacing:.14em;color:rgba(255,255,255,.7);}
+.pf4-foot{position:absolute;left:max(48px,calc((100vw - 1500px)/2));bottom:clamp(26px,4.6vh,46px);margin:0;
+  font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.74);}
+@media(max-width:1180px) and (min-width:861px){
+  .pf4-pane{right:28px;width:38vw;}
+  .pf4-foot{left:28px;}
+}
+
+/* phones: the same scene on a tall screen. The word stands in the upper half, the text is read at the foot,
+   clear of the strip the address bar covers while it shows */
+@media(max-width:860px){
+  .pf4.is-js .pf3-hold{height:300vh;height:calc(200svh + 100lvh);}
+  .pf4.is-js .pf3-shade{background:
+    var(--tv-grain),
+    linear-gradient(180deg,rgba(6,16,31,.56) 0,rgba(6,16,31,.14) 20%,rgba(6,16,31,.3) 36%,rgba(6,16,31,.88) 58%,rgba(6,16,31,.96) 100%);}
+  .pf4-deep{left:50%;top:27%;}
+  .pf4-big{font-size:min(60vw,31vh);}
+  .pf4-pane{left:22px;right:22px;width:auto;top:auto;bottom:150px;bottom:calc(100lvh - 100svh + 72px);transform:none;}   /* clear of the round WhatsApp button */
+  .pf4-n{margin-bottom:12px;font-size:10.5px;letter-spacing:.14em;}
+  .pf4-t{margin-bottom:16px;font-size:clamp(48px,14.5vw,64px);}
+  .pf4 .pf-notes li{display:block;padding:11px 0 12px;}
+  .pf4 .pf-notes b{font-size:16px;line-height:1.35;}
+  .pf4 .pf-notes span{margin-top:2px;font-size:13.5px;line-height:1.5;}
+  .pf4 .pf-say{font-size:16px;line-height:1.56;}
+  .pf4 .pf-stats{column-gap:18px;}
+  .pf4 .pf-stats li{padding:10px 0 12px;}
+  .pf4 .pf-stats li b{font-size:clamp(44px,13.5vw,60px);}
+  .pf4 .pf-stats li>span{font-size:10.5px;}
+  .pf4-foot{left:22px;bottom:auto;top:calc(var(--tnh,68px) + 18px);font-size:10.5px;letter-spacing:.13em;white-space:nowrap;}
+}
+
+/* ── 2 · the opening screen ── */
+/* the buttons of the professions view: full pills, a fine ring on the second one */
+.dh .dh-btn{border-radius:999px;}
+.dh .dh-btn-2{border-color:rgba(255,255,255,.46);background:rgba(6,16,31,.26);}
+@media(hover:hover) and (pointer:fine){.dh .dh-btn-2:hover{background:#fff;border-color:#fff;}}
+/* a deeper grade on laptops: the picture is lit at its centre and falls away at the edges, with the site's own grain */
+@media(min-width:861px){
+  .dh-bg::after{content:"";position:absolute;inset:0;pointer-events:none;
+    background:var(--tv-grain),radial-gradient(ellipse 78% 74% at 50% 40%,rgba(6,16,31,0) 52%,rgba(6,16,31,.2) 76%,rgba(6,16,31,.46) 100%);}
+}
