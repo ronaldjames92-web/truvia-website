@@ -70,6 +70,23 @@
   .pf4-foot{left:22px;bottom:auto;top:calc(var(--tnh,68px) + 18px);font-size:10.5px;letter-spacing:.13em;white-space:nowrap;}
 }
 
+/* ── 1b · the join into the visa screens: a zoom, not a slide (the script sets .pf4-jn on this section's holder and
+   .pwj on the visa section). The visa screens start one screen earlier, so the first is already in its place, unseen,
+   while this section holds on its last screen; the script then brings it up through the film ── */
+.jn.pf4-jn{margin-bottom:calc(-2*var(--jc));}
+.pf4-jn>.pf4>.jn-dim{display:none;}
+/* on a screen with room for it the services strip lies on the foot of the last screen, so the stage does not shift up
+   to make room. On phones and short screens it would cover the numbers, so there it follows the stage as before */
+@media(min-width:861px) and (min-height:820px){.pf4-jn .pf3-foot{position:absolute;left:0;right:0;bottom:0;z-index:5;margin-left:0;margin-right:0;}}
+.pf4-far{position:absolute;inset:0;z-index:0;pointer-events:none;transform-origin:33% 50%;will-change:transform,opacity;}
+@media(min-width:861px){html.tn-js .pf4.is-js .pf4-far{transform-origin:33% calc(50% - var(--tnh)/2);}}
+.pw.pwj{background:transparent;}
+.pw.pwj .pw-p:first-child{will-change:opacity;}
+@media(max-width:860px){
+  .jn.pf4-jn{--jn-b:0px;--jn-nav:0px;--jl:100lvh;}
+  .pf4-far{transform-origin:50% 27%;}
+}
+
 /* ── 2 · the opening screen ── */
 /* the buttons of the professions view: full pills, a fine ring on the second one */
 .dh .dh-btn{border-radius:999px;}
