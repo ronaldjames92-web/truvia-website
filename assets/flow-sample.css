@@ -124,6 +124,45 @@ html.jn-measure .rkj-i>.jn-s{position:relative;top:auto;}
   .rkj-i::after{height:calc(var(--jc) + var(--tnh,68px) + 64px);}
 }
 
+/* ── 1d · the join into "how it works": a zoom into the giant blue word, not a slide (the script sets .rkj2 on the
+   professions holder, .hwj on the next holder, and puts .hwj-i between that holder and its section). The professions
+   section is held for one more screen (--lead2) while the camera goes into its word; "how it works" lies in its own
+   place under it for that screen, unseen, and its own scene starts where the zoom ends ── */
+.jn.rkj.rkj2{margin-bottom:calc(var(--hoff,0px) - var(--rjh,var(--jh,100vh)) - var(--rka,0px) - var(--lead2,100vh));--rka:var(--jc);}
+.jn.rkj.rkj2::after{height:calc(var(--lead,100vh) + var(--lead2,100vh));}
+html.jn-measure .jn.rkj.rkj2::after{height:var(--lead2,100vh);}
+.rkj2 .rk>.jn-dim{display:none;}
+/* the word may grow past the section's own edges; the holder cuts it at the screen instead */
+.rkj2>.rkj-i{overflow:hidden;}
+@supports(overflow:clip){.rkj2>.rkj-i{overflow:clip;}}
+.rkj2 .rk.rkj-zoom{overflow:visible;}
+/* the letters are drawn afresh as they grow, so their edges stay sharp */
+.rkj2 .rk.rkj-zoom .rk-word .c i{will-change:auto;}
+.rkj2 .rkj-i.rkj-gone{visibility:hidden;}
+/* the blue the word leaves behind takes the finish every blue ground on the site has */
+.rkj-f{position:absolute;left:0;right:0;top:0;height:calc(100vh + 2px);z-index:9;opacity:0;pointer-events:none;
+  background-color:var(--tv-blue);background-image:var(--tv-mid);background-size:240px 240px,auto,auto;}
+@supports(height:100lvh){.rkj-f{height:calc(100lvh + 2px);}}
+.jn.hwj{pointer-events:none;}
+.jn.hwj .hw{pointer-events:auto;}
+.jn.hwj::after{height:var(--lead2,100vh);}
+.jn.hwj>.hwj-i{position:sticky;top:var(--hrest,var(--jn-nav));}
+.hwj-i::after{content:"";display:block;height:var(--jc);pointer-events:none;}
+.hwj-i>.jn-s{position:sticky;top:calc(var(--jn-nav) + var(--jc) - var(--jh,0px));}
+.hwj-i.is-off{transform:translateY(150vh);}
+html.jn-measure .jn.hwj{padding-top:var(--lead2,100vh);}
+html.jn-measure .jn.hwj::after{height:0;}
+html.jn-measure .jn.hwj>.hwj-i{position:relative;top:auto;transform:none;}
+html.jn-measure .hwj-i>.jn-s{position:relative;top:auto;}
+@media(min-width:861px){
+  /* the holder now starts at the very top of the screen, so the strip behind the header is its own ground */
+  .jn.rkj.rkj2>.rkj-i{top:0;margin-top:calc(-1*var(--jn-nav));padding-top:var(--jn-nav);}
+  .rkj2 .rkj-i::before{display:none;}
+}
+@media(max-width:860px){
+  .jn.rkj.rkj2{--rka:calc(var(--jc) + var(--tnh,68px) + 64px);}
+}
+
 /* ── 2 · the opening screen ── */
 /* the buttons of the professions view: full pills, a fine ring on the second one */
 .dh .dh-btn{border-radius:999px;}

@@ -331,13 +331,17 @@
     var settle = function () {
       if (touching) return;
       var a = trig.start + (trig.end - trig.start) * LEAD / (n - 1 + LEAD), step = (trig.end - a) / (n - 1); if (!(step > 0)) return;
-      var e = n - 1 + (T.pw.tail || 0) / step;   // where the zoom into the professions section ends
+      var e1 = n - 1 + (T.pw.tail || 0) / step, e = e1 + (T.pw.tail2 || 0) / step;   // where the zooms into the professions section and into how it works end
       var L = T.lenis, y = L && typeof L.targetScroll === 'number' ? L.targetScroll : window.pageYOffset,
           f = (y - a) / step, base = Math.floor(f), frac = f - base, k;
       /* stopped inside the zoom: carry on to the end the hand was heading for, so the page never rests half way through it */
       if (f < 0 && jn) { if (f <= -LEAD + .004) return; k = dir > 0 ? (f > -LEAD + .035 ? 0 : -LEAD) : (f < -.035 ? -LEAD : 0); }
       else if (f < 0) { if (dir < 0 || f < -.55) return; k = 0; }                 // arriving: the first panel is over half way in
-      else if (f > n - 1 && e > n - 1) { if (f >= e - .004) return; k = dir > 0 ? (f > n - 1 + .035 ? e : n - 1) : (f < e - .035 ? n - 1 : e); }
+      else if (f > n - 1 && e > n - 1) {
+        if (f >= e - .004) return;
+        var lo = f <= e1 + 1e-6 ? n - 1 : e1, hi = f <= e1 + 1e-6 ? e1 : e;
+        k = dir > 0 ? (f > lo + .035 ? hi : lo) : (f < hi - .035 ? lo : hi);
+      }
       else if (f > n - 1) { if (dir > 0 || f > n - 1 + .6) return; k = n - 1; } // coming back up onto the last panel
       else k = dir > 0 ? (frac > .035 ? base + 1 : base) : (frac < .965 ? base : base + 1);
       var to = Math.round(a + Math.max(-LEAD, Math.min(e, k)) * step);
@@ -564,7 +568,7 @@
     var words = $$('.pw-copy, .pw-i, .pw-loc, .pwx-time', last), lent = words.concat(line ? [line] : []), state = -1, clean = true;
     g.set(J.inner, { autoAlpha: 0 });
     var step = function (p) {
-      var s = p > .93 ? 2 : p > .54 ? 1 : 0; if (s === state) return; state = s;
+      var s = p > .97 ? 2 : p > .54 ? 1 : 0; if (s === state) return; state = s;
       J.inner.classList.toggle('is-off', s < 1);     // until then the section is kept out of sight of its own arrival
       last.classList.toggle('pwj-gone', s > 1);      // the section covers everything: the film stops, the number is put away
       P.out(s > 1);
@@ -575,11 +579,12 @@
       var p = tl.progress(), v = p <= .04 ? 1 : p >= .34 ? .28 : Math.round((1 - .72 * (p - .04) / .3) * 50) / 50;
       if (v !== sv) { sv = v; if (v === 1) vid.style.removeProperty('--scr'); else vid.style.setProperty('--scr', v); }
       if (p < .001) { if (!clean) { clean = true; g.set(lent, { clearProps: 'opacity,visibility' }); } } else clean = false;
+      step(p);
     };
     var tl = g.timeline({ defaults: { ease: 'none' }, onUpdate: tidy, scrollTrigger: {
       trigger: J.box, start: function () { return 'top top+=' + rest(); }, end: function () { return '+=' + last.offsetHeight; },
       scrub: .35, invalidateOnRefresh: true,
-      onUpdate: function (self) { step(self.progress); }, onRefresh: function (self) { P.tail = self.end - self.start; step(self.progress); }
+      onRefresh: function (self) { P.tail = self.end - self.start; tidy(); }
     } });
     var jt = function (el, from, to, at, dur, ease) { if (!el || el.length === 0) return; to.duration = dur; to.ease = ease || 'none'; to.immediateRender = false; tl.fromTo(el, from, to, at); };
     jt(words, { autoAlpha: 1 }, { autoAlpha: 0 }, .02, .13);
@@ -590,6 +595,134 @@
     jt(J.inner, { autoAlpha: 0 }, { autoAlpha: 1 }, .6, .26, 'power1.inOut');   // it comes only once the white has all but filled the screen
     tl.to({}, { duration: 1 }, 0);
     P.tail = tl.scrollTrigger.end - tl.scrollTrigger.start;
+  }
+
+  /* ── 4d · sample: from the professions section into "how it works". The section does not slide up over the
+     professions any more. The heading and the objects leave, the camera goes into the giant blue word until its blue
+     is all there is, and "how it works", already in its place, comes up out of that blue. The professions section
+     keeps its layout and its behaviour: only sizes and opacity are set while the zoom runs, and cleared after ── */
+  function howJoin() {
+    var P = T.pw, J = P && P.rj, hw = $('#how'); if (!J || !hw || !on) return;
+    var hwBox = hw.parentNode.classList.contains('jn') ? hw.parentNode : null;
+    var nx = J.box.nextElementSibling;
+    while (nx && nx !== hwBox && !nx.classList.contains('jn')) nx = nx.nextElementSibling;   // the profession view lies between them, outside the page's flow
+    if (!hwBox || nx !== hwBox) return;
+    var rk = J.rk, inner = J.inner, wordEl = $('.rk-word', rk), stage = $('.rk-stage', rk), track = $('.rk-track', rk),
+        pinEl = $('.hw-pin', hw), air = $('.hw-air', hw), last = P.ps[P.n - 1];
+    if (!wordEl || !stage) return;
+    var hin = document.createElement('div'); hin.className = 'hwj-i is-off'; hwBox.insertBefore(hin, hw); hin.appendChild(hw);
+    var flood = document.createElement('i'); flood.className = 'rkj-f'; flood.setAttribute('aria-hidden', 'true'); inner.appendChild(flood);
+    J.box.classList.add('rkj2'); hwBox.classList.add('hwj');
+    var phone = function () { return mq('(max-width: 860px)'); };
+    var rrest = function () { return phone() ? 0 : NAV; };
+    /* where "how it works" rests: under the menu, or as its own script places it on a phone */
+    var hrest = function () {
+      if (!phone()) return NAV;
+      if (!pinEl || !hw.classList.contains('is-held')) return 0;
+      var bar = document.getElementById('mbar');
+      return Math.round(Math.min(NAV, window.innerHeight - (bar ? bar.offsetHeight : 0) - pinEl.offsetHeight));
+    };
+    var vars = function () {
+      var L = last.offsetHeight + 'px', h = hrest();
+      J.box.style.setProperty('--lead2', L); hwBox.style.setProperty('--lead2', L);
+      J.box.style.setProperty('--hoff', (h - rrest()) + 'px'); hwBox.style.setProperty('--hrest', h + 'px');
+      tall();
+    };
+    /* the professions section changes height with the profession shown; what follows must not move with it */
+    var tall = function () { J.box.style.setProperty('--rjh', rk.offsetHeight + 'px'); };
+    vars(); ST.addEventListener('refreshInit', vars);
+    if (window.ResizeObserver) new ResizeObserver(tall).observe(rk);
+    /* the word grows from a point inside the thickest upright of one of its letters, so its blue spreads from there
+       in every direction. Each letter is drawn once, off the page, to find where its solid strokes lie */
+    var cv = document.createElement('canvas'), cx = null, glyph = {}, CW = 340, F = 200, X0 = 40, YB = 255;
+    var stem = function (ch) {
+      if (ch in glyph) return glyph[ch];
+      var out = glyph[ch] = [];
+      try {
+        if (!cx) { cv.width = cv.height = CW; cx = cv.getContext('2d', { willReadFrequently: true }); }
+        cx.clearRect(0, 0, CW, CW); cx.font = '400 ' + F + 'px Anton'; cx.textBaseline = 'alphabetic'; cx.fillStyle = '#000'; cx.fillText(ch, X0, YB);
+        var mH = cx.measureText('H'), cap = mH.actualBoundingBoxAscent || F * .73, A = mH.fontBoundingBoxAscent, D = mH.fontBoundingBoxDescent,
+            mid = YB - (A && D ? (A - D) / 2 : F * .424), d = cx.getImageData(0, 0, CW, CW).data,
+            a = function (x, y) { x = Math.round(x); y = Math.round(y); return x < 0 || y < 0 || x >= CW || y >= CW ? 0 : d[(y * CW + x) * 4 + 3]; };
+        [.5, .3, .7].forEach(function (f) {
+          var y = Math.round(YB - cap * f), x = 0;
+          while (x < CW) {
+            if (a(x, y) > 200) {
+              var s = x; while (x < CW && a(x, y) > 200) x++;
+              var c = (s + x - 1) / 2, up = y, dn = y; while (a(c, up - 1) > 200) up--; while (a(c, dn + 1) > 200) dn++;
+              var cy = (up + dn) / 2, w = (x - s) / 2 * .88, h = (dn - up) / 2 * .92, q = 0,
+                  solid = function () {   // every point of the box lies in ink, not only its middle
+                    for (var u = -1; u <= 1; u += .25) for (var v = -1; v <= 1; v += .125) if (a(c + u * w, cy + v * h) <= 200) return false;
+                    return true;
+                  };
+              while (q++ < 14 && h > 2 && !solid()) h *= .86;
+              if (w > 2 && h > 2 && solid()) out.push({ x: (c - X0) / F, y: (cy - mid) / F, w: w / F, h: h / F });
+            } else x++;
+          }
+        });
+      } catch (e) {}
+      return out;
+    };
+    var S = 60, cur = null;
+    var place = function (l) {
+      var vw = window.innerWidth, vh = window.innerHeight, best = null, mid = null;
+      if (cur && cur !== l) { cur.style.scale = ''; cur.style.transformOrigin = ''; }
+      cur = l || null;
+      if (l) {
+        l.style.scale = '';
+        var fs = parseFloat(getComputedStyle(l).fontSize) || 200;
+        $$('.c i', l).forEach(function (el) {
+          var b = el.getBoundingClientRect(); if (!b.width) return;
+          stem((el.textContent || '').toUpperCase()).forEach(function (c) {
+            var x = b.left + c.x * fs, y = b.top + b.height / 2 + c.y * fs, w = c.w * fs, h = c.h * fs;
+            if (x < 4 || x > vw - 4 || y < 4 || y > vh - 4 || w < 1.5 || h < 1.5) return;
+            var s = Math.max(Math.max(x, vw - x) / w, Math.max(y, vh - y) / h);
+            if (!best || s < best.s) best = { s: s, x: x, y: y };
+            if (Math.abs(x - vw / 2) < vw * .2 && (!mid || s < mid.s)) mid = { s: s, x: x, y: y };   // the camera goes in near the middle of the screen when it can
+          });
+        });
+      }
+      best = mid || best;
+      if (!best) best = { s: 70, x: vw / 2, y: wordEl.getBoundingClientRect().top };
+      S = Math.min(170, Math.ceil(best.s * 1.15));
+      if (l) { var lb = l.getBoundingClientRect(); l.style.transformOrigin = (best.x - lb.left).toFixed(1) + 'px ' + (best.y - lb.top - lb.height / 2).toFixed(1) + 'px'; }
+    };
+    ST.addEventListener('refreshInit', function () { placed = false; });
+    var outs = $$('.rk-head, .rk-end, .rk-foot', rk).concat(track ? [track] : []), clean = true, placed = false, sc = 1, ts = 1, fo = 0, st = -1;
+    g.set(hin, { autoAlpha: 0 });
+    var draw = function () {
+      var p = tl.progress();
+      if (p < .001) {
+        if (!clean) {   // back on the professions section: everything this zoom set is taken off again
+          clean = true; placed = false; sc = ts = 1; g.set(outs, { clearProps: 'opacity,visibility' });
+          if (cur) { cur.style.scale = ''; cur.style.transformOrigin = ''; cur = null; }
+          if (track) track.style.scale = ''; rk.classList.remove('rkj-zoom');
+        }
+      } else {
+        if (clean) { clean = false; rk.classList.add('rkj-zoom'); }
+        var t = Math.max(0, Math.min(1, (p - .08) / .44));
+        var l = wordEl.lastElementChild;
+        if (!placed || l !== cur) { place(l); placed = true; sc = 1; }      // the letters are measured at their own size
+        var v = 1 + (S - 1) * t * t * t;
+        if (v !== sc) { sc = v; if (cur) cur.style.scale = v === 1 ? '' : v.toFixed(4); }
+        var u = Math.max(0, Math.min(1, (p - .02) / .16)), w = 1 + .2 * u * u;   // the objects come towards the camera as they go
+        if (track && w !== ts) { ts = w; track.style.scale = w === 1 ? '' : w.toFixed(4); }
+      }
+      var f = Math.round(Math.max(0, Math.min(1, (p - .52) / .1)) * 50) / 50;
+      if (f !== fo) { fo = f; flood.style.opacity = f; }
+      var s = p > .97 ? 2 : p > .52 ? 1 : 0;
+      if (s !== st) { st = s; hin.classList.toggle('is-off', s < 1); inner.classList.toggle('rkj-gone', s > 1); }
+    };
+    var tl = g.timeline({ defaults: { ease: 'none' }, onUpdate: draw, scrollTrigger: {
+      trigger: hwBox, start: function () { return 'top ' + hrest() + 'px'; }, end: function () { return '+=' + last.offsetHeight; },
+      scrub: .35, invalidateOnRefresh: true, onRefresh: function (self) { P.tail2 = self.end - self.start; draw(); }
+    } });
+    var jt = function (el, from, to, at, dur, ease) { if (!el || el.length === 0) return; to.duration = dur; to.ease = ease || 'none'; to.immediateRender = false; tl.fromTo(el, from, to, at); };
+    jt(outs, { autoAlpha: 1 }, { autoAlpha: 0 }, .02, .16);
+    jt(hin, { autoAlpha: 0 }, { autoAlpha: 1 }, .6, .28, 'power1.inOut');
+    jt(air, { scale: 1.16 }, { scale: 1 }, .6, .4, 'power3.out');     // its sky settles back as it arrives: the end of the same push
+    tl.to({}, { duration: 1 }, 0);
+    P.tail2 = tl.scrollTrigger.end - tl.scrollTrigger.start;
   }
 
   /* ── 5 · how it works: the plane follows the route and each stage lights up as it passes ── */
@@ -1346,7 +1479,7 @@
   /* ── 10 · questions: the photograph and its leaf (motion.js) ── */
   function faq() { if (T.faq) T.faq(); }
 
-  var run = [proof, pathways, pathwaysMore, railJoin, how, reviews, life, why, ask, faq, contact, foot];
+  var run = [proof, pathways, pathwaysMore, railJoin, howJoin, how, reviews, life, why, ask, faq, contact, foot];
   run.forEach(function (f) { try { f(); } catch (e) { if (window.console) console.error(e); } });
   if (on) window.addEventListener('load', function () { ST.sort(); ST.refresh(); });
 })();
