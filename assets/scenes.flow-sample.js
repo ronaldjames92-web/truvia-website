@@ -209,7 +209,20 @@
        and comes up through the film while the camera pushes on past the last word. The stretch of scroll that used to
        slide it is the zoom: LEAD is its length, in screens. The Results screen holds under it the whole time */
     var pf = $('#proof.pf4'), jn = !!pf && r.classList.contains('pwj'), LEAD = jn ? 1 : 0, jstate = -1;
-    var lead = function () { if (jn) ps[0].style.marginBottom = Math.round(ps[0].offsetHeight * LEAD) + 'px'; };
+    /* sample: the professions section does not slide up over the last visa screen either. Its holder gets one more
+       holder inside it, which keeps the section in its place, unseen, for one screen of scroll: the zoom (railJoin below).
+       After that the section carries on exactly as before */
+    var gone = false, rj = null, rk = $('#rail'), pwBox = r.parentNode.classList.contains('jn') ? r.parentNode : null,
+        rkBox = rk && rk.parentNode.classList.contains('jn') ? rk.parentNode : null;
+    if (jn && pwBox) pwBox.classList.add('pwj-box');
+    if (jn && pwBox && rkBox && pwBox.nextElementSibling === rkBox) {
+      var inner = document.createElement('div'); inner.className = 'rkj-i is-off'; rkBox.insertBefore(inner, rk); inner.appendChild(rk);
+      pwBox.classList.add('pwj-out'); rkBox.classList.add('rkj'); rj = { box: rkBox, inner: inner, rk: rk };
+    }
+    var lead = function () {
+      if (jn) ps[0].style.marginBottom = Math.round(ps[0].offsetHeight * LEAD) + 'px';
+      if (rj) rj.box.style.setProperty('--lead', ps[n - 1].offsetHeight + 'px');
+    };
     lead(); if (jn) ST.addEventListener('refreshInit', lead);
     /* where a panel comes to rest: under the header on a computer, at the very top of the screen on a phone
        (there the film runs on behind the floating header: scenes.css sets --navh to match) */
@@ -257,7 +270,7 @@
         /* one film runs at a time: two at once made the scroll stutter. On a phone a film starts only once its panel has
            all but arrived (its still is the film's own first frame, so nothing is seen to change): starting a film is
            the heaviest thing a phone does here, and it must not fall in the middle of the slide */
-        play(i, inView && pos > i - (phone ? .12 : .6) && pos < i + (phone ? .5 : .45));
+        play(i, inView && !gone && pos > i - (phone ? .12 : .6) && pos < i + (phone ? .5 : .45));
         if (inView && pos > i - 1.4 && pos < i + 1.2) load(i);   // the film in view and the next one, never the whole set at once
         var isIn = i === 0 ? entered : pos > i - .4;
         if (ps[i].classList.contains('is-in') !== isIn) { ps[i].classList.toggle('is-in', isIn); }
@@ -312,19 +325,22 @@
     var want0 = false;
     onStill(function () { if (want0) load(0); sync(); });
     T.pw = { trig: tl.scrollTrigger, ps: ps, n: n, pos: function () { return Math.max(0, pos); }, join: jn, jstate: function () { return jstate; },
+      rj: rj, tail: 0, out: function (v) { if (v !== gone) { gone = v; sync(); } },
       at: function (k) { var t = tl.scrollTrigger, a = t.start + (t.end - t.start) * LEAD / (n - 1 + LEAD); return Math.round(a + (t.end - a) * k / (n - 1)); } };
     var trig = tl.scrollTrigger, dir = 1, lastY = window.pageYOffset, touching = false, tWheel = 0, tScroll = 0;
     var settle = function () {
       if (touching) return;
       var a = trig.start + (trig.end - trig.start) * LEAD / (n - 1 + LEAD), step = (trig.end - a) / (n - 1); if (!(step > 0)) return;
+      var e = n - 1 + (T.pw.tail || 0) / step;   // where the zoom into the professions section ends
       var L = T.lenis, y = L && typeof L.targetScroll === 'number' ? L.targetScroll : window.pageYOffset,
           f = (y - a) / step, base = Math.floor(f), frac = f - base, k;
       /* stopped inside the zoom: carry on to the end the hand was heading for, so the page never rests half way through it */
       if (f < 0 && jn) { if (f <= -LEAD + .004) return; k = dir > 0 ? (f > -LEAD + .035 ? 0 : -LEAD) : (f < -.035 ? -LEAD : 0); }
       else if (f < 0) { if (dir < 0 || f < -.55) return; k = 0; }                 // arriving: the first panel is over half way in
+      else if (f > n - 1 && e > n - 1) { if (f >= e - .004) return; k = dir > 0 ? (f > n - 1 + .035 ? e : n - 1) : (f < e - .035 ? n - 1 : e); }
       else if (f > n - 1) { if (dir > 0 || f > n - 1 + .6) return; k = n - 1; } // coming back up onto the last panel
       else k = dir > 0 ? (frac > .035 ? base + 1 : base) : (frac < .965 ? base : base + 1);
-      var to = Math.round(a + Math.max(-LEAD, Math.min(n - 1, k)) * step);
+      var to = Math.round(a + Math.max(-LEAD, Math.min(e, k)) * step);
       if (Math.abs(to - window.pageYOffset) < 2 && Math.abs(to - y) < 2) return;
       if (L) L.scrollTo(to, { duration: .95, easing: function (t) { return 1 - Math.pow(1 - t, 3); } });
       else window.scrollTo({ top: to, behavior: 'smooth' });
@@ -516,6 +532,64 @@
         g.set(copies[cur], { x: sx * 7, y: sy * 4 });
       }
     });
+  }
+
+  /* ── 4c · sample: from the last visa screen into the professions section. The words leave, the film is pushed into,
+     and the big white number comes at the camera until its white is all there is; the professions section, already in
+     its place, comes up out of that white. Only size and opacity change. The section itself is not touched: its own
+     arrival (the objects gliding in) starts when it first shows, as it always did ── */
+  function railJoin() {
+    var P = T.pw, J = P && P.rj; if (!J || !on) return;
+    var last = P.ps[P.n - 1], num = $('.pw-n:not(.pw-no)', last), line = $('.pw-no', last), vid = $('.pw-vid', last);
+    if (!num || !vid) return;
+    var rest = function () { return mq('(max-width: 860px)') ? 0 : NAV; };
+    /* the film gets a holder of its own to be pushed into, so this move never meets the one that brought the panel in */
+    var zoom = document.createElement('div'); zoom.className = 'pwj-zoom';
+    while (vid.firstChild) zoom.appendChild(vid.firstChild); vid.appendChild(zoom);
+    /* the number grows from a point inside the upright of its first digit, so the white spreads from there in every
+       direction. RUN is where that solid stroke lies across each Anton digit, as a share of the digit's width */
+    var RUN = { 0: [.04, .415], 1: [.348, .923], 2: [.385, .799], 3: [.536, .931], 4: [.526, .89], 5: [.587, .961], 6: [.051, .465], 7: [.293, .688], 8: [.051, .425], 9: [.152, .982] };
+    var S = 40;
+    var place = function () {
+      var d = $('.pwx-d', num), fs = parseFloat(getComputedStyle(num).fontSize) || 200, ch = num.textContent.charAt(0), run = RUN[ch] || [.3, .7];
+      var dw = d ? d.offsetWidth : fs * .4, dl = d ? d.offsetLeft : 0, art = num.offsetParent; if (!art) return;
+      var ox = dl + dw * (run[0] + run[1]) / 2, oy = num.offsetHeight * .5, hw = dw * (run[1] - run[0]) / 2, hh = fs * (ch === '1' ? .3 : .11);
+      var px = num.offsetLeft + ox, py = num.offsetTop + oy, W = art.offsetWidth, H = art.offsetHeight;
+      g.set(num, { transformOrigin: ox.toFixed(1) + 'px ' + oy.toFixed(1) + 'px' });
+      g.set(zoom, { transformOrigin: (px / W * 100).toFixed(1) + '% ' + ((py - vid.offsetTop) / (vid.offsetHeight || H) * 100).toFixed(1) + '%' });
+      S = Math.ceil(Math.max(Math.max(px, W - px) / hw, Math.max(py + rest(), H - py) / hh) * 1.12);
+    };
+    place(); ST.addEventListener('refreshInit', place);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
+    var words = $$('.pw-copy, .pw-i, .pw-loc, .pwx-time', last), lent = words.concat(line ? [line] : []), state = -1, clean = true;
+    g.set(J.inner, { autoAlpha: 0 });
+    var step = function (p) {
+      var s = p > .93 ? 2 : p > .54 ? 1 : 0; if (s === state) return; state = s;
+      J.inner.classList.toggle('is-off', s < 1);     // until then the section is kept out of sight of its own arrival
+      last.classList.toggle('pwj-gone', s > 1);      // the section covers everything: the film stops, the number is put away
+      P.out(s > 1);
+    };
+    /* back at the visa screen: its words go back to their own styles, so their own entrance still plays next time */
+    var sv = 1;
+    var tidy = function () {
+      var p = tl.progress(), v = p <= .04 ? 1 : p >= .34 ? .28 : Math.round((1 - .72 * (p - .04) / .3) * 50) / 50;
+      if (v !== sv) { sv = v; if (v === 1) vid.style.removeProperty('--scr'); else vid.style.setProperty('--scr', v); }
+      if (p < .001) { if (!clean) { clean = true; g.set(lent, { clearProps: 'opacity,visibility' }); } } else clean = false;
+    };
+    var tl = g.timeline({ defaults: { ease: 'none' }, onUpdate: tidy, scrollTrigger: {
+      trigger: J.box, start: function () { return 'top top+=' + rest(); }, end: function () { return '+=' + last.offsetHeight; },
+      scrub: .35, invalidateOnRefresh: true,
+      onUpdate: function (self) { step(self.progress); }, onRefresh: function (self) { P.tail = self.end - self.start; step(self.progress); }
+    } });
+    var jt = function (el, from, to, at, dur, ease) { if (!el || el.length === 0) return; to.duration = dur; to.ease = ease || 'none'; to.immediateRender = false; tl.fromTo(el, from, to, at); };
+    jt(words, { autoAlpha: 1 }, { autoAlpha: 0 }, .02, .13);
+    jt(line, { autoAlpha: 1 }, { autoAlpha: 0 }, .02, .1);
+    vid.classList.add('pwj-v');                    // the shade that sat under the words lifts with them, so no plain colour is left behind
+    jt(zoom, { scale: 1 }, { scale: 1.5 }, .04, .78, 'power1.in');
+    jt(num, { scale: 1 }, { scale: function () { return S; } }, .08, .58, 'power3.in');
+    jt(J.inner, { autoAlpha: 0 }, { autoAlpha: 1 }, .6, .26, 'power1.inOut');   // it comes only once the white has all but filled the screen
+    tl.to({}, { duration: 1 }, 0);
+    P.tail = tl.scrollTrigger.end - tl.scrollTrigger.start;
   }
 
   /* ── 5 · how it works: the plane follows the route and each stage lights up as it passes ── */
@@ -1272,7 +1346,7 @@
   /* ── 10 · questions: the photograph and its leaf (motion.js) ── */
   function faq() { if (T.faq) T.faq(); }
 
-  var run = [proof, pathways, pathwaysMore, how, reviews, life, why, ask, faq, contact, foot];
+  var run = [proof, pathways, pathwaysMore, railJoin, how, reviews, life, why, ask, faq, contact, foot];
   run.forEach(function (f) { try { f(); } catch (e) { if (window.console) console.error(e); } });
   if (on) window.addEventListener('load', function () { ST.sort(); ST.refresh(); });
 })();

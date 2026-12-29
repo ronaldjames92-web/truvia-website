@@ -87,6 +87,43 @@
   .pf4-far{transform-origin:50% 27%;}
 }
 
+/* a section that lies unseen over the one before it must not take that one's clicks */
+.pwj-box{pointer-events:none;}
+.pwj-box .pw-p{pointer-events:auto;}
+
+/* ── 1c · the join into the professions section: a zoom out of the last visa number, not a slide (the script sets
+   .pwj-out on the visa screens' holder, .rkj on the professions holder, and puts .rkj-i between that holder and the
+   section). The professions section starts one screen earlier, so it is in its place under the last visa screen for
+   the whole zoom; .rkj-i keeps it there for that one screen (--lead), then lets it carry on as before ── */
+.jn.pwj-out{margin-bottom:calc(-2*var(--jc));}
+.pwj-out>.pw>.jn-dim{display:none;}
+.jn.rkj{pointer-events:none;}
+.jn.rkj .rk{pointer-events:auto;}
+.jn.rkj::after{height:var(--lead,100vh);}
+.jn.rkj>.rkj-i{position:sticky;top:var(--jn-nav);background:var(--tv-paper);}
+.rkj-i::after{content:"";display:block;height:var(--jc);pointer-events:none;}
+.rkj-i>.jn-s{position:sticky;top:calc(var(--jn-nav) + var(--jc) - var(--jh,0px));}
+/* until the zoom shows it, the section is kept off the screen, so its own arrival does not play unseen */
+.rkj-i.is-off{transform:translateY(150vh);}
+/* while the page is measured the section stands where it is first seen, so its own scroll-tied drift starts there */
+html.jn-measure .jn.rkj{padding-top:var(--lead,100vh);}
+html.jn-measure .jn.rkj::after{height:0;}
+html.jn-measure .jn.rkj>.rkj-i{position:relative;top:auto;transform:none;}
+html.jn-measure .rkj-i>.jn-s{position:relative;top:auto;}
+.pwj-zoom{position:absolute;inset:0;will-change:transform;}
+.pw-p.pwj-gone .pw-n{visibility:hidden;}
+.pw-vid.pwj-v::after{opacity:var(--scr,1);}
+/* the strip behind the header takes the section's own ground, so the film does not show through once the number is put away */
+@media(min-width:861px){
+  .rkj-i::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:var(--jn-nav);background:var(--tv-paper);pointer-events:none;}
+}
+@media(max-width:860px){
+  .jn.pwj-out{--jn-b:0px;--jn-nav:0px;--jl:100lvh;}
+  .jn.rkj>.rkj-i{top:0;}
+  /* the next section's sky reaches up past its own top edge; this keeps it off the foot of this screen while the page rests here */
+  .rkj-i::after{height:calc(var(--jc) + var(--tnh,68px) + 64px);}
+}
+
 /* ── 2 · the opening screen ── */
 /* the buttons of the professions view: full pills, a fine ring on the second one */
 .dh .dh-btn{border-radius:999px;}
