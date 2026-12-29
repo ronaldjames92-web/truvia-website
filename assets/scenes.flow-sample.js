@@ -1376,6 +1376,151 @@
     if (document.fonts && document.fonts.load) document.fonts.load('400 100px ' + fam).then(redo, function () {});
   }
 
+  /* ── 7b · sample: from "life in Australia" into "why Truvia". The Sydney scene no longer scrolls away with the
+     film following it up. It stays on its closing line for the screen it already waited there: the small words
+     leave, and the camera goes into the gold words "Australia awaits" until that gold is all there is. The film
+     of "why Truvia", already in place over it, comes up out of the gold as the light of its own sunset. Both
+     sections are otherwise unchanged ── */
+  function whyJoin() {
+    var lf = $('#life'), wy = $('#why'); if (!lf || !wy || !on) return;
+    var lin = lf.parentNode, lbox = lin.parentNode, hold = wy.parentNode;
+    if (!lin.classList.contains('lfj-i') || !lbox.classList.contains('lfj') || !hold.classList.contains('jn') || lbox.nextElementSibling !== hold) return;
+    var lst = $('.lf-stage', lf), foot = $('.lf-foot', lf), gold = $('.lf-foot b', lf), phs = $('.lf-phs', lf), first = $('.lf-foot .l', lf);
+    if (!lst || !foot || !gold || !phs || !lf.classList.contains('is-js')) return;
+    var tx = gold.firstChild, at = tx && tx.nodeType === 3 ? tx.nodeValue.toLowerCase().indexOf('i') : -1;
+    if (at < 0 || !document.createRange) return;
+    var box = document.createElement('div'); box.className = 'wyj'; box.style.zIndex = hold.style.zIndex || '';
+    var win = document.createElement('div'); win.className = 'wyj-i';
+    var veil = document.createElement('i'); veil.className = 'wyj-f'; veil.setAttribute('aria-hidden', 'true');
+    veil.style.backgroundColor = getComputedStyle(gold).color;
+    hold.parentNode.insertBefore(box, hold); box.appendChild(veil); box.appendChild(win); win.appendChild(hold);
+    lin.classList.add('wyj-c');
+    /* the two lines are scaled, not the block that holds them: Safari then draws the letters afresh at each size,
+       so their edges stay sharp, where a scaled block would be one small picture of the words stretched */
+    var zt = $$('.lf-foot .l', lf); if (!zt.length) zt = [foot];
+    var placed = false;
+    var vars = function () {
+      var H = lst.offsetHeight || window.innerHeight, t = parseFloat(getComputedStyle(lst).top), jc = parseFloat(getComputedStyle(hold, '::after').height);
+      t = isFinite(t) ? Math.round(t) : NAV;
+      box.style.setProperty('--lead5', H + 'px');             // the screen the scene already waited on its closing line
+      box.style.setProperty('--wup', (2 * H + t) + 'px');     // how far below the top of the screen the scene's foot lies when that wait begins
+      box.style.setProperty('--wjc', (isFinite(jc) ? jc : 0) + 'px');
+      placed = false;
+    };
+    vars(); ST.addEventListener('refreshInit', vars);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(vars);
+    /* the upright of the "I" in the gold words: a plain block of gold. Where it lies on the screen, the point that
+       brings all four of its edges to the edges of the screen together, and how far it must grow to be the screen */
+    var S = 60, fam = getComputedStyle(lf).getPropertyValue('--tv-display') || "'Anton',sans-serif", mc = document.createElement('canvas').getContext('2d');
+    var place = function () {
+      zt.forEach(function (el) { el.style.scale = ''; });
+      var W = document.documentElement.clientWidth, fs = parseFloat(getComputedStyle(gold).fontSize) || 60;
+      var rg = document.createRange(); rg.setStart(tx, at); rg.setEnd(tx, at + 1);
+      var rr = rg.getBoundingClientRect(), sr = lst.getBoundingClientRect(); if (!rr.width || !sr.height) return;
+      var pr = document.createElement('i'); pr.style.cssText = 'display:inline-block;width:0;height:0;vertical-align:baseline;'; gold.appendChild(pr);
+      var by = pr.getBoundingClientRect().bottom; gold.removeChild(pr);
+      var l = rr.left + rr.width * .3, r = rr.right - rr.width * .3, t = rr.top + rr.height * .34, b = rr.top + rr.height * .7, m = null;
+      if (mc) { mc.font = '400 100px ' + fam; m = mc.measureText('I'); }
+      if (m && m.actualBoundingBoxAscent > 20 && m.actualBoundingBoxRight > 0) {
+        var k = fs / 100, il = rr.left - m.actualBoundingBoxLeft * k, ir = rr.left + m.actualBoundingBoxRight * k, it = by - m.actualBoundingBoxAscent * k,
+            ib = by + Math.max(0, m.actualBoundingBoxDescent || 0) * k, dx = (ir - il) * .07 + .5, dy = (ib - it) * .05 + .5;
+        if (ir - il > 2 && ib - it > 4) { l = il + dx; r = ir - dx; t = it + dy; b = ib - dy; }
+      }
+      /* the lines may still be rising into their masks: measured as if they were at rest */
+      var sp = gold.parentNode, lift = (parseFloat(g.getProperty(sp, 'yPercent')) || 0) / 100 * sp.offsetHeight; t -= lift; b -= lift;
+      var Hc = Math.max(window.innerHeight, sr.bottom);
+      var ox = W * l / (W + l - r), oy = Hc * t / (Hc + t - b);
+      S = Math.max(8, Math.min(420, Math.max(W / (r - l), Hc / (b - t))));
+      zt.forEach(function (el) { var fr = el.getBoundingClientRect(); el.style.transformOrigin = (ox - fr.left).toFixed(1) + 'px ' + (oy - fr.top).toFixed(1) + 'px'; });
+    };
+    var smalls = $$('.lf-head, .lf-ticks', lf), near = $('.lf-near', lf), fades = smalls.concat(near ? [near] : []).concat(first && first !== gold.parentNode.parentNode ? [first] : []),
+        film = null, clean = true, st = -1, fv = 1, ps = 1, ws = 1, vo = 0, range = [0, 0];
+    var c01 = function (v) { return v < 0 ? 0 : v > 1 ? 1 : v; };
+    g.set(win, { autoAlpha: 0 });
+    var draw = function () {
+      var p = tl.progress();
+      if (p < .001) {
+        if (!clean) {   // back on the closing line: everything this zoom set is taken off again
+          clean = true; placed = false; fv = ps = ws = 1; g.set(fades, { clearProps: 'opacity,visibility' });
+          zt.forEach(function (el) { el.style.scale = ''; el.style.transformOrigin = ''; }); phs.style.scale = ''; if (film) film.style.scale = '';
+        }
+      } else {
+        clean = false;
+        if (!placed) { place(); placed = true; fv = -1; }
+        /* the words come at the camera at an even pace: each stretch of scroll multiplies their size by the same amount */
+        var t = c01((p - .05) / .5), v = t <= 0 ? 1 : Math.round(Math.pow(S * 1.15, Math.pow(t, 1.2)) * 1000) / 1000;
+        if (v !== fv) { fv = v; zt.forEach(function (el) { el.style.scale = v === 1 ? '' : v; }); }
+        var u = c01(p / .6), w = Math.round((1 + .3 * Math.pow(u, 1.6)) * 10000) / 10000;              // the city behind the words is pushed into as well
+        if (w !== ps) { ps = w; phs.style.scale = w === 1 ? '' : w; }
+        film = film || $('.wyf-film', wy);
+        var a = c01((p - .58) / .42), z = Math.round((1 + .06 * Math.pow(1 - a, 3)) * 10000) / 10000;   // the film settles back as it arrives: the end of the same push
+        if (film && z !== ws) { ws = z; film.style.scale = z === 1 ? '' : z; }
+      }
+      /* once the gold of the letter is nearly the whole screen, a plain layer of the same gold makes sure of every edge */
+      var k = p < .001 || fv < 1 ? 0 : c01((fv / S - .9) / .12), f = Math.round(k * 50) / 50;
+      if (f !== vo) { vo = f; veil.style.opacity = f; }
+      var s = p > .97 ? 2 : p > .5 ? 1 : 0;
+      if (s !== st) {
+        st = s; box.classList.toggle('wyj-done', s > 1);
+        lin.classList.toggle('wyj-gone', s > 1);     // the film covers everything: the scene under it is put away
+      }
+    };
+    var tl = g.timeline({ defaults: { ease: 'none' }, onUpdate: draw, scrollTrigger: {
+      trigger: box, start: 'top top', end: function () { return '+=' + (lst.offsetHeight || window.innerHeight); },
+      scrub: .35, invalidateOnRefresh: true, onRefresh: function (self) { range = [self.start, self.end]; }
+    } });
+    ST.addEventListener('refresh', function () { placed = false; draw(); });   // measured again once the page lies as it really does
+    var jt = function (el, from, to, at, dur, ease) { if (!el || el.length === 0) return; to.duration = dur; to.ease = ease || 'none'; to.immediateRender = false; tl.fromTo(el, from, to, at); };
+    jt(smalls, { autoAlpha: 1 }, { autoAlpha: 0 }, .01, .1);                 // the small words leave first
+    jt(near, { autoAlpha: .94 }, { autoAlpha: 0 }, .01, .12);
+    if (first && first !== gold.parentNode.parentNode) jt(first, { autoAlpha: 1 }, { autoAlpha: 0 }, .12, .2);   // the white line thins out as it passes the camera
+    jt(win, { autoAlpha: 0 }, { autoAlpha: 1 }, .58, .28, 'power1.inOut');   // the film comes only once the gold has filled the screen
+    tl.to({}, { duration: 1 }, 0);
+    range = [tl.scrollTrigger.start, tl.scrollTrigger.end];
+    /* a link to this section: go to where its own scroll begins, past the zoom */
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[href*="#why"]'); if (!a || e.defaultPrevented) return;
+      var id = (a.getAttribute('href') || '').split('#')[1]; if ((id !== 'why' && id !== 'why-mara') || (a.pathname && a.pathname !== location.pathname)) return;
+      e.preventDefault(); e.stopPropagation();
+      var y = Math.round(range[1]) + 2;
+      if (T.lenis) T.lenis.scrollTo(y, { duration: 1.1 }); else window.scrollTo({ top: y, behavior: 'smooth' });
+    }, true);
+    /* the same for a link from another page: the browser lands where the zoom begins, so it is taken to where it ends */
+    if (/^#why(-mara)?$/.test(location.hash)) {
+      var landed = function () {
+        setTimeout(function () {
+          if (Math.abs(window.pageYOffset - range[0]) > window.innerHeight * .6) return;
+          var y = Math.round(range[1]) + 2;
+          if (T.lenis) T.lenis.scrollTo(y, { immediate: true, force: true }); else window.scrollTo(0, y);
+        }, 350);
+      };
+      if (document.readyState === 'complete') landed(); else window.addEventListener('load', landed);
+    }
+    /* a scroll that stops inside the zoom carries on to the end the hand was heading for, as between the visa screens */
+    var dir = 1, lastY = window.pageYOffset, touching = false, tWheel = 0, tScroll = 0;
+    var settle = function () {
+      if (touching) return;
+      var a = range[0], b = range[1]; if (!(b > a)) return;
+      var L = T.lenis, y = L && typeof L.targetScroll === 'number' ? L.targetScroll : window.pageYOffset;
+      if (y <= a + 2 || y >= b - 2) return;
+      var f = (y - a) / (b - a), to = Math.round(dir > 0 ? (f > .035 ? b : a) : (f < .965 ? a : b));
+      if (L) L.scrollTo(to, { duration: .95, easing: function (t) { return 1 - Math.pow(1 - t, 3); } });
+      else window.scrollTo({ top: to, behavior: 'smooth' });
+    };
+    window.addEventListener('wheel', function (e) {
+      if (e.ctrlKey || !e.deltaY) return; dir = e.deltaY > 0 ? 1 : -1;
+      clearTimeout(tWheel); tWheel = setTimeout(settle, 130);
+    }, { passive: true });
+    window.addEventListener('scroll', function () {
+      var y = window.pageYOffset; if (y !== lastY) { if (!T.lenis) dir = y > lastY ? 1 : -1; lastY = y; }
+      clearTimeout(tScroll); tScroll = setTimeout(settle, 170);
+    }, { passive: true });
+    window.addEventListener('touchstart', function () { touching = true; clearTimeout(tScroll); }, { passive: true });
+    ['touchend', 'touchcancel'].forEach(function (ev) {
+      window.addEventListener(ev, function (e) { touching = e.touches && e.touches.length > 0; if (!touching) { clearTimeout(tScroll); tScroll = setTimeout(settle, 170); } }, { passive: true });
+    });
+  }
+
   /* ── 8 + 9 share one gold route. These helpers draw a smooth line through a list of points and find
           how far along that line a given spot lies ── */
   var SVGNS = 'http://www.w3.org/2000/svg';
@@ -1689,7 +1834,7 @@
   /* ── 10 · questions: the photograph and its leaf (motion.js) ── */
   function faq() { if (T.faq) T.faq(); }
 
-  var run = [proof, pathways, pathwaysMore, railJoin, howJoin, how, revJoin, reviews, lifeJoin, life, why, ask, faq, contact, foot];
+  var run = [proof, pathways, pathwaysMore, railJoin, howJoin, how, revJoin, reviews, lifeJoin, life, whyJoin, why, ask, faq, contact, foot];
   run.forEach(function (f) { try { f(); } catch (e) { if (window.console) console.error(e); } });
   if (on) window.addEventListener('load', function () { ST.sort(); ST.refresh(); });
 })();

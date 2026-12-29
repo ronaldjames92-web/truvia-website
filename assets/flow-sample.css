@@ -223,6 +223,8 @@ html.jn-measure .jn.rvj2 .rvj-i>.jn-s{top:auto;}
 .lfj.lfj-done>.lfj-f{visibility:hidden;}
 /* the scene waits where it will be held: its stage under the header, its own blue behind the header */
 html .lfj-i>.sc.lf{padding-top:var(--lpad,68px);}
+/* the list of places gets the stage's own box, so the films keep their size while the list is pushed in or settles back */
+.lfj .lf.is-js .lf-phs{position:absolute;inset:0;}
 .lfj-i.is-off{transform:translateY(150vh);}
 html.jn-measure .lfj{padding-top:var(--lead4,100vh);}
 html.jn-measure .lfj::after{height:0;}
@@ -230,6 +232,27 @@ html.jn-measure .lfj>.lfj-i{position:relative;top:auto;transform:none;}
 @media(max-width:860px){
   .jn.rvj,.lfj{--rpt:20px;}
 }
+
+/* ── 1g · the join into "why Truvia": the camera goes into the gold words "Australia awaits", not a scroll away
+   (the script wraps the holder of "why Truvia" in .wyj > .wyj-i). The Sydney scene already waits one screen on its
+   closing line (--lead5); the film of "why Truvia" lies in place over it for that screen, unseen, and comes up
+   out of the gold. --wup is how far the scene's foot lies below the top of the screen when that wait begins ── */
+.wyj{position:relative;pointer-events:none;margin-top:calc(-1*var(--wup,200vh));margin-bottom:calc(-1*var(--wjc,0px));}
+.wyj .wy{pointer-events:auto;}
+.wyj::after{content:"";display:block;height:var(--lead5,100vh);pointer-events:none;}
+.wyj>.wyj-i{position:sticky;top:0;}
+/* the holder's own pull on the next section is given by .wyj, so it is not lost between the film and the room it is held in */
+.wyj>.wyj-i>.jn{margin-bottom:0;}
+/* the gold the letter becomes, to every edge of the screen (taller than the screen, as the blue layer above) */
+.wyj>.wyj-f{display:block;position:sticky;top:0;height:calc(100vh + 160px);margin-bottom:calc(-100vh - 160px);opacity:0;pointer-events:none;background-color:var(--tv-gold-l);}
+@supports(height:100lvh){.wyj>.wyj-f{height:calc(100lvh + 160px);margin-bottom:calc(-100lvh - 160px);}}
+.wyj.wyj-done>.wyj-f{visibility:hidden;}
+/* the giant words stay inside the scene: they must not make the page any longer while they pass the camera */
+.lfj>.lfj-i.wyj-c{overflow:clip;}
+.lfj>.lfj-i.wyj-gone,.lfj>.lfj-i.wyj-gone .lf-phs li{visibility:hidden !important;}
+html.jn-measure .wyj{padding-top:var(--lead5,100vh);}
+html.jn-measure .wyj::after{height:0;}
+html.jn-measure .wyj>.wyj-i{position:relative;top:auto;}
 
 /* ── 2 · the opening screen ── */
 /* the buttons of the professions view: full pills, a fine ring on the second one */
