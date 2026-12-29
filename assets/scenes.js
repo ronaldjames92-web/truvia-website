@@ -10,17 +10,23 @@
   var mq = function (q) { return !!(window.matchMedia && window.matchMedia(q).matches); };
   var clamp = function (v, a, b) { return v < a ? a : v > b ? b : v; };
   var NAV = 68;
-  /* phones: fetching a film and starting it are the heaviest single things this page asks of a phone, and when one
-     fell in the middle of a scroll the screen stood still for a moment (measured: up to a fifth of a second as a
-     door or a visa panel arrived). So on a phone a film is fetched and started only while the page is at rest;
-     until then its still picture, which is the film's own first frame, is what is seen. A film that is already
-     running is never stopped by this. On a computer nothing changes: still() is always true there. */
-  var touchy = mq('(max-width: 860px)'), moving = false, tMove = 0, atRest = [];
+  /* phones: a film is fetched and started while the page is at rest or moving slowly, never in the middle of a fast
+     flick; until then its still picture, which is the film's own first frame, is what is seen. Waiting for a full
+     stop was too strict: the owner's own phone, scrolled at an ordinary pace from top to foot, started three films
+     of eleven, because a page that is being read on a phone is seldom quite still. A film that is already running
+     is never stopped by this. On a computer nothing changes: still() is always true there. */
+  var touchy = mq('(max-width: 860px)'), moving = false, tMove = 0, atRest = [], sY = window.pageYOffset, sT = 0, sp = 0;
+  var FAST = 1.1, CALM = 0.75;                       // px a millisecond: above FAST is a flick, below CALM it has calmed
   var still = function () { return !touchy || !moving; };
   var onStill = function (fn) { if (touchy) atRest.push(fn); };
+  var calm = function () { atRest.forEach(function (f) { try { f(); } catch (e) {} }); };
   if (touchy) window.addEventListener('scroll', function () {
-    moving = true; clearTimeout(tMove);
-    tMove = setTimeout(function () { moving = false; atRest.forEach(function (f) { try { f(); } catch (e) {} }); }, 140);
+    var y = window.pageYOffset, t = performance.now(), dt = t - sT;
+    sp = dt > 0 && dt < 120 ? sp * .6 + Math.abs(y - sY) / dt * .4 : 0; sY = y; sT = t;
+    if (!moving && sp > FAST) moving = true;
+    else if (moving && sp < CALM) { moving = false; calm(); }
+    clearTimeout(tMove);
+    tMove = setTimeout(function () { sp = 0; moving = false; calm(); }, 140);
   }, { passive: true });
 
   /* ── 2 · proof: three doors over one film. The open door is wide and carries its word and proof; the closed
