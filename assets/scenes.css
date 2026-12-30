@@ -576,37 +576,43 @@
    scrolls as any page does. The heading and each row show themselves once as they enter (.is-js, .is-in): a row's
    number comes up from behind the line under it, then its words fade in. Only transform and opacity move.
    Without the script, or with reduced motion, everything is simply there and the corners stand on navy. */
-.wl{position:relative;z-index:5;padding:0 !important;background:var(--tv-navy);--wr:clamp(36px,4.4vw,64px);--wln:rgba(10,26,48,.2);}
+.wl{position:relative;z-index:5;padding:0 !important;background:var(--tv-navy);--wr:clamp(36px,4.4vw,64px);--wln:rgba(10,26,48,.2);--wtx:#3a4a5f;}
 .wl.wl-rise{background:none;margin-top:calc(-1*var(--wrise,0px));}
 .wl-sheet{background:var(--tv-paper);border-radius:var(--wr) var(--wr) 0 0;padding:clamp(68px,7.6vw,118px) 0 clamp(60px,6.4vw,100px);scroll-margin-top:var(--navh,68px);}
 .wl-in{max-width:1360px;margin:0 auto;padding:0 clamp(24px,4vw,56px);}
 .wl-head{text-align:center;}
-.wl-big{margin:0 !important;font-family:var(--tv-display);font-weight:400;text-transform:uppercase;font-size:clamp(64px,12vw,164px);line-height:.92;letter-spacing:.004em;color:var(--tv-navy);}
+.wl-big{margin:0 !important;font-family:var(--tv-display);font-weight:400;text-transform:uppercase;font-size:clamp(64px,12vw,164px);line-height:.92;letter-spacing:.004em;color:var(--tv-navy);text-wrap:balance;}
 /* each half of the heading in its own window, so it can rise into view */
 .wl-m{display:inline-block;vertical-align:top;overflow:hidden;padding:.08em .03em .03em;margin:-.08em -.03em -.03em;}
 .wl-m>span{display:block;}
-.wl-sub{margin:clamp(18px,2vw,30px) 0 0 !important;font-family:var(--tv-display);font-weight:400;text-transform:uppercase;font-size:clamp(22px,2.3vw,34px);line-height:1.06;letter-spacing:.012em;color:var(--tv-blue);}
-.wl-lead{max-width:35em;margin:clamp(12px,1.2vw,18px) auto 0 !important;font-size:clamp(15.5px,1.2vw,17.5px);line-height:1.65;color:#3a4a5f;}
-.wl-rows{list-style:none;margin:clamp(44px,5vw,78px) 0 0 !important;padding:0 !important;}
+/* under the heading the headline and the intro sit on the rows' own two columns, so every line of text below
+   the heading starts on one edge */
+.wl-intro{display:grid;grid-template-columns:minmax(0,33%) minmax(0,1fr);column-gap:clamp(20px,3vw,48px);align-items:start;margin-top:clamp(30px,3.4vw,54px);text-align:left;}
+.wl-sub{margin:0 !important;font-family:var(--tv-display);font-weight:400;text-transform:uppercase;font-size:clamp(24px,2.35vw,36px);line-height:1.08;letter-spacing:.012em;color:var(--tv-blue);}
+.wl-sub span{display:block;}
+.wl-lead{max-width:30em;margin:0 !important;font-size:clamp(17px,1.4vw,20.5px);line-height:1.55;color:var(--wtx);text-wrap:pretty;}
+.wl-rows{list-style:none;margin:clamp(40px,4.4vw,66px) 0 0 !important;padding:0 !important;}
 .wl-row{display:grid;grid-template-columns:minmax(0,33%) minmax(0,1fr);column-gap:clamp(20px,3vw,48px);align-items:center;margin:0;border-top:1px solid var(--wln);}
 .wl-row:last-child{border-bottom:1px solid var(--wln);}
 /* the number's window is the whole height of its row, so the line under the row is the edge it comes from */
-.wl-n{align-self:stretch;display:flex;align-items:center;overflow:hidden;padding:clamp(24px,2.7vw,42px) 0;font-family:var(--tv-display);font-weight:400;font-size:clamp(84px,9.8vw,148px);line-height:.88;letter-spacing:.004em;color:var(--tv-navy);}
+.wl-n{align-self:stretch;display:flex;align-items:center;overflow:hidden;padding:clamp(28px,3.2vw,50px) 0;font-family:var(--tv-display);font-weight:400;font-size:clamp(84px,9.8vw,148px);line-height:.88;letter-spacing:.004em;color:var(--tv-navy);}
 .wl-n>span{display:block;transition:color .35s ease;}
-.wl-tx{max-width:41em;padding:clamp(24px,2.7vw,42px) 0;transition:transform .45s var(--tv-ease);}
+.wl-tx{max-width:41em;padding:clamp(28px,3.2vw,50px) 0;transition:transform .45s var(--tv-ease);}
 .wl-tx h3{margin:0 !important;font-family:var(--tv-display);font-weight:400;text-transform:uppercase;font-size:clamp(25px,2.5vw,38px);line-height:1.05;letter-spacing:.008em;color:var(--tv-navy);}
-.wl-tx h3 a{color:inherit !important;text-decoration:none;border-bottom:2px solid var(--tv-gold);padding-bottom:2px;}
-.wl-ar{display:inline-block;margin-left:.16em;font-family:var(--tv-body);font-weight:500;font-size:.62em;line-height:1;vertical-align:.16em;color:var(--tv-gold);transition:transform .35s var(--tv-ease);}
-.wl-tx p{margin:12px 0 0 !important;font-size:clamp(15px,1.14vw,17px);line-height:1.66;color:#3a4a5f;}
-.wl-tx p.wl-tag{margin-top:18px !important;font-size:12.5px;font-weight:600;line-height:1.4;letter-spacing:.14em;text-transform:uppercase;color:var(--tv-blue);}
+/* the MARA link: a gold line under the title; with a pointer a navy line draws across it */
+.wl-tx h3 a{position:relative;display:inline-block;padding-bottom:6px;color:inherit !important;text-decoration:none;}
+.wl-tx h3 a::before,.wl-tx h3 a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--tv-gold);}
+.wl-tx h3 a::after{background:var(--tv-navy);transform:scaleX(0);transform-origin:0 50%;transition:transform .45s var(--tv-ease);}
+.wl-tx p{margin:12px 0 0 !important;font-size:clamp(16px,1.14vw,17px);line-height:1.66;color:var(--wtx);text-wrap:pretty;}
+.wl-nb{white-space:nowrap;}
+.wl-tx p.wl-tag{margin-top:16px !important;font-size:clamp(16px,1.22vw,17.5px);font-weight:600;line-height:1.4;color:var(--tv-blue);}
 @media(hover:hover) and (pointer:fine){
   .wl-row:hover .wl-n>span{color:var(--tv-gold);}
   .wl-row:hover .wl-tx{transform:translateX(8px);}
-  .wl-tx h3 a:hover{border-bottom-color:var(--tv-navy);}
-  .wl-tx h3 a:hover .wl-ar{transform:translate(2px,-2px);}
+  .wl-tx h3 a:hover::after{transform:scaleX(1);}
 }
 /* shown once, as they enter */
-.wl.is-js .wl-m>span{transform:translateY(108%);transition:transform .9s var(--tv-ease);}
+.wl.is-js .wl-m>span{transform:translateY(108%);transition:transform .8s var(--tv-ease);}
 .wl.is-js .wl-m + .wl-m>span{transition-delay:.09s;}
 .wl.is-js .wl-sub,.wl.is-js .wl-lead{opacity:0;transition:opacity .7s ease .4s;}
 .wl.is-js .wl-lead{transition-delay:.52s;}
@@ -622,20 +628,21 @@
   .wl{--wr:28px;}
   .wl-sheet{padding:58px 0 60px;}
   .wl-in{padding:0 22px;}
-  .wl-big{font-size:clamp(52px,17.6vw,104px);line-height:.94;}
+  .wl-big{font-size:clamp(52px,17.6vw,104px);line-height:1;}
   .wl-m{display:block;}
-  .wl-sub{font-size:clamp(21px,6.2vw,28px);margin-top:18px !important;}
-  .wl-lead{font-size:15.5px;line-height:1.62;}
+  .wl-intro{display:block;margin-top:14px;text-align:center;}
+  .wl-sub{font-size:clamp(21px,6.2vw,28px);}
+  .wl-lead{max-width:none;margin-top:12px !important;font-size:16px;line-height:1.6;}
   .wl-rows{margin-top:40px !important;}
   .wl-row{display:block;padding:24px 0 28px;}
   .wl-n{display:block;padding:.04em 0 0;font-size:clamp(76px,21.5vw,104px);}
   .wl-tx{max-width:none;padding:12px 0 0;}
   .wl-tx h3{font-size:clamp(25px,7vw,32px);}
-  .wl-tx p{font-size:15.5px;line-height:1.62;}
-  .wl-tx p.wl-tag{font-size:11.5px;letter-spacing:.12em;}
+  .wl-tx p{font-size:16px;line-height:1.6;}
+  .wl-tx p.wl-tag{font-size:16px;margin-top:14px !important;}
   .wl.is-js .wl-n>span{transform:translateY(112%);}
 }
-@media(prefers-reduced-motion:reduce){.wl-n>span,.wl-tx{transition:none;}}
+@media(prefers-reduced-motion:reduce){.wl-n>span,.wl-tx,.wl-tx h3 a::after{transition:none;}}
 
 /* ───────── 9 · The question, wiped by the plane on its thread ───────── */
 .qw{background:var(--tv-blue);color:#fff;overflow:hidden;text-align:center;padding-top:clamp(70px,9vw,130px);padding-bottom:clamp(64px,8vw,116px);}
