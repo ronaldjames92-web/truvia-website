@@ -117,6 +117,19 @@ Cost: 15 credits in all (eight pictures and eight cut-outs).
 | Wooden gavel on its block | `gavel-1000.avif` | Can you guarantee my visa will be approved? |
 | Smartphone on a desk stand, screen off (no brand, no icons) | `phone-1000.avif` | Do I need to be in Kuwait to work with you? |
 
+### Door for the eligibility scene (31 December 2026)
+
+One object for the sample of the new "Not sure which pathway fits you?" section (`home-ask3d.html`, styles
+`assets/ask3d.css`, script `assets/ask3d.js`): a freestanding arched door in dark walnut with brushed brass trim and
+a plain brass knob, photographed straight on. Made with Higgsfield (its default image model) on a plain dark navy
+backdrop, then cut out with Higgsfield's background remover. One picture was made, looked at full size and kept.
+No people, hands, text, logos, crests, documents or places. Web copy: `uploads/ask/door-560.avif` (560 by 1100
+pixels, see-through background). The same picture stands three times in the scene (the right-hand one mirrored).
+Cost: 1.75 credits (one picture and one cut-out).
+
+The photographs seen through the three doors are not new: they are the three already on the page in this section
+(`uploads/scenes/win-au-600.webp`, `win-ca-600.webp`, `win-nz-600.webp`), listed above.
+
 
 ## Inner pages (roll-out, 23 December 2026)
 

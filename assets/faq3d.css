@@ -89,7 +89,7 @@ html .sc.f3q{
 .f3q.is-js .f3q-view .f3q-a{padding:0;border:0;max-width:none;font-size:15px;line-height:1.68;color:rgba(255,255,255,.8);}
 /* the panel that leaves goes up and out quickly; the one that arrives rises into place, title first */
 .f3q-p{visibility:hidden;transition:visibility 0s .22s;}
-.f3q-p.is-on{visibility:visible;transition:visibility 0s;}
+.f3q-p.is-on{visibility:inherit;transition:visibility 0s;}   /* inherit, not visible: while the whole section waits unseen under the question above, its answer must not catch the pointer */
 .f3q-p>*{opacity:0;transform:translate3d(0,-8px,0);transition:opacity .2s linear,transform .2s cubic-bezier(.5,0,.8,.3);}
 .f3q-p:not(.is-on):not(.is-was)>*{transform:translate3d(0,18px,0);transition:none;}
 .f3q-p.is-on>*{opacity:1;transform:none;transition:opacity .5s linear .16s,transform .7s var(--tv-ease) .16s;}
