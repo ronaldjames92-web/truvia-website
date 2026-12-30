@@ -186,18 +186,8 @@
     $$('.pth-n').forEach(function (n) { g.fromTo(n, { yPercent: 18 }, { yPercent: 0, duration: 1.4, ease: 'expo.out' }); });
   }
 
-  /* ── footer: the giant word rises from the bottom edge (scenes.js does this where it is loaded) ── */
-  function foot() {
-    if (T.f3) T.f3();                 /* the footer scene with the word TRUVIA (motion.js) */
-    var b = $('.ft-big'); if (!b || T.footDone) return; T.footDone = true;
-    var L = null;
-    try { L = T.ftl ? T.ftl(b) : null; if (!L && T.film) T.film(b); } catch (e) { if (window.console) console.error(e); }
-    if (!on) return;
-    /* new footer: the camera settles back onto the harbour as the footer comes up */
-    if (L && L.cam) g.fromTo(L.cam, { scale: 1.18 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: L.ft, start: 'top bottom', end: 'top top', scrub: .5 } });
-    g.fromTo(b, { yPercent: 58 }, { yPercent: 0, ease: 'none', scrollTrigger: { trigger: d.body, scrub: .4, invalidateOnRefresh: true,
-      start: function () { return ST.maxScroll(window) - b.offsetHeight * 1.15; }, end: 'max' } });
-  }
+  /* ── footer: the scene with the word TRUVIA is the same on every page, so it lives in motion.js (T.f3) ── */
+  function foot() { if (T.f3) T.f3(); }
 
   /* ── directory filter (skills assessment): works without GSAP, and with no script every authority simply shows ── */
   function filters() {
