@@ -360,3 +360,100 @@ html.jn-measure .ctj>.ctj-i{position:relative;top:auto;}
   .dh-bg::after{content:"";position:absolute;inset:0;pointer-events:none;
     background:var(--tv-grain),radial-gradient(ellipse 78% 74% at 50% 40%,rgba(6,16,31,0) 52%,rgba(6,16,31,.2) 76%,rgba(6,16,31,.46) 100%);}
 }
+
+/* ── 3 · the footer: one real film behind everything, a quiet line and one pill at the top, the links on a sheet of
+   glass, and the giant word as a window onto the same film. The film layer stays on the screen while the footer's
+   parts scroll over it; the darkening belongs to those parts, not to the film, so the letters of the word stay clear.
+   With no script the film's first frame stands in and the word is plain letters on navy ── */
+.ft.ftl{overflow:visible;overflow:clip;background:#06101f !important;padding:0 !important;}
+.ftl-film{position:sticky;top:0;z-index:0;height:100vh;margin-bottom:-100vh;overflow:hidden;pointer-events:none;background:#0d2238;}
+@supports(height:100lvh){.ftl-film{height:100lvh;margin-bottom:-100lvh;}}
+.ftl-cam{position:absolute;left:0;top:0;width:100%;height:112%;background:#0d2238 url(../uploads/scenes/pw-189-1600.webp) 62% 0/cover no-repeat;will-change:transform;}
+.ftl-v{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;object-position:62% 0;opacity:0;transition:opacity 1.2s ease;}
+.ftl-v.is-live{opacity:1;}
+.ftl-v.is-live.is-fade{opacity:0;transition-duration:.7s;}
+.ftl-body{position:relative;z-index:1;padding:clamp(104px,13.5vh,150px) clamp(24px,4vw,56px) clamp(34px,3.6vw,56px);
+  background:linear-gradient(180deg,rgba(6,16,31,.76) 0,rgba(7,19,37,.52) 30vh,rgba(8,22,42,.24) 56vh,rgba(8,22,42,.28) calc(100% - 420px),rgba(6,16,31,.7) calc(100% - 150px),#06101f 100%);}
+/* the head of the footer: the foot of the form's section once more, mirrored and fading, so no edge shows where the two meet */
+.ftl-body::before{content:"";position:absolute;left:0;right:0;top:0;height:260px;pointer-events:none;transform:scaleY(-1);
+  background-color:var(--tv-navy);background-image:var(--tv-deep);background-repeat:repeat,no-repeat,no-repeat,no-repeat;
+  background-size:240px 240px,100% var(--ctq,1300px),100% var(--ctq,1300px),100% var(--ctq,1300px);background-position:0 0,0 100%,0 100%,0 100%;
+  -webkit-mask-image:linear-gradient(0deg,#000 0,rgba(0,0,0,.72) 26%,rgba(0,0,0,0) 100%);mask-image:linear-gradient(0deg,#000 0,rgba(0,0,0,.72) 26%,rgba(0,0,0,0) 100%);}
+.ftl-body>*{position:relative;}
+.ftl-top{max-width:1060px;margin:0 auto clamp(190px,35vh,400px);text-align:center;}
+.ftl-say{margin:0;}
+.ftl-lead{display:block;font-family:var(--tv-body);font-weight:500;font-size:clamp(31px,4.4vw,68px);line-height:1.08;letter-spacing:-.025em;color:#fff;text-wrap:balance;}
+.ftl-sub{display:block;max-width:44em;margin:clamp(14px,1.5vw,22px) auto 0;font-size:clamp(15px,1.15vw,17.5px);line-height:1.55;color:rgba(255,255,255,.84);text-wrap:pretty;}
+.ftl-pill{display:inline-flex;align-items:center;gap:4px;margin-top:clamp(24px,2.6vw,38px);padding:6px 6px 6px 26px;border-radius:999px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.1);-webkit-backdrop-filter:blur(16px) saturate(1.3);backdrop-filter:blur(16px) saturate(1.3);}
+.ftl .ftl-tel{padding:10px 20px 10px 0;font-size:clamp(15.5px,1.2vw,18px);font-weight:500;letter-spacing:.01em;color:#fff;white-space:nowrap;}
+.ftl .ftl-go{display:inline-flex;align-items:center;gap:9px;height:48px;padding:0 22px 0 24px;border-radius:999px;background:var(--tv-gold-l);color:var(--tv-navy);font-size:14.5px;font-weight:600;white-space:nowrap;transition:background-color .3s ease;}
+.ftl-go svg{flex:none;width:16px;height:16px;transition:transform .45s var(--tv-ease);}
+.ftl-glass{max-width:1320px;margin:0 auto;padding:clamp(24px,2.5vw,38px) clamp(22px,3vw,46px) clamp(16px,1.5vw,22px);border-radius:clamp(22px,2vw,30px);border:1px solid rgba(255,255,255,.17);
+  background:linear-gradient(180deg,rgba(14,32,60,.46),rgba(7,18,37,.6));-webkit-backdrop-filter:blur(22px) saturate(1.25);backdrop-filter:blur(22px) saturate(1.25);box-shadow:inset 0 1px 0 rgba(255,255,255,.13),0 34px 80px -44px rgba(2,8,18,.8);}
+.ftl-brand{display:flex;align-items:center;gap:clamp(20px,3vw,46px);padding-bottom:clamp(20px,2.1vw,30px);border-bottom:1px solid rgba(255,255,255,.14);}
+.ftl .ft2-home{flex:none;margin:0;}
+.ftl img.ft2-logo{height:52px !important;}
+.ftl-reach{display:flex;flex-direction:column;gap:3px;min-width:0;margin-right:auto;}
+.ftl .ftl-mail{width:fit-content;font-size:15.5px;font-weight:500;color:#fff;overflow-wrap:anywhere;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .45s var(--tv-ease);}
+.ftl-addr{font-size:13.5px;line-height:1.5;color:rgba(255,255,255,.72);}
+.ftl .ft2-soc{flex:none;margin:0;gap:9px;}
+.ftl .ft2-soc a{width:42px;height:42px;border-width:1px;border-color:rgba(255,255,255,.28);}
+.ftl-cols{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(16px,2vw,34px);padding:clamp(24px,2.4vw,36px) 0 clamp(24px,2.6vw,38px);}
+.ftl-cols>div{min-width:0;}
+.ftl .ft2-t{margin-bottom:11px;font-family:var(--tv-body);font-weight:600;font-size:12px;line-height:1.3;letter-spacing:.16em;text-transform:uppercase;color:var(--tv-gold-l);white-space:normal;}
+.ftl .ftl-cols a{display:block;width:fit-content;padding:5px 0;font-size:14px;line-height:1.35;color:rgba(255,255,255,.8);background:linear-gradient(currentColor,currentColor) 0 calc(100% - 2px)/0 1px no-repeat;transition:color .25s ease,background-size .45s var(--tv-ease);}
+.ftl .ft2-base{padding:15px 0 0;border-top:1px solid rgba(255,255,255,.14);font-size:12.5px;color:rgba(255,255,255,.66);}
+.ftl-word{position:relative;z-index:1;overflow:hidden;margin-top:-1px;}
+.ftl:not(.ftl-on) .ftl-word{background:#06101f;}
+.ftl .ft-big{margin-top:0;}
+.ftl .ft-big.is-win{position:relative;letter-spacing:0;}
+.ftl .ft-big.is-win .ft-w{visibility:hidden;}
+@media(hover:hover){
+  .ftl .ftl-go:hover{background:#fff;}
+  .ftl .ftl-go:hover svg{transform:translate(3px,-3px);}
+  .ftl .ftl-mail:hover{background-size:100% 1px;}
+  .ftl .ftl-cols a:hover{color:#fff;background-size:100% 1px;}
+}
+@media(min-width:1360px){
+  .ftl-glass{display:grid;grid-template-columns:236px minmax(0,1fr);column-gap:44px;padding-top:clamp(28px,2.3vw,38px);}
+  .ftl-brand{flex-direction:column;align-items:flex-start;gap:14px;padding:0 0 clamp(22px,2vw,30px);border-bottom:0;}
+  .ftl img.ft2-logo{height:48px !important;}
+  .ftl-reach{margin:0;gap:5px;}
+  .ftl .ft2-soc{gap:7px;}
+  .ftl .ft2-soc a{width:40px;height:40px;}
+  .ftl-cols{display:flex;justify-content:space-between;gap:22px;padding:4px 0 clamp(22px,2vw,30px) 44px;border-left:1px solid rgba(255,255,255,.14);}
+  .ftl .ftl-cols a{white-space:nowrap;}
+  .ftl .ft2-base{grid-column:1/-1;}
+}
+@media(min-width:861px) and (max-width:1120px){.ftl-cols{grid-template-columns:repeat(3,minmax(0,1fr));gap:30px 26px;}}
+@media(max-width:860px){
+  .ftl-film{height:calc(100vh + 160px);margin-bottom:calc(-100vh - 160px);}
+  .ftl-cam{height:115%;background-image:url(../uploads/scenes/pw-189-m.jpg);background-position:50% 0;}
+  .ftl-v{object-position:50% 0;}
+  .ftl-body{padding:104px 16px 30px;}
+  .ftl-top{margin-bottom:clamp(170px,30vh,280px);}
+  .ftl-lead{font-size:clamp(29px,8.4vw,38px);}
+  .ftl-sub{font-size:14.5px;}
+  .ftl-pill{max-width:100%;padding-left:18px;}
+  .ftl .ftl-tel{padding-right:10px;font-size:15px;}
+  .ftl .ftl-go{gap:7px;height:46px;padding:0 14px 0 16px;font-size:13.5px;}
+  .ftl-glass{padding:24px 20px 18px;border-radius:24px;background:linear-gradient(180deg,rgba(14,32,60,.62),rgba(7,18,37,.76));-webkit-backdrop-filter:blur(18px) saturate(1.15);backdrop-filter:blur(18px) saturate(1.15);}
+  .ftl-brand{flex-direction:column;align-items:flex-start;gap:18px;}
+  .ftl img.ft2-logo{height:48px !important;}
+  .ftl .ft2-soc a{width:46px;height:46px;}
+  .ftl-cols{grid-template-columns:1fr 1fr;gap:30px 18px;padding:26px 0 28px;}
+  .ftl .ftl-cols a{padding:7px 0;font-size:14.5px;}
+}
+@media(max-width:860px){@supports(height:100lvh){.ftl-film{height:calc(100lvh + 160px);margin-bottom:calc(-100lvh - 160px);}}}
+/* arriving: the line rises out of its own edge, the sheet of glass comes up after it (ft-go is never set with reduced motion) */
+html.ft-go .ftl-lead{transition:clip-path 1.25s var(--tv-ease) .05s,transform 1.25s var(--tv-ease) .05s;clip-path:inset(-8% -2% -12% -2%);}
+html.ft-go .ftl [data-rg]:not(.is-in) .ftl-lead{clip-path:inset(-8% -2% 100% -2%);transform:translateY(34%);}
+html.ft-go .ftl-glass{transition:opacity 1s ease,transform 1.25s var(--tv-ease);}
+html.ft-go .ftl-glass:not(.is-in){opacity:0;transform:translateY(46px);}
+/* the first line of the film layer is the navy of the form's section, so the film can never show as a bright line at the seam */
+.ftl-film::after{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(180deg,rgba(6,15,31,.86) 0,rgba(6,15,31,0) 100%);}
+@media(max-width:349px){
+  .ftl-pill{flex-direction:column;gap:2px;padding:8px 8px 8px;border-radius:30px;}
+  .ftl .ftl-tel{padding:8px 14px;}
+  .ftl .ftl-go{width:100%;justify-content:center;}
+}
