@@ -188,6 +188,7 @@
 
   /* ── footer: the giant word rises from the bottom edge (scenes.js does this where it is loaded) ── */
   function foot() {
+    if (T.f3) T.f3();                 /* the footer scene with the word TRUVIA (motion.js) */
     var b = $('.ft-big'); if (!b || T.footDone) return; T.footDone = true;
     var L = null;
     try { L = T.ftl ? T.ftl(b) : null; if (!L && T.film) T.film(b); } catch (e) { if (window.console) console.error(e); }
