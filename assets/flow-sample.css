@@ -411,3 +411,45 @@ html.jn-measure .ctj>.ctj-i{position:relative;top:auto;}
      WhatsApp button */
   .pw.pw-one.pwx .pw-n{right:96px;bottom:64px;font-size:56px;}
 }
+
+/* ── 3 · one visa changes into the next without a card (the script sets .pw-cont; .pw-c marks visas 2 to 5).
+   Every visa lies in the stage at its own place, with no ground of its own: the film of the next one is blended in
+   over the one before while both travel. Words of visas 2 to 5 are placed by the scroll: the script runs --in from
+   0 to 1 as the visa arrives, and each line reads its own share of it (--s is where the line starts). Only transform
+   and opacity change ── */
+.pw.pw-cont .pw-stage{background:rgb(10,26,48);}
+.pw.pw-cont .pw-p{background:transparent;}
+.pw.pw-cont .pw-in{will-change:auto;}
+.pw.pw-cont .pw-vid{will-change:transform,opacity;}
+/* a visa that is not on the stage keeps its links for the keyboard; only its picture is put away */
+.pw.pw-one.pw-cont .pw-p.pw-off{visibility:visible !important;}
+.pw.pw-cont .pw-p.pw-off .pw-art{visibility:hidden;}
+.pwj-box .pw.pw-cont .pw-p:not(.pw-live){pointer-events:none;}
+.pw-meta{position:absolute;inset:0;z-index:5;pointer-events:none;}
+.pwx-r{display:inline-block;}
+.pw.pw-cont .pw-p.pw-c .pwx-veil{display:none !important;}
+.pw.pw-cont .pw-p.pw-c .pw-n:not(.pw-no) .pwx-d>span{transform:none;transition:none;}
+.pw.pw-one.pw-cont .pw-p.pw-c .pw-copy,.pw.pw-one.pw-cont .pw-p.pw-c .pw-meta{--in:1;}
+.pw.pw-one.pw-cont .pw-p.pw-c .pw-copy>*,.pw.pw-one.pw-cont .pw-p.pw-c .pw-meta>*{
+  --e:clamp(0,calc((var(--in) - var(--s,0))*2.2),1);--q:calc(var(--e)*(2 - var(--e)));
+  opacity:var(--e);transform:translateY(calc((1 - var(--q))*26px));transition:none;}
+.pw.pw-one.pw-cont .pw-p.pw-c .pw-copy>:nth-child(2){--s:.07;}
+.pw.pw-one.pw-cont .pw-p.pw-c .pw-copy>:nth-child(3){--s:.2;}
+.pw.pw-one.pw-cont .pw-p.pw-c .pw-copy>:nth-child(4){--s:.32;}
+.pw.pw-one.pw-cont .pw-p.pw-c .pw-copy>:nth-child(5){--s:.44;}
+.pw.pw-one.pw-cont .pw-p.pw-c .pw-meta>:nth-child(2){--s:.08;}
+.pw.pw-one.pw-cont .pw-p.pw-c .pw-meta>:nth-child(3){--s:.16;}
+/* the button keeps its own small move under the pointer, so it only fades in */
+.pw.pw-one.pw-cont .pw-p.pw-c .pw-copy>.pw-go{transform:none;transition:transform .35s var(--tv-ease);}
+@media(hover:hover) and (pointer:fine){.pw.pw-one.pw-cont .pw-p.pw-c .pw-copy>.pw-go:hover{transform:translateY(-2px);}}
+@media(max-width:860px){.pw.pw-one.pw-cont .pw-p.pw-c .pw-copy>.pw-go:active{transform:scale(.97);}}
+/* the visa's name rises line by line, the rule draws, the two figures rise in their windows */
+.pw.pw-one.pw-cont .pw-p.pw-c .pwx-li{--e:clamp(0,calc((var(--in) - .07 - var(--i,0)*.07)*2.2),1);--q:calc(var(--e)*(2 - var(--e)));transform:translateY(calc((1 - var(--q))*110%));transition:none;}
+.pw.pw-one.pw-cont .pw-p.pw-c .pw-copy dl::before{transform:scaleX(clamp(0,calc((var(--in) - .3)*2),1));transition:none;}
+.pw.pw-one.pw-cont .pw-p.pw-c .pwx-v{--e:clamp(0,calc((var(--in) - .38 - var(--i,0)*.06)*2),1);--q:calc(var(--e)*(2 - var(--e)));transform:translateY(calc((1 - var(--q))*115%));transition:none;}
+/* no visa is a layer of its own, so in the stage every film lies under every number: the number of the visa that is
+   leaving stays in front of the film of the visa that is arriving */
+html.tn-js .pw.is-js.pw-cont .pw-p{clip-path:none;}
+.pw.pwj.pw-cont .pw-p:first-child{will-change:auto;}
+/* the shade under the words is as strong as the script says (--scr): it lifts while a visa has no words on show */
+.pw.pw-cont .pw-vid::after{opacity:var(--scr,1);}

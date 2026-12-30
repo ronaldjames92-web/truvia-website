@@ -208,6 +208,13 @@
     desk:  { HOLD: .6,  TRANS: 1 },     // computers
     phone: { HOLD: .35, TRANS: .75 }    // phones
   };
+  /* the change from one visa to the next, as shares of its scroll (0 = the change starts, 1 = the next visa is still) */
+  var PW_CHANGE = {
+    textOut: [0, .25],      // the words of the visa leave
+    move:    [.1, .8],      // the picture travels from one city into the next
+    number:  [.3, .75],     // the number rolls over in its place
+    textIn:  [.7, 1]        // the words of the next visa arrive
+  };
   function pathways() {
     var r = $('#pathways'); if (!r || !on) return;
     r.classList.add('is-js');
@@ -232,6 +239,16 @@
     var stage = document.createElement('div'); stage.className = 'pw-stage';
     ps.forEach(function (p) { stage.appendChild(p); }); stack.appendChild(stage);
     r.classList.add('pw-one'); r.style.setProperty('--pwd', D.toFixed(3));
+    /* one visa changes into the next without a card: the words leave, the picture travels on into the next city, the
+       number rolls over in its place, the new words arrive (WHEN below). The small lines at the top of each visa get
+       a holder of their own, so they can leave together */
+    r.classList.add('pw-cont');
+    ps.forEach(function (p, i) {
+      var inn = $('.pw-in', p), m = document.createElement('div'); m.className = 'pw-meta';
+      $$('.pw-i, .pw-loc', p).forEach(function (e) { m.appendChild(e); });
+      if (inn) inn.appendChild(m);
+      if (i > 0) p.classList.add('pw-c');
+    });
     /* the professions section does not slide up over the last visa screen either. Its holder gets one more holder inside
        it, which keeps the section in its place, unseen, for one screen of scroll: the zoom (railJoin below) */
     var gone = false, rj = null, rk = $('#rail'), pwBox = r.parentNode.classList.contains('jn') ? r.parentNode : null,
@@ -281,6 +298,7 @@
         if (inView && pos > i - 1.4 && pos < i + 1.2) load(i);   // the film in view and the next one, never the whole set at once
         var isIn = i === 0 ? entered : pos > i - .4;
         if (ps[i].classList.contains('is-in') !== isIn) { ps[i].classList.toggle('is-in', isIn); }
+        if (ps[i].classList.contains('pw-live') !== (i === top)) ps[i].classList.toggle('pw-live', i === top);   // only the visa on the stage takes clicks
       }
     };
     /* a visa screen that cannot be seen (not yet started in, or wholly under the next one) is not drawn at all.
@@ -316,13 +334,44 @@
         onUpdate: function (self) { pos = posAt(self.progress * D); join(); sync(); },
         onRefresh: function (self) { pos = posAt(self.progress * D); tpos = posAt(tl.time()); join(); sync(); draw(); }
       } });
-    ps.forEach(function (p, i) {
-      if (i < n - 1) {
-        var dim = document.createElement('i'); dim.className = 'pw-dim'; dim.setAttribute('aria-hidden', 'true'); p.appendChild(dim);
-        tl.to($('.pw-in', p), { scale: .93, duration: TRANS }, moveAt(i)); tl.fromTo(dim, { opacity: 0 }, { opacity: .55, duration: TRANS }, moveAt(i));
+    /* the change from one visa to the next, as shares of its scroll. Nothing here runs on a clock: stopped anywhere it
+       stays as it is, and scrolling up plays it back exactly */
+    var WHEN = PW_CHANGE, mid = (WHEN.move[0] + WHEN.move[1]) / 2, half = (WHEN.move[1] - WHEN.move[0]) * .22,
+        BLEND = [mid - half, mid + half],   // the new city is blended in around the middle of the move
+        SHADE = phone ? .22 : .3;           // how much of the shade under the words is left while there are none
+    var seg = function (k, w) { return [moveAt(k) + w[0] * TRANS, (w[1] - w[0]) * TRANS]; };
+    var ft = function (el, from, to, at, ease) { if (!el || el.length === 0) return; to.duration = at[1]; to.ease = ease || 'none'; to.immediateRender = false; tl.fromTo(el, from, to, at[0]); };
+    ps.forEach(function (a, k) {
+      if (k >= n - 1) return;
+      var b = ps[k + 1], va = $('.pw-vid', a), vb = $('.pw-vid', b), out = WHEN.textOut, o0 = moveAt(k) + out[0] * TRANS, od = (out[1] - out[0]) * TRANS;
+      /* 1 · the words of this visa leave: the small lines at the top first, then the block at the foot */
+      ft($$('.pw-meta, .pw-head', a), { opacity: 1, y: 0 }, { opacity: 0, y: -20 }, [o0, od * .72], 'power1.in');
+      ft($('.pw-copy', a), { opacity: 1, yPercent: 0 }, { opacity: 0, yPercent: -9 }, [o0 + od * .16, od * .84], 'power1.in');
+      /* 2 · the picture: one move through both cities. On a computer both travel the same way, at the same speed, and
+         the new city is blended in while they travel fastest; on a phone the new city, as a still, is blended in with
+         a small change of size */
+      var mv = seg(k, WHEN.move), bl = seg(k, BLEND);
+      if (phone) {
+        ft(va, { scale: 1 }, { scale: 1.06 }, mv, 'sine.inOut');
+        tl.fromTo(vb, { scale: 1.06 }, { scale: 1, duration: mv[1], ease: 'sine.inOut' }, mv[0]);
+      } else {
+        ft(va, { yPercent: 0, scale: 1 }, { yPercent: -9, scale: 1.2 }, mv, 'sine.inOut');
+        tl.fromTo(vb, { yPercent: 9, scale: 1.2 }, { yPercent: 0, scale: 1, duration: mv[1], ease: 'sine.inOut' }, mv[0]);
+        ft($('.pw-near', a), { yPercent: 0, opacity: .92 }, { yPercent: -80, opacity: 0 }, [mv[0], mv[1] * .6], 'power1.in');
       }
-      /* the next visa comes up over the one before it, by the scroll alone */
-      if (i > 0) { tl.fromTo(p, { yPercent: 100 }, { yPercent: 0, duration: TRANS }, moveAt(i - 1)); rise(tl, p, moveAt(i - 1), TRANS); }
+      tl.fromTo(vb, { opacity: 0 }, { opacity: 1, duration: bl[1], ease: 'sine.inOut' }, bl[0]);
+      /* the shade that lies under the words lifts with them and comes back with the next ones, so the middle of the
+         change is the picture itself and no plain colour is left where the words were */
+      ft(va, { '--scr': 1 }, { '--scr': SHADE }, [o0, od * 1.2]);
+      var ti0 = seg(k, WHEN.textIn);
+      tl.fromTo(vb, { '--scr': SHADE }, { '--scr': 1, duration: ti0[1] + .06 * TRANS, ease: 'none' }, ti0[0] - .06 * TRANS);
+      /* 3 · the number rolls over in its place: pathwaysMore adds that, once the digits are split
+         4 · the words of the next visa arrive: --in runs from 0 to 1 and the styles place each line by it */
+      var ti = seg(k, WHEN.textIn);
+      tl.fromTo($$('.pw-copy, .pw-meta', b), { '--in': 0 }, { '--in': 1, duration: ti[1], ease: 'none' }, ti[0]);
+      /* until they arrive, the two blocks of words are switched off as a whole (their links stay within reach of
+         the keyboard). Safari left a faint trace of the lines otherwise, after scrolling back up */
+      tl.fromTo($$('.pw-copy, .pw-meta', b), { opacity: 0 }, { opacity: 1, duration: ti[1] * .16, ease: 'none' }, ti[0]);
     });
     tl.to({}, { duration: D }, 0);
     if (jn) {
@@ -345,6 +394,7 @@
     onStill(function () { if (want0) load(0); sync(); });
     T.pw = { trig: tl.scrollTrigger, ps: ps, n: n, pos: function () { return Math.max(0, pos); }, join: jn, jstate: function () { return jstate; },
       rj: rj, tail: 0, out: function (v) { if (v !== gone) { gone = v; sync(); } }, pace: pace,
+      tl: tl, moveAt: moveAt, TRANS: TRANS, cont: true, when: PW_CHANGE,
       /* where the page is when visa k is still: the middle of its hold */
       at: function (k) { var t = tl.scrollTrigger; return Math.round(t.start + (t.end - t.start) * (holdAt(k) + HOLD / 2) / D); } };
     /* the keyboard reaches a link of a visa that is not the one on the stage: the page goes to that visa at once */
@@ -387,7 +437,8 @@
         var t = el.textContent; el.textContent = '';
         t.split('').forEach(function (ch, i) {
           var o = document.createElement('span'), s = document.createElement('span');
-          o.className = 'pwx-d'; s.textContent = ch; s.style.setProperty('--i', i); o.appendChild(s); el.appendChild(o);
+          var rl = document.createElement('span'); rl.className = 'pwx-r'; rl.textContent = ch;   // the part the roll moves
+          o.className = 'pwx-d'; s.appendChild(rl); s.style.setProperty('--i', i); o.appendChild(s); el.appendChild(o);
         });
       });
       /* each figure rises into place already showing its true value: nothing counts up */
@@ -396,6 +447,42 @@
         while (dd.firstChild) s.appendChild(dd.firstChild); dd.appendChild(s);
       });
     });
+
+    /* the number rolls over in its place as one visa changes into the next. A digit that changes leaves upwards inside
+       its own window and the new one comes up from below, first as an outline, then filled white. A digit that stays
+       (the 1 of 189 and 190) does not roll: it moves the hair's breadth to where the new number has it, and the new
+       number's own digit takes over there */
+    if (P.cont && P.tl) (function () {
+      var tl = P.tl, W = P.when.number, TR = P.TRANS, span = W[1] - W[0], small = mq('(max-width: 860px)');
+      var digs = ps.map(function (p) { return { fill: $$('.pw-n:not(.pw-no) .pwx-d', p), line: $$('.pw-no .pwx-d', p), txt: ((p.querySelector('.pw-no') || {}).textContent || '') }; });
+      var inner = function (d) { return d ? d.querySelector('.pwx-r') : null; };
+      var ft = function (el, from, to, at, dur, ease, first) { el = [].concat(el).filter(Boolean); if (!el.length) return; to.duration = dur * TR; to.ease = ease || 'none'; to.immediateRender = !!first; tl.fromTo(el, from, to, at); };
+      for (var k = 0; k < n - 1; k++) (function (A, B, t0) {
+        var len = A.txt.length, even = len === B.txt.length;
+        /* on a phone each number sits just above its own words, and the words are not equally tall for every visa:
+           the two numbers travel that small difference together while they roll, so they stay one number */
+        if (small && A.line[0] && B.line[0]) {
+          var na = A.line[0].parentNode, nb = B.line[0].parentNode, dy = function () { return nb.offsetTop - na.offsetTop; };
+          ft([na, A.fill[0] && A.fill[0].parentNode], { y: 0 }, { y: dy }, t0 + W[0] * TR, span, 'sine.inOut');
+          ft([nb, B.fill[0] && B.fill[0].parentNode], { y: function () { return -dy(); } }, { y: 0 }, t0 + W[0] * TR, span, 'sine.inOut');
+        }
+        for (var c = 0; c < Math.max(len, B.txt.length); c++) (function (c) {
+          var lag = c * span * .07, at = function (f) { return t0 + (W[0] + span * f + lag) * TR; };
+          var aOut = [inner(A.fill[c]), inner(A.line[c])], bLine = inner(B.line[c]), bFill = inner(B.fill[c]);
+          if (even && A.txt.charAt(c) === B.txt.charAt(c)) {
+            var dx = function () { var a = A.line[c], b = B.line[c]; return a && b ? (a.parentNode.offsetWidth - a.offsetLeft) - (b.parentNode.offsetWidth - b.offsetLeft) : 0; };
+            var end = t0 + W[1] * TR - .002;
+            ft([A.fill[c], A.line[c]], { x: 0 }, { x: dx }, t0 + W[0] * TR, span, 'sine.inOut');
+            ft([A.fill[c], A.line[c]], { autoAlpha: 1 }, { autoAlpha: 0 }, end, .002 / TR);
+            ft([bLine, bFill], { autoAlpha: 0 }, { autoAlpha: 1 }, end, .002 / TR, 'none', true);
+            return;
+          }
+          ft(aOut, { yPercent: 0 }, { yPercent: -135 }, at(0), span * .5, 'power2.in');
+          ft(bLine, { yPercent: 135 }, { yPercent: 0 }, at(.26), span * .5, 'power2.out', true);
+          ft(bFill, { yPercent: 135 }, { yPercent: 0 }, at(.44), span * .42, 'power2.out', true);
+        })(c);
+      })(digs[k], digs[k + 1], P.moveAt(k));
+    })();
 
     /* the dark sheet with the number cut out of it. It is a child of the number itself, so it follows every move the
        number makes. Each digit is placed where the real digit sits, measured from the page */
@@ -406,6 +493,7 @@
       ps.forEach(function (p, k) {
         var no = p.querySelector('.pw-no'), art = p.querySelector('.pw-art'); if (!no || !art) return;
         var old = no.querySelector('.pwx-veil'); if (old) no.removeChild(old);
+        if (P.cont && k > 0) return;   // the dark sheet belongs to the first visa's arrival; the others roll in
         var nr = no.getBoundingClientRect(), s = (nr.width / no.offsetWidth) || 1, pad = 150;
         var L = -no.offsetLeft - pad, Tp = -no.offsetTop - pad, W = art.offsetWidth + pad * 2, H = art.offsetHeight + pad * 2;
         var fs = parseFloat(getComputedStyle(no).fontSize), col = '#050D1A';
@@ -476,7 +564,7 @@
       try { if (zone) fmt = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false, timeZone: zone }); } catch (e) {}
       if (fmt) {
         el = document.createElement('p'); el.className = 'pwx-time'; el.setAttribute('aria-hidden', 'true');
-        el.innerHTML = 'Now in ' + city + '<b></b>'; p.querySelector('.pw-in').appendChild(el);
+        el.innerHTML = 'Now in ' + city + '<b></b>'; (p.querySelector('.pw-meta') || p.querySelector('.pw-in')).appendChild(el);
       }
       return { city: city, num: num, fmt: fmt, out: el && el.lastChild };
     });
@@ -518,7 +606,7 @@
 
     /* 5 · depth under the pointer: the film, the number and the words each move a different amount (computers only) */
     var media = ps.map(function (p) { return $$('.pw-poster,.pw-v', p); }), nums = ps.map(function (p) { return $$('.pw-n', p); }), copies = ps.map(function (p) { return p.querySelector('.pw-copy'); });
-    var mx = 0, my = 0, sx = 0, sy = 0;
+    var mx = 0, my = 0, sx = 0, sy = 0, allNums = $$('.pw-n', sec);
     if (fine) {
       media.forEach(function (m) { g.set(m, { scale: 1.045 }); });
       stack.addEventListener('mousemove', function (e) { mx = e.clientX / window.innerWidth - .5; my = e.clientY / window.innerHeight - .5; });
@@ -537,7 +625,7 @@
       if (fine && (Math.abs(mx - sx) > .0004 || Math.abs(my - sy) > .0004)) {
         sx += (mx - sx) * .07; sy += (my - sy) * .07;
         g.set(media[cur], { x: -sx * 20, y: -sy * 12 });
-        g.set(nums[cur], { x: sx * 26, y: sy * 14 });
+        g.set(P.cont ? allNums : nums[cur], { x: sx * 26, y: sy * 14 });
         g.set(copies[cur], { x: sx * 7, y: sy * 4 });
       }
     });
