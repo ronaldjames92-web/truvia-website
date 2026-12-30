@@ -199,19 +199,41 @@
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { ST.refresh(); });
   }
 
-  /* ── 3 · visa pathways: each panel slides over the one before it; its film plays only while it is on screen ── */
+  /* ── 3 · visa pathways: one stage that stays on the screen (CSS sticky, no script pin) and holds all five visas.
+     One timeline, tied to the scroll, moves them. Each visa has a HOLD, a stretch of scroll in which nothing moves but
+     its film, then a TRANS, the stretch that brings the next visa. The script never moves the page: where the hand
+     stops, the page stays ── */
+  /* the pace, in screens of scroll for each visa. Tune it here */
+  var PW_PACE = {
+    desk:  { HOLD: .6,  TRANS: 1 },     // computers
+    phone: { HOLD: .35, TRANS: .75 }    // phones
+  };
   function pathways() {
     var r = $('#pathways'); if (!r || !on) return;
     r.classList.add('is-js');
     var stack = $('.pw-stack', r), ps = $$('.pw-p', r), n = ps.length;
     if (!stack || n < 2) return;
-    /* sample: the first visa screen does not slide up over the Results screen. It is already in its place, unseen,
-       and comes up through the film while the camera pushes on past the last word. The stretch of scroll that used to
-       slide it is the zoom: LEAD is its length, in screens. The Results screen holds under it the whole time */
-    var pf = $('#proof.pf4'), jn = !!pf && r.classList.contains('pwj'), LEAD = jn ? 1 : 0, jstate = -1;
-    /* sample: the professions section does not slide up over the last visa screen either. Its holder gets one more
-       holder inside it, which keeps the section in its place, unseen, for one screen of scroll: the zoom (railJoin below).
-       After that the section carries on exactly as before */
+    var phone = mq('(max-width: 860px)'), tall = phone && mq('(orientation: portrait)');
+    var pace = phone ? PW_PACE.phone : PW_PACE.desk, HOLD = pace.HOLD, TRANS = pace.TRANS;
+    /* the first visa screen does not slide up over the Results screen. It is already in its place, unseen, and comes up
+       through the film while the camera pushes on past the last word: that zoom is the first visa's own TRANS (LEAD) */
+    var pf = $('#proof.pf4'), jn = !!pf && r.classList.contains('pwj'), LEAD = jn ? TRANS : 0, jstate = -1;
+    /* the whole run in screens, and where each part of it lies */
+    var D = LEAD + n * HOLD + (n - 1) * TRANS;
+    var holdAt = function (k) { return LEAD + k * (HOLD + TRANS); };   // visa k is still from here, for HOLD
+    var moveAt = function (k) { return holdAt(k) + HOLD; };            // the change from visa k to k + 1 starts here, for TRANS
+    /* which visa the stage shows: 2 in the hold of the third visa, 2.5 half way to the fourth, -1 to 0 through the zoom in */
+    var posAt = function (t) {
+      if (t < LEAD) return LEAD ? t / LEAD - 1 : 0;
+      var c = HOLD + TRANS, u = t - LEAD, k = Math.floor(u / c + 1e-9);
+      return k >= n - 1 ? n - 1 : k + Math.max(0, u - k * c - HOLD) / TRANS;
+    };
+    /* the stage: every visa screen lies in it, one over the other */
+    var stage = document.createElement('div'); stage.className = 'pw-stage';
+    ps.forEach(function (p) { stage.appendChild(p); }); stack.appendChild(stage);
+    r.classList.add('pw-one'); r.style.setProperty('--pwd', D.toFixed(3));
+    /* the professions section does not slide up over the last visa screen either. Its holder gets one more holder inside
+       it, which keeps the section in its place, unseen, for one screen of scroll: the zoom (railJoin below) */
     var gone = false, rj = null, rk = $('#rail'), pwBox = r.parentNode.classList.contains('jn') ? r.parentNode : null,
         rkBox = rk && rk.parentNode.classList.contains('jn') ? rk.parentNode : null;
     if (jn && pwBox) pwBox.classList.add('pwj-box');
@@ -219,33 +241,16 @@
       var inner = document.createElement('div'); inner.className = 'rkj-i is-off'; rkBox.insertBefore(inner, rk); inner.appendChild(rk);
       pwBox.classList.add('pwj-out'); rkBox.classList.add('rkj'); rj = { box: rkBox, inner: inner, rk: rk };
     }
-    var lead = function () {
-      if (jn) ps[0].style.marginBottom = Math.round(ps[0].offsetHeight * LEAD) + 'px';
-      if (rj) rj.box.style.setProperty('--lead', ps[n - 1].offsetHeight + 'px');
-    };
-    lead(); if (jn) ST.addEventListener('refreshInit', lead);
-    /* where a panel comes to rest: under the header on a computer, at the very top of the screen on a phone
+    var lead = function () { if (rj) rj.box.style.setProperty('--lead', stage.offsetHeight + 'px'); };
+    lead(); if (rj) ST.addEventListener('refreshInit', lead);
+    /* where the stage rests: under the header on a computer, at the very top of the screen on a phone
        (there the film runs on behind the floating header: scenes.css sets --navh to match) */
     var rest = function () { return mq('(max-width: 860px)') ? 0 : NAV; };
     /* the lighter film on phones and on a connection the browser reports as slow */
     var conn = navigator.connection || {}, slow = /(^|-)[23]g$/.test(conn.effectiveType || '') || (conn.downlink > 0 && conn.downlink < 4);
-    var phone = mq('(max-width: 860px)'), tall = phone && mq('(orientation: portrait)');
     var small = phone || slow, save = !!conn.saveData,
         vids = ps.map(function (p) { return $('.pw-v', p); }), ready = [],
-        inView = false, entered = false, pos = 0;
-    /* sample (address ends in ?m=2), on a phone whose browser can tie an animation to the scroll itself: the panels'
-       own moves are then CSS animations driven by the scroll (scenes.css: .pw-sda), drawn by the browser in step with
-       the finger. Safari draws a script's moves 60 times a second and scrolls 120 times a second on the larger
-       iPhones, so a script-moved scene always trails the page a little; the script here then only keeps count */
-    var sda = phone && /[?&]m=2(&|$)/.test(location.search) && !!(window.CSS && CSS.supports && CSS.supports('animation-timeline', 'view()'));
-    if (sda) r.classList.add('pw-sda');
-    var numStart = function () {
-      ps.forEach(function (p) {
-        var num = $$('.pw-n', p), a = num[0] && num[0].offsetParent; if (!a) return;
-        var px = -Math.max(0, num[0].offsetTop - a.offsetHeight * .07);
-        num.forEach(function (el) { el.style.setProperty('--n0', px + 'px'); });
-      });
-    };
+        inView = false, entered = false, pos = jn ? -1 : 0, tpos = pos;
     var load = function (i) {
       var v = vids[i]; if (!v || ready[i] || save || !still()) return; ready[i] = true;
       v.addEventListener('playing', function () { v.classList.add('is-live'); });
@@ -253,27 +258,40 @@
       v.addEventListener('timeupdate', function () {
         if (v.duration) v.classList.toggle('is-fade', v.duration - v.currentTime < .8 || v.currentTime < .1);
       });
-      /* once this film is running, fetch the next one, so it is ready before its panel arrives */
+      /* once this film is running, fetch the next one, so it is ready before its screen arrives */
       v.addEventListener('playing', function () { if (i + 1 < n) load(i + 1); });
       v.preload = 'auto';
       /* a phone held upright gets the film cut tall for it, so the city fills the whole screen sharply */
       v.src = (tall && v.getAttribute('data-src-m')) || v.getAttribute(small ? 'data-src-s' : 'data-src');
       v.load();
     };
+    /* if the phone will not start a film by itself (Low Power Mode), the still stays: it is the film's own first frame */
     var play = function (i, yes) {
       var v = vids[i]; if (!v || save) return;
       if (yes) { load(i); if (v.paused && ready[i] && still()) { var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); } }
       else if (ready[i] && !v.paused) v.pause();
     };
     var sync = function () {
+      var top = Math.max(0, Math.min(n - 1, Math.round(pos)));   // the visa that fills most of the stage
       for (var i = 0; i < n; i++) {
-        /* one film runs at a time: two at once made the scroll stutter. On a phone a film starts only once its panel has
-           all but arrived (its still is the film's own first frame, so nothing is seen to change): starting a film is
-           the heaviest thing a phone does here, and it must not fall in the middle of the slide */
-        play(i, inView && !gone && pos > i - (phone ? .12 : .6) && pos < i + (phone ? .5 : .45));
+        /* one film runs at a time, the film of the visa that fills most of the stage. On a phone it starts only once
+           its screen has all but arrived (its still is the film's own first frame, so nothing is seen to change):
+           starting a film is the heaviest thing a phone does here, and it must not fall in the middle of a change */
+        play(i, inView && !gone && i === top && pos > -.6 && (!phone || pos > i - .12));
         if (inView && pos > i - 1.4 && pos < i + 1.2) load(i);   // the film in view and the next one, never the whole set at once
         var isIn = i === 0 ? entered : pos > i - .4;
         if (ps[i].classList.contains('is-in') !== isIn) { ps[i].classList.toggle('is-in', isIn); }
+      }
+    };
+    /* a visa screen that cannot be seen (not yet started in, or wholly under the next one) is not drawn at all.
+       This follows the timeline itself, which trails the scroll by a moment, so a screen is never put away early */
+    var shown = [];
+    var draw = function () {
+      for (var i = 0; i < n; i++) {
+        var s = tpos > i - 1 + 1e-4 && tpos < i + 1 - 1e-4;
+        if (i === 0) s = tpos < 1 - 1e-4;
+        if (i === n - 1) s = tpos > i - 1 + 1e-4;
+        if (s !== shown[i]) { shown[i] = s; ps[i].classList.toggle('pw-off', !s); }
       }
     };
     /* how far the zoom has come: 1 the Results film may stop, 2 the visa's words come in, 3 its number opens */
@@ -283,31 +301,35 @@
       if (s === jstate) return; jstate = s; entered = s >= 2;
       try { window.dispatchEvent(new CustomEvent('truvia:join', { detail: s })); } catch (e) {}
     };
-    var rise = function (tl, p, at) {
+    var rise = function (tl, p, at, dur) {
       var vid = $('.pw-vid', p), num = $$('.pw-n', p), near = $('.pw-near', p);
-      if (vid) tl.fromTo(vid, { yPercent: -6, scale: 1.14 }, { yPercent: 0, scale: 1, duration: 1 }, at);
-      /* the number enters at the leading edge of its panel and travels down to its place as the panel settles */
-      if (num.length) tl.fromTo(num, { yPercent: function () { var a = num[0].offsetParent; return a ? -Math.max(0, num[0].offsetTop - a.offsetHeight * .07) / num[0].offsetHeight * 100 : 16; } }, { yPercent: 0, duration: 1 }, at);
-      if (near) tl.fromTo(near, { yPercent: 70 }, { yPercent: -12, duration: 1 }, at);
+      if (vid) tl.fromTo(vid, { yPercent: -6, scale: 1.14 }, { yPercent: 0, scale: 1, duration: dur }, at);
+      /* the number enters at the leading edge of its screen and travels down to its place as the screen arrives */
+      if (num.length) tl.fromTo(num, { yPercent: function () { var a = num[0].offsetParent; return a ? -Math.max(0, num[0].offsetTop - a.offsetHeight * .07) / num[0].offsetHeight * 100 : 16; } }, { yPercent: 0, duration: dur }, at);
+      if (near) tl.fromTo(near, { yPercent: 70 }, { yPercent: -12, duration: dur }, at);
     };
-    var tl = g.timeline({ defaults: { ease: 'none' }, scrollTrigger: {
-      trigger: stack, start: function () { return 'top top+=' + rest(); }, scrub: .35, invalidateOnRefresh: true,
-      end: function () { return '+=' + (stack.offsetHeight - ps[0].offsetHeight); },
-      onUpdate: function (self) { pos = self.progress * (n - 1 + LEAD) - LEAD; join(); sync(); }
-    } });
+    var tl = g.timeline({ defaults: { ease: 'none' },
+      onUpdate: function () { tpos = posAt(tl.time()); draw(); },
+      scrollTrigger: {
+        trigger: stack, start: function () { return 'top top+=' + rest(); }, scrub: phone ? .2 : .35, invalidateOnRefresh: true,
+        end: function () { return '+=' + Math.max(1, stack.offsetHeight - stage.offsetHeight); },
+        onUpdate: function (self) { pos = posAt(self.progress * D); join(); sync(); },
+        onRefresh: function (self) { pos = posAt(self.progress * D); tpos = posAt(tl.time()); join(); sync(); draw(); }
+      } });
     ps.forEach(function (p, i) {
       if (i < n - 1) {
         var dim = document.createElement('i'); dim.className = 'pw-dim'; dim.setAttribute('aria-hidden', 'true'); p.appendChild(dim);
-        if (!sda) { tl.to($('.pw-in', p), { scale: .93, duration: 1 }, i + LEAD); tl.fromTo(dim, { opacity: 0 }, { opacity: .55, duration: 1 }, i + LEAD); }
+        tl.to($('.pw-in', p), { scale: .93, duration: TRANS }, moveAt(i)); tl.fromTo(dim, { opacity: 0 }, { opacity: .55, duration: TRANS }, moveAt(i));
       }
-      if (i > 0 && !sda) rise(tl, p, i - 1 + LEAD);
+      /* the next visa comes up over the one before it, by the scroll alone */
+      if (i > 0) { tl.fromTo(p, { yPercent: 100 }, { yPercent: 0, duration: TRANS }, moveAt(i - 1)); rise(tl, p, moveAt(i - 1), TRANS); }
     });
-    tl.to({}, { duration: n - 1 + LEAD }, 0);
+    tl.to({}, { duration: D }, 0);
     if (jn) {
       /* going: the side text first, then the last word comes at the camera and the city film is pushed into, towards
          the harbour. Coming: the visa screen, its own film settling from close in. Only size and opacity change */
       var jf = $$('.pf3-film > *', pf), far = $('.pf4-far', pf), sp = $$('.pf4-space, .pf3-bar', pf), strip = $('.pf3-foot', pf), vid0 = $('.pw-vid', ps[0]);
-      var jt = function (el, from, to, at, dur, ease) { if (!el || el.length === 0) return; to.duration = dur; to.ease = ease || 'none'; to.immediateRender = false; tl.fromTo(el, from, to, at); };
+      var jt = function (el, from, to, at, dur, ease) { if (!el || el.length === 0) return; to.duration = dur * LEAD; to.ease = ease || 'none'; to.immediateRender = false; tl.fromTo(el, from, to, at * LEAD); };
       g.set(ps[0], { autoAlpha: 0 });
       g.set(jf, { transformOrigin: phone ? '50% 32%' : '17% 27%' });
       jt(sp, { autoAlpha: 1 }, { autoAlpha: 0 }, .02, .14);
@@ -317,54 +339,27 @@
       jt(ps[0], { autoAlpha: 0 }, { autoAlpha: 1 }, .3, .45, 'power1.inOut');
       jt(vid0, { scale: 1.32 }, { scale: 1 }, .3, .7, 'power3.out');
     }
-    if (sda) { numStart(); ST.addEventListener('refresh', numStart); }
-    else if (!jn) rise(g.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: stack, start: 'top bottom', end: function () { return 'top top+=' + rest(); }, scrub: .35, invalidateOnRefresh: true } }), ps[0], 0);
-    /* when the scrolling stops between two panels the page settles on one of them, so a panel is never left half
-       covered and its film always plays. Any real move towards the next panel carries on to it (one notch of a
-       mouse wheel is enough), so the page never pulls back against the hand */
+    else rise(g.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: stack, start: 'top bottom', end: function () { return 'top top+=' + rest(); }, scrub: .35, invalidateOnRefresh: true } }), ps[0], 0, 1);
+    draw();
     var want0 = false;
     onStill(function () { if (want0) load(0); sync(); });
     T.pw = { trig: tl.scrollTrigger, ps: ps, n: n, pos: function () { return Math.max(0, pos); }, join: jn, jstate: function () { return jstate; },
-      rj: rj, tail: 0, out: function (v) { if (v !== gone) { gone = v; sync(); } },
-      at: function (k) { var t = tl.scrollTrigger, a = t.start + (t.end - t.start) * LEAD / (n - 1 + LEAD); return Math.round(a + (t.end - a) * k / (n - 1)); } };
-    var trig = tl.scrollTrigger, dir = 1, lastY = window.pageYOffset, touching = false, tWheel = 0, tScroll = 0;
-    var settle = function () {
-      if (touching) return;
-      var a = trig.start + (trig.end - trig.start) * LEAD / (n - 1 + LEAD), step = (trig.end - a) / (n - 1); if (!(step > 0)) return;
-      var e1 = n - 1 + (T.pw.tail || 0) / step, e = e1 + (T.pw.tail2 || 0) / step;   // where the zooms into the professions section and into how it works end
-      var L = T.lenis, y = L && typeof L.targetScroll === 'number' ? L.targetScroll : window.pageYOffset,
-          f = (y - a) / step, base = Math.floor(f), frac = f - base, k;
-      /* stopped inside the zoom: carry on to the end the hand was heading for, so the page never rests half way through it */
-      if (f < 0 && jn) { if (f <= -LEAD + .004) return; k = dir > 0 ? (f > -LEAD + .035 ? 0 : -LEAD) : (f < -.035 ? -LEAD : 0); }
-      else if (f < 0) { if (dir < 0 || f < -.55) return; k = 0; }                 // arriving: the first panel is over half way in
-      else if (f > n - 1 && e > n - 1) {
-        if (f >= e - .004) return;
-        var lo = f <= e1 + 1e-6 ? n - 1 : e1, hi = f <= e1 + 1e-6 ? e1 : e;
-        k = dir > 0 ? (f > lo + .035 ? hi : lo) : (f < hi - .035 ? lo : hi);
-      }
-      else if (f > n - 1) { if (dir > 0 || f > n - 1 + .6) return; k = n - 1; } // coming back up onto the last panel
-      else k = dir > 0 ? (frac > .035 ? base + 1 : base) : (frac < .965 ? base : base + 1);
-      var to = Math.round(a + Math.max(-LEAD, Math.min(e, k)) * step);
-      if (Math.abs(to - window.pageYOffset) < 2 && Math.abs(to - y) < 2) return;
-      if (L) L.scrollTo(to, { duration: .95, easing: function (t) { return 1 - Math.pow(1 - t, 3); } });
-      else window.scrollTo({ top: to, behavior: 'smooth' });
-    };
-    window.addEventListener('wheel', function (e) {
-      if (e.ctrlKey || !e.deltaY) return; dir = e.deltaY > 0 ? 1 : -1;
-      clearTimeout(tWheel); tWheel = setTimeout(settle, 130);
-    }, { passive: true });
-    window.addEventListener('scroll', function () {
-      var y = window.pageYOffset; if (y !== lastY) { if (!T.lenis) dir = y > lastY ? 1 : -1; lastY = y; }
-      clearTimeout(tScroll); tScroll = setTimeout(settle, 170);
-    }, { passive: true });
-    window.addEventListener('touchstart', function () { touching = true; clearTimeout(tScroll); }, { passive: true });
-    ['touchend', 'touchcancel'].forEach(function (ev) {
-      window.addEventListener(ev, function (e) { touching = e.touches && e.touches.length > 0; if (!touching) { clearTimeout(tScroll); tScroll = setTimeout(settle, 170); } }, { passive: true });
+      rj: rj, tail: 0, out: function (v) { if (v !== gone) { gone = v; sync(); } }, pace: pace,
+      /* where the page is when visa k is still: the middle of its hold */
+      at: function (k) { var t = tl.scrollTrigger; return Math.round(t.start + (t.end - t.start) * (holdAt(k) + HOLD / 2) / D); } };
+    /* the keyboard reaches a link of a visa that is not the one on the stage: the page goes to that visa at once */
+    stage.addEventListener('focusin', function (e) {
+      var t = e.target, k = -1; ps.forEach(function (p, i) { if (p.contains(t)) k = i; });
+      if (k < 0 || Math.abs(pos - k) < .02) return;
+      try { if (!t.matches(':focus-visible')) return; } catch (err) {}
+      var y = T.pw.at(k);
+      if (T.lenis) T.lenis.scrollTo(y, { immediate: true, force: true }); else window.scrollTo({ top: y, behavior: 'instant' });
+      stage.scrollTop = 0;
     });
     if (!jn) ST.create({ trigger: stack, start: 'top 58%', onEnter: function () { entered = true; sync(); }, onLeaveBack: function () { entered = false; sync(); } });
     new IntersectionObserver(function (es) { inView = es[0].isIntersecting; sync(); }, { rootMargin: '30% 0px' }).observe(stack);
-    /* the first film is fetched ahead of time, so it is already running when its panel arrives:
-       on a computer shortly after the page has loaded, on a phone once the panels are two screens away */
+    /* the first film is fetched ahead of time, so it is already running when its screen arrives:
+       on a computer shortly after the page has loaded, on a phone once the stage is two screens away */
     if (small) {
       var near0 = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { near0.disconnect(); want0 = true; load(0); } }, { rootMargin: '220% 0px' });
       near0.observe(stack);
@@ -924,29 +919,6 @@
     jt(head, { scale: 1.05 }, { scale: 1 }, .6, .4, 'power3.out');           // and settle back as they arrive: the end of the same push
     tl.to({}, { duration: 1 }, 0);
     range = [tl.scrollTrigger.start, tl.scrollTrigger.end];
-    /* a scroll that stops inside the zoom carries on to the end the hand was heading for, as between the visa screens */
-    var dir = 1, lastY = window.pageYOffset, touching = false, tWheel = 0, tScroll = 0;
-    var settle = function () {
-      if (touching) return;
-      var a = range[0], b = range[1]; if (!(b > a)) return;
-      var L = T.lenis, y = L && typeof L.targetScroll === 'number' ? L.targetScroll : window.pageYOffset;
-      if (y <= a + 2 || y >= b - 2) return;
-      var f = (y - a) / (b - a), to = Math.round(dir > 0 ? (f > .035 ? b : a) : (f < .965 ? a : b));
-      if (L) L.scrollTo(to, { duration: .95, easing: function (t) { return 1 - Math.pow(1 - t, 3); } });
-      else window.scrollTo({ top: to, behavior: 'smooth' });
-    };
-    window.addEventListener('wheel', function (e) {
-      if (e.ctrlKey || !e.deltaY) return; dir = e.deltaY > 0 ? 1 : -1;
-      clearTimeout(tWheel); tWheel = setTimeout(settle, 130);
-    }, { passive: true });
-    window.addEventListener('scroll', function () {
-      var y = window.pageYOffset; if (y !== lastY) { if (!T.lenis) dir = y > lastY ? 1 : -1; lastY = y; }
-      clearTimeout(tScroll); tScroll = setTimeout(settle, 170);
-    }, { passive: true });
-    window.addEventListener('touchstart', function () { touching = true; clearTimeout(tScroll); }, { passive: true });
-    ['touchend', 'touchcancel'].forEach(function (ev) {
-      window.addEventListener(ev, function (e) { touching = e.touches && e.touches.length > 0; if (!touching) { clearTimeout(tScroll); tScroll = setTimeout(settle, 170); } }, { passive: true });
-    });
   }
 
   /* ── 6 · client reviews: a ring you can turn; it waits while you read ── */
@@ -1116,29 +1088,6 @@
     jt(lin, { autoAlpha: 0 }, { autoAlpha: 1 }, .56, .28, 'power1.inOut');   // it comes only once the picture has filled the screen
     tl.to({}, { duration: 1 }, 0);
     range = [tl.scrollTrigger.start, tl.scrollTrigger.end];
-    /* a scroll that stops inside the zoom carries on to the end the hand was heading for, as between the visa screens */
-    var dir = 1, lastY = window.pageYOffset, touching = false, tWheel = 0, tScroll = 0;
-    var settle = function () {
-      if (touching) return;
-      var a = range[0], b = range[1]; if (!(b > a)) return;
-      var L = T.lenis, y = L && typeof L.targetScroll === 'number' ? L.targetScroll : window.pageYOffset;
-      if (y <= a + 2 || y >= b - 2) return;
-      var f = (y - a) / (b - a), to = Math.round(dir > 0 ? (f > .035 ? b : a) : (f < .965 ? a : b));
-      if (L) L.scrollTo(to, { duration: .95, easing: function (t) { return 1 - Math.pow(1 - t, 3); } });
-      else window.scrollTo({ top: to, behavior: 'smooth' });
-    };
-    window.addEventListener('wheel', function (e) {
-      if (e.ctrlKey || !e.deltaY) return; dir = e.deltaY > 0 ? 1 : -1;
-      clearTimeout(tWheel); tWheel = setTimeout(settle, 130);
-    }, { passive: true });
-    window.addEventListener('scroll', function () {
-      var y = window.pageYOffset; if (y !== lastY) { if (!T.lenis) dir = y > lastY ? 1 : -1; lastY = y; }
-      clearTimeout(tScroll); tScroll = setTimeout(settle, 170);
-    }, { passive: true });
-    window.addEventListener('touchstart', function () { touching = true; clearTimeout(tScroll); }, { passive: true });
-    ['touchend', 'touchcancel'].forEach(function (ev) {
-      window.addEventListener(ev, function (e) { touching = e.touches && e.touches.length > 0; if (!touching) { clearTimeout(tScroll); tScroll = setTimeout(settle, 170); } }, { passive: true });
-    });
   }
 
   /* ── 7 · life in Australia: one place at a time. A navy sheet with the place name cut out of it lies over
@@ -1496,29 +1445,6 @@
       };
       if (document.readyState === 'complete') landed(); else window.addEventListener('load', landed);
     }
-    /* a scroll that stops inside the zoom carries on to the end the hand was heading for, as between the visa screens */
-    var dir = 1, lastY = window.pageYOffset, touching = false, tWheel = 0, tScroll = 0;
-    var settle = function () {
-      if (touching) return;
-      var a = range[0], b = range[1]; if (!(b > a)) return;
-      var L = T.lenis, y = L && typeof L.targetScroll === 'number' ? L.targetScroll : window.pageYOffset;
-      if (y <= a + 2 || y >= b - 2) return;
-      var f = (y - a) / (b - a), to = Math.round(dir > 0 ? (f > .035 ? b : a) : (f < .965 ? a : b));
-      if (L) L.scrollTo(to, { duration: .95, easing: function (t) { return 1 - Math.pow(1 - t, 3); } });
-      else window.scrollTo({ top: to, behavior: 'smooth' });
-    };
-    window.addEventListener('wheel', function (e) {
-      if (e.ctrlKey || !e.deltaY) return; dir = e.deltaY > 0 ? 1 : -1;
-      clearTimeout(tWheel); tWheel = setTimeout(settle, 130);
-    }, { passive: true });
-    window.addEventListener('scroll', function () {
-      var y = window.pageYOffset; if (y !== lastY) { if (!T.lenis) dir = y > lastY ? 1 : -1; lastY = y; }
-      clearTimeout(tScroll); tScroll = setTimeout(settle, 170);
-    }, { passive: true });
-    window.addEventListener('touchstart', function () { touching = true; clearTimeout(tScroll); }, { passive: true });
-    ['touchend', 'touchcancel'].forEach(function (ev) {
-      window.addEventListener(ev, function (e) { touching = e.touches && e.touches.length > 0; if (!touching) { clearTimeout(tScroll); tScroll = setTimeout(settle, 170); } }, { passive: true });
-    });
   }
 
   /* ── 8 + 9 share one gold route. These helpers draw a smooth line through a list of points and find
@@ -1794,29 +1720,6 @@
     jt(win, { autoAlpha: 0 }, { autoAlpha: 1 }, .6, .3, 'power1.inOut');     // the question comes only once the blue has filled the screen
     tl.to({}, { duration: 1 }, 0);
     range = [tl.scrollTrigger.start, tl.scrollTrigger.end];
-    /* a scroll that stops inside the lift carries on to the end the hand was heading for, as between the visa screens */
-    var dir = 1, lastY = window.pageYOffset, touching = false, tWheel = 0, tScroll = 0;
-    var settle = function () {
-      if (touching) return;
-      var a = range[0], b = range[1]; if (!(b > a)) return;
-      var L = T.lenis, y = L && typeof L.targetScroll === 'number' ? L.targetScroll : window.pageYOffset;
-      if (y <= a + 2 || y >= b - 2) return;
-      var f = (y - a) / (b - a), to = Math.round(dir > 0 ? (f > .035 ? b : a) : (f < .965 ? a : b));
-      if (L) L.scrollTo(to, { duration: .95, easing: function (t) { return 1 - Math.pow(1 - t, 3); } });
-      else window.scrollTo({ top: to, behavior: 'smooth' });
-    };
-    window.addEventListener('wheel', function (e) {
-      if (e.ctrlKey || !e.deltaY) return; dir = e.deltaY > 0 ? 1 : -1;
-      clearTimeout(tWheel); tWheel = setTimeout(settle, 130);
-    }, { passive: true });
-    window.addEventListener('scroll', function () {
-      var y = window.pageYOffset; if (y !== lastY) { if (!T.lenis) dir = y > lastY ? 1 : -1; lastY = y; }
-      clearTimeout(tScroll); tScroll = setTimeout(settle, 170);
-    }, { passive: true });
-    window.addEventListener('touchstart', function () { touching = true; clearTimeout(tScroll); }, { passive: true });
-    ['touchend', 'touchcancel'].forEach(function (ev) {
-      window.addEventListener(ev, function (e) { touching = e.touches && e.touches.length > 0; if (!touching) { clearTimeout(tScroll); tScroll = setTimeout(settle, 170); } }, { passive: true });
-    });
   }
 
   /* ── 9 · the question: the plane swings on its thread and wipes one line into the other ── */
@@ -2042,29 +1945,6 @@
     }
     /* the keyboard reaches a field of the form before the section has come up: it is brought up at once */
     ct.addEventListener('focusin', function () { if (!shown) jumpTo(); });
-    /* a scroll that stops inside the move carries on to the end the hand was heading for, as between the visa screens */
-    var dir = 1, lastY = window.pageYOffset, touching = false, tWheel = 0, tScroll = 0;
-    var settle = function () {
-      if (touching) return;
-      var a = range[0], b = range[1]; if (!(b > a)) return;
-      var L = T.lenis, y = L && typeof L.targetScroll === 'number' ? L.targetScroll : window.pageYOffset;
-      if (y <= a + 2 || y >= b - 2) return;
-      var f = (y - a) / (b - a), to = Math.round(dir > 0 ? (f > .035 ? b : a) : (f < .965 ? a : b));
-      if (L) L.scrollTo(to, { duration: .95, easing: function (t) { return 1 - Math.pow(1 - t, 3); } });
-      else window.scrollTo({ top: to, behavior: 'smooth' });
-    };
-    window.addEventListener('wheel', function (e) {
-      if (e.ctrlKey || !e.deltaY) return; dir = e.deltaY > 0 ? 1 : -1;
-      clearTimeout(tWheel); tWheel = setTimeout(settle, 130);
-    }, { passive: true });
-    window.addEventListener('scroll', function () {
-      var y = window.pageYOffset; if (y !== lastY) { if (!T.lenis) dir = y > lastY ? 1 : -1; lastY = y; }
-      clearTimeout(tScroll); tScroll = setTimeout(settle, 170);
-    }, { passive: true });
-    window.addEventListener('touchstart', function () { touching = true; clearTimeout(tScroll); }, { passive: true });
-    ['touchend', 'touchcancel'].forEach(function (ev) {
-      window.addEventListener(ev, function (e) { touching = e.touches && e.touches.length > 0; if (!touching) { clearTimeout(tScroll); tScroll = setTimeout(settle, 170); } }, { passive: true });
-    });
   }
 
   /* ── 11 · contact: the form is a sheet of paper that slides up onto the navy scene and settles ── */
@@ -2206,29 +2086,6 @@
       };
       if (document.readyState === 'complete') landed(); else window.addEventListener('load', landed);
     }
-    /* a scroll that stops inside the move carries on to the end the hand was heading for, as between the visa screens */
-    var dir = 1, lastY = window.pageYOffset, touching = false, tWheel = 0, tScroll = 0;
-    var settle = function () {
-      if (touching) return;
-      var a = range[0], b = range[1]; if (!(b > a)) return;
-      var L = T.lenis, y = L && typeof L.targetScroll === 'number' ? L.targetScroll : window.pageYOffset;
-      if (y <= a + 2 || y >= b - 2) return;
-      var f = (y - a) / (b - a), to = Math.round(dir > 0 ? (f > .035 ? b : a) : (f < .965 ? a : b));
-      if (L) L.scrollTo(to, { duration: .95, easing: function (t) { return 1 - Math.pow(1 - t, 3); } });
-      else window.scrollTo({ top: to, behavior: 'smooth' });
-    };
-    window.addEventListener('wheel', function (e) {
-      if (e.ctrlKey || !e.deltaY) return; dir = e.deltaY > 0 ? 1 : -1;
-      clearTimeout(tWheel); tWheel = setTimeout(settle, 130);
-    }, { passive: true });
-    window.addEventListener('scroll', function () {
-      var y = window.pageYOffset; if (y !== lastY) { if (!T.lenis) dir = y > lastY ? 1 : -1; lastY = y; }
-      clearTimeout(tScroll); tScroll = setTimeout(settle, 170);
-    }, { passive: true });
-    window.addEventListener('touchstart', function () { touching = true; clearTimeout(tScroll); }, { passive: true });
-    ['touchend', 'touchcancel'].forEach(function (ev) {
-      window.addEventListener(ev, function (e) { touching = e.touches && e.touches.length > 0; if (!touching) { clearTimeout(tScroll); tScroll = setTimeout(settle, 170); } }, { passive: true });
-    });
   }
 
   /* ── 10 · questions: the photograph and its leaf (motion.js) ── */

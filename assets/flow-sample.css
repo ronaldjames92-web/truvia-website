@@ -360,3 +360,22 @@ html.jn-measure .ctj>.ctj-i{position:relative;top:auto;}
   .dh-bg::after{content:"";position:absolute;inset:0;pointer-events:none;
     background:var(--tv-grain),radial-gradient(ellipse 78% 74% at 50% 40%,rgba(6,16,31,0) 52%,rgba(6,16,31,.2) 76%,rgba(6,16,31,.46) 100%);}
 }
+
+/* ── 2 · the visa screens: one stage for all five (the script sets .pw-one and --pwd, the length of the run in screens).
+   The stage stays on the screen by CSS alone (position:sticky); the stack around it is only the room to scroll through.
+   On a phone the stage is as tall as the tallest screen the phone can show, so the film always reaches the foot of the
+   screen and nothing is measured again when the browser's bar comes or goes; the words keep to the smallest screen
+   (scenes.css: .pw.pwx .pw-copy) ── */
+.pw.pw-one{--pwh:max(540px,calc(100vh - var(--navh)));}
+@supports(height:100svh){.pw.pw-one{--pwh:max(540px,calc(100svh - var(--navh)));}}
+.pw.pw-one .pw-stack{height:calc(var(--pwh)*(1 + var(--pwd,7)));}
+.pw.pw-one .pw-stage{position:sticky;top:var(--navh);height:var(--pwh);overflow:hidden;}
+.pw.pw-one .pw-p{position:absolute;left:0;top:0;width:100%;height:100%;min-height:0;}
+.pw.pw-one .pw-p.pw-off{visibility:hidden !important;}
+@media(min-width:861px){
+  html.tn-js .pw.pw-one .pw-stage{overflow:clip visible;clip-path:inset(calc(-1*var(--tnh)) 0 0 0);}
+}
+@media(max-width:860px){
+  .pw.pw-one{--pwh:max(560px,100vh);}
+  @supports(height:100lvh){.pw.pw-one{--pwh:max(560px,100lvh);}}
+}
