@@ -1920,6 +1920,153 @@
     if (near) g.fromTo(near, { yPercent: 40, rotate: 10 }, { yPercent: -46, rotate: 34, ease: 'none', scrollTrigger: { trigger: r, start: 'top bottom', end: 'bottom top', scrub: .6 } });
   }
 
+  /* ── 10b · sample: from the answers into the form. The form's section no longer arrives as a navy sheet sliding
+     over the foot of the answers. The answers scroll as they always did; when their foot reaches the foot of the
+     screen they stay there for one more screen of scroll while the camera travels to the photograph beside them
+     and into its dusk (on a phone, where the photograph has long left the screen, into the list itself). The
+     dark deepens into the navy of the form's section, laid exactly as that section lays it, and the section,
+     already in place, comes up out of it with its sheet of paper sliding on. Neither section is rebuilt: the
+     answers are only scaled as a whole, and the form keeps every field and its own script ── */
+  function ctJoin() {
+    var fq = $('#faq'), ct = $('#contact'); if (!fq || !ct || !on) return;
+    var fwin = fq.parentNode, fbox = fwin ? fwin.parentNode : null;
+    if (!fbox || !fbox.classList || !fbox.classList.contains('fqj') || fbox.nextElementSibling !== ct) return;
+    var mk = function (tag, cls) { var e = document.createElement(tag); if (cls) e.className = cls; e.setAttribute('aria-hidden', 'true'); return e; };
+    var outer = document.createElement('div'); outer.className = 'ctj-o';
+    fbox.parentNode.insertBefore(outer, fbox); outer.appendChild(fbox);
+    var band = mk('i', 'ctj-u'); outer.appendChild(band); band.style.zIndex = String((parseInt(fbox.style.zIndex, 10) || 18) - 1);
+    var box = document.createElement('div'); box.className = 'ctj'; box.style.zIndex = ct.style.zIndex || '';
+    var veil = mk('i', 'ctj-f'), win = document.createElement('div'); win.className = 'ctj-i';
+    ct.parentNode.insertBefore(box, ct); box.appendChild(veil); box.appendChild(win); win.appendChild(ct);
+    var lead = 0, range = [0, 0], geo = null, S = 4;
+    var px = function (el) { return parseFloat(getComputedStyle(el).height) || el.offsetHeight; };
+    var sizes = function () { box.style.setProperty('--cqh', px(ct) + 'px'); };   // the navy is laid to the form section's own height
+    var vars = function () {
+      var l7 = parseFloat(fbox.style.getPropertyValue('--lead7')), H = window.innerHeight;
+      lead = isFinite(l7) && l7 > 0 ? l7 : Math.max(1, H - NAV);
+      [outer, box].forEach(function (el) { el.style.setProperty('--lead8', lead + 'px'); el.style.setProperty('--cvh', H + 'px'); });
+      /* the answers' box stays when its foot is at the foot of the screen. Its height is taken only here, when the page
+         is measured: an answer that opens must not shift the list before the start of the move has moved with it */
+      outer.style.setProperty('--fbh', fbox.getBoundingClientRect().height + 'px');
+      sizes(); geo = null;
+      fq.style.transform = ''; fq.style.transformOrigin = ''; fv = 1;
+    };
+    var fv = 1, zs = 1, vo = 0, clean = true, shown = false, st = -1;
+    vars(); ST.addEventListener('refreshInit', vars);
+    /* an answer opening or closing changes where the answers end: everything below is measured again */
+    if (window.ResizeObserver) {
+      var lastH = 0, rt = 0;
+      new ResizeObserver(function () {
+        sizes(); var h = fq.offsetHeight; if (!lastH) { lastH = h; return; }
+        if (Math.abs(h - lastH) > 1) {
+          lastH = h; clearTimeout(rt);
+          rt = setTimeout(function () {
+            ST.refresh();
+            /* an answer closed under the reader can leave the page inside the move: it is put back on the foot of the answers */
+            var y = window.pageYOffset, to = Math.round(range[0]);
+            if (y > range[0] + 2 && y < range[1] - 2) { if (T.lenis) T.lenis.scrollTo(to, { immediate: true, force: true }); else window.scrollTo(0, to); }
+          }, 220);
+        }
+      }).observe(fq);
+      new ResizeObserver(sizes).observe(ct);
+    }
+    var c01 = function (v) { return v < 0 ? 0 : v > 1 ? 1 : v; }, sm = function (k) { return k * k * (3 - 2 * k); };
+    /* where the camera goes: the photograph when it is on screen, otherwise the question nearest the lower middle */
+    var place = function () {
+      fq.style.transform = ''; fq.style.transformOrigin = '';
+      var W = document.documentElement.clientWidth, H = window.innerHeight, r = fq.getBoundingClientRect();
+      var ph = $('.fq-ph', fq), pr = ph ? ph.getBoundingClientRect() : null, x = W / 2, y = H * .6;
+      S = 3.6;
+      if (pr && pr.width > 60 && pr.height > 60 && Math.min(pr.bottom, H) - Math.max(pr.top, 0) > pr.height * .6) {
+        x = pr.left + pr.width / 2; y = pr.top + pr.height * .52; S = Math.max(W / pr.width, H / pr.height) * 1.3;
+      } else {
+        var best = null, bd = 1e9;
+        $$('.faq-item > summary', fq).forEach(function (el) { var q = el.getBoundingClientRect(), d = Math.abs(q.top + q.height / 2 - H * .6); if (d < bd) { bd = d; best = q; } });
+        if (best) { x = best.left + best.width * .3; y = best.top + best.height / 2; }
+      }
+      S = Math.max(3, Math.min(8, S));
+      geo = { dx: W / 2 - x, dy: H / 2 - y };
+      fq.style.transformOrigin = (x - r.left).toFixed(1) + 'px ' + (y - r.top).toFixed(1) + 'px';
+    };
+    g.set(win, { opacity: 0 });
+    var draw = function () {
+      var p = tl.progress();
+      if (p < .005) {
+        if (!clean) {   // back on the answers: everything this move set is taken off again
+          clean = true; geo = null; fv = 1; zs = 1;
+          fq.style.transform = ''; fq.style.transformOrigin = ''; ct.style.scale = '';
+        }
+      } else {
+        if (clean || !geo) { place(); fv = -1; }
+        clean = false;
+        /* the camera comes at an even pace: each stretch of scroll multiplies the size by the same amount */
+        var t = c01((p - .04) / .5), q = Math.pow(t, 1.3), v = Math.round(Math.pow(S, q) * 1000) / 1000;
+        if (v !== fv) {
+          fv = v; var m = sm(c01(q * 1.5));
+          fq.style.transform = v === 1 ? '' : 'translate(' + (geo.dx * m).toFixed(1) + 'px,' + (geo.dy * m).toFixed(1) + 'px) scale(' + v + ')';
+        }
+        var e = c01((p - .6) / .4), z = Math.round((1 + .06 * Math.pow(1 - e, 3)) * 10000) / 10000;   // the form's section settles back as it arrives: the end of the same move
+        if (z !== zs) { zs = z; ct.style.scale = z === 1 ? '' : z; }
+      }
+      var f = p < .005 ? 0 : Math.round(sm(c01((p - .36) / .26)) * 50) / 50; if (f !== vo) { vo = f; veil.style.opacity = f; }   // the dusk deepens into the navy
+      var o = p >= .6; if (o !== shown) { shown = o; box.classList.toggle('ctj-on', o); }   // the form can be used once it is there
+      var s = p > .97 ? 2 : 0;
+      if (s !== st) { st = s; outer.classList.toggle('ctj-gone', s > 1); }   // the navy covers everything: the answers under it are put away
+    };
+    var tl = g.timeline({ defaults: { ease: 'none' }, onUpdate: draw, scrollTrigger: {
+      trigger: box, start: 'top top', end: function () { return '+=' + Math.max(1, lead); },
+      scrub: .35, invalidateOnRefresh: true, onRefresh: function (self) { range = [self.start, self.end]; }
+    } });
+    ST.addEventListener('refresh', function () { geo = null; draw(); });   // measured again once the page lies as it really does
+    tl.fromTo(win, { opacity: 0 }, { opacity: 1, duration: .3, ease: 'power1.inOut', immediateRender: false }, .6);   // the section comes only once the navy has filled the screen
+    tl.to({}, { duration: 1 }, 0);
+    range = [tl.scrollTrigger.start, tl.scrollTrigger.end];
+    /* a link to the form: go to where the form's section rests, past the move. The click itself is left to run on,
+       so what else listens to it (the menu closing, the button's own count) still happens */
+    var dest = function () { return Math.round(range[1]) + 2; };
+    if (T.lenis) {
+      var L0 = T.lenis, go0 = L0.scrollTo;
+      L0.scrollTo = function (to, o) { return go0.call(L0, to === ct || to === '#contact' ? dest() : to, o); };
+    }
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[href*="#contact"]'); if (!a || e.defaultPrevented) return;
+      var id = (a.getAttribute('href') || '').split('#')[1]; if (id !== 'contact' || (a.pathname && a.pathname !== location.pathname)) return;
+      e.preventDefault();
+      if (!T.lenis) window.scrollTo({ top: dest(), behavior: 'smooth' });
+    }, true);
+    var jumpTo = function () { var y = dest(); if (T.lenis) T.lenis.scrollTo(y, { immediate: true, force: true }); else window.scrollTo(0, y); };
+    /* the same for a link from another page: the browser lands where the move begins */
+    if (location.hash === '#contact') {
+      var landed = function () { setTimeout(function () { if (Math.abs(window.pageYOffset - range[0]) < window.innerHeight * .8) jumpTo(); }, 350); };
+      if (document.readyState === 'complete') landed(); else window.addEventListener('load', landed);
+    }
+    /* the keyboard reaches a field of the form before the section has come up: it is brought up at once */
+    ct.addEventListener('focusin', function () { if (!shown) jumpTo(); });
+    /* a scroll that stops inside the move carries on to the end the hand was heading for, as between the visa screens */
+    var dir = 1, lastY = window.pageYOffset, touching = false, tWheel = 0, tScroll = 0;
+    var settle = function () {
+      if (touching) return;
+      var a = range[0], b = range[1]; if (!(b > a)) return;
+      var L = T.lenis, y = L && typeof L.targetScroll === 'number' ? L.targetScroll : window.pageYOffset;
+      if (y <= a + 2 || y >= b - 2) return;
+      var f = (y - a) / (b - a), to = Math.round(dir > 0 ? (f > .035 ? b : a) : (f < .965 ? a : b));
+      if (L) L.scrollTo(to, { duration: .95, easing: function (t) { return 1 - Math.pow(1 - t, 3); } });
+      else window.scrollTo({ top: to, behavior: 'smooth' });
+    };
+    window.addEventListener('wheel', function (e) {
+      if (e.ctrlKey || !e.deltaY) return; dir = e.deltaY > 0 ? 1 : -1;
+      clearTimeout(tWheel); tWheel = setTimeout(settle, 130);
+    }, { passive: true });
+    window.addEventListener('scroll', function () {
+      var y = window.pageYOffset; if (y !== lastY) { if (!T.lenis) dir = y > lastY ? 1 : -1; lastY = y; }
+      clearTimeout(tScroll); tScroll = setTimeout(settle, 170);
+    }, { passive: true });
+    window.addEventListener('touchstart', function () { touching = true; clearTimeout(tScroll); }, { passive: true });
+    ['touchend', 'touchcancel'].forEach(function (ev) {
+      window.addEventListener(ev, function (e) { touching = e.touches && e.touches.length > 0; if (!touching) { clearTimeout(tScroll); tScroll = setTimeout(settle, 170); } }, { passive: true });
+    });
+  }
+
   /* ── 11 · contact: the form is a sheet of paper that slides up onto the navy scene and settles ── */
   function contact() {
     var r = $('.ct'); if (!r || !on) return;
@@ -2083,7 +2230,7 @@
   /* ── 10 · questions: the photograph and its leaf (motion.js) ── */
   function faq() { if (T.faq) T.faq(); }
 
-  var run = [proof, pathways, pathwaysMore, railJoin, howJoin, how, revJoin, reviews, lifeJoin, life, whyJoin, why, askJoin, ask, faqJoin, faq, contact, foot];
+  var run = [proof, pathways, pathwaysMore, railJoin, howJoin, how, revJoin, reviews, lifeJoin, life, whyJoin, why, askJoin, ask, faqJoin, faq, ctJoin, contact, foot];
   run.forEach(function (f) { try { f(); } catch (e) { if (window.console) console.error(e); } });
   if (on) window.addEventListener('load', function () { ST.sort(); ST.refresh(); });
 })();

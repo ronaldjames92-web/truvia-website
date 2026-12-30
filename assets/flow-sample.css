@@ -321,6 +321,35 @@ html.jn-measure .fqj{padding-top:var(--lead7,100vh);}
 html.jn-measure .fqj::after{height:0;}
 html.jn-measure .fqj>.fqj-i{position:relative;top:auto;}
 
+/* ── 1j · the join into the form: the camera goes into the photograph beside the answers, not a navy sheet sliding
+   up (the script puts the answers' box in .ctj-o and the form's section in .ctj > .ctj-i). The answers scroll as
+   before; when their foot reaches the foot of the screen their box stays for one more screen while they are pushed
+   into. The navy of the form's section rises over them, and the section, in place at the top of the screen and
+   unseen, comes up out of it; from there it scrolls as it always did ── */
+.ctj-o{pointer-events:none;}
+.ctj-o::after{content:"";display:block;height:var(--lead8,100vh);pointer-events:none;}
+.ctj-o>.fqj{position:sticky;top:calc(var(--cvh,100vh) - var(--fbh,200vh));}
+.ctj-o .fqj>.fqj-i{overflow-x:clip;overflow-y:visible;}     /* the push may pass the foot of the box; it must not widen the page */
+.ctj-o #faq{min-height:100vh;}                              /* on a very tall screen the answers still fill it */
+.ctj-o.ctj-gone{visibility:hidden;}
+/* paper under the answers' foot: on a phone the screen grows when the browser's bar shrinks, and nothing else may show there */
+.ctj-o>.ctj-u{display:block;position:sticky;top:calc(var(--cvh,100vh) - 2px);height:260px;margin-bottom:-260px;background:var(--tv-paper);pointer-events:none;}
+.ctj{position:relative;pointer-events:none;margin-top:calc(-1*(var(--lead8,100vh) + var(--cvh,100vh)));}
+.ctj::after{content:"";display:block;height:var(--lead8,100vh);pointer-events:none;}
+.ctj>.ctj-i{position:sticky;top:0;overflow:clip;}
+html.jn-on .ctj #contact{margin-top:0;transform-origin:50% 45vh;}
+.ctj:not(.ctj-on) .ct,.ctj:not(.ctj-on) .ct *{pointer-events:none;}
+.ctj.ctj-on .ct{pointer-events:auto;}
+/* the navy that rises: the same surface as the form's section, laid to that section's height so no edge shows where it arrives */
+.ctj>.ctj-f{display:block;position:sticky;top:0;height:calc(100vh + 160px);margin-bottom:calc(-100vh - 160px);opacity:0;pointer-events:none;
+  background-color:var(--tv-navy);background-image:var(--tv-deep);background-repeat:repeat,no-repeat,no-repeat,no-repeat;
+  background-size:240px 240px,100% var(--cqh,200vh),100% var(--cqh,200vh),100% var(--cqh,200vh);background-position:0 0;}
+@supports(height:100lvh){.ctj>.ctj-f{height:calc(100lvh + 160px);margin-bottom:calc(-100lvh - 160px);}}
+html.jn-measure .ctj-o>.fqj{position:relative;top:auto;}
+html.jn-measure .ctj{padding-top:var(--lead8,100vh);}
+html.jn-measure .ctj::after{height:0;}
+html.jn-measure .ctj>.ctj-i{position:relative;top:auto;}
+
 /* ── 2 · the opening screen ── */
 /* the buttons of the professions view: full pills, a fine ring on the second one */
 .dh .dh-btn{border-radius:999px;}
