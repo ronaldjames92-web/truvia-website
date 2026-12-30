@@ -453,3 +453,119 @@ html.tn-js .pw.is-js.pw-cont .pw-p{clip-path:none;}
 .pw.pwj.pw-cont .pw-p:first-child{will-change:auto;}
 /* the shade under the words is as strong as the script says (--scr): it lifts while a visa has no words on show */
 .pw.pw-cont .pw-vid::after{opacity:var(--scr,1);}
+
+/* ══ Home page footer (.f3), this page only ══
+   One composed frame, about a screen tall: brand and contact top left, the six link groups top right, the small print
+   centred under them, and in the lower half a scene in three layers: the harbour at dusk behind, the word TRUVIA as
+   real letters in the middle, the Opera House and the bridge cut out in front of the letters. The navy of the top
+   thins out into the sky, so there is no edge between the two.
+   The two pictures are one box, sized by the screen's width, so they can never part. --pb is how far that box hangs
+   below the foot (how much water is cut off), --wb where the foot of the letters stands in the picture (inside
+   the steel of the bridge's deck, which hides the feet), --fs the size of the letters, counted in --w: a hundredth of the screen's width,
+   held back on a short window so the whole frame fits one screen where it can (the script works that out; see foot3). With no script, or with reduced motion, this is the finished scene, still. */
+.f3{--pb:-18.65;--wb:25.25;--fs:30;--w:min(1vw,1.9vh);--sa:env(safe-area-inset-bottom,0px);
+  position:relative;z-index:0;isolation:isolate;overflow:hidden;overflow:clip;margin-top:-1px;color:#fff;font-family:var(--tv-body);-webkit-font-smoothing:antialiased;
+  background-color:var(--tv-navy);background-image:var(--tv-grain);background-size:240px 240px;}
+@supports(height:1svh){.f3{--w:min(1vw,1.9svh);}}
+/* the page gives every section and footer side padding on a phone; this footer runs edge to edge and pads its own parts */
+html .f3{padding:0 !important;}
+/* the head of the footer: the foot of the form's section once more, mirrored and fading, so no edge shows where the two meet */
+.f3::before{content:"";position:absolute;z-index:0;left:0;right:0;top:0;height:300px;pointer-events:none;transform:scaleY(-1);
+  background-color:var(--tv-navy);background-image:var(--tv-deep);background-repeat:repeat,no-repeat,no-repeat,no-repeat;
+  background-size:240px 240px,100% var(--ctq,1300px),100% var(--ctq,1300px),100% var(--ctq,1300px);background-position:0 0,0 100%,0 100%,0 100%;
+  -webkit-mask-image:linear-gradient(0deg,#000 0,rgba(0,0,0,.72) 26%,rgba(0,0,0,0) 100%);mask-image:linear-gradient(0deg,#000 0,rgba(0,0,0,.72) 26%,rgba(0,0,0,0) 100%);}
+.f3 *{box-sizing:border-box;}
+.f3 a{color:inherit;text-decoration:none;}
+.f3 a:focus-visible{outline:2px solid var(--tv-gold-l);outline-offset:4px;border-radius:3px;}
+.f3-top{position:relative;z-index:4;display:grid;grid-template-columns:minmax(300px,28.5vw) minmax(0,1fr);gap:clamp(32px,3vw,80px);align-items:start;
+  max-width:1680px;margin:0 auto;padding:clamp(80px,8.8vh,96px) clamp(28px,4.6vw,84px) 0;}
+.f3-home{display:block;width:fit-content;}
+.f3 img.f3-logo{display:block;width:auto;height:44px;filter:brightness(0) invert(1);opacity:.96;}
+.f3-say{margin:clamp(10px,.9vw,16px) 0 0;}
+.f3-lead{display:block;max-width:12.5em;font-family:var(--tv-display);font-weight:400;text-transform:uppercase;font-size:clamp(24px,1.8vw,27px);line-height:1.04;letter-spacing:.012em;color:#fff;text-wrap:balance;}
+.f3-sub{display:block;max-width:34em;margin-top:10px;font-size:13.5px;line-height:1.55;color:rgba(255,255,255,.78);text-wrap:balance;}
+.f3-reach{display:flex;flex-direction:column;align-items:flex-start;gap:3px;margin-top:clamp(10px,.85vw,14px);font-size:13.5px;line-height:1.5;}
+.f3-call{display:flex;flex-wrap:wrap;align-items:center;gap:4px 20px;margin:0;}
+.f3-tel{font-weight:600;letter-spacing:.01em;color:#fff;white-space:nowrap;}
+.f3 a.f3-wa{display:inline-flex;align-items:center;gap:6px;font-weight:600;color:var(--tv-gold-l);white-space:nowrap;}
+.f3-wa svg{flex:none;width:14px;height:14px;transition:transform .45s var(--tv-ease);}
+.f3 a.f3-mail{color:rgba(255,255,255,.92);overflow-wrap:anywhere;}
+.f3-addr{max-width:34em;color:rgba(255,255,255,.72);text-wrap:pretty;}
+.f3-soc{display:flex;gap:9px;margin-top:clamp(10px,.85vw,14px);}
+.f3-soc a{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.28);color:rgba(255,255,255,.92);transition:background-color .3s ease,color .3s ease,border-color .3s ease;}
+/* the six groups, in the open: no rules between them, only space. Six in a row where each link keeps to one line */
+.f3-cols{display:grid;grid-template-columns:repeat(6,auto);justify-content:space-between;gap:26px clamp(14px,1.5vw,40px);padding-top:6px;}
+.f3-cols>div{min-width:0;}
+.f3-t{margin-bottom:10px;font-weight:600;font-size:11.5px;line-height:1.3;letter-spacing:.18em;text-transform:uppercase;color:var(--tv-gold-l);white-space:nowrap;}
+.f3-cols a{position:relative;display:block;width:fit-content;padding:4.5px 0;font-size:13px;line-height:1.4;color:rgba(255,255,255,.84);white-space:nowrap;transition:color .25s ease;}
+.f3-cols a::after{content:"";position:absolute;left:0;right:0;bottom:3px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:0 50%;transition:transform .45s var(--tv-ease);}
+.f3-base{position:relative;z-index:4;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px 24px;margin:clamp(16px,1.4vw,28px) 0 0;padding:0 24px;
+  font-size:12.5px;line-height:1.5;text-align:center;color:rgba(255,255,255,.72);}
+.f3-base p{margin:0;}
+.f3-base div{display:flex;gap:24px;}
+.f3 .f3-base a{color:rgba(255,255,255,.88);}
+/* the scene: as tall as the water under the word, the word, the height a letter rises, and a little air above that.
+   A capital of the display face is .855 of the type size tall, and rises .22 of that: 1.045 in all (foot3 uses the same) */
+.f3-scene{position:relative;z-index:1;height:calc(1vw*(var(--pb) + var(--wb)) + var(--w)*var(--fs)*1.045 + var(--w)*1.5 + var(--sa));margin-top:.6vw;
+  touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;}
+.f3-scene>*{pointer-events:none;}
+/* back and front are the same box, and are only ever moved together */
+.f3-pic{position:absolute;left:50%;bottom:calc(1vw*var(--pb) + var(--sa));width:104vw;height:56.247vw;margin-left:-52vw;}
+.f3-pic img{display:block;width:100%;height:100%;}
+.f3-back{z-index:0;background:#4f5a72;}
+.f3-front{z-index:3;}
+/* the navy of the top, thinning out over the sky: it lies behind the letters, so it never dims them */
+.f3-fade{position:absolute;z-index:1;left:0;right:0;bottom:calc(1vw*(var(--pb) + 26) + var(--sa));height:34vw;
+  background-color:var(--tv-navy);background-image:var(--tv-grain);background-size:240px 240px;
+  -webkit-mask-image:linear-gradient(180deg,#000 0,#000 16%,rgba(0,0,0,.9) 32%,rgba(0,0,0,.62) 54%,rgba(0,0,0,.3) 75%,rgba(0,0,0,.1) 90%,rgba(0,0,0,0) 100%);
+  mask-image:linear-gradient(180deg,#000 0,#000 16%,rgba(0,0,0,.9) 32%,rgba(0,0,0,.62) 54%,rgba(0,0,0,.3) 75%,rgba(0,0,0,.1) 90%,rgba(0,0,0,0) 100%);}
+.f3-word{position:absolute;z-index:2;left:0;right:0;bottom:calc(1vw*(var(--pb) + var(--wb)) + var(--sa) - .0765em);text-align:center;white-space:nowrap;
+  font-family:var(--tv-display);font-weight:400;font-size:calc(var(--w)*var(--fs));line-height:1;letter-spacing:.085em;color:#F2EFEA;}
+.f3-row{display:inline-block;margin-right:-.085em;}
+.f3-l{display:inline-block;}
+/* layers of their own only while the footer is near the screen */
+.f3.f3-live .f3-pic,.f3.f3-live .f3-word,.f3.f3-live .f3-l{will-change:transform;}
+@media(hover:hover){
+  .f3-cols a:hover{color:#fff;}
+  .f3-cols a:hover::after{transform:scaleX(1);}
+  .f3-soc a:hover{background:#fff;border-color:#fff;color:var(--tv-navy);}
+  .f3-wa:hover svg{transform:translate(2px,-2px);}
+  .f3 .f3-base a:hover,.f3 a.f3-mail:hover,.f3 a.f3-tel:hover{color:#fff;text-decoration:underline;text-underline-offset:3px;}
+}
+/* a wide screen gives the brand more room, so its lines stop folding */
+@media(min-width:1600px){
+  .f3-cols a{font-size:13.5px;}
+}
+@media(min-width:1680px){
+  .f3-top{grid-template-columns:520px minmax(0,1fr);}
+  .f3-lead,.f3-sub{max-width:none;}
+}
+/* narrower laptops and tablets held sideways: six in a row would be cramped, so three groups by two */
+@media(min-width:861px) and (max-width:1379px){
+  .f3-top{grid-template-columns:minmax(260px,30vw) minmax(0,1fr);gap:clamp(36px,5vw,72px);}
+  .f3-cols{grid-template-columns:repeat(3,auto);gap:20px 26px;padding-top:4px;}
+  .f3-cols a{padding:3px 0;}
+  .f3-t{margin-bottom:7px;}
+}
+/* phones: brand, contact, icons, the groups two by two, the small print, then the scene, which keeps more of its water */
+@media(max-width:860px){
+  .f3{--pb:-12.5;--fs:28.5;}
+  .f3::before{height:220px;}
+  .f3-top{display:block;padding:68px 22px 0;}
+  .f3 img.f3-logo{height:52px;}
+  .f3-lead{font-size:clamp(28px,8.4vw,36px);}
+  .f3-sub{font-size:15px;}
+  .f3-reach{gap:0;margin-top:12px;font-size:15px;}
+  .f3-call{gap:0 22px;}
+  .f3-reach a{display:inline-flex;align-items:center;min-height:44px;}
+  .f3-addr{padding:8px 0 4px;}
+  .f3-soc{gap:10px;margin-top:14px;}
+  .f3-soc a{width:46px;height:46px;}
+  .f3-cols{grid-template-columns:1fr 1fr;justify-content:normal;gap:24px 18px;margin-top:38px;padding-top:0;}
+  .f3-t{margin-bottom:4px;}
+  .f3-cols a{display:flex;align-items:center;min-height:44px;padding:4px 0;font-size:15px;white-space:normal;}
+  .f3-cols a::after{display:none;}
+  .f3-base{flex-direction:column;gap:2px;margin-top:30px;padding:0 22px;}
+  .f3-base a{display:inline-flex;align-items:center;min-height:44px;}
+  .f3-scene{margin-top:4vw;}
+}
