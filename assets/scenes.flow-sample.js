@@ -483,6 +483,16 @@
     function clock() { var now = new Date(); meta.forEach(function (m) { if (m.out) m.out.textContent = m.fmt.format(now); }); }
     clock();
 
+    /* an address that ends in #pathways: the browser lands where the zoom into the visas begins, so it is taken on
+       to the first visa at rest */
+    if (location.hash === '#pathways' && P.at) {
+      var landPw = function () { setTimeout(function () {
+        var y = P.at(0); if (Math.abs(window.pageYOffset - P.trig.start) > window.innerHeight * 1.2) return;
+        if (T.lenis) T.lenis.scrollTo(y, { immediate: true, force: true }); else window.scrollTo({ top: y, behavior: 'instant' });
+      }, 350); };
+      if (document.readyState === 'complete') landPw(); else window.addEventListener('load', landPw);
+    }
+
     /* 4 · arrow keys and a sideways swipe also move between the visas */
     function go(k) {
       k = Math.max(0, Math.min(n - 1, k));
@@ -1562,17 +1572,34 @@
     var cur = 0, tl = g.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: pin, start: 'top top', end: 'bottom bottom', scrub: .5,
       onUpdate: function (self) {
         var k = clamp(Math.floor(self.progress * N + .06), 0, N - 1); if (k === cur) return;
-        B[cur].el.classList.remove('is-on'); B[k].el.classList.add('is-on'); cur = k;
+        B[cur].el.classList.remove('is-on'); B[k].el.classList.add('is-on');
+        if (timed) swap(k, cur);
+        cur = k;
       } } });
+    /* phones: the words of a stop change by themselves, quickly, as the scroll reaches the stop. Tied to the scroll,
+       the page could come to rest while a heading was half way out of its mask and nothing else was on the screen;
+       this way wherever the page rests there is a whole message to read. The film still moves only with the scroll */
+    var timed = phone;
+    var swap = function (k, from) {
+      var o = B[k], po = B[from], up = k > from;
+      g.to(po.inn, { opacity: 0, scale: 1.05, y: up ? -24 : 24, duration: .22, ease: 'power2.in', overwrite: true });
+      if (po.fg) g.to(po.fg, { yPercent: up ? -112 : 112, duration: .22, ease: 'power2.in', overwrite: true });
+      g.set(o.inn, { opacity: 1, scale: 1, y: 0, overwrite: true });
+      g.fromTo(o.ln, { yPercent: 112 }, { yPercent: 0, duration: .7, ease: 'power3.out', stagger: .07, delay: .16, overwrite: true });
+      g.fromTo(o.fd, { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: .6, ease: 'power2.out', stagger: .06, delay: .28, overwrite: true });
+      if (o.fg) g.fromTo(o.fg, { yPercent: 112 }, { yPercent: 0, duration: .7, ease: 'power3.out', delay: .16, overwrite: true });
+    };
     B.forEach(function (o, k) {
       if (k > 0) {
         var a = k - .04;
-        tl.to(o.ln, { yPercent: 0, duration: .27, ease: 'power3.out', stagger: .05 }, a);
-        tl.to(o.fd, { opacity: 1, y: 0, duration: .24, ease: 'power2.out', stagger: .045 }, a + .09);
-        if (o.fg) tl.to(o.fg, { yPercent: 0, duration: .27, ease: 'power3.out' }, a + .02);
+        if (!timed) {
+          tl.to(o.ln, { yPercent: 0, duration: .27, ease: 'power3.out', stagger: .05 }, a);
+          tl.to(o.fd, { opacity: 1, y: 0, duration: .24, ease: 'power2.out', stagger: .045 }, a + .09);
+          if (o.fg) tl.to(o.fg, { yPercent: 0, duration: .27, ease: 'power3.out' }, a + .02);
+        }
         tl.fromTo(fills[k - 1], { scaleX: 0 }, { scaleX: 1, duration: 1, ease: 'none' }, k);
       }
-      if (k < N - 1) {
+      if (k < N - 1 && !timed) {
         tl.to(o.inn, { opacity: 0, scale: phone ? 1.05 : 1.13, y: -24, duration: .17, ease: 'power2.in' }, k + .79);
         if (o.fg) tl.to(o.fg, { yPercent: -112, duration: .17, ease: 'power2.in' }, k + .79);
       }
@@ -2091,7 +2118,45 @@
   /* ── 10 · questions: the photograph and its leaf (motion.js) ── */
   function faq() { if (T.faq) T.faq(); }
 
-  var run = [proof, pathways, pathwaysMore, railJoin, howJoin, how, revJoin, reviews, lifeJoin, life, whyJoin, why, askJoin, ask, faqJoin, faq, ctJoin, contact, foot];
+  /* ── a scene keeps its layers ready for the graphics chip (will-change) only while it is on the screen or within a
+     screen of it. All at once there were over 200 such layers on this page, and a phone has little graphics memory ── */
+  function layers() {
+    if (!on || !('IntersectionObserver' in window)) return;
+    var secs = $$('section, footer').filter(function (e) { return !e.parentNode.closest('section, footer'); });
+    secs.forEach(function (e) { e.setAttribute('data-wc', '0'); });
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { e.target.setAttribute('data-wc', e.isIntersecting ? '1' : '0'); });
+    }, { rootMargin: '100% 0px' });
+    secs.forEach(function (e) { io.observe(e); });
+  }
+
+  /* ── phones: the round WhatsApp button steps aside while a control (a question's row, a button, a link, a field)
+     or a review card lies under it, and comes back when the way is clear ── */
+  function waClear() {
+    var wa = document.getElementById('wa-btn'); if (!wa || !touchy || !document.elementsFromPoint) return;
+    var SEL = 'summary, button, a[href], input, select, textarea, label, [role="button"], .rv-c, .rk-end p';
+    var PTS = [[.5, .5], [.14, .14], [.86, .14], [.14, .86], [.86, .86]], shy = false, last = 0, tm = 0;
+    var check = function () {
+      last = performance.now();
+      var r = wa.getBoundingClientRect(), hit = false;
+      if (r.width) for (var i = 0; i < PTS.length && !hit; i++) {
+        var els = document.elementsFromPoint(r.left + r.width * PTS[i][0], r.top + r.height * PTS[i][1]);
+        for (var k = 0; k < els.length; k++) {
+          var el = els[k]; if (el === wa || wa.contains(el)) continue;
+          hit = !!(el.closest && el.closest(SEL)); break;          // only what lies on top counts, not what is covered
+        }
+      }
+      if (hit !== shy) { shy = hit; wa.classList.toggle('wa-shy', hit); }
+    };
+    window.addEventListener('scroll', function () {
+      if (performance.now() - last > 140) check();
+      clearTimeout(tm); tm = setTimeout(check, 170);
+    }, { passive: true });
+    window.addEventListener('load', function () { setTimeout(check, 2400); });
+    document.addEventListener('toggle', function () { setTimeout(check, 60); }, true);
+  }
+
+  var run = [proof, pathways, pathwaysMore, railJoin, howJoin, how, revJoin, reviews, lifeJoin, life, whyJoin, why, askJoin, ask, faqJoin, faq, ctJoin, contact, foot, layers, waClear];
   run.forEach(function (f) { try { f(); } catch (e) { if (window.console) console.error(e); } });
   if (on) window.addEventListener('load', function () { ST.sort(); ST.refresh(); });
 })();

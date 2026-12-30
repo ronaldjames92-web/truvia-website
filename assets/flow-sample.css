@@ -379,3 +379,30 @@ html.jn-measure .ctj>.ctj-i{position:relative;top:auto;}
   .pw.pw-one{--pwh:max(560px,100vh);}
   @supports(height:100lvh){.pw.pw-one{--pwh:max(560px,100lvh);}}
 }
+
+/* ── layers for the graphics chip are kept only near the screen (the script sets data-wc on each section) ── */
+[data-wc="0"],[data-wc="0"] *{will-change:auto !important;}
+.pf-wd{will-change:auto;}
+
+/* ── phones ── */
+#wa-btn.wa-shy{opacity:0 !important;transform:scale(.85) !important;pointer-events:none;}
+@media(max-width:860px){
+  /* the professions heading starts below the floating header, which used to lie over its first line. The row of
+     objects gives up the same room, so the section is still one screen */
+  .rk{--gh:clamp(236px,calc((100vh - 447px)/1.02),390px);--gh:clamp(236px,calc((100lvh - 447px)/1.02),390px);padding-top:calc(var(--tnh,68px) + 12px);padding-bottom:22px;}
+}
+@media(max-width:860px){
+  /* the reasons end above the round WhatsApp button, not under it */
+  .wyf-b{padding-bottom:calc(98px + env(safe-area-inset-bottom,0px));}
+}
+@media(max-width:860px){
+  /* "Why choose Truvia" is 4.7 screens on phones, not 5.2: the visa screens gained half a screen of holds, and the
+     page is not to grow. The words of a stop now change by themselves (scenes script), so a stop needs less scroll */
+  .wy.wyf .wy-pin{height:calc(var(--sh)*4.7);}
+}
+@media(max-width:860px) and (orientation:landscape){
+  /* a phone on its side: the stage is the height of the screen (not the 560px floor of an upright phone), so the
+     words and the button of each visa are inside it and not cut off under the foot of the screen */
+  .pw.pw-one{--pwh:max(400px,100vh);}
+  @supports(height:100lvh){.pw.pw-one{--pwh:max(400px,100lvh);}}
+}
