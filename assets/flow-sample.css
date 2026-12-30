@@ -406,3 +406,8 @@ html.jn-measure .ctj>.ctj-i{position:relative;top:auto;}
   .pw.pw-one{--pwh:max(400px,100vh);}
   @supports(height:100lvh){.pw.pw-one{--pwh:max(400px,100lvh);}}
 }
+@media(max-width:860px) and (orientation:landscape){
+  /* on its side the big number sits beside the figures at the foot, clear of the city line at the top and of the
+     WhatsApp button */
+  .pw.pw-one.pwx .pw-n{right:96px;bottom:64px;font-size:56px;}
+}
