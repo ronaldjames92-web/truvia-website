@@ -421,6 +421,11 @@ html.jn-measure .ctj>.ctj-i{position:relative;top:auto;}
 .pw.pwj.pw-cont .pw-stage{background:transparent;}
 .pw.pwj.pw-cont .pw-stage::before{content:"";position:absolute;inset:0;z-index:0;background:rgb(10,26,48);opacity:var(--jg,0);pointer-events:none;}
 .pw.pw-cont .pw-p{background:transparent;}
+/* one navy for all five visa screens (--c is 10,26,48 on each, so the shade over every film has the same colour, strength
+   and direction). The films themselves differ in brightness: --tint, set on a visa screen, lays a little more of the
+   same navy evenly over its film, so a pale film sits with the others. No new layer: it is the ground of the shade */
+#pathways .pw-vid::after{background-color:rgba(var(--c),var(--tint,0));}
+@media(max-width:860px){#pathways .pw-vid::after{background-color:rgba(var(--c),var(--tint-m,var(--tint,0)));}}
 .pw.pw-cont .pw-in{will-change:auto;}
 .pw.pw-cont .pw-vid{will-change:transform,opacity;}
 /* a visa that is not on the stage keeps its links for the keyboard; only its picture is put away */
@@ -455,3 +460,7 @@ html.tn-js .pw.is-js.pw-cont .pw-p{clip-path:none;}
 .pw.pwj.pw-cont .pw-p:first-child{will-change:auto;}
 /* the shade under the words is as strong as the script says (--scr): it lifts while a visa has no words on show */
 .pw.pw-cont .pw-vid::after{opacity:var(--scr,1);}
+/* the shade starts at full strength in the styles themselves, not only as the fallback above. The script reads the
+   starting strength from the film; with nothing written there it read "none", and scrolling back up from the second
+   visa to the first left Sydney with no shade at all, its heading on the bare film */
+.pw.pw-cont .pw-vid{--scr:1;}
