@@ -1080,7 +1080,8 @@ html.tn-js .lf.is-js .lf-stage::before{content:"";position:absolute;z-index:4;le
 .ftl-body>*{position:relative;}
 .ftl-top{max-width:1180px;margin:0 auto;padding:0 clamp(24px,4vw,56px) clamp(250px,46vh,520px);text-align:center;}
 .ftl-say{margin:0;}
-.ftl-lead{display:block;font-family:var(--tv-body);font-weight:500;font-size:clamp(33px,5.1vw,82px);line-height:1.05;letter-spacing:-.028em;color:#fff;text-wrap:balance;}
+/* the headline is set as the home page's opening headline is: the display face, in capitals */
+.ftl-lead{display:block;font-family:var(--tv-display);font-weight:400;text-transform:uppercase;font-size:clamp(42px,6.6vw,108px);line-height:1;letter-spacing:.008em;color:#fff;text-wrap:balance;}
 .ftl-sub{display:block;max-width:44em;margin:clamp(16px,1.7vw,26px) auto 0;font-size:clamp(15.5px,1.25vw,19px);line-height:1.55;color:rgba(255,255,255,.9);text-wrap:pretty;text-shadow:0 1px 20px rgba(6,16,31,.6);}
 .ftl-pill{display:inline-flex;align-items:center;gap:4px;margin-top:clamp(28px,3vw,46px);padding:6px 6px 6px 28px;border-radius:999px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.1);-webkit-backdrop-filter:blur(16px) saturate(1.3);backdrop-filter:blur(16px) saturate(1.3);}
 .ftl .ftl-tel{padding:10px 22px 10px 0;font-size:clamp(16px,1.25vw,19px);font-weight:500;letter-spacing:.01em;color:#fff;white-space:nowrap;}
@@ -1121,7 +1122,7 @@ html.tn-js .lf.is-js .lf-stage::before{content:"";position:absolute;z-index:4;le
   .ftl-v{object-position:50% 0;}
   .ftl-body{padding-top:108px;}
   .ftl-top{padding:0 16px clamp(230px,40vh,360px);}
-  .ftl-lead{font-size:clamp(31px,8.8vw,40px);}
+  .ftl-lead{font-size:clamp(40px,12vw,54px);}
   .ftl-sub{font-size:15px;}
   .ftl-pill{max-width:100%;padding-left:18px;}
   .ftl .ftl-tel{padding-right:10px;font-size:15px;}
