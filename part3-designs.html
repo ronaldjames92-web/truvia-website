@@ -1,0 +1,500 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Part 3 designs: assessment, FAQ, form (samples, not live)</title>
+<link rel="stylesheet" href="assets/buttons.css?v=3">
+<style>
+/* Design samples for Part 3. Still pictures of each idea with the real wording; the motion is built in Part 4.
+   ?d=a1 (a2, b1, b2, c1, c2) shows one design alone, for screenshots. */
+@font-face{font-family:Anton;src:url(assets/fonts/anton-400.woff2) format("woff2");font-display:swap;}
+@font-face{font-family:Poppins;font-weight:400;src:url(assets/fonts/poppins-400.woff2) format("woff2");font-display:swap;}
+@font-face{font-family:Poppins;font-weight:500;src:url(assets/fonts/poppins-500.woff2) format("woff2");font-display:swap;}
+@font-face{font-family:Poppins;font-weight:600;src:url(assets/fonts/poppins-600.woff2) format("woff2");font-display:swap;}
+html,body{margin:0;background:#0A1A30;}
+*{box-sizing:border-box;}
+body{font-family:Poppins,system-ui,sans-serif;color:#fff;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;}
+:root{--navy:#0A1A30;--blue:#2F486D;--gold:#9E8548;--gold-l:#D8BE7C;--paper:#EBE8E8;--ink:#0A1A30;
+  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");
+  --grain-d:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");}
+h2,h3,p,dl,dd,dt,ol,ul{margin:0;padding:0;}
+ol,ul{list-style:none;}
+.an{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;line-height:.92;letter-spacing:.005em;}
+.lab{display:flex;align-items:center;gap:14px;height:52px;padding:0 24px;background:#05080d;color:#D8BE7C;font-size:13px;font-weight:500;letter-spacing:.02em;border-top:1px solid rgba(255,255,255,.08);}
+.lab b{font-family:Anton;font-weight:400;font-size:20px;color:#fff;letter-spacing:.02em;}
+.d{position:relative;overflow:hidden;isolation:isolate;}
+.d::after{content:"";position:absolute;inset:0;z-index:40;pointer-events:none;background-image:var(--grain);opacity:.07;mix-blend-mode:overlay;}
+.d.lt::after{background-image:var(--grain-d);opacity:.09;mix-blend-mode:multiply;}
+body.one .lab,body.one .d:not(.on){display:none;}
+.dk{background:radial-gradient(120% 95% at 22% 0%,#1a3764 0%,#0E2342 36%,#081730 68%,#060F1F 100%);}
+/* a marked place for a picture that does not exist yet */
+.ph{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px;padding:18px;border:1.5px dashed #9E8548;border-radius:6px;background:repeating-linear-gradient(135deg,rgba(158,133,72,.10) 0 12px,rgba(158,133,72,.03) 12px 24px);color:#D8BE7C;font-size:12.5px;line-height:1.45;z-index:6;}
+.ph b{font-weight:600;font-size:11px;letter-spacing:.16em;text-transform:uppercase;}
+.lt .ph{color:#6d5a2c;border-color:#9E8548;background:repeating-linear-gradient(135deg,rgba(158,133,72,.16) 0 12px,rgba(158,133,72,.05) 12px 24px);}
+.note{position:absolute;z-index:30;font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:#D8BE7C;border:1.5px dashed #9E8548;border-radius:4px;padding:6px 10px;background:rgba(6,11,20,.72);}
+.lt .note{background:rgba(255,255,255,.8);color:#6d5a2c;}
+
+/* the pendulum, as it is on the page today: a thread and the gold Truvia plane */
+.pend{position:absolute;top:0;width:0;height:0;transform-origin:0 0;z-index:12;}
+.pend i{position:absolute;left:-1px;top:0;width:2px;height:var(--L);background:linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,.78));}
+.pend svg{position:absolute;left:0;top:var(--L);width:var(--S,116px);height:auto;transform:translate(-50%,-30%);color:#D8BE7C;filter:drop-shadow(0 16px 18px rgba(0,0,0,.35));}
+.pend.sh{z-index:3;filter:blur(9px);opacity:.34;}
+.pend.sh i{background:#02060c;width:4px;}
+.pend.sh svg{color:#02060c;filter:none;}
+.lt .pend i{background:linear-gradient(180deg,rgba(10,26,48,.25),rgba(10,26,48,.7));}
+.lt .pend svg{color:#9E8548;filter:drop-shadow(0 10px 12px rgba(40,30,10,.22));}
+.lt .pend.sh{opacity:.2;filter:blur(11px);}
+.lt .pend.sh i{background:#1c1408;}
+.lt .pend.sh svg{color:#1c1408;}
+
+/* ───────── A1 · the night window ───────── */
+.a1{height:100vh;min-height:760px;}
+.a1-glow{position:absolute;right:4%;top:-6%;width:62%;height:112%;background:radial-gradient(50% 50% at 50% 46%,rgba(236,190,150,.30),rgba(216,190,124,.09) 46%,transparent 72%);z-index:1;}
+.a1-win{position:absolute;right:11.5%;top:9%;width:27.5%;height:66%;border-radius:999px 999px 10px 10px;overflow:hidden;z-index:2;box-shadow:0 0 0 1px rgba(255,255,255,.16),0 60px 120px -30px rgba(0,0,0,.7);}
+.a1-win img{width:100%;height:100%;object-fit:cover;object-position:34% 50%;display:block;}
+.a1-win::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 30px 0 46px -18px rgba(4,10,20,.85),inset 0 34px 50px -22px rgba(4,10,20,.8),inset -8px 0 20px -10px rgba(4,10,20,.5);background:linear-gradient(180deg,transparent 52%,rgba(10,26,48,.5) 100%);}
+.a1-sill{position:absolute;right:9.5%;top:75%;width:31.5%;height:14px;border-radius:2px;background:linear-gradient(180deg,#31507f,#122647);box-shadow:0 26px 40px -6px rgba(0,0,0,.6);z-index:3;}
+.a1-floor{position:absolute;right:6%;top:78%;width:38%;height:22%;background:radial-gradient(60% 100% at 50% 0%,rgba(216,190,124,.16),transparent 70%);z-index:1;}
+.a1-top{position:absolute;left:4.5%;top:16%;z-index:8;max-width:440px;}
+.a1-q{font-size:26px;font-weight:500;color:#D8BE7C;line-height:1.3;}
+.a1-sub{margin-top:14px;font-size:18px;line-height:1.65;color:rgba(255,255,255,.82);}
+.a1-top .tb{margin-top:26px;}
+.a1-h{position:absolute;left:4.5%;bottom:5.5%;z-index:8;font-size:12.4vw;color:#EBE8E8;text-shadow:0 10px 40px rgba(4,10,20,.45);}
+.a1 .pend{left:54%;--L:46vh;transform:rotate(15deg);}
+.a1 .pend.sh{display:none;}
+
+/* ───────── A2 · the sunlit wall ───────── */
+.a2{height:100vh;min-height:760px;background:linear-gradient(105deg,#d8d4d3 0%,#e6e2e1 34%,#efecea 70%,#e4e0de 100%);color:#0A1A30;}
+.a2-light{position:absolute;right:5%;top:-8%;width:44%;height:104%;transform:skewX(-13deg);transform-origin:50% 0;z-index:1;filter:blur(7px);
+  background:
+   linear-gradient(90deg,transparent 0 31.5%,rgba(206,198,192,.9) 31.5% 34%,transparent 34% 65.5%,rgba(206,198,192,.9) 65.5% 68%,transparent 68%),
+   linear-gradient(180deg,transparent 0 44%,rgba(206,198,192,.9) 44% 46.5%,transparent 46.5%),
+   linear-gradient(180deg,#fffaf0,#fff6e4);
+  box-shadow:0 0 70px 30px rgba(255,248,232,.55);}
+.a2-shade{position:absolute;inset:0;z-index:2;background:linear-gradient(180deg,rgba(120,110,104,.0) 60%,rgba(120,110,104,.20) 100%),linear-gradient(90deg,rgba(120,110,104,.16),transparent 30%);}
+.a2-leaf{position:absolute;z-index:3;filter:brightness(0) blur(9px);opacity:.14;}
+.a2-l1{right:-7%;top:-16%;width:52%;transform:rotate(18deg);}
+.a2-l2{right:26%;top:34%;width:30%;transform:rotate(-64deg);opacity:.11;filter:brightness(0) blur(20px);}
+.a2-txt{position:absolute;left:4.5%;top:50%;transform:translateY(-46%);z-index:8;}
+.a2-q{font-size:22px;font-weight:500;color:#2F486D;}
+.a2-h{margin-top:18px;font-size:10.6vw;color:#0A1A30;}
+.a2-sub{margin-top:26px;max-width:430px;font-size:17px;line-height:1.65;color:rgba(10,26,48,.78);}
+.a2-txt .tb{margin-top:26px;}
+.a2 .pend{left:71%;--L:52vh;transform:rotate(-13deg);}
+.a2 .pend.sh{left:76.5%;transform:rotate(-13deg) translate(0,34px);}
+
+/* ───────── B · shared FAQ parts ───────── */
+.b-k{font-size:12px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#D8BE7C;}
+.b-h{font-size:clamp(46px,6.1vw,92px);color:#EBE8E8;margin-top:14px;}
+.b-list{margin-top:38px;}
+.b-list li{border-top:1px solid rgba(255,255,255,.12);}
+.b-list li:last-child{border-bottom:1px solid rgba(255,255,255,.12);}
+.b-list button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:44px 1fr 22px;align-items:center;width:100%;min-height:54px;padding:8px 0;cursor:pointer;font:500 17.5px/1.35 Poppins,sans-serif;color:rgba(255,255,255,.62);transition:color .25s;}
+.b-list button:hover{color:#fff;}
+.b-list button:focus-visible{outline:2px solid #D8BE7C;outline-offset:3px;border-radius:4px;}
+.b-list .n{font:400 15px/1 Anton,sans-serif;letter-spacing:.06em;color:rgba(216,190,124,.7);}
+.b-list .ar{width:22px;height:22px;opacity:0;transform:translateX(-8px);transition:opacity .25s,transform .35s cubic-bezier(.16,1,.3,1);color:#D8BE7C;}
+.b-list li.on button{color:#fff;}
+.b-list li.on .n{color:#D8BE7C;}
+.b-list li.on .ar{opacity:1;transform:none;}
+.b-inl{display:none;}
+
+/* ───────── B1 · the answer sheet ───────── */
+.b1{min-height:100vh;padding:112px 4.5% 72px;display:grid;grid-template-columns:minmax(0,45fr) minmax(0,55fr);gap:0 3%;}
+.b1-pool{position:absolute;right:-6%;top:-10%;width:72%;height:120%;z-index:0;background:radial-gradient(46% 46% at 52% 44%,rgba(255,226,170,.22),rgba(255,226,170,.07) 52%,transparent 74%);}
+.b1-l{position:relative;z-index:5;}
+.b1-st{position:relative;z-index:4;perspective:1700px;perspective-origin:42% 40%;min-height:640px;}
+.b1-stack{position:absolute;right:2%;bottom:-2%;width:62%;aspect-ratio:1/1.3;transform:rotateX(66deg) rotateZ(-24deg);transform-style:preserve-3d;}
+.b1-stack i{position:absolute;inset:0;border-radius:3px;background:#ddd9d7;box-shadow:0 1px 0 rgba(0,0,0,.14);}
+.b1-stack i:nth-child(1){transform:translateZ(0) rotate(-2deg);box-shadow:-40px 60px 90px rgba(0,0,0,.6);}
+.b1-stack i:nth-child(2){transform:translateZ(3px) rotate(1.4deg);background:#e2dedc;}
+.b1-stack i:nth-child(3){transform:translateZ(6px) rotate(-.8deg);background:#e0dcda;}
+.b1-stack i:nth-child(4){transform:translateZ(9px) rotate(2.2deg);background:#e5e1df;}
+.b1-stack i:nth-child(5){transform:translateZ(12px) rotate(-1.6deg);background:#e2dedc;}
+.b1-stack i:nth-child(6){transform:translateZ(15px) rotate(.6deg);background:#e8e4e2;}
+.b1-stack i:nth-child(7){transform:translateZ(18px) rotate(-.4deg);background:linear-gradient(135deg,#efecea,#dcd8d6);}
+.b1-sheet{position:absolute;left:5%;top:2%;width:66%;min-height:560px;padding:46px 46px 40px;border-radius:3px;color:#0A1A30;
+  background:linear-gradient(118deg,#f4f1ee 0%,#ebe8e8 46%,#dedad8 100%);
+  transform:rotateY(-8deg) rotateX(3deg) rotateZ(1.2deg);transform-origin:30% 50%;
+  box-shadow:1px 0 0 rgba(255,255,255,.7) inset,-70px 90px 120px -20px rgba(0,0,0,.62),-18px 22px 34px -8px rgba(0,0,0,.4);}
+.b1-sheet .no{display:flex;justify-content:space-between;font:400 14px/1 Anton,sans-serif;letter-spacing:.12em;color:#9E8548;padding-bottom:18px;border-bottom:1px solid rgba(10,26,48,.16);}
+.b1-sheet h3{margin-top:26px;font:400 34px/1.04 Anton,sans-serif;text-transform:uppercase;letter-spacing:.005em;color:#0A1A30;}
+.b1-sheet p{margin-top:20px;font-size:15.5px;line-height:1.74;color:rgba(10,26,48,.86);}
+
+/* ───────── B2 · the open book ───────── */
+.b2{min-height:100vh;padding:104px 4.5% 60px;background:radial-gradient(90% 80% at 50% 58%,#12284b 0%,#0a1a30 52%,#050c18 100%);}
+.b2-hd{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;position:relative;z-index:5;}
+.b2 .b-h{font-size:clamp(40px,5.2vw,78px);margin-top:10px;}
+.b2-lightpool{position:absolute;left:10%;top:16%;width:80%;height:86%;z-index:0;background:radial-gradient(50% 50% at 42% 44%,rgba(255,230,180,.16),transparent 70%);}
+.b2-book{position:relative;z-index:4;margin:34px auto 0;width:min(1180px,100%);display:grid;grid-template-columns:1fr 1fr;color:#0A1A30;
+  border-radius:8px;padding:0 14px 14px;background:linear-gradient(180deg,#1b3157,#0d203d);box-shadow:0 70px 110px -30px rgba(0,0,0,.8),0 20px 30px -10px rgba(0,0,0,.5);}
+.b2-pg{position:relative;min-height:548px;padding:40px 52px 54px;background:#ebe8e8;}
+.b2-pg.l{border-radius:3px 0 0 3px;background:linear-gradient(90deg,#e3dfdd 0%,#efecea 22%,#ebe8e8 80%,#cfcac7 96%,#b9b3af 100%);box-shadow:-5px 0 0 -1px #d3cfcc,-9px 0 0 -2px #c6c1be,-13px 0 0 -3px #d3cfcc;}
+.b2-pg.r{border-radius:0 3px 3px 0;background:linear-gradient(90deg,#b9b3af 0%,#d2cdca 4%,#ebe8e8 20%,#f1eeec 78%,#e3dfdd 100%);box-shadow:5px 0 0 -1px #d3cfcc,9px 0 0 -2px #c6c1be,13px 0 0 -3px #d3cfcc;}
+.b2-rib{position:absolute;left:calc(50% - 9px);bottom:-46px;width:18px;height:74px;background:linear-gradient(90deg,#8a733c,#b79a55 45%,#8a733c);clip-path:polygon(0 0,100% 0,100% 100%,50% 84%,0 100%);z-index:3;}
+.b2-note{right:18px;top:-15px;}
+.b2-pg .run{display:flex;justify-content:space-between;font-size:10.5px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#9E8548;padding-bottom:14px;border-bottom:1px solid rgba(10,26,48,.18);}
+.b2 .b-list{margin-top:10px;}
+.b2 .b-list li{border-color:rgba(10,26,48,.13);}
+.b2 .b-list li:first-child{border-top:0;}
+.b2 .b-list button{color:rgba(10,26,48,.62);font-size:16px;min-height:52px;grid-template-columns:40px 1fr 22px;}
+.b2 .b-list button:hover{color:#0A1A30;}
+.b2 .b-list .n{color:rgba(158,133,72,.85);}
+.b2 .b-list li.on button{color:#0A1A30;font-weight:600;}
+.b2 .b-list li.on .n,.b2 .b-list .ar{color:#9E8548;}
+.b2-pg.r h3{margin-top:30px;font:400 34px/1.04 Anton,sans-serif;text-transform:uppercase;color:#0A1A30;}
+.b2-pg.r p{margin-top:20px;font-size:15.5px;line-height:1.76;color:rgba(10,26,48,.86);}
+.b2-pg .fo{position:absolute;bottom:22px;font:400 13px/1 Anton,sans-serif;letter-spacing:.14em;color:rgba(10,26,48,.45);}
+.b2-pg.l .fo{left:52px;}
+.b2-pg.r .fo{right:52px;}
+
+/* ───────── C · shared form parts ───────── */
+.f-k{font-size:12px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;}
+.f-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px 30px;margin-top:22px;}
+.f-grid .w{grid-column:1/-1;}
+.f-grid label{display:block;font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;}
+.f-grid label em{font-style:normal;text-transform:none;letter-spacing:0;font-weight:400;opacity:.7;}
+.f-grid input,.f-grid select,.f-grid textarea{display:block;width:100%;margin-top:4px;padding:8px 0 10px;border:0;border-bottom:1px solid;border-radius:0;background:transparent;font:400 17px/1.4 Poppins,sans-serif;color:inherit;outline:0;appearance:none;-webkit-appearance:none;transition:border-color .2s;}
+.f-grid select{background-repeat:no-repeat;background-position:right 2px center;background-size:14px;padding-right:24px;text-overflow:ellipsis;}
+.f-grid textarea{resize:none;height:44px;}
+.f-chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px;}
+.f-chips label{position:relative;display:inline-flex;align-items:center;height:44px;padding:0 18px;border:1px solid;border-radius:999px;font-size:14.5px;font-weight:500;letter-spacing:0;text-transform:none;cursor:pointer;transition:background-color .2s,color .2s,border-color .2s;}
+.f-chips input{position:absolute;opacity:0;width:0;height:0;margin:0;padding:0;}
+.f-safe{margin-top:14px;font-size:12.5px;text-align:center;}
+.c-list{display:grid;gap:14px;}
+.c-list dt{font-size:10.5px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;}
+.c-list dd{margin-top:3px;font-size:15.5px;line-height:1.5;}
+.c-list dd small{display:block;font-size:12px;opacity:.7;margin-top:2px;}
+.c-list a{color:inherit;text-decoration:none;border-bottom:1px solid currentColor;}
+
+/* ───────── C1 · on the evening film ───────── */
+.c1{min-height:100vh;padding:112px 4.5% 60px;display:grid;grid-template-columns:minmax(0,52fr) minmax(0,48fr);gap:0 5%;align-items:start;background:#0A1A30;}
+.c1-film{position:absolute;inset:0;z-index:0;}
+.c1-film img{width:100%;height:100%;object-fit:cover;object-position:30% 60%;display:block;filter:brightness(1.5) saturate(1.1);}
+.c1-film::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,26,48,.5) 0%,rgba(10,26,48,.44) 34%,rgba(10,26,48,.88) 56%,rgba(10,26,48,.96) 100%),linear-gradient(0deg,rgba(10,26,48,.8) 0%,transparent 46%),linear-gradient(180deg,rgba(10,26,48,.62) 0%,transparent 26%);}
+.c1-l,.c1-r{position:relative;z-index:5;}
+.c1-h{font-size:clamp(38px,4.5vw,68px);color:#EBE8E8;text-shadow:0 10px 40px rgba(4,10,20,.5);}
+.c1 .f-k{color:#D8BE7C;}
+.c1-l .f-k{margin-top:22px;}
+.c1-lead{margin-top:20px;max-width:470px;font-size:16.5px;line-height:1.7;color:rgba(255,255,255,.86);}
+.c1 .c-list{margin-top:30px;grid-template-columns:1fr 1fr;gap:20px 30px;max-width:560px;}
+.c1 .c-list dt{color:#D8BE7C;}
+.c1-map{display:flex;align-items:center;gap:16px;margin-top:26px;}
+.c1-map .ph{position:relative;width:250px;height:104px;}
+.c1-note{margin-top:20px;font-size:12.5px;color:rgba(255,255,255,.62);max-width:520px;}
+.c1-r h3{margin-top:8px;font:400 40px/1 Anton,sans-serif;text-transform:uppercase;color:#fff;}
+.c1 .f-grid label{color:rgba(216,190,124,.92);}
+.c1 .f-grid input,.c1 .f-grid select,.c1 .f-grid textarea{border-color:rgba(255,255,255,.3);color:#fff;}
+.c1 .f-grid ::placeholder{color:rgba(255,255,255,.42);}
+.c1 .f-grid select{color:rgba(255,255,255,.5);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M2 5l5 5 5-5' fill='none' stroke='%23D8BE7C' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");}
+.c1 .f-grid .foc input{border-color:#D8BE7C;box-shadow:0 1px 0 #D8BE7C;}
+.c1 .f-safe{color:rgba(255,255,255,.6);}
+.c1 .tb{margin-top:26px;}
+
+/* ───────── C2 · one conversation ───────── */
+.c2{min-height:100vh;padding:108px 4.5% 0;background:linear-gradient(100deg,#dcd8d6 0%,#e9e6e4 40%,#f0edeb 74%,#e6e2e0 100%);color:#0A1A30;display:grid;grid-template-columns:minmax(0,50fr) minmax(0,50fr);gap:0 5%;align-items:start;}
+.c2-light{position:absolute;left:8%;top:-10%;width:36%;height:96%;transform:skewX(-16deg);z-index:0;filter:blur(8px);background:linear-gradient(90deg,transparent 0 48.5%,rgba(206,198,192,.85) 48.5% 51.5%,transparent 51.5%),linear-gradient(180deg,#fffaf0,#fff5e2);box-shadow:0 0 70px 30px rgba(255,248,232,.5);opacity:.9;}
+.c2-floor{position:absolute;left:0;right:0;bottom:0;height:214px;z-index:0;background:linear-gradient(180deg,#cfcac7,#bdb7b3);box-shadow:0 -1px 0 rgba(10,26,48,.12);}
+.c2-l,.c2-r{position:relative;z-index:5;}
+.c2-h{font-size:clamp(38px,4.3vw,64px);color:#0A1A30;}
+.c2 .f-k{color:#9E8548;}
+.c2-l .f-k{margin-top:20px;}
+.c2-lead{margin-top:16px;max-width:470px;font-size:16px;line-height:1.68;color:rgba(10,26,48,.82);}
+.c2-chairs{position:relative;margin-top:26px;width:92%;height:330px;}
+.c2-chairs .ph{inset:0;}
+.c2-r{padding-bottom:26px;}
+.c2-r h3{margin-top:8px;font:400 40px/1 Anton,sans-serif;text-transform:uppercase;color:#0A1A30;}
+.c2 .f-grid{gap:18px 30px;}
+.c2 .f-grid label{color:rgba(10,26,48,.62);}
+.c2 .f-grid input,.c2 .f-grid select,.c2 .f-grid textarea{border-color:rgba(10,26,48,.34);color:#0A1A30;}
+.c2 .f-grid ::placeholder{color:rgba(10,26,48,.4);}
+.c2 .f-grid select{color:rgba(10,26,48,.5);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M2 5l5 5 5-5' fill='none' stroke='%230A1A30' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");}
+.c2 .f-chips label{border-color:rgba(10,26,48,.3);color:#0A1A30;}
+.c2 .f-chips label.on{background:#0A1A30;border-color:#0A1A30;color:#fff;}
+.c2 .f-safe{color:rgba(10,26,48,.6);}
+.c2 .tb{margin-top:22px;}
+.c2-strip{grid-column:1/-1;position:relative;z-index:5;display:grid;grid-template-columns:1fr 1.15fr 1.3fr 1.6fr auto;gap:0 30px;align-items:center;height:150px;margin-top:6px;}
+.c2-strip dt{font-size:10.5px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:#6d5a2c;}
+.c2-strip dd{margin-top:3px;font-size:14.5px;line-height:1.45;}
+.c2-strip dd small{display:block;font-size:11.5px;opacity:.72;}
+.c2-strip a{color:inherit;text-decoration:none;border-bottom:1px solid currentColor;}
+
+/* ───────── phones: each design has its own, simpler layout ───────── */
+@media (max-width:860px){
+  .lab{height:auto;min-height:46px;padding:10px 16px;flex-wrap:wrap;gap:6px 12px;font-size:12px;}
+  .ph{font-size:11.5px;padding:12px;}
+  .note{font-size:9.5px;padding:5px 8px;}
+  /* A1 */
+  .a1{height:auto;min-height:100svh;padding:84px 20px 34px;display:flex;flex-direction:column;}
+  .a1-glow{right:-20%;top:0;width:140%;height:60%;}
+  .a1-win{position:relative;right:auto;top:auto;width:74%;height:292px;margin:0 auto;flex:0 0 auto;}
+  .a1-win img{object-position:38% 50%;}
+  .a1-sill{right:auto;left:9%;top:376px;width:82%;height:10px;}
+  .a1-floor{display:none;}
+  .a1-h{position:relative;left:auto;bottom:auto;order:3;margin-top:8px;font-size:17.4vw;}
+  .a1-top{position:relative;left:auto;top:auto;max-width:none;display:contents;}
+  .a1-q{order:2;margin-top:44px;font-size:17px;}
+  .a1-sub{order:4;margin-top:16px;font-size:15.5px;}
+  .a1-top .tb{order:5;margin-top:22px;align-self:flex-start;}
+  .a1 .pend{left:68%;--L:186px;--S:66px;transform:rotate(31deg);}
+  .a1 .pend.sh{display:none;}
+  /* A2 */
+  .a2{height:auto;min-height:100svh;padding:0 20px 34px;display:flex;flex-direction:column;justify-content:flex-end;}
+  .a2-light{right:-34%;top:-6%;width:110%;height:62%;}
+  .a2-l1{right:-30%;top:-8%;width:110%;}
+  .a2-l2{display:none;}
+  .a2-txt{position:relative;left:auto;top:auto;transform:none;margin-top:430px;}
+  .a2-q{font-size:17px;}
+  .a2-h{font-size:17.4vw;margin-top:10px;}
+  .a2-sub{font-size:15.5px;margin-top:16px;}
+  .a2-txt .tb{margin-top:22px;}
+  .a2 .pend{left:60%;--L:300px;--S:74px;transform:rotate(-15deg);}
+  .a2 .pend.sh{left:70%;transform:rotate(-15deg) translate(0,22px);}
+  /* B, phones: the answer opens in place, under its question */
+  .b-h{font-size:13.4vw;}
+  .b-list{margin-top:24px;}
+  .b-list button{min-height:60px;font-size:16px;grid-template-columns:38px 1fr 20px;}
+  .b-list .ar{opacity:.55;transform:rotate(90deg);width:18px;height:18px;}
+  .b-list li.on .ar{transform:rotate(-90deg);opacity:1;}
+  .b-inl{display:none;}
+  .b-list li.on .b-inl{display:block;}
+  .b1{display:block;padding:84px 20px 40px;}
+  .b1-pool{right:-30%;top:12%;width:160%;height:60%;}
+  .b1-st{display:none;}
+  .b1 .b-inl{margin:2px 0 22px;padding:22px 20px 24px;border-radius:3px;color:#0A1A30;background:linear-gradient(118deg,#f4f1ee,#e6e2e0);box-shadow:0 26px 44px -14px rgba(0,0,0,.6);transform:rotate(-.6deg);font-size:15.5px;line-height:1.72;}
+  .b2{padding:84px 12px 40px;}
+  .b2-hd{display:block;padding:0 8px;}
+  .b2 .b-h{font-size:13.4vw;}
+  .b2-book{display:block;margin-top:24px;padding:0 6px 8px;border-radius:6px;}
+  .b2-pg.l{min-height:0;padding:22px 18px 46px;border-radius:3px;background:linear-gradient(90deg,#e6e2e0,#efecea 30%,#ebe8e8);box-shadow:none;}
+  .b2-pg.l .fo{left:18px;bottom:16px;}
+  .b2-pg.r,.b2-rib{display:none;}
+  .b2 .b-list button{min-height:58px;font-size:15.5px;}
+  .b2-note{right:auto;left:6px;top:auto;bottom:-42px;}
+  .b2{padding-bottom:70px;}
+  .b2 .b-inl{padding:0 4px 20px 38px;font-size:15.5px;line-height:1.72;color:rgba(10,26,48,.86);}
+  /* C, phones: one column, large fields */
+  .f-grid{grid-template-columns:1fr;gap:18px;}
+  .f-grid input,.f-grid select,.f-grid textarea{font-size:17px;padding:10px 0 12px;}
+  .f-grid textarea{height:76px;}
+  .c1-h br,.c2-h br{display:none;}
+  .c1{display:flex;flex-direction:column;padding:84px 20px 40px;}
+  .c1-l{display:contents;}
+  .c1-l>*{position:relative;z-index:5;}
+  .c1-h{order:1;}.c1-l .f-k{order:2;}.c1-lead{order:3;}.c1-r{order:4;}.c1 .c-list{order:5;}.c1-map{order:6;}.c1-note{order:7;}
+  .c1-film img{object-position:24% 50%;}
+  .c1-film{height:520px;bottom:auto;}
+  .c1-film::after{background:linear-gradient(180deg,rgba(10,26,48,.62) 0%,rgba(10,26,48,.5) 40%,#0A1A30 100%);}
+  .c1-h{font-size:13.4vw;}
+  .c1-lead{font-size:15.5px;}
+  .c1-r{margin-top:40px;}
+  .c1-r h3,.c2-r h3{font-size:32px;}
+  .c1 .c-list{grid-template-columns:1fr;gap:16px;margin-top:40px;}
+  .c1-map{flex-direction:column;align-items:flex-start;}
+  .c1-map .ph{width:100%;height:120px;}
+  .c1-l2{margin-top:10px;}
+  .c2{display:block;padding:84px 20px 0;}
+  .c2-light{left:-10%;width:90%;height:40%;}
+  .c2-floor{display:none;}
+  .c2-h{font-size:13.4vw;}
+  .c2-chairs{width:100%;height:200px;}
+  .c2-r{margin-top:34px;}
+  .c2-strip{display:grid;grid-template-columns:1fr;gap:16px;height:auto;margin:10px -20px 0;padding:26px 20px 34px;background:linear-gradient(180deg,#cfcac7,#bdb7b3);}
+}
+</style>
+</head>
+<body>
+
+<!-- the plane used by the pendulum, the same drawing as on the page today -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="pl" viewBox="0 0 100 100"><path fill="currentColor" transform="rotate(90 50 50)" d="M50 3c3.6 0 6 6.6 6 14v20l39 24.5v8.2L56 58.5V80l11.5 9.2V95L50 90.2 32.5 95v-5.8L44 80V58.5L5 69.7v-8.2L44 37V17c0-7.4 2.4-14 6-14z"/></symbol>
+<symbol id="ar" viewBox="0 0 16 16"><path d="M3 8H13M8 3L13 8L8 13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol></defs></svg>
+
+<!-- ═════════════ A1 ═════════════ -->
+<div class="lab"><b>A · design 1</b> Free eligibility assessment — “The night window”</div>
+<section class="d dk a1" data-d="a1" aria-labelledby="a1-h">
+  <span class="a1-glow"></span><span class="a1-floor"></span>
+  <div class="a1-win"><img src="uploads/scenes/ask-sky-2000.jpg" alt=""></div>
+  <span class="a1-sill"></span>
+  <div class="pend sh" aria-hidden="true"><i></i><svg><use href="#pl"/></svg></div>
+  <div class="pend" aria-hidden="true"><i></i><svg><use href="#pl"/></svg></div>
+  <div class="a1-top">
+    <p class="a1-q">Not sure which pathway fits you?</p>
+    <p class="a1-sub">Get a free eligibility assessment. We'll match you to the right visa within 24 hours.</p>
+    <a class="tb tb-1" href="#">Free Assessment <svg width="16" height="16"><use href="#ar"/></svg></a>
+  </div>
+  <h2 class="an a1-h" id="a1-h">Free eligibility<br>assessment</h2>
+</section>
+
+<!-- ═════════════ A2 ═════════════ -->
+<div class="lab"><b>A · design 2</b> Free eligibility assessment — “The sunlit wall”</div>
+<section class="d lt a2" data-d="a2" aria-labelledby="a2-h">
+  <span class="a2-light"></span><span class="a2-shade"></span>
+  <img class="a2-leaf a2-l1" src="uploads/hero/leaf-au.webp" alt="">
+  <img class="a2-leaf a2-l2" src="uploads/hero/leaf-au.webp" alt="">
+  <div class="pend sh" aria-hidden="true"><i></i><svg><use href="#pl"/></svg></div>
+  <div class="pend" aria-hidden="true"><i></i><svg><use href="#pl"/></svg></div>
+  <div class="a2-txt">
+    <p class="a2-q">Not sure which pathway fits you?</p>
+    <h2 class="an a2-h" id="a2-h">Free<br>eligibility<br>assessment</h2>
+    <p class="a2-sub">Get a free eligibility assessment. We'll match you to the right visa within 24 hours.</p>
+    <a class="tb tb-1" href="#">Free Assessment <svg width="16" height="16"><use href="#ar"/></svg></a>
+  </div>
+</section>
+
+<!-- ═════════════ B1 ═════════════ -->
+<div class="lab"><b>B · design 1</b> Questions, answered honestly — “The answer sheet”</div>
+<section class="d dk b1" data-d="b1" aria-labelledby="b1-h">
+  <span class="b1-pool"></span>
+  <div class="b1-l">
+    <p class="b-k">Frequently Asked</p>
+    <h2 class="an b-h" id="b1-h">Questions,<br>answered honestly.</h2>
+    <ol class="b-list" data-faq="b1"></ol>
+  </div>
+  <div class="b1-st" aria-live="polite">
+    <div class="b1-stack" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <article class="b1-sheet">
+      <div class="no"><span data-no>01</span><span>08</span></div>
+      <h3 data-q></h3>
+      <p data-a></p>
+    </article>
+  </div>
+</section>
+
+<!-- ═════════════ B2 ═════════════ -->
+<div class="lab"><b>B · design 2</b> Questions, answered honestly — “The open book”</div>
+<section class="d dk b2" data-d="b2" aria-labelledby="b2-h">
+  <span class="b2-lightpool"></span>
+  <div class="b2-hd">
+    <div><p class="b-k">Frequently Asked</p><h2 class="an b-h" id="b2-h">Questions, answered honestly.</h2></div>
+  </div>
+  <div class="b2-book">
+    <span class="note b2-note">Drawn stand-in · a real photographed book replaces it</span>
+    <div class="b2-pg l">
+      <div class="run"><span>Frequently Asked</span><span>Eight questions</span></div>
+      <ol class="b-list" data-faq="b2"></ol>
+      <span class="fo" data-nol>01</span>
+    </div>
+    <div class="b2-pg r" aria-live="polite">
+      <div class="run"><span data-no>01</span><span>Truvia Consultants</span></div>
+      <h3 data-q></h3>
+      <p data-a></p>
+      <span class="fo">08</span>
+    </div>
+    <span class="b2-rib" aria-hidden="true"></span>
+  </div>
+</section>
+
+<!-- ═════════════ C1 ═════════════ -->
+<div class="lab"><b>C · design 1</b> Your new life starts with one conversation — “On the evening film”</div>
+<section class="d dk c1" data-d="c1" aria-labelledby="c1-h">
+  <div class="c1-film"><img src="uploads/scenes/rv-city-1600.webp" alt=""></div>
+  <div class="c1-l">
+    <h2 class="an c1-h" id="c1-h">Your new life starts <br>with one conversation.</h2>
+    <p class="f-k">No Obligation · No Hidden Fees</p>
+    <p class="c1-lead">Our MARA-registered consultants will review your profile, identify your strongest visa pathway, and give you a clear action plan — all in a single call.</p>
+    <dl class="c-list">
+      <div><dt>Phone / WhatsApp</dt><dd><a href="#">+965 5061 0991</a></dd></div>
+      <div><dt>Email</dt><dd><a href="#">info@truviaconsultants.com</a></dd></div>
+      <div><dt>Office</dt><dd>First Mall, Floor 1, Office 15<br>Salem Al Mubarak St, Block 2, Salmiya</dd></div>
+      <div><dt>Office Hours</dt><dd>Monday – Saturday · 10:00 am – 7:00 pm<small>Sunday closed. By prior appointment only, so please book before you visit.</small></dd></div>
+    </dl>
+    <div class="c1-map">
+      <div class="ph"><b>Google map</b>the same live map as today, smaller</div>
+      <a class="tb tb-2" href="#">Get directions</a>
+    </div>
+    <p class="c1-note">MARA-registered. Our team is trained and supervised by a registered MARA migration agent.</p>
+  </div>
+  <div class="c1-r">
+    <p class="f-k">Free Assessment</p>
+    <h3>Tell us about yourself.</h3>
+    <form class="f-grid" onsubmit="return false" novalidate>
+      <div class="foc"><label>Full Name *</label><input type="text" placeholder="Your name"></div>
+      <div><label>WhatsApp *</label><input type="tel" placeholder="+965 XXXX XXXX"></div>
+      <div class="w"><label>Email Address *</label><input type="email" placeholder="you@example.com"></div>
+      <div><label>Occupation *</label><select><option>Select occupation</option></select></div>
+      <div><label>Destination *</label><select><option>Preferred country</option></select></div>
+      <div class="w"><label>How did you hear about us? *</label><select><option>Select an option</option></select></div>
+      <div class="w"><label>Anything specific you'd like to discuss? <em>(optional)</em></label><textarea placeholder="e.g. I'm a nurse with 5 years experience, interested in Subclass 190…"></textarea></div>
+    </form>
+    <a class="tb tb-1 tb-w" href="#">Request Free Consultation <svg width="16" height="16"><use href="#ar"/></svg></a>
+    <p class="f-safe">No spam. Confidential. Response within 24 hours.</p>
+  </div>
+</section>
+
+<!-- ═════════════ C2 ═════════════ -->
+<div class="lab"><b>C · design 2</b> Your new life starts with one conversation — “Two chairs”</div>
+<section class="d lt c2" data-d="c2" aria-labelledby="c2-h">
+  <span class="c2-light"></span><span class="c2-floor"></span>
+  <div class="c2-l">
+    <h2 class="an c2-h" id="c2-h">Your new life starts <br>with one conversation.</h2>
+    <p class="f-k">No Obligation · No Hidden Fees</p>
+    <p class="c2-lead">Our MARA-registered consultants will review your profile, identify your strongest visa pathway, and give you a clear action plan — all in a single call.</p>
+    <div class="c2-chairs"><div class="ph"><b>New image goes here</b>Two armchairs facing each other with a small table between them.<br>A real studio photograph, cut out, standing on this floor with its own soft shadow.</div></div>
+  </div>
+  <div class="c2-r">
+    <p class="f-k">Free Assessment</p>
+    <h3>Tell us about yourself.</h3>
+    <form class="f-grid" onsubmit="return false" novalidate>
+      <div><label>Full Name *</label><input type="text" placeholder="Your name"></div>
+      <div><label>WhatsApp *</label><input type="tel" placeholder="+965 XXXX XXXX"></div>
+      <div><label>Email Address *</label><input type="email" placeholder="you@example.com"></div>
+      <div><label>Occupation *</label><select><option>Select occupation</option></select></div>
+      <div class="w"><label>Destination *</label>
+        <div class="f-chips"><label class="on"><input type="radio" name="d" checked>Australia</label><label><input type="radio" name="d">Canada</label><label><input type="radio" name="d">New Zealand</label><label><input type="radio" name="d">Not sure yet</label></div></div>
+      <div class="w"><label>How did you hear about us? *</label><select><option>Select an option</option></select></div>
+      <div class="w"><label>Anything specific you'd like to discuss? <em>(optional)</em></label><textarea placeholder="e.g. I'm a nurse with 5 years experience, interested in Subclass 190…"></textarea></div>
+    </form>
+    <a class="tb tb-1 tb-w" href="#">Request Free Consultation <svg width="16" height="16"><use href="#ar"/></svg></a>
+    <p class="f-safe">No spam. Confidential. Response within 24 hours.</p>
+  </div>
+  <dl class="c2-strip">
+    <div><dt>Phone / WhatsApp</dt><dd><a href="#">+965 5061 0991</a></dd></div>
+    <div><dt>Email</dt><dd><a href="#">info@truviaconsultants.com</a></dd></div>
+    <div><dt>Office</dt><dd>First Mall, Floor 1, Office 15<br>Salem Al Mubarak St, Block 2, Salmiya</dd></div>
+    <div><dt>Office Hours</dt><dd>Monday – Saturday · 10:00 am – 7:00 pm<small>Sunday closed. By prior appointment only, so please book before you visit.</small></dd></div>
+    <a class="tb tb-2 tb-l" href="#">Map and directions</a>
+  </dl>
+</section>
+
+<script>
+/* the eight questions and answers, word for word from the page today */
+var FAQ=[
+["What does it mean that Truvia is MARA-registered?","MARA (the Migration Agents Registration Authority) is the Australian Government's official regulator for immigration agents. Only MARA-registered agents can legally provide Australian immigration assistance and represent you in a visa application. Truvia is Kuwait's only MARA-registered migration consultancy, and our team is trained and supervised by a registered MARA agent — so your application is handled under Australian regulatory standards, not by an unlicensed intermediary."],
+["How does the Australia points test work?","Australia's skilled migration visas (Subclass 189, 190, and 491) are points-tested. You need a minimum of 65 points to submit an Expression of Interest, though competitive scores are usually higher. Points come from age (max 30), English ability (max 20), skilled employment (max 20), qualifications (max 20), Australian study, partner skills, and state nomination (+5 for 190, +15 for 491). We calculate your score precisely before you invest in the process."],
+["How long does an Australian skilled visa actually take?","It varies by subclass. Based on current processing: Subclass 189 takes roughly 7–9 months, while Subclass 190 is around 12–17 months and Subclass 491 around 12–18 months. These are visa-decision timelines — you also need to budget preparation time beforehand for skills assessment, English testing, and your EOI."],
+["What is a skills assessment and do I need one?","Yes — for skilled migration, your qualifications and work experience must be formally verified by the assessing authority for your occupation before you can lodge. Different occupations go to different bodies: VETASSESS, TRA, ACS, Engineers Australia, AHPRA, or CPA, among others. Choosing the right authority and occupation code is one of the most common places applications go wrong, and it's a core part of what we handle for you."],
+["What English test score do I need?","The minimum for most skilled visas is Competent English (IELTS 6.0 in each band, or equivalent). But English is also worth up to 20 points — Superior English (IELTS 8.0 in each band, or equivalent) earns the maximum. For many applicants, improving an English score is the fastest way to become competitive, which is why we offer PTE, IELTS, and OET coaching in-house."],
+["How much do your services cost?","Every fee is disclosed upfront in writing before you commit — no hidden charges and no surprise add-ons mid-process. Costs vary depending on your visa subclass and how much of the process you need handled. We also tell you clearly what we cannot guarantee, so you can make an informed decision. Book a free consultation for a written quote specific to your case."],
+["Can you guarantee my visa will be approved?","No — and be cautious of any agent who says otherwise. Visa decisions rest solely with the Australian Department of Home Affairs. What we can do is assess your eligibility honestly before you spend money, prepare a decision-ready application, and tell you upfront if we think your chances are weak."],
+["Do I need to be in Kuwait to work with you?","No. We're based in Salmiya and welcome in-person consultations, but we work with clients across the GCC and beyond. Your case manager stays reachable on WhatsApp throughout the process."]
+];
+(function(){
+  var one=new URLSearchParams(location.search).get('d');
+  if(one){document.body.classList.add('one');var s=document.querySelector('[data-d="'+one+'"]');if(s)s.classList.add('on');}
+  var open=parseInt(new URLSearchParams(location.search).get('q')||'1',10)-1;
+  document.querySelectorAll('[data-faq]').forEach(function(ol){
+    var sec=ol.closest('section');
+    FAQ.forEach(function(qa,i){
+      var li=document.createElement('li'),n=('0'+(i+1)).slice(-2);
+      li.innerHTML='<button type="button"><span class="n">'+n+'</span><span></span><svg class="ar"><use href="#ar"/></svg></button><div class="b-inl"></div>';
+      li.querySelector('button span + span').textContent=qa[0];
+      li.querySelector('.b-inl').textContent=qa[1];
+      li.querySelector('button').addEventListener('click',function(){show(i);});
+      ol.appendChild(li);
+    });
+    function show(i){
+      ol.querySelectorAll('li').forEach(function(li,k){li.classList.toggle('on',k===i);});
+      var n=('0'+(i+1)).slice(-2);
+      sec.querySelectorAll('[data-no],[data-nol]').forEach(function(e){e.textContent=n;});
+      var q=sec.querySelector('[data-q]'),a=sec.querySelector('[data-a]');
+      if(q)q.textContent=FAQ[i][0];
+      if(a)a.textContent=FAQ[i][1];
+    }
+    show(open);
+  });
+})();
+</script>
+</body>
+</html>
