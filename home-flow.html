@@ -222,8 +222,8 @@ src="https://www.facebook.com/tr?id=1937357283786150&ev=PageView&noscript=1"
   <link rel="stylesheet" href="assets/truvia.css?v=11">
   <link rel="stylesheet" href="assets/hero.css?v=11f">
   <link rel="stylesheet" href="assets/rail.css?v=7">
-  <link rel="stylesheet" href="assets/scenes.css?v=43">
-  <link rel="stylesheet" href="assets/flow-sample.css?v=39">
+  <link rel="stylesheet" href="assets/scenes.css?v=44">
+  <link rel="stylesheet" href="assets/flow-sample.css?v=40">
 <link rel="stylesheet" href="assets/nav.css?v=10">
 <link rel="stylesheet" href="assets/buttons.css?v=2">
 <script>document.documentElement.className+=' tn-js'</script>
@@ -235,7 +235,7 @@ src="https://www.facebook.com/tr?id=1937357283786150&ev=PageView&noscript=1"
   <script src="assets/motion.js?v=12" defer></script>
   <script src="assets/hero.js?v=12" defer></script>
   <script src="assets/rail.js?v=6" defer></script>
-  <script src="assets/scenes.flow-sample.js?v=38" defer></script>
+  <script src="assets/scenes.flow-sample.js?v=39" defer></script>
   <style>
     @media(max-width:900px){.mara-chip{display:none !important;}}
     @media(max-width:860px){ #hero h1{ font-size:clamp(28px,9.6vw,52px) !important; letter-spacing:-1.5px !important; } }
@@ -310,7 +310,6 @@ src="https://www.facebook.com/tr?id=1937357283786150&ev=PageView&noscript=1"
     .city-card:hover img { transform:scale(1.06) !important; }
     .city-card:hover .co { opacity:1 !important; }
     .city-card:hover .cl { transform:translateY(0) !important; opacity:1 !important; }
-    .why-row:hover .why-num { color:#9E8548 !important; }
     .foot-gold:hover { color:#9E8548 !important; }
     .foot-dim:hover { color:rgba(255,255,255,0.6) !important; }
 
@@ -398,8 +397,6 @@ src="https://www.facebook.com/tr?id=1937357283786150&ev=PageView&noscript=1"
     .visa-card:hover { background:rgba(255,255,255,0.13);border-color:rgba(255,255,255,0.25);transform:translateY(-6px);box-shadow:0 24px 56px rgba(0,0,0,0.25); }
     .service-card { background:#ffffff;border-radius:18px;padding:32px;border:1px solid #C5DAF0;transition:transform 0.3s cubic-bezier(.16,1,.3,1),box-shadow 0.3s cubic-bezier(.16,1,.3,1),border-color 0.3s; }
     .service-card:hover { transform:translateY(-6px);box-shadow:0 20px 48px rgba(30,60,120,0.12);border-color:rgba(47,72,109,0.2); }
-    .why-card { background:#ffffff;border-radius:18px;padding:32px;border:1px solid #C5DAF0;transition:transform 0.3s cubic-bezier(.16,1,.3,1),box-shadow 0.3s cubic-bezier(.16,1,.3,1); }
-    .why-card:hover { transform:translateY(-4px);box-shadow:0 16px 40px rgba(47,72,109,0.1); }
     .testi-card { background:#ffffff;border-radius:18px;padding:28px;border:1px solid #C5DAF0;transition:transform 0.3s,box-shadow 0.3s; }
     .testi-card:hover { transform:translateY(-4px);box-shadow:0 16px 40px rgba(47,72,109,0.1); }
 
@@ -408,7 +405,6 @@ src="https://www.facebook.com/tr?id=1937357283786150&ev=PageView&noscript=1"
     .particle { position:absolute;border-radius:50%;background:rgba(192,144,64,0.5);pointer-events:none;animation:particleFloat linear infinite; }
 
     .icon-box { width:48px;height:48px;background:rgba(47,72,109,0.07);border-radius:14px;display:flex;align-items:center;justify-content:center;transition:background 0.3s,transform 0.3s;flex-shrink:0; }
-    .why-card:hover .icon-box { background:#2F486D;transform:scale(1.08); }
 
     .visa-badge { display:inline-block;background:rgba(158,133,72,0.18);color:#9E8548;font-family:'Inter',sans-serif;font-size:10px;font-weight:700;padding:3px 10px;border-radius:100px;letter-spacing:0.08em;text-transform:uppercase;margin-bottom:14px; }
 
@@ -981,35 +977,56 @@ src="https://www.facebook.com/tr?id=1937357283786150&ev=PageView&noscript=1"
   </div>
 </section>
 
-<!-- ══════════ 8 · WHY TRUVIA + MARA ══════════
-     One held screen. The promise and the MARA registration open it; the four reasons then take the screen one at a time, each
-     with a giant figure that sits half on its photograph. A gold route runs along the foot from stop to stop
-     with the Truvia plane at its tip, and leaves at the bottom edge for the next scene. -->
-<section class="sc wy" id="why" data-tv data-join="0" aria-labelledby="why-h">
-  <div class="wy-pin" id="why-mara">
-    <div class="wy-stage">
-      <div class="wy-head">
-        <p class="sc-k wy-k">Why Choose Truvia</p>
-        <h2 class="sc-h wy-h" id="why-h">Built on integrity.<br>Delivered with<br>precision.</h2>
-      </div>
-      <div class="wy-ch wy-mara">
-        <div class="wy-tx"><p class="wy-lead">Most agencies file paperwork. We build futures — with the credentials, the experience, and the personal commitment to prove it.</p></div>
-        <div class="wy-pic wy-seal"><b>Kuwait's Only MARA-Registered Consultancy</b></div>
-        <span class="wy-fig" aria-hidden="true">MARA</span>
-      </div>
-      <div class="wy-ch wy-mara">
-        <div class="wy-tx">
-          <a href="https://www.mara.gov.au" target="_blank" rel="noopener">MARA Registered Agent ↗</a>
-          <p>MARA (Migration Agents Registration Authority) is the Australian Government's official body for licensed immigration agents. Only MARA-registered agents can legally represent you for Australian visa applications.</p>
-        </div>
-      </div>
-      <ol class="wy-rows">
-          <li class="wy-ch"><div class="wy-tx"><i aria-hidden="true">01</i><h3>Proven Track Record</h3><p>More than 2,000 clients guided over 12+ years, built on careful case selection, meticulous preparation, and strategic guidance. Our results speak for themselves.</p></div><div class="wy-pic"><img src="uploads/scenes/why-1-800.webp" srcset="uploads/scenes/why-1-800.webp 800w, uploads/scenes/why-1-1400.webp 1400w" sizes="(max-width:860px) 100vw, 46vw" alt="" width="1400" height="600" loading="lazy" decoding="async"></div><span class="wy-fig" aria-hidden="true">2,000+</span></li>
-          <li class="wy-ch"><div class="wy-tx"><i aria-hidden="true">02</i><h3>Dedicated Case Manager</h3><p>One expert manages your file from assessment to visa grant — no handoffs. Direct WhatsApp access throughout your entire journey.</p></div><div class="wy-pic"><img src="uploads/scenes/why-2-800.webp" srcset="uploads/scenes/why-2-800.webp 800w, uploads/scenes/why-2-1400.webp 1400w" sizes="(max-width:860px) 100vw, 46vw" alt="" width="1400" height="600" loading="lazy" decoding="async"></div><span class="wy-fig" aria-hidden="true">ONE</span></li>
-          <li class="wy-ch"><div class="wy-tx"><i aria-hidden="true">03</i><h3>100% Transparent</h3><p>Every fee, timeline, and risk disclosed upfront. We explain what we cannot guarantee so you always make fully informed decisions.</p></div><div class="wy-pic"><img src="uploads/scenes/why-3-800.webp" srcset="uploads/scenes/why-3-800.webp 800w, uploads/scenes/why-3-1400.webp 1400w" sizes="(max-width:860px) 100vw, 46vw" alt="" width="1400" height="600" loading="lazy" decoding="async"></div><span class="wy-fig" aria-hidden="true">100%</span></li>
-          <li class="wy-ch"><div class="wy-tx"><i aria-hidden="true">04</i><h3>Bilingual &amp; Fast</h3><p>Fully bilingual Arabic and English. Our streamlined digital process prepares applications faster and with fewer errors than any competitor.</p></div><div class="wy-pic"><img src="uploads/scenes/why-4-800.webp" srcset="uploads/scenes/why-4-800.webp 800w, uploads/scenes/why-4-1400.webp 1400w" sizes="(max-width:860px) 100vw, 46vw" alt="" width="1400" height="600" loading="lazy" decoding="async"></div><span class="wy-fig" aria-hidden="true">AR + EN</span></li>
+<!-- ══════════ 8 · WHY CHOOSE TRUVIA ══════════
+     A plain paper sheet with large rounded top corners; it rises over the scene above. One giant centred heading,
+     the promise under it, then five rows between thin lines: a giant number on the left, the reason on the right.
+     No pictures. Normal scrolling: the heading and each row show themselves once as they enter. -->
+<section class="sc wl" id="why" data-tv aria-labelledby="why-h">
+  <div class="wl-sheet" id="why-mara">
+    <div class="wl-in">
+      <header class="wl-head">
+        <h2 class="wl-big" id="why-h"><span class="wl-m"><span>Why Choose</span></span> <span class="wl-m"><span>Truvia</span></span></h2>
+        <p class="wl-sub">Built on integrity. Delivered with precision.</p>
+        <p class="wl-lead">Most agencies file paperwork. We build futures — with the credentials, the experience, and the personal commitment to prove it.</p>
+      </header>
+      <ol class="wl-rows">
+        <li class="wl-row">
+          <span class="wl-n" aria-hidden="true"><span>01</span></span>
+          <div class="wl-tx">
+            <h3><a href="https://www.mara.gov.au" target="_blank" rel="noopener">MARA Registered Agent <span class="wl-ar" aria-hidden="true">↗</span></a></h3>
+            <p class="wl-tag">Kuwait's Only MARA-Registered Consultancy</p>
+            <p>MARA (Migration Agents Registration Authority) is the Australian Government's official body for licensed immigration agents. Only MARA-registered agents can legally represent you for Australian visa applications.</p>
+          </div>
+        </li>
+        <li class="wl-row">
+          <span class="wl-n" aria-hidden="true"><span>02</span></span>
+          <div class="wl-tx">
+            <h3>Proven Track Record</h3>
+            <p>More than 2,000 clients guided over 12+ years, built on careful case selection, meticulous preparation, and strategic guidance. Our results speak for themselves.</p>
+          </div>
+        </li>
+        <li class="wl-row">
+          <span class="wl-n" aria-hidden="true"><span>03</span></span>
+          <div class="wl-tx">
+            <h3>Dedicated Case Manager</h3>
+            <p>One expert manages your file from assessment to visa grant — no handoffs. Direct WhatsApp access throughout your entire journey.</p>
+          </div>
+        </li>
+        <li class="wl-row">
+          <span class="wl-n" aria-hidden="true"><span>04</span></span>
+          <div class="wl-tx">
+            <h3>100% Transparent</h3>
+            <p>Every fee, timeline, and risk disclosed upfront. We explain what we cannot guarantee so you always make fully informed decisions.</p>
+          </div>
+        </li>
+        <li class="wl-row">
+          <span class="wl-n" aria-hidden="true"><span>05</span></span>
+          <div class="wl-tx">
+            <h3>Bilingual &amp; Fast</h3>
+            <p>Fully bilingual Arabic and English. Our streamlined digital process prepares applications faster and with fewer errors than any competitor.</p>
+          </div>
+        </li>
       </ol>
-      <div class="wy-route" aria-hidden="true"><svg class="wy-plane" viewBox="0 0 100 100" width="48" height="48"><path fill="currentColor" transform="rotate(90 50 50)" d="M50 3c3.6 0 6 6.6 6 14v20l39 24.5v8.2L56 58.5V80l11.5 9.2V95L50 90.2 32.500 95v-5.800L44 80V58.500L5 69.700v-8.200L44 37V17c0-7.400 2.400-14 6-14z"/></svg></div>
     </div>
   </div>
 </section>
@@ -1430,14 +1447,6 @@ document.addEventListener("DOMContentLoaded", function () {
       });
     }, { threshold: 0.1, rootMargin: '0px 0px -48px 0px' });
     document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(el => observer.observe(el));
-
-    // Why card icon restore
-    document.querySelectorAll('.why-card').forEach(card => {
-      card.addEventListener('mouseleave', () => {
-        const box = card.querySelector('.icon-box');
-        if (box) box.style.background = '';
-      });
-    });
 
     // Counter animations — count up when scrolled into view
     const easeOut = t => 1 - Math.pow(1 - t, 3);

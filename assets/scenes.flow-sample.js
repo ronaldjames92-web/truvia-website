@@ -1423,418 +1423,53 @@
     if (document.fonts && document.fonts.load) document.fonts.load('400 100px ' + fam).then(redo, function () {});
   }
 
-  /* ── 7b · sample: from "life in Australia" into "why Truvia". The Sydney scene no longer scrolls away with the
-     film following it up. It stays on its closing line for the screen it already waited there: the small words
-     leave, and the camera goes into the gold words "Australia awaits" until that gold is all there is. The film
-     of "why Truvia", already in place over it, comes up out of the gold as the light of its own sunset. Both
-     sections are otherwise unchanged ── */
-  function whyJoin() {
-    var lf = $('#life'), wy = $('#why'); if (!lf || !wy || !on) return;
-    var lin = lf.parentNode, lbox = lin.parentNode, hold = wy.parentNode;
-    if (!lin.classList.contains('lfj-i') || !lbox.classList.contains('lfj') || !hold.classList.contains('jn') || lbox.nextElementSibling !== hold) return;
-    var lst = $('.lf-stage', lf), foot = $('.lf-foot', lf), gold = $('.lf-foot b', lf), phs = $('.lf-phs', lf), first = $('.lf-foot .l', lf);
-    if (!lst || !foot || !gold || !phs || !lf.classList.contains('is-js')) return;
-    var tx = gold.firstChild, at = tx && tx.nodeType === 3 ? tx.nodeValue.toLowerCase().indexOf('i') : -1;
-    if (at < 0 || !document.createRange) return;
-    var box = document.createElement('div'); box.className = 'wyj'; box.style.zIndex = hold.style.zIndex || '';
-    var win = document.createElement('div'); win.className = 'wyj-i';
-    var veil = document.createElement('i'); veil.className = 'wyj-f'; veil.setAttribute('aria-hidden', 'true');
-    veil.style.backgroundColor = getComputedStyle(gold).color;
-    hold.parentNode.insertBefore(box, hold); box.appendChild(veil); box.appendChild(win); win.appendChild(hold);
-    lin.classList.add('wyj-c');
-    /* the two lines are scaled, not the block that holds them: Safari then draws the letters afresh at each size,
-       so their edges stay sharp, where a scaled block would be one small picture of the words stretched */
-    var zt = $$('.lf-foot .l', lf); if (!zt.length) zt = [foot];
-    var placed = false;
-    var vars = function () {
-      var H = lst.offsetHeight || window.innerHeight, t = parseFloat(getComputedStyle(lst).top), jc = parseFloat(getComputedStyle(hold, '::after').height);
-      t = isFinite(t) ? Math.round(t) : NAV;
-      box.style.setProperty('--lead5', H + 'px');             // the screen the scene already waited on its closing line
-      box.style.setProperty('--wup', (2 * H + t) + 'px');     // how far below the top of the screen the scene's foot lies when that wait begins
-      box.style.setProperty('--wjc', (isFinite(jc) ? jc : 0) + 'px');
-      placed = false;
-    };
-    vars(); ST.addEventListener('refreshInit', vars);
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(vars);
-    /* the upright of the "I" in the gold words: a plain block of gold. Where it lies on the screen, the point that
-       brings all four of its edges to the edges of the screen together, and how far it must grow to be the screen */
-    var S = 60, fam = getComputedStyle(lf).getPropertyValue('--tv-display') || "'Anton',sans-serif", mc = document.createElement('canvas').getContext('2d');
-    var place = function () {
-      zt.forEach(function (el) { el.style.scale = ''; });
-      var W = document.documentElement.clientWidth, fs = parseFloat(getComputedStyle(gold).fontSize) || 60;
-      var rg = document.createRange(); rg.setStart(tx, at); rg.setEnd(tx, at + 1);
-      var rr = rg.getBoundingClientRect(), sr = lst.getBoundingClientRect(); if (!rr.width || !sr.height) return;
-      var pr = document.createElement('i'); pr.style.cssText = 'display:inline-block;width:0;height:0;vertical-align:baseline;'; gold.appendChild(pr);
-      var by = pr.getBoundingClientRect().bottom; gold.removeChild(pr);
-      var l = rr.left + rr.width * .3, r = rr.right - rr.width * .3, t = rr.top + rr.height * .34, b = rr.top + rr.height * .7, m = null;
-      if (mc) { mc.font = '400 100px ' + fam; m = mc.measureText('I'); }
-      if (m && m.actualBoundingBoxAscent > 20 && m.actualBoundingBoxRight > 0) {
-        var k = fs / 100, il = rr.left - m.actualBoundingBoxLeft * k, ir = rr.left + m.actualBoundingBoxRight * k, it = by - m.actualBoundingBoxAscent * k,
-            ib = by + Math.max(0, m.actualBoundingBoxDescent || 0) * k, dx = (ir - il) * .07 + .5, dy = (ib - it) * .05 + .5;
-        if (ir - il > 2 && ib - it > 4) { l = il + dx; r = ir - dx; t = it + dy; b = ib - dy; }
-      }
-      /* the lines may still be rising into their masks: measured as if they were at rest */
-      var sp = gold.parentNode, lift = (parseFloat(g.getProperty(sp, 'yPercent')) || 0) / 100 * sp.offsetHeight; t -= lift; b -= lift;
-      var Hc = Math.max(window.innerHeight, sr.bottom);
-      var ox = W * l / (W + l - r), oy = Hc * t / (Hc + t - b);
-      S = Math.max(8, Math.min(420, Math.max(W / (r - l), Hc / (b - t))));
-      zt.forEach(function (el) { var fr = el.getBoundingClientRect(); el.style.transformOrigin = (ox - fr.left).toFixed(1) + 'px ' + (oy - fr.top).toFixed(1) + 'px'; });
-    };
-    var smalls = $$('.lf-head, .lf-ticks', lf), near = $('.lf-near', lf), fades = smalls.concat(near ? [near] : []).concat(first && first !== gold.parentNode.parentNode ? [first] : []),
-        film = null, clean = true, st = -1, fv = 1, ps = 1, ws = 1, vo = 0, range = [0, 0];
-    var c01 = function (v) { return v < 0 ? 0 : v > 1 ? 1 : v; };
-    g.set(win, { autoAlpha: 0 });
-    var draw = function () {
-      var p = tl.progress();
-      if (p < .001) {
-        if (!clean) {   // back on the closing line: everything this zoom set is taken off again
-          clean = true; placed = false; fv = ps = ws = 1; g.set(fades, { clearProps: 'opacity,visibility' });
-          zt.forEach(function (el) { el.style.scale = ''; el.style.transformOrigin = ''; }); phs.style.scale = ''; if (film) film.style.scale = '';
-        }
-      } else {
-        clean = false;
-        if (!placed) { place(); placed = true; fv = -1; }
-        /* the words come at the camera at an even pace: each stretch of scroll multiplies their size by the same amount */
-        var t = c01((p - .05) / .5), v = t <= 0 ? 1 : Math.round(Math.pow(S * 1.15, Math.pow(t, 1.2)) * 1000) / 1000;
-        if (v !== fv) { fv = v; zt.forEach(function (el) { el.style.scale = v === 1 ? '' : v; }); }
-        var u = c01(p / .6), w = Math.round((1 + .3 * Math.pow(u, 1.6)) * 10000) / 10000;              // the city behind the words is pushed into as well
-        if (w !== ps) { ps = w; phs.style.scale = w === 1 ? '' : w; }
-        film = film || $('.wyf-film', wy);
-        var a = c01((p - .58) / .42), z = Math.round((1 + .06 * Math.pow(1 - a, 3)) * 10000) / 10000;   // the film settles back as it arrives: the end of the same push
-        if (film && z !== ws) { ws = z; film.style.scale = z === 1 ? '' : z; }
-      }
-      /* once the gold of the letter is nearly the whole screen, a plain layer of the same gold makes sure of every edge */
-      var k = p < .001 || fv < 1 ? 0 : c01((fv / S - .9) / .12), f = Math.round(k * 50) / 50;
-      if (f !== vo) { vo = f; veil.style.opacity = f; }
-      var s = p > .97 ? 2 : p > .5 ? 1 : 0;
-      if (s !== st) {
-        st = s; box.classList.toggle('wyj-done', s > 1);
-        lin.classList.toggle('wyj-gone', s > 1);     // the film covers everything: the scene under it is put away
-      }
-    };
-    var tl = g.timeline({ defaults: { ease: 'none' }, onUpdate: draw, scrollTrigger: {
-      trigger: box, start: 'top top', end: function () { return '+=' + (lst.offsetHeight || window.innerHeight); },
-      scrub: .35, invalidateOnRefresh: true, onRefresh: function (self) { range = [self.start, self.end]; }
-    } });
-    ST.addEventListener('refresh', function () { placed = false; draw(); });   // measured again once the page lies as it really does
-    var jt = function (el, from, to, at, dur, ease) { if (!el || el.length === 0) return; to.duration = dur; to.ease = ease || 'none'; to.immediateRender = false; tl.fromTo(el, from, to, at); };
-    jt(smalls, { autoAlpha: 1 }, { autoAlpha: 0 }, .01, .1);                 // the small words leave first
-    jt(near, { autoAlpha: .94 }, { autoAlpha: 0 }, .01, .12);
-    if (first && first !== gold.parentNode.parentNode) jt(first, { autoAlpha: 1 }, { autoAlpha: 0 }, .12, .2);   // the white line thins out as it passes the camera
-    jt(win, { autoAlpha: 0 }, { autoAlpha: 1 }, .58, .28, 'power1.inOut');   // the film comes only once the gold has filled the screen
-    tl.to({}, { duration: 1 }, 0);
-    range = [tl.scrollTrigger.start, tl.scrollTrigger.end];
-    /* a link to this section: go to where its own scroll begins, past the zoom */
-    document.addEventListener('click', function (e) {
-      var a = e.target.closest && e.target.closest('a[href*="#why"]'); if (!a || e.defaultPrevented) return;
-      var id = (a.getAttribute('href') || '').split('#')[1]; if ((id !== 'why' && id !== 'why-mara') || (a.pathname && a.pathname !== location.pathname)) return;
-      e.preventDefault(); e.stopPropagation();
-      var y = Math.round(range[1]) + 2;
-      if (T.lenis) T.lenis.scrollTo(y, { duration: 1.1 }); else window.scrollTo({ top: y, behavior: 'smooth' });
-    }, true);
-    /* the same for a link from another page: the browser lands where the zoom begins, so it is taken to where it ends */
-    if (/^#why(-mara)?$/.test(location.hash)) {
-      var landed = function () {
-        setTimeout(function () {
-          if (Math.abs(window.pageYOffset - range[0]) > window.innerHeight * .6) return;
-          var y = Math.round(range[1]) + 2;
-          if (T.lenis) T.lenis.scrollTo(y, { immediate: true, force: true }); else window.scrollTo(0, y);
-        }, 350);
-      };
-      if (document.readyState === 'complete') landed(); else window.addEventListener('load', landed);
-    }
-  }
-
-  /* ── 8 + 9 share one gold route. These helpers draw a smooth line through a list of points and find
-          how far along that line a given spot lies ── */
-  var SVGNS = 'http://www.w3.org/2000/svg';
-  var r1 = function (v) { return Math.round(v * 10) / 10; };
-  function spline(P) {
-    /* the pull at each point is scaled by the distance to its neighbours, so a long straight run
-       followed by a tight turn does not swing wide of the turn */
-    var dist = function (p, q) { return Math.sqrt((p[0] - q[0]) * (p[0] - q[0]) + (p[1] - q[1]) * (p[1] - q[1])) || 1; };
-    var dir = function (i) { var a = P[i - 1] || P[i], c = P[i + 1] || P[i], k = dist(a, P[i]) + dist(P[i], c); return [(c[0] - a[0]) / k, (c[1] - a[1]) / k]; };
-    var d = 'M' + r1(P[0][0]) + ' ' + r1(P[0][1]);
-    for (var i = 0; i < P.length - 1; i++) {
-      var b = P[i], c = P[i + 1], s = dist(b, c) / 3, tb = dir(i), tc = dir(i + 1);
-      d += 'C' + r1(b[0] + tb[0] * s) + ' ' + r1(b[1] + tb[1] * s) + ' ' + r1(c[0] - tc[0] * s) + ' ' + r1(c[1] - tc[1] * s) + ' ' + r1(c[0]) + ' ' + r1(c[1]);
-    }
-    return d;
-  }
-  function routeLines(host, cls) {
-    var svg = document.createElementNS(SVGNS, 'svg'), t = document.createElementNS(SVGNS, 'path'), l = document.createElementNS(SVGNS, 'path');
-    if (cls) svg.setAttribute('class', cls);
-    t.setAttribute('class', 't'); l.setAttribute('class', 'l');
-    svg.appendChild(t); svg.appendChild(l); host.insertBefore(svg, host.firstChild);
-    return { t: t, l: l, len: 0,
-      set: function (d) { t.setAttribute('d', d); l.setAttribute('d', d); this.len = l.getTotalLength(); l.style.strokeDasharray = this.len + ' ' + (this.len + 40); },
-      draw: function (L) { l.style.strokeDashoffset = r1(this.len - L); l.style.visibility = L < 1 ? 'hidden' : ''; },
-      /* the length along the line that lies nearest to a point; from/to narrow the search to one stretch of it */
-      near: function (x, y, from, to) {
-        var best = 0, bd = 1e12, a = from || 0, b = to == null ? this.len : to;
-        for (var s = a; s <= b; s += 4) { var p = l.getPointAtLength(s), q = (p.x - x) * (p.x - x) + (p.y - y) * (p.y - y); if (q < bd) { bd = q; best = s; } }
-        return best;
-      },
-      /* put an object on the line at a length, turned the way the line is heading */
-      ride: function (el, L, half) {
-        var p = l.getPointAtLength(L), q = l.getPointAtLength(Math.min(this.len, L + 2)), o = l.getPointAtLength(Math.max(0, L - 2));
-        el.style.transform = 'translate3d(' + r1(p.x - half) + 'px,' + r1(p.y - half) + 'px,0) rotate(' + r1(Math.atan2(q.y - o.y, q.x - o.x) * 180 / Math.PI) + 'deg)';
-        return p;
-      } };
-  }
-  /* where the route leaves scene 8 and enters scene 9: the same share of the width in both */
-  var routeX = function (W, small) { return Math.round(W * (small ? .7 : .76)); };
-
-  /* ── 8 · why Truvia: one held film. A real sunset flight over Sydney fills the screen and its time follows the
-          scroll, so scrolling flies the camera toward Sydney Tower. The heading, then the MARA registration and the
-          four reasons, arrive one at a time on the dark side of the picture; each has its figure in gold in the
-          corner, and five small marks fill as the visitor goes. Without scripts, or with "reduce motion" on, the
-          section stays the plain list the page is written as ── */
+  /* ── 8 · why choose Truvia: a plain paper sheet. It rises over the Sydney scene, which waits one screen on its
+     closing line for exactly this, and from there it scrolls as any page does: nothing is held, nothing moves by
+     itself. The giant heading shows itself once as it enters; each row's number comes up from behind the line
+     under it and its words fade in, once. Without scripts, or with "reduce motion" on, the section is simply
+     there (scenes.css: .wl) ── */
   function why() {
     var r = $('#why'); if (!r || !on) return;
-    var pin = $('.wy-pin', r), stage = $('.wy-stage', r), head = $('.wy-head', r), lead = $('.wy-lead', r);
-    if (!pin || !stage || !head || !lead) return;
-    var mk = function (tag, cls, par) { var e = document.createElement(tag); if (cls) e.className = cls; if (par) par.appendChild(e); return e; };
-    /* the reasons, read from the page as it is written */
-    var src = [], ma = $('.wy-mara .wy-tx a', r), mp = $('.wy-mara .wy-tx a + p', r), seal = $('.wy-seal b', r), mf = $('.wy-mara .wy-fig', r);
-    if (ma && mp) src.push({ title: ma, p: mp, sub: seal ? seal.textContent : '', fig: mf ? mf.textContent : '' });
-    $$('.wy-rows .wy-ch', r).forEach(function (li) {
-      var t = $('.wy-tx h3', li), p = $('.wy-tx p', li), f = $('.wy-fig', li);
-      if (t && p) src.push({ title: t, p: p, sub: '', fig: f ? f.textContent : '' });
-    });
-    if (src.length < 3) return;
-    r.classList.add('wyf');
-
-    /* One held film. Scrolling moves the camera through it, and the reasons arrive one at a time: each rises
-       out of a mask, holds, then grows and fades as if it passed the camera. */
-    var tallScreen = window.innerWidth / window.innerHeight < .8, phone = mq('(max-width: 860px)');
-    var film = mk('div', 'wyf-film'), cam = mk('div', 'wyf-cam', film); film.setAttribute('aria-hidden', 'true');
-    /* on a tall screen the film is a wider cut than the screen: it starts on the sun and travels across to the tower */
-    var pan = mk('div', 'wyf-pan' + (tallScreen ? ' is-tall' : ''), cam);
-    var still = mk('img', '', pan); still.alt = ''; still.decoding = 'async';
-    still.src = 'uploads/scenes/' + (tallScreen ? 'why-film-m-1080' : 'why-film-1920') + '.jpg';
-    var v = mk('video', '', pan);
-    v.muted = true; v.defaultMuted = true; v.playsInline = true; v.preload = 'none'; v.tabIndex = -1;
-    v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('disablepictureinpicture', '');
-    mk('i', 'wyf-sh', film); mk('i', 'wyf-gr', film);
-    stage.insertBefore(film, stage.firstChild);
-
-    /* a heading becomes masked lines: the first stays white, the rest are quieter */
-    var lines = function (el, parts) {
-      el.textContent = '';
-      return parts.map(function (t, k) {
-        var m = mk('span', 'wyf-m' + (k ? ' wyf-l2' : ''), el), s = mk('span', '', m); s.textContent = t;
-        if (k < parts.length - 1) el.appendChild(document.createTextNode(' '));
-        return s;
-      });
-    };
-    var two = function (t) { t = t.replace(/\s+/g, ' ').trim(); var i = t.indexOf(' '); return i < 0 ? [t] : [t.slice(0, i), t.slice(i + 1)]; };
-    var beats = mk('div', 'wyf-beats', stage), B = [];
-
-    /* stop 0: the section's own heading and opening line */
-    (function () {
-      var b = mk('div', 'wyf-b', beats), inn = mk('div', 'wyf-in', b), k = $('.wy-k', head), h = $('.wy-h', head), parts = [''];
-      Array.prototype.slice.call(h.childNodes).forEach(function (nd) { if (nd.nodeName === 'BR') parts.push(''); else parts[parts.length - 1] += nd.textContent; });
-      parts = parts.map(function (t) { return t.replace(/\s+/g, ' ').trim(); }).filter(Boolean);
-      inn.appendChild(head); inn.appendChild(lead);
-      B.push({ el: b, inn: inn, ln: lines(h, parts), fd: [k, lead].filter(Boolean), fg: null });
-    })();
-    src.forEach(function (o) {
-      var b = mk('div', 'wyf-b', beats), fgs = null, first = two(o.title.textContent)[0];
-      /* a figure that only repeats the first word of its heading is left out where the two sit together (phones) */
-      if (o.fig) { var fg = mk('div', 'wyf-fg' + (o.fig.trim().toLowerCase() === first.toLowerCase() ? ' is-dup' : ''), b); fg.setAttribute('aria-hidden', 'true'); fgs = mk('span', '', fg); fgs.textContent = o.fig; }
-      var inn = mk('div', 'wyf-in', b), t = o.title, ln, fd = [];
-      if (t.tagName === 'A') { var hp = mk('p', 'wyf-t', inn); hp.appendChild(t); ln = lines(t, two(t.textContent)); }
-      else { t.className = 'wyf-t'; inn.appendChild(t); ln = lines(t, two(t.textContent)); }
-      if (o.sub) { var sb = mk('p', 'wyf-sub', inn); sb.textContent = o.sub; fd.push(sb); }
-      o.p.className = 'wyf-p'; inn.appendChild(o.p); fd.push(o.p);
-      B.push({ el: b, inn: inn, ln: ln, fd: fd, fg: fgs });
-    });
-    $$('.wy-ch,.wy-rows,.wy-route', stage).forEach(function (e) { if (e.parentNode) e.parentNode.removeChild(e); });
-    var N = B.length, ticks = mk('div', 'wyf-ticks', stage), fills = []; ticks.setAttribute('aria-hidden', 'true');
-    for (var q = 1; q < N; q++) fills.push(mk('b', '', mk('i', '', ticks)));
-
-    /* the stops, tied to the scroll: stop k owns the stretch from k to k+1 */
-    B.forEach(function (o) { g.set(o.ln, { yPercent: 112 }); g.set(o.fd, { opacity: 0, y: 26 }); if (o.fg) g.set(o.fg, { yPercent: 112 }); });
-    B[0].el.classList.add('is-on');
-    var cur = 0, tl = g.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: pin, start: 'top top', end: 'bottom bottom', scrub: .5,
-      onUpdate: function (self) {
-        var k = clamp(Math.floor(self.progress * N + .06), 0, N - 1); if (k === cur) return;
-        B[cur].el.classList.remove('is-on'); B[k].el.classList.add('is-on');
-        if (timed) swap(k, cur);
-        cur = k;
-      } } });
-    /* phones: the words of a stop change by themselves, quickly, as the scroll reaches the stop. Tied to the scroll,
-       the page could come to rest while a heading was half way out of its mask and nothing else was on the screen;
-       this way wherever the page rests there is a whole message to read. The film still moves only with the scroll */
-    var timed = phone;
-    var swap = function (k, from) {
-      var o = B[k], po = B[from], up = k > from;
-      g.to(po.inn, { opacity: 0, scale: 1.05, y: up ? -24 : 24, duration: .22, ease: 'power2.in', overwrite: true });
-      if (po.fg) g.to(po.fg, { yPercent: up ? -112 : 112, duration: .22, ease: 'power2.in', overwrite: true });
-      g.set(o.inn, { opacity: 1, scale: 1, y: 0, overwrite: true });
-      g.fromTo(o.ln, { yPercent: 112 }, { yPercent: 0, duration: .7, ease: 'power3.out', stagger: .07, delay: .16, overwrite: true });
-      g.fromTo(o.fd, { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: .6, ease: 'power2.out', stagger: .06, delay: .28, overwrite: true });
-      if (o.fg) g.fromTo(o.fg, { yPercent: 112 }, { yPercent: 0, duration: .7, ease: 'power3.out', delay: .16, overwrite: true });
-    };
-    B.forEach(function (o, k) {
-      if (k > 0) {
-        var a = k - .04;
-        if (!timed) {
-          tl.to(o.ln, { yPercent: 0, duration: .27, ease: 'power3.out', stagger: .05 }, a);
-          tl.to(o.fd, { opacity: 1, y: 0, duration: .24, ease: 'power2.out', stagger: .045 }, a + .09);
-          if (o.fg) tl.to(o.fg, { yPercent: 0, duration: .27, ease: 'power3.out' }, a + .02);
-        }
-        tl.fromTo(fills[k - 1], { scaleX: 0 }, { scaleX: 1, duration: 1, ease: 'none' }, k);
-      }
-      if (k < N - 1 && !timed) {
-        tl.to(o.inn, { opacity: 0, scale: phone ? 1.05 : 1.13, y: -24, duration: .17, ease: 'power2.in' }, k + .79);
-        if (o.fg) tl.to(o.fg, { yPercent: -112, duration: .17, ease: 'power2.in' }, k + .79);
-      }
-    });
-    tl.set({}, {}, N);
-
-    /* the opening lines rise as the film arrives */
-    ST.create({ trigger: pin, start: 'top 52%', once: true, onEnter: function () {
-      g.to(B[0].ln, { yPercent: 0, duration: 1.15, ease: 'power4.out', stagger: .1 });
-      g.to(B[0].fd, { opacity: 1, y: 0, duration: .95, ease: 'power3.out', stagger: .1, delay: .18 });
-    } });
-
-    /* the camera: a slow push in for the whole length, and the film sits a little deeper than its frame while the scene rises */
-    g.fromTo(cam, { scale: phone ? 1.07 : 1.08 }, { scale: phone ? 1.16 : 1.2, ease: 'none', scrollTrigger: { trigger: pin, start: 'top bottom', end: 'bottom bottom', scrub: true } });
-    g.fromTo(cam, { yPercent: -3.4 }, { yPercent: 0, ease: 'none', immediateRender: false, scrollTrigger: { trigger: pin, start: 'top bottom', end: 'top top', scrub: true } });
-    if (tallScreen) g.fromTo(pan, { x: 0 }, { x: function () { return -Math.max(0, pan.offsetWidth - stage.offsetWidth); }, ease: 'sine.inOut',
-      scrollTrigger: { trigger: pin, start: 'top top', end: 'bottom bottom', scrub: .6, invalidateOnRefresh: true } });
-
-    /* the film follows the scroll. One seek at a time: the next is asked for only when the last has landed */
-    var conn = navigator.connection || {}, vt = { t: 0 }, dur = 0, ready = false, loaded = false;
-    var seek = function () {
-      if (!ready || v.seeking) return;
-      var want = vt.t * (dur - .1);
-      if (Math.abs(v.currentTime - want) > .021) { try { v.currentTime = want; } catch (e) {} }
-    };
-    var shown = function () { if (ready && v.readyState >= 2) v.classList.add('is-ready'); };
-    v.addEventListener('seeked', function () { shown(); seek(); });
-    v.addEventListener('loadeddata', shown);
-    v.addEventListener('loadedmetadata', function () {
-      dur = v.duration || 0; if (!(dur > 1)) return;
-      ready = true;
-      /* phones only decode a film once it has been started: start it and stop it straight away */
-      var p; try { p = v.play(); } catch (e) {}
-      if (p && p.then) p.then(function () { v.pause(); seek(); }, function () { seek(); }); else { v.pause(); seek(); }
-    });
-    /* a slow line gets the lighter cut; only "save data" or a 2g line keeps the still picture, which still pushes in and travels */
-    var slowNet = /(^|-)3g$/.test(conn.effectiveType || '') || (conn.downlink > 0 && conn.downlink < 4);
-    var load = function () {
-      if (loaded || conn.saveData || /(^|-)2g$/.test(conn.effectiveType || '')) return;
-      loaded = true;
-      var url = 'uploads/video/' + (tallScreen ? 'why-m' : slowNet ? 'why-lo' : 'why-hi') + '.mp4';
-      var start = function (src) { v.preload = 'auto'; v.src = src; v.load(); };
-      /* the whole film is fetched first and handed to the player from memory: scroll can then jump to any
-         moment of it at once, on any host (a film streamed straight from the host can only be jumped around in
-         when the host answers part-requests, and the test host does not) */
-      if (window.fetch && window.URL && URL.createObjectURL) {
-        fetch(url).then(function (res) { if (!res.ok) throw 0; return res.blob(); })
-          .then(function (bl) { start(URL.createObjectURL(bl.type ? bl : new Blob([bl], { type: 'video/mp4' }))); })
-          .catch(function () { start(url); });
-      } else start(url);
-    };
-    ST.create({ trigger: pin, start: 'top 280%', once: true, onEnter: load });
-    g.to(vt, { t: 1, ease: 'none', onUpdate: seek, scrollTrigger: { trigger: pin, start: 'top 80%', end: 'bottom bottom', scrub: .6 } });
-
-    /* the link inside a stop that is not on screen: go to its stop when the keyboard reaches it */
-    B.forEach(function (o, k) {
-      $$('a', o.inn).forEach(function (a) {
-        a.addEventListener('focus', function () {
-          var st = tl.scrollTrigger; if (!st || cur === k) return;
-          var y = Math.round(st.start + (st.end - st.start) * ((k + .5) / N));
-          if (T.lenis) T.lenis.scrollTo(y, { immediate: true }); else window.scrollTo(0, y);
-        });
-      });
-    });
+    var lf = $('#life'), lst = lf && $('.lf-stage', lf), prev = r.previousElementSibling;
+    if (lst && lf.classList.contains('is-js') && prev && (prev === lf || (prev.classList.contains('lfj') && prev.contains(lf)))) {
+      /* the sheet's top edge starts at the foot of the scene's stage and reaches its top as the wait ends */
+      var rise = function () { r.style.setProperty('--wrise', (lst.offsetHeight || window.innerHeight) + 'px'); };
+      rise(); r.classList.add('wl-rise'); ST.addEventListener('refreshInit', rise);
+    }
+    var head = $('.wl-head', r), rows = $$('.wl-row', r), all = (head ? [head] : []).concat(rows);
+    if (!all.length) return;
+    r.classList.add('is-js');
+    if (!('IntersectionObserver' in window)) { all.forEach(function (e) { e.classList.add('is-in'); }); return; }
+    var show = function (es, io) { es.forEach(function (e) { if (e.isIntersecting && e.intersectionRatio >= io.thresholds[0] - .02) { e.target.classList.add('is-in'); io.unobserve(e.target); } }); };
+    /* the heading as soon as its first line is on the screen; a row once most of it is there, so the
+       number is seen to come up from behind the line under it (on a phone the number stands above the words: sooner) */
+    if (head) new IntersectionObserver(show, { rootMargin: '0px 0px -8% 0px', threshold: .3 }).observe(head);
+    var rio = new IntersectionObserver(show, { threshold: mq('(max-width: 860px)') ? .45 : .72 });
+    rows.forEach(function (e) { rio.observe(e); });
   }
 
-  /* ── 8b · sample: from "why Truvia" into the question. The question no longer slides up over the film as a
-     separate sheet. The film stays on its last screen for the same length of scroll: the last reason passes the
-     camera like the ones before it, and the camera lifts off the city, up past the tower into the evening sky,
-     until the sky is all there is. The sky deepens into the brand blue, and the question, already in place under
-     the menu, comes up out of that blue. Both sections are otherwise unchanged ── */
+  /* ── 8b · from "why Truvia" into the question. The sheet above scrolls away as any page does and the question
+     follows it up: no zoom, nothing held before it. This only gives the question the box the next join is built on
+     (.akj > .akj-i): the question comes to rest under the menu and waits there while the camera goes through its
+     window into the answers. The layer under it is the question's own blue, so the strip behind the menu and the
+     room under a short question are that blue as well ── */
   function askJoin() {
     var wy = $('#why'), ak = $('#ask'); if (!wy || !ak || !on) return;
-    var whold = wy.parentNode, hold = ak.parentNode, wbox = whold.parentNode ? whold.parentNode.parentNode : null;
-    if (!whold.classList.contains('jn') || !hold.classList.contains('jn') || !wbox || !wbox.classList || !wbox.classList.contains('wyj') || wbox.nextElementSibling !== hold) return;
-    var stage = $('.wy-stage', wy), pan = $('.wyf-pan', wy), beats = $('.wyf-beats', wy), ticks = $('.wyf-ticks', wy);
-    if (!stage || !pan || !beats || !beats.lastElementChild || !wy.classList.contains('wyf')) return;
-    var last = beats.lastElementChild, inn = $('.wyf-in', last), fig = $('.wyf-fg', last), phone = mq('(max-width: 860px)');
+    var hold = ak.parentNode;
+    if (!hold.classList.contains('jn') || hold.previousElementSibling !== wy) return;
     var box = document.createElement('div'); box.className = 'akj'; box.style.zIndex = hold.style.zIndex || '';
     var win = document.createElement('div'); win.className = 'akj-i';
     var veil = document.createElement('i'); veil.className = 'akj-f'; veil.setAttribute('aria-hidden', 'true');
-    var under = document.createElement('i'); under.className = 'akj-u'; under.setAttribute('aria-hidden', 'true');
-    hold.parentNode.insertBefore(box, hold); box.appendChild(under); box.appendChild(veil); box.appendChild(win); win.appendChild(hold);
-    whold.classList.add('akj-out');
-    /* the picture and the film are scaled, not the strip that carries them: that strip also travels sideways on a
-       tall screen, and a scale put on it would multiply that travel */
-    var zt = $$('img, video', pan); if (!zt.length) return;
-    var placed = false, lead = 0;
+    hold.parentNode.insertBefore(box, hold); box.appendChild(veil); box.appendChild(win); win.appendChild(hold);
     var vars = function () {
-      var n = parseFloat(getComputedStyle(whold).getPropertyValue('--jn-nav')), wjc = parseFloat(getComputedStyle(whold, '::after').height), jc = parseFloat(getComputedStyle(hold, '::after').height);
-      n = isFinite(n) ? n : NAV; wjc = isFinite(wjc) && wjc > 0 ? wjc : Math.max(1, (stage.offsetHeight || window.innerHeight) - n);
-      lead = wjc;
-      box.style.setProperty('--anav', n + 'px');                 // where the question rests: under the menu
-      box.style.setProperty('--lead6', wjc + 'px');              // the screen of scroll the film waits on its last stop
-      box.style.setProperty('--aup', (2 * wjc + n) + 'px');      // how far above its own place the question is put, to be there when the wait begins
+      var n = parseFloat(getComputedStyle(hold).getPropertyValue('--jn-nav')), jc = parseFloat(getComputedStyle(hold, '::after').height);
+      box.style.setProperty('--anav', (isFinite(n) ? n : NAV) + 'px');   // where the question rests: under the menu
+      box.style.setProperty('--lead6', '0px');                           // nothing is waited for before the question
       box.style.setProperty('--ajc', (isFinite(jc) ? jc : 0) + 'px');
-      box.style.setProperty('--aqh', ak.offsetHeight + 'px');    // the height of the question: the blue under it is laid to the same measure
-      placed = false;
+      box.style.setProperty('--aqh', ak.offsetHeight + 'px');            // the height of the question: the blue under it is laid to the same measure
     };
     vars(); ST.addEventListener('refreshInit', vars);
     if (window.ResizeObserver) new ResizeObserver(function () { box.style.setProperty('--aqh', ak.offsetHeight + 'px'); }).observe(ak);
-    /* the point of sky the camera rises into, as a place on the film itself */
-    var S = phone ? 4.4 : 5;
-    var place = function () {
-      zt.forEach(function (el) { el.style.scale = ''; });
-      var sr = stage.getBoundingClientRect(), pr = pan.getBoundingClientRect(); if (!pr.width || !pr.height) return;
-      var px = sr.left + sr.width * (phone ? .5 : .6), py = sr.top + sr.height * (phone ? .07 : .1);
-      var o = ((px - pr.left) / pr.width * pan.offsetWidth).toFixed(1) + 'px ' + ((py - pr.top) / pr.height * pan.offsetHeight).toFixed(1) + 'px';
-      zt.forEach(function (el) { el.style.transformOrigin = o; });
-    };
-    var outs = [ticks, inn, fig].filter(Boolean), clean = true, st = -1, fv = 1, zs = 1, vo = 0, range = [0, 0];
-    var c01 = function (v) { return v < 0 ? 0 : v > 1 ? 1 : v; };
-    g.set(win, { autoAlpha: 0 });
-    var draw = function () {
-      var p = tl.progress();
-      if (p < .001) {
-        if (!clean) {   // back on the last reason: everything this lift set is taken off again
-          clean = true; placed = false; fv = zs = 1; g.set(outs, { clearProps: 'opacity,visibility,transform' });
-          zt.forEach(function (el) { el.style.scale = ''; el.style.transformOrigin = ''; }); ak.style.scale = '';
-        }
-      } else {
-        clean = false;
-        if (!placed) { place(); placed = true; fv = -1; }
-        /* the city falls away at an even pace: each stretch of scroll multiplies the film's size by the same amount */
-        var t = c01((p - .04) / .62), v = t <= 0 ? 1 : Math.round(Math.pow(S, Math.pow(t, 1.3)) * 1000) / 1000;
-        if (v !== fv) { fv = v; zt.forEach(function (el) { el.style.scale = v === 1 ? '' : v; }); }
-        var a = c01((p - .6) / .4), z = Math.round((1 + .06 * Math.pow(1 - a, 3)) * 10000) / 10000;   // the question settles back as it arrives: the end of the same lift
-        if (z !== zs) { zs = z; ak.style.scale = z === 1 ? '' : z; }
-      }
-      /* the sky takes on the blue of the page as it fills the screen */
-      var k = p < .001 ? 0 : c01((p - .36) / .26), f = Math.round(k * k * (3 - 2 * k) * 50) / 50;
-      if (f !== vo) { vo = f; veil.style.opacity = f; }
-      var s = p > .97 ? 2 : 0;
-      if (s !== st) { st = s; whold.classList.toggle('akj-gone', s > 1); }   // the blue covers everything: the film under it is put away
-    };
-    var tl = g.timeline({ defaults: { ease: 'none' }, onUpdate: draw, scrollTrigger: {
-      trigger: box, start: 'top top', end: function () { return '+=' + Math.max(1, lead); },
-      scrub: .35, invalidateOnRefresh: true, onRefresh: function (self) { range = [self.start, self.end]; }
-    } });
-    ST.addEventListener('refresh', function () { placed = false; draw(); });   // measured again once the page lies as it really does
-    var jt = function (el, from, to, at, dur, ease) { if (!el) return; to.duration = dur; to.ease = ease || 'none'; to.immediateRender = false; tl.fromTo(el, from, to, at); };
-    jt(ticks, { autoAlpha: 1 }, { autoAlpha: 0 }, .01, .1);
-    jt(inn, { opacity: 1, scale: 1, y: 0 }, { opacity: 0, scale: phone ? 1.05 : 1.13, y: -24 }, .02, .17, 'power2.in');   // the last reason leaves as the others did
-    jt(fig, { autoAlpha: 1, y: 0 }, { autoAlpha: 0, y: -28 }, .02, .15, 'power2.in');
-    jt(win, { autoAlpha: 0 }, { autoAlpha: 1 }, .6, .3, 'power1.inOut');     // the question comes only once the blue has filled the screen
-    tl.to({}, { duration: 1 }, 0);
-    range = [tl.scrollTrigger.start, tl.scrollTrigger.end];
   }
 
   /* ── 9 · the question: the plane swings on its thread and wipes one line into the other ── */
@@ -2210,10 +1845,10 @@
   }
 
   /* ── phones: the round WhatsApp button steps aside while a control (a question's row, a button, a link, a field)
-     or a review card lies under it, and comes back when the way is clear ── */
+     a review card or a reason's words in "why choose Truvia" lies under it, and comes back when the way is clear ── */
   function waClear() {
     var wa = document.getElementById('wa-btn'); if (!wa || !touchy || !document.elementsFromPoint) return;
-    var SEL = 'summary, button, a[href], input, select, textarea, label, [role="button"], .rv-c, .rk-end p';
+    var SEL = 'summary, button, a[href], input, select, textarea, label, [role="button"], .rv-c, .rk-end p, .wl-tx, .wl-head p';
     var PTS = [[.5, .5], [.14, .14], [.86, .14], [.14, .86], [.86, .86]], shy = false, last = 0, tm = 0;
     var check = function () {
       last = performance.now();
@@ -2235,7 +1870,7 @@
     document.addEventListener('toggle', function () { setTimeout(check, 60); }, true);
   }
 
-  var run = [proof, pathways, pathwaysMore, railJoin, howJoin, how, revJoin, reviews, lifeJoin, life, whyJoin, why, askJoin, ask, faqJoin, faq, ctJoin, contact, foot3, layers, waClear];
+  var run = [proof, pathways, pathwaysMore, railJoin, howJoin, how, revJoin, reviews, lifeJoin, life, why, askJoin, ask, faqJoin, faq, ctJoin, contact, foot3, layers, waClear];
   run.forEach(function (f) { try { f(); } catch (e) { if (window.console) console.error(e); } });
   if (on) window.addEventListener('load', function () { ST.sort(); ST.refresh(); });
 })();

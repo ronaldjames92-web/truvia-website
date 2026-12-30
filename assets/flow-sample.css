@@ -230,44 +230,22 @@ html.jn-measure .lfj>.lfj-i{position:relative;top:auto;transform:none;}
   .jn.rvj,.lfj{--rpt:20px;}
 }
 
-/* ── 1g · the join into "why Truvia": the camera goes into the gold words "Australia awaits", not a scroll away
-   (the script wraps the holder of "why Truvia" in .wyj > .wyj-i). The Sydney scene already waits one screen on its
-   closing line (--lead5); the film of "why Truvia" lies in place over it for that screen, unseen, and comes up
-   out of the gold. --wup is how far the scene's foot lies below the top of the screen when that wait begins ── */
-.wyj{position:relative;pointer-events:none;margin-top:calc(-1*var(--wup,200vh));margin-bottom:calc(-1*var(--wjc,0px));}
-.wyj .wy{pointer-events:auto;}
-.wyj::after{content:"";display:block;height:var(--lead5,100vh);pointer-events:none;}
-.wyj>.wyj-i{position:sticky;top:0;}
-/* the holder's own pull on the next section is given by .wyj, so it is not lost between the film and the room it is held in */
-.wyj>.wyj-i>.jn{margin-bottom:0;}
-/* the gold the letter becomes, to every edge of the screen (taller than the screen, as the blue layer above) */
-.wyj>.wyj-f{display:block;position:sticky;top:0;height:calc(100vh + 160px);margin-bottom:calc(-100vh - 160px);opacity:0;pointer-events:none;background-color:var(--tv-gold-l);}
-@supports(height:100lvh){.wyj>.wyj-f{height:calc(100lvh + 160px);margin-bottom:calc(-100lvh - 160px);}}
-.wyj.wyj-done>.wyj-f{visibility:hidden;}
-/* the giant words stay inside the scene: they must not make the page any longer while they pass the camera */
-.lfj>.lfj-i.wyj-c{overflow:clip;}
-.lfj>.lfj-i.wyj-gone,.lfj>.lfj-i.wyj-gone .lf-phs li{visibility:hidden !important;}
-html.jn-measure .wyj{padding-top:var(--lead5,100vh);}
-html.jn-measure .wyj::after{height:0;}
-html.jn-measure .wyj>.wyj-i{position:relative;top:auto;}
+/* ── 1g · "why choose Truvia" is a plain sheet: it rises over the Sydney scene while that scene waits on its closing
+   line (scenes.css: .wl-rise) and then scrolls as any page does. There is no zoom into it and none out of it ── */
 
-/* ── 1h · the join into the question: the camera lifts off the city into the evening sky, not a sheet sliding up
-   (the script wraps the holder of the question in .akj > .akj-i). The film waits one screen on its last reason
-   (--lead6); the question lies in place under the menu for that screen, unseen, and comes up out of the blue the
-   sky becomes. --aup is how far above its own place the question is put, to be there when the wait begins ── */
-.jn.akj-out{--jn-b:0px;}                                   /* the film holds for the whole lift, on phones too */
-.jn.akj-out>.jn-s>.jn-dim{opacity:0 !important;}           /* nothing slides over the film now, so it is not darkened */
-.jn.akj-gone .wyf-film{visibility:hidden;}
-.akj{position:relative;pointer-events:none;margin-top:calc(-1*var(--aup,200vh));margin-bottom:calc(-1*var(--ajc,0px));}
+/* ── 1h · the question follows that sheet up by plain scroll (the script puts the holder of the question in
+   .akj > .akj-i, the box the next join is built on). It comes to rest under the menu and waits there while the
+   camera goes through its window into the answers. --lead6 is the wait before the question: none now ── */
+.akj{position:relative;pointer-events:none;margin-bottom:calc(-1*var(--ajc,0px));}
 .akj .qw{pointer-events:auto;}
-.akj::after{content:"";display:block;height:var(--lead6,100vh);pointer-events:none;}
-/* the question, held under the menu; it settles back a touch as it arrives, and that must not widen the page */
+.akj::after{content:"";display:block;height:var(--lead6,0px);pointer-events:none;}
+/* the question, held under the menu; what the next join does to it must not widen the page */
 .akj>.akj-i{position:sticky;top:var(--anav,68px);margin-top:var(--anav,68px);overflow:clip;}
 .akj>.akj-i>.jn{margin-bottom:0;}
-/* the blue the sky becomes: the same graded blue as the question itself, laid exactly where the question lies
-   (--aqh is its height), so no edge shows when the question arrives on it. Above and below, the same blue is
-   mirrored, so it carries on without a step to every edge of the screen */
-.akj>.akj-f{display:block;position:sticky;top:0;height:calc(100vh + 160px);margin-bottom:calc(-100vh - 160px);opacity:0;pointer-events:none;overflow:hidden;
+/* the blue under the question: the same graded blue as the question itself, laid exactly where the question lies
+   (--aqh is its height), so no edge shows between the two. Above and below, the same blue is mirrored, so it
+   carries on without a step: behind the menu while the question rests, and under a question shorter than the screen */
+.akj>.akj-f{display:block;position:sticky;top:0;height:calc(100vh + 160px);margin-bottom:calc(-100vh - 160px);pointer-events:none;overflow:hidden;
   background-color:var(--tv-blue);background-image:var(--tv-mid);background-repeat:repeat,no-repeat,no-repeat;
   background-size:240px 240px,100% var(--aqh,100vh),100% var(--aqh,100vh);background-position:0 var(--anav,68px);}
 .akj>.akj-f::before,.akj>.akj-f::after{content:"";position:absolute;left:0;right:0;height:var(--aqh,100vh);transform:scaleY(-1);
@@ -275,11 +253,7 @@ html.jn-measure .wyj>.wyj-i{position:relative;top:auto;}
 .akj>.akj-f::before{top:calc(var(--anav,68px) - var(--aqh,100vh));}
 .akj>.akj-f::after{top:calc(var(--anav,68px) + var(--aqh,100vh));}
 @supports(height:100lvh){.akj>.akj-f{height:calc(100lvh + 160px);margin-bottom:calc(-100lvh - 160px);}}
-/* phones: once the browser's bar shrinks the screen is taller than the film. The band under the film keeps the
-   film's own dark ground while it waits, as it has for the whole scene, instead of showing the page behind */
-.akj>.akj-u{display:block;position:sticky;top:100vh;height:160px;margin-bottom:-160px;pointer-events:none;background:#081426;}
-@supports(height:100lvh){.akj>.akj-u{top:calc(100svh - 2px);height:calc(100lvh - 100svh + 162px);margin-bottom:calc(100svh - 100lvh - 162px);}}
-html.jn-measure .akj{padding-top:var(--lead6,100vh);}
+html.jn-measure .akj{padding-top:var(--lead6,0px);}
 html.jn-measure .akj::after{height:0;}
 html.jn-measure .akj>.akj-i{position:relative;top:auto;}
 
@@ -288,7 +262,7 @@ html.jn-measure .akj>.akj-i{position:relative;top:auto;}
    of that window, laid exactly over it, grows from the middle of the screen: its picture pales into the paper of
    the page and the paper passes every edge. The answers lie in place at the top of the screen, unseen, and come
    up out of that paper; from there they scroll as they always did ── */
-.akj.fqj-out::after{height:calc(var(--lead6,100vh) + var(--lead7,100vh));}   /* the question holds for this move too */
+.akj.fqj-out::after{height:calc(var(--lead6,0px) + var(--lead7,100vh));}   /* the question holds for this move too */
 html.jn-measure .akj.fqj-out::after{height:var(--lead7,100vh);}
 .jn.fqj-out>.jn-s>.jn-dim{opacity:0 !important;}            /* nothing slides over the question now, so it is not darkened */
 .akj.fqj-gone{visibility:hidden;}
@@ -387,15 +361,6 @@ html.jn-measure .ctj>.ctj-i{position:relative;top:auto;}
   /* the professions heading starts below the floating header, which used to lie over its first line. The row of
      objects gives up the same room, so the section is still one screen */
   .rk{--gh:clamp(236px,calc((100vh - 447px)/1.02),390px);--gh:clamp(236px,calc((100lvh - 447px)/1.02),390px);padding-top:calc(var(--tnh,68px) + 12px);padding-bottom:22px;}
-}
-@media(max-width:860px){
-  /* the reasons end above the round WhatsApp button, not under it */
-  .wyf-b{padding-bottom:calc(98px + env(safe-area-inset-bottom,0px));}
-}
-@media(max-width:860px){
-  /* "Why choose Truvia" is 4.7 screens on phones, not 5.2: the visa screens gained half a screen of holds, and the
-     page is not to grow. The words of a stop now change by themselves (scenes script), so a stop needs less scroll */
-  .wy.wyf .wy-pin{height:calc(var(--sh)*4.7);}
 }
 @media(max-width:860px) and (orientation:landscape){
   /* a phone on its side: the stage is the height of the screen (not the 560px floor of an upright phone), so the

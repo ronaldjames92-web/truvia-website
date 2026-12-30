@@ -570,98 +570,72 @@
   .sc.lf.is-js img.lf-near{width:44vw;right:-21%;top:7%;}
 }
 
-/* ───────── 8 · Why Truvia and MARA: one held screen, five beats, a gold route along the foot ───────── */
-.wy{position:relative;z-index:5;background:#fff;border-radius:34px 34px 0 0;padding-top:clamp(56px,7vw,110px);padding-bottom:clamp(56px,7vw,110px);}
-.lf.is-js + .wy,.lf.is-js + .jn{margin-top:-100vh;margin-top:calc(-100svh + 68px);}
-/* the still page (no script, or reduced motion): the same words as a plain list, every photograph in its row */
-.wy-stage{max-width:1360px;margin:0 auto;padding:0 clamp(24px,4vw,56px);}
-.wy-h{font-size:clamp(36px,3.7vw,58px);}
-.wy-k{color:var(--tv-blue);margin-bottom:16px !important;}
-.wy-lead{font-size:17px;line-height:1.65;color:#3a4a5f;max-width:30em;}
-.wy-mara .wy-tx{margin-top:22px;}
-.wy-mara a{display:inline-block;margin-top:22px;font-family:var(--tv-display);font-size:clamp(24px,2.2vw,32px);line-height:1.05;text-transform:uppercase;color:var(--tv-navy) !important;border-bottom:2px solid var(--tv-gold);padding-bottom:3px;}
-.wy-mara a + p{margin-top:14px !important;font-size:14.5px;line-height:1.65;color:#3a4a5f;max-width:34em;}
-.wy-seal{margin-top:24px;padding:clamp(22px,3vw,40px);border-radius:14px;background:var(--tv-navy);color:#fff;}
-.wy-seal b{display:block;font-family:var(--tv-display);font-weight:400;text-transform:uppercase;font-size:clamp(28px,3.6vw,54px);line-height:.98;max-width:11em;}
-.wy-fig,.wy-route{display:none;}
-.wy-rows{margin-top:clamp(30px,4vw,56px) !important;}
-.wy-rows li{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(20px,4vw,64px);align-items:center;padding:clamp(22px,2.6vw,36px) 0;border-top:1.5px solid rgba(10,26,48,.16);}
-.wy-tx i{display:block;font-style:normal;font-family:var(--tv-display);font-size:clamp(22px,2vw,28px);line-height:1;color:var(--tv-gold);}
-.wy-tx h3{margin-top:10px !important;font-family:var(--tv-display);font-weight:400;text-transform:uppercase;font-size:clamp(28px,3.2vw,50px);line-height:1;}
-.wy-tx h3 + p{margin-top:12px !important;font-size:15.5px;line-height:1.65;color:#3a4a5f;max-width:36em;}
-.wy-rows .wy-pic{border-radius:10px;overflow:hidden;background:#0d2038;aspect-ratio:21/9;}
-.sc .wy-pic img{display:block;width:100%;height:100% !important;max-width:none !important;object-fit:cover;}
-@media(max-width:860px){
-  .wy{border-radius:24px 24px 0 0;}
-  .wy-stage{padding:0;}
-  .wy-rows li{grid-template-columns:1fr;}
+/* ───────── 8 · Why choose Truvia: a paper sheet, one giant heading, five numbered rows ─────────
+   Plain paper, no pictures. The sheet has large rounded top corners and rises over the scene above: the script sets
+   .wl-rise and --wrise, the screen of scroll the Sydney scene waits on its closing line. From there the section
+   scrolls as any page does. The heading and each row show themselves once as they enter (.is-js, .is-in): a row's
+   number comes up from behind the line under it, then its words fade in. Only transform and opacity move.
+   Without the script, or with reduced motion, everything is simply there and the corners stand on navy. */
+.wl{position:relative;z-index:5;padding:0 !important;background:var(--tv-navy);--wr:clamp(36px,4.4vw,64px);--wln:rgba(10,26,48,.2);}
+.wl.wl-rise{background:none;margin-top:calc(-1*var(--wrise,0px));}
+.wl-sheet{background:var(--tv-paper);border-radius:var(--wr) var(--wr) 0 0;padding:clamp(68px,7.6vw,118px) 0 clamp(60px,6.4vw,100px);scroll-margin-top:var(--navh,68px);}
+.wl-in{max-width:1360px;margin:0 auto;padding:0 clamp(24px,4vw,56px);}
+.wl-head{text-align:center;}
+.wl-big{margin:0 !important;font-family:var(--tv-display);font-weight:400;text-transform:uppercase;font-size:clamp(64px,12vw,164px);line-height:.92;letter-spacing:.004em;color:var(--tv-navy);}
+/* each half of the heading in its own window, so it can rise into view */
+.wl-m{display:inline-block;vertical-align:top;overflow:hidden;padding:.08em .03em .03em;margin:-.08em -.03em -.03em;}
+.wl-m>span{display:block;}
+.wl-sub{margin:clamp(18px,2vw,30px) 0 0 !important;font-family:var(--tv-display);font-weight:400;text-transform:uppercase;font-size:clamp(22px,2.3vw,34px);line-height:1.06;letter-spacing:.012em;color:var(--tv-blue);}
+.wl-lead{max-width:35em;margin:clamp(12px,1.2vw,18px) auto 0 !important;font-size:clamp(15.5px,1.2vw,17.5px);line-height:1.65;color:#3a4a5f;}
+.wl-rows{list-style:none;margin:clamp(44px,5vw,78px) 0 0 !important;padding:0 !important;}
+.wl-row{display:grid;grid-template-columns:minmax(0,33%) minmax(0,1fr);column-gap:clamp(20px,3vw,48px);align-items:center;margin:0;border-top:1px solid var(--wln);}
+.wl-row:last-child{border-bottom:1px solid var(--wln);}
+/* the number's window is the whole height of its row, so the line under the row is the edge it comes from */
+.wl-n{align-self:stretch;display:flex;align-items:center;overflow:hidden;padding:clamp(24px,2.7vw,42px) 0;font-family:var(--tv-display);font-weight:400;font-size:clamp(84px,9.8vw,148px);line-height:.88;letter-spacing:.004em;color:var(--tv-navy);}
+.wl-n>span{display:block;transition:color .35s ease;}
+.wl-tx{max-width:41em;padding:clamp(24px,2.7vw,42px) 0;transition:transform .45s var(--tv-ease);}
+.wl-tx h3{margin:0 !important;font-family:var(--tv-display);font-weight:400;text-transform:uppercase;font-size:clamp(25px,2.5vw,38px);line-height:1.05;letter-spacing:.008em;color:var(--tv-navy);}
+.wl-tx h3 a{color:inherit !important;text-decoration:none;border-bottom:2px solid var(--tv-gold);padding-bottom:2px;}
+.wl-ar{display:inline-block;margin-left:.16em;font-family:var(--tv-body);font-weight:500;font-size:.62em;line-height:1;vertical-align:.16em;color:var(--tv-gold);transition:transform .35s var(--tv-ease);}
+.wl-tx p{margin:12px 0 0 !important;font-size:clamp(15px,1.14vw,17px);line-height:1.66;color:#3a4a5f;}
+.wl-tx p.wl-tag{margin-top:18px !important;font-size:12.5px;font-weight:600;line-height:1.4;letter-spacing:.14em;text-transform:uppercase;color:var(--tv-blue);}
+@media(hover:hover) and (pointer:fine){
+  .wl-row:hover .wl-n>span{color:var(--tv-gold);}
+  .wl-row:hover .wl-tx{transform:translateX(8px);}
+  .wl-tx h3 a:hover{border-bottom-color:var(--tv-navy);}
+  .wl-tx h3 a:hover .wl-ar{transform:translate(2px,-2px);}
 }
-
-/* the moving page */
-.wy.is-js{padding:0;--nv:var(--tnh,68px);--sh:calc(100vh - var(--nv) - var(--jn-b,0px));}
-@supports(height:100svh){.wy.is-js{--sh:calc(100svh - var(--nv) - var(--jn-b,0px));}}
-.wy.is-js .wy-pin{height:calc(var(--sh)*3.9);}
-.wy.is-js .wy-stage{position:sticky;top:var(--nv);height:var(--sh);max-width:none;margin:0;overflow:hidden;
-  --rb:clamp(92px,17vh,158px);--fs:min(15.5vw,31vh);--fx:clamp(14px,2vw,34px);--r:22px;
-  display:grid;grid-template-columns:minmax(0,39fr) minmax(0,61fr);grid-template-rows:auto minmax(0,1fr) var(--rb);column-gap:clamp(28px,4.6vw,84px);
-  padding:clamp(20px,4.4vh,50px) clamp(28px,5.1vw,88px) 0;}
-.wy.is-js .wy-head{grid-column:1;grid-row:1;padding-bottom:clamp(14px,2.6vh,28px);border-bottom:2px solid var(--tv-navy);}
-.wy.is-js .wy-k{margin-bottom:clamp(8px,1.6vh,16px) !important;}
-.wy.is-js .wy-h{font-size:clamp(28px,min(3.5vw,6.2vh),58px);}
-.wy.is-js .wy-ch,.wy.is-js .wy-rows{display:contents;}
-.wy.is-js .wy-tx{grid-column:1;grid-row:2;align-self:start;margin-top:clamp(14px,2.8vh,30px);will-change:transform,opacity;}
-.wy.is-js .wy-lead{font-size:clamp(16px,2.6vh,23px);line-height:1.5;color:var(--tv-navy);max-width:24em;}
-.wy.is-js .wy-mara a{margin-top:0;font-size:clamp(24px,min(2.9vw,5vh),46px);}
-.wy.is-js .wy-mara a + p{font-size:clamp(14.5px,2.1vh,18.5px);margin-top:clamp(10px,1.8vh,18px) !important;max-width:29em;}
-.wy.is-js .wy-tx i{font-size:clamp(20px,2.7vh,28px);}
-.wy.is-js .wy-tx h3{font-size:clamp(30px,min(3.7vw,6.6vh),64px);line-height:.98;}
-.wy.is-js .wy-tx h3 + p{font-size:clamp(14.5px,2.1vh,18.5px);max-width:29em;}
-.wy.is-js .wy-pic{grid-column:2;grid-row:1 / 3;position:relative;z-index:2;min-height:0;margin:calc(var(--fs)*.5) 0 clamp(8px,1.8vh,20px);padding:0;aspect-ratio:auto;border-radius:var(--r);overflow:hidden;background:#0d2038;will-change:clip-path;}
-.wy.is-js .wy-pic img{position:absolute;inset:0;}
-.wy.is-js .wy-rows .wy-pic::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,26,48,.8),rgba(10,26,48,.3) 38%,rgba(10,26,48,0) 66%);}
-.wy.is-js .wy-seal{background:var(--tv-navy);}
-.wy.is-js .wy-seal b{position:absolute;left:var(--fx);right:var(--fx);bottom:clamp(18px,4vh,42px);font-size:clamp(26px,min(5.3vw,9.4vh),96px);max-width:9.2em;}
-.wy.is-js .wy-fig{display:block;grid-column:2;grid-row:1 / 3;align-self:start;justify-self:start;position:relative;z-index:1;margin:calc(var(--fs)*.5) 0 0 var(--fx);transform:translateY(-50%);
-  font-family:var(--tv-display);font-size:var(--fs);line-height:1.16;white-space:nowrap;color:var(--tv-navy);overflow:hidden;}
-.wy.is-js .wy-pic .wy-fig{position:absolute;left:var(--fx);top:0;margin:0;z-index:3;color:#fff;}
-.wy.is-js .wy-fig span{display:inline-block;will-change:transform;}
-.wy.is-js .wy-route{display:block;position:absolute;left:0;right:0;bottom:0;height:var(--rb);z-index:4;pointer-events:none;}
-.wy-route svg.wy-ln{position:absolute;inset:0;width:100%;height:100%;overflow:visible;}
-.wy-ln path{fill:none;stroke-linecap:round;}
-.wy-ln .t{stroke:rgba(10,26,48,.2);stroke-width:1.5;stroke-dasharray:2 9;}
-.wy-ln .l{stroke:var(--tv-gold);stroke-width:2.6;}
-.wy-stop{position:absolute;left:0;top:0;width:0;height:0;}
-.wy-stop i{position:absolute;left:-6px;top:-6px;width:12px;height:12px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 2px rgba(10,26,48,.28);transition:background .3s ease,box-shadow .3s ease,transform .45s var(--tv-ease);}
-.wy-stop b{position:absolute;left:0;top:26px;transform:translateX(-50%);font-size:11px;font-weight:600;letter-spacing:.16em;color:rgba(10,26,48,.42);white-space:nowrap;transition:color .3s ease;}
-.wy-stop.up b{top:auto;bottom:26px;}
-.wy-stop.is-on i{background:var(--tv-gold);box-shadow:inset 0 0 0 2px var(--tv-gold);}
-.wy-stop.is-on b{color:var(--tv-navy);}
-.wy-stop.is-now i{transform:scale(1.5);}
-.sc svg.wy-plane{position:absolute;left:0;top:0;width:clamp(34px,3.1vw,50px);height:auto;color:var(--tv-gold);will-change:transform;}
+/* shown once, as they enter */
+.wl.is-js .wl-m>span{transform:translateY(108%);transition:transform .9s var(--tv-ease);}
+.wl.is-js .wl-m + .wl-m>span{transition-delay:.09s;}
+.wl.is-js .wl-sub,.wl.is-js .wl-lead{opacity:0;transition:opacity .7s ease .4s;}
+.wl.is-js .wl-lead{transition-delay:.52s;}
+.wl.is-js .wl-head.is-in .wl-m>span{transform:none;}
+.wl.is-js .wl-head.is-in .wl-sub,.wl.is-js .wl-head.is-in .wl-lead{opacity:1;}
+.wl.is-js .wl-n>span{transform:translateY(142%);transition:transform .6s var(--tv-ease),color .35s ease;}
+.wl.is-js .wl-tx{opacity:0;transition:opacity .5s ease .2s,transform .45s var(--tv-ease);}
+.wl.is-js .wl-row.is-in .wl-n>span{transform:none;}
+.wl.is-js .wl-row.is-in .wl-tx{opacity:1;}
+.wl.is-js .wl-head:not(.is-in) .wl-m>span,.wl.is-js .wl-row:not(.is-in) .wl-n>span{will-change:transform;}
 @media(max-width:860px){
-  /* every size here is a share of the held screen (--sh), so the scene fits a short phone screen as well as a tall one */
-  .wy.is-js{padding:0 !important;}
-  .wy.is-js .wy-stage{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr) var(--rb);padding:clamp(10px,calc(var(--sh)*.028),18px) 22px 0;
-    --rb:clamp(48px,calc(var(--sh)*.11),76px);--fs:min(23vw,calc(var(--sh)*.15));--fx:14px;--r:16px;}
-  .wy.is-js .wy-head{padding-bottom:clamp(8px,calc(var(--sh)*.02),13px);}
-  .wy.is-js .wy-k{font-size:11px;margin-bottom:6px !important;}
-  .wy.is-js .wy-h{font-size:clamp(19px,calc(var(--sh)*.044),28px);}
-  .wy.is-js .wy-pic,.wy.is-js .wy-fig{grid-column:1;grid-row:2;}
-  .wy.is-js .wy-pic{height:clamp(78px,calc(var(--sh)*.38 - 70px),230px);margin:calc(var(--fs)*.5 + 6px) 0 0;}
-  .wy.is-js .wy-fig{margin-top:calc(var(--fs)*.5 + 6px);}
-  .wy.is-js .wy-tx{grid-row:3;margin-top:clamp(8px,calc(var(--sh)*.022),16px);}
-  .wy.is-js .wy-lead{font-size:clamp(14px,calc(var(--sh)*.03),18px);line-height:1.5;}
-  .wy.is-js .wy-mara a{font-size:clamp(19px,calc(var(--sh)*.04),25px);margin-top:0;}
-  .wy.is-js .wy-mara a + p{font-size:clamp(12.5px,calc(var(--sh)*.0245),15px);line-height:1.55;margin-top:8px !important;}
-  .wy.is-js .wy-tx i{font-size:clamp(17px,calc(var(--sh)*.034),21px);}
-  .wy.is-js .wy-tx h3{font-size:clamp(25px,calc(var(--sh)*.055),34px);margin-top:5px !important;}
-  .wy.is-js .wy-tx h3 + p{font-size:clamp(13px,calc(var(--sh)*.0255),15.5px);line-height:1.5;margin-top:7px !important;}
-  .wy.is-js .wy-seal b{font-size:clamp(18px,calc(var(--sh)*.042),27px);bottom:11px;max-width:none;}
-  .wy-stop i{left:-5px;top:-5px;width:10px;height:10px;}
-  .wy-stop b{font-size:9.5px;top:17px;}
-  .wy-stop.up b{top:17px;bottom:auto;}
-  .sc svg.wy-plane{width:30px;}
+  /* phones: the heading on two lines, and in each row the number stands above its words */
+  .wl{--wr:28px;}
+  .wl-sheet{padding:58px 0 60px;}
+  .wl-in{padding:0 22px;}
+  .wl-big{font-size:clamp(52px,17.6vw,104px);line-height:.94;}
+  .wl-m{display:block;}
+  .wl-sub{font-size:clamp(21px,6.2vw,28px);margin-top:18px !important;}
+  .wl-lead{font-size:15.5px;line-height:1.62;}
+  .wl-rows{margin-top:40px !important;}
+  .wl-row{display:block;padding:24px 0 28px;}
+  .wl-n{display:block;padding:.04em 0 0;font-size:clamp(76px,21.5vw,104px);}
+  .wl-tx{max-width:none;padding:12px 0 0;}
+  .wl-tx h3{font-size:clamp(25px,7vw,32px);}
+  .wl-tx p{font-size:15.5px;line-height:1.62;}
+  .wl-tx p.wl-tag{font-size:11.5px;letter-spacing:.12em;}
+  .wl.is-js .wl-n>span{transform:translateY(112%);}
 }
+@media(prefers-reduced-motion:reduce){.wl-n>span,.wl-tx{transition:none;}}
 
 /* ───────── 9 · The question, wiped by the plane on its thread ───────── */
 .qw{background:var(--tv-blue);color:#fff;overflow:hidden;text-align:center;padding-top:clamp(70px,9vw,130px);padding-bottom:clamp(64px,8vw,116px);}
@@ -769,6 +743,13 @@
   .fq2 .faq-a{padding:0 14px 24px var(--px);}
 }
 @media(prefers-reduced-motion:reduce){.fq2 .faq-item,.fq2 .faq-item summary,.fq2 .faq-item summary::before{transition:none;}}
+/* the home page: no numerals on the questions, so this list does not look like the numbered rows of "why choose
+   Truvia". A row keeps the height it had with its numeral (the list is as long as before and what follows starts
+   where it did) and an answer lines up with its question. The visa pages (.fq-in) keep their numerals. */
+.fq2:not(.fq-in) .faq-item summary::before{content:none;}
+.fq2:not(.fq-in) .faq-item summary{min-height:calc(52px + clamp(34px,3.1vw,52px)*.9);}
+.fq2:not(.fq-in) .faq-a{padding-left:var(--px);}
+@media(max-width:860px){.fq2:not(.fq-in) .faq-item summary{min-height:68.8px;}}
 
 .ct{background:var(--tv-navy);color:#fff;padding-top:clamp(64px,8vw,120px);padding-bottom:clamp(64px,8vw,120px);}
 .ct-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:clamp(36px,5vw,72px);}
@@ -961,76 +942,6 @@ html.tn-js .lf.is-js .lf-stage::before{content:"";position:absolute;z-index:4;le
 @keyframes lfDrift{from{transform:scale(1) translate3d(0,0,0);}to{transform:scale(1.09) translate3d(-1.6%,-1.1%,0);}}
 @media(prefers-reduced-motion:reduce){.lf.is-js .lf-phs picture{animation:none;}.lf.is-js .lf-phs figure{transition:none;transform:none;}}
 /* <<< life-alive */
-
-/* >>> why-film: "Why choose Truvia" as one held film. Scrolling flies the camera over Sydney at sunset and the five
-   reasons arrive one at a time, each with its own figure. Without the script, or with reduced motion, the plain
-   list styled further up this file is shown instead. Only transform and opacity move. */
-.wy.wyf{background:none;background-color:#081426;border-radius:0;padding:0;color:#fff;--sh:100vh;--gx:clamp(28px,5.1vw,88px);}
-@supports(height:100svh){.wy.wyf{--sh:100svh;}}
-.wy.wyf .wy-pin{height:calc(var(--sh)*5.6);}
-.wy.wyf .wy-stage{position:sticky;top:0;height:var(--sh);max-width:none;margin:0;padding:0;overflow:hidden;}
-
-/* the film, its shade and the grain the rest of the site's blue has */
-.wyf-film{position:absolute;inset:0;overflow:hidden;background:#081426;}
-.wyf-cam{position:absolute;inset:0;transform-origin:44% 42%;will-change:transform;}
-.wyf-pan{position:absolute;left:0;top:0;width:100%;height:100%;will-change:transform;}
-.wyf-pan.is-tall{width:auto;min-width:100%;aspect-ratio:3/4;}
-.sc .wyf-cam img,.wyf-cam video{position:absolute;left:0;top:0;width:100%;height:100% !important;max-width:none !important;object-fit:cover;display:block;}
-.wyf-cam video{opacity:0;transition:opacity .7s ease;}
-.wyf-cam video.is-ready{opacity:1;}
-.wyf-sh{position:absolute;inset:0;pointer-events:none;background:
-  linear-gradient(180deg,rgba(8,20,38,.56) 0%,rgba(8,20,38,0) 22%),
-  linear-gradient(0deg,rgba(8,20,38,.72) 0%,rgba(8,20,38,0) 42%),
-  linear-gradient(270deg,rgba(8,20,38,.86) 0%,rgba(8,20,38,.76) 24%,rgba(8,20,38,.4) 50%,rgba(8,20,38,0) 70%);}
-.wyf-gr{position:absolute;inset:0;pointer-events:none;background-image:var(--tv-grain);opacity:.75;}
-
-/* the words: one block per stop, all in the same place; only the one you are on is shown */
-.wyf-beats{position:absolute;inset:0;z-index:3;pointer-events:none;}
-.wyf-b{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:flex-end;padding:var(--tnh,68px) var(--gx) clamp(20px,4vh,48px);}
-.wyf-in{width:min(44vw,780px);transform-origin:0 50%;will-change:transform,opacity;}
-.wyf-b.is-on .wyf-in{pointer-events:auto;}
-.wyf-m{display:block;overflow:hidden;padding:.07em .06em .09em 0;margin:-.07em 0 -.09em;}
-.wyf-m>span{display:block;will-change:transform;}
-.wyf-l2{color:rgba(255,255,255,.5);}
-.wy.wyf .wy-k{margin:0 0 clamp(12px,1.4vw,22px) !important;color:var(--tv-gold-l);}
-.wy.wyf .wy-h,.wy.wyf .wyf-t{margin:0 !important;font-family:var(--tv-body);font-weight:700;text-transform:uppercase;line-height:.97;letter-spacing:-.035em;color:#fff;}
-.wy.wyf .wy-h{font-size:clamp(34px,min(4.3vw,8.4vh),80px);}
-.wy.wyf .wyf-t{font-size:clamp(38px,min(5vw,9.6vh),92px);}
-.wy.wyf .wyf-t a{color:inherit !important;text-decoration:none;border:0;padding:0;margin:0;font:inherit;display:block;}
-.wy.wyf .wyf-t a:focus-visible{outline:2px solid var(--tv-gold-l);outline-offset:6px;}
-.wy.wyf .wyf-sub{margin:clamp(14px,1.6vw,24px) 0 0 !important;font-size:clamp(11.5px,.92vw,14.5px);font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--tv-gold-l);}
-.wy.wyf .wyf-p,.wy.wyf .wy-lead{margin:clamp(16px,1.8vw,30px) 0 0 !important;max-width:31em;font-size:clamp(15px,1.14vw,18.5px);line-height:1.62;color:rgba(255,255,255,.86);}
-
-/* each stop's own figure, in gold, in the corner */
-.wyf-fg{position:absolute;left:var(--gx);bottom:clamp(30px,5.6vh,66px);overflow:hidden;line-height:1.08;padding-right:.08em;font-family:var(--tv-body);font-weight:600;font-size:clamp(46px,min(6vw,11vh),112px);letter-spacing:-.045em;white-space:nowrap;color:var(--tv-gold-l);}
-.wyf-fg>span{display:block;will-change:transform;}
-
-/* five short marks: the one you are on fills with gold as you go through it */
-.wyf-ticks{position:absolute;z-index:3;left:calc(100% - var(--gx) - min(44vw,780px));bottom:clamp(36px,6.2vh,74px);display:flex;gap:8px;pointer-events:none;}
-.wyf-ticks i{position:relative;display:block;width:clamp(26px,2.6vw,44px);height:2px;overflow:hidden;background:rgba(255,255,255,.28);}
-.wyf-ticks b{position:absolute;inset:0;background:var(--tv-gold-l);transform:scaleX(0);transform-origin:0 50%;will-change:transform;}
-
-/* phones and tall screens: the film is its own tall cut; the words sit on the dark city at the foot */
-@media(max-width:860px){
-  .wy.wyf{--gx:22px;padding-left:0 !important;padding-right:0 !important;}
-  .wy.wyf .wy-pin{height:calc(var(--sh)*5.2);}
-  .wyf-cam{transform-origin:50% 40%;}
-  .wyf-sh{background:
-    linear-gradient(180deg,rgba(8,20,38,.44) 0%,rgba(8,20,38,0) 18%),
-    linear-gradient(0deg,rgba(8,20,38,1) 0%,rgba(8,20,38,.92) 30%,rgba(8,20,38,.56) 52%,rgba(8,20,38,0) 72%),
-    rgba(10,26,48,.1);}
-  .wyf-b{justify-content:flex-end;align-items:stretch;padding:0 var(--gx) calc(64px + env(safe-area-inset-bottom,0px));}
-  .wyf-in{width:auto;}
-  .wy.wyf .wy-h{font-size:clamp(28px,9.2vw,42px);}
-  .wy.wyf .wyf-t{font-size:clamp(30px,10.2vw,46px);}
-  .wy.wyf .wyf-sub{font-size:11.5px;letter-spacing:.12em;}
-  .wy.wyf .wyf-p,.wy.wyf .wy-lead{font-size:14.5px;line-height:1.56;margin-top:14px !important;}
-  .wyf-fg{position:static;align-self:flex-start;margin:0 0 8px;font-size:clamp(30px,9vw,40px);}
-  .wyf-fg.is-dup{display:none;}
-  .wyf-ticks{left:var(--gx);bottom:calc(30px + env(safe-area-inset-bottom,0px));}
-  .wyf-ticks i{width:30px;}
-}
-/* <<< why-film */
 
 /* ══ Footer (.f3), every page ══
    One composed frame, about a screen tall: brand and contact top left, the six link groups top right, the small print
