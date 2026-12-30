@@ -97,6 +97,27 @@ has been removed from the site.
 
 The calculator keys carry their normal numerals and signs; no other object has any text. An earlier set of six work garments was replaced by these objects on 22 Dec 2026 and is no longer used.
 
+### Objects for the questions scene (31 December 2026)
+
+Eight single objects, one per question, for the sample of the new "Questions, answered honestly" section
+(`home-faq3d.html`, styles `assets/faq3d.css`, script `assets/faq3d.js`). Made with Higgsfield (its default image
+model), one object at a time on a plain dark navy backdrop, then cut out with Higgsfield's background remover.
+One test object (the hourglass) was made and looked at first. No people, hands, text, logos, crests, documents or
+places. Web copies are in `uploads/faq/` (`<name>-1000.avif`, 1000 pixels high, see-through background).
+Cost: 15 credits in all (eight pictures and eight cut-outs).
+
+| Object | File | Question it stands for |
+|---|---|---|
+| Wax seal stamp, walnut handle, plain brass head (no engraving) | `seal-1000.avif` | What does it mean that Truvia is MARA-registered? |
+| Wooden abacus, navy and honey beads | `abacus-1000.avif` | How does the Australia points test work? |
+| Hourglass, walnut and brass | `hourglass-1000.avif` | How long does an Australian skilled visa actually take? |
+| Magnifying glass, brass rim, walnut handle | `lens-1000.avif` | What is a skills assessment and do I need one? |
+| Over-ear headphones, walnut cups, navy leather | `phones-1000.avif` | What English test score do I need? |
+| Brass balance scale on a walnut base | `scale-1000.avif` | How much do your services cost? |
+| Wooden gavel on its block | `gavel-1000.avif` | Can you guarantee my visa will be approved? |
+| Smartphone on a desk stand, screen off (no brand, no icons) | `phone-1000.avif` | Do I need to be in Kuwait to work with you? |
+
+
 ## Inner pages (roll-out, 23 December 2026)
 
 No new picture, film or generated object was added for the roll-out. Every inner page reuses what is listed above, plus photographs that were already in `uploads/` before the redesign.
