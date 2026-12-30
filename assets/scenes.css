@@ -1053,3 +1053,102 @@ html.tn-js .lf.is-js .lf-stage::before{content:"";position:absolute;z-index:4;le
   .wyf-ticks i{width:30px;}
 }
 /* <<< why-film */
+
+/* ── Footer, new frame (.ftl), the same on every page: one real film behind everything. A quiet line and one pill at the top with the film open under
+   them; lower down the film dims and the links are set out in the open, with no box round them; at the foot the giant
+   word is a window onto the same film. The film layer stays on the screen while the footer's parts scroll over it; the
+   darkening belongs to those parts, not to the film, so the letters of the word stay clear. With no script the film's
+   first frame stands in and the word is plain letters on navy ── */
+.ft.ftl{overflow:visible;overflow:clip;background:#06101f !important;padding:0 !important;}
+/* the footer overlaps the section above it by one pixel: where the two meet on a half pixel, the light page behind would otherwise show as a hairline */
+.ft.ftl{margin-top:-1px;}
+.ftl-film{position:sticky;top:0;z-index:0;height:100vh;margin-bottom:-100vh;overflow:hidden;pointer-events:none;background:#0d2238;}
+@supports(height:100lvh){.ftl-film{height:100lvh;margin-bottom:-100lvh;}}
+.ftl-cam{position:absolute;left:0;top:0;width:100%;height:112%;background:#0d2238 url(../uploads/scenes/pw-189-1600.webp) 62% 0/cover no-repeat;will-change:transform;}
+.ftl-v{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;object-position:62% 0;opacity:0;transition:opacity 1.2s ease;}
+.ftl-v.is-live{opacity:1;}
+.ftl-v.is-live.is-fade{opacity:0;transition-duration:.7s;}
+/* the first line of the film layer is the navy of the form's section, so the film can never show as a bright line at the seam */
+.ftl-film::after{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(180deg,rgba(6,15,31,.86) 0,rgba(6,15,31,0) 100%);}
+.ftl-body{position:relative;z-index:1;padding:clamp(118px,18vh,200px) 0 0;
+  background:linear-gradient(180deg,rgba(6,16,31,.8) 0,rgba(7,19,37,.62) 26vh,rgba(7,20,39,.5) 46vh,rgba(8,22,42,.2) 70vh,rgba(8,22,42,.2) 100%);}
+/* the head of the footer: the foot of the form's section once more, mirrored and fading, so no edge shows where the two meet */
+.ftl-body::before{content:"";position:absolute;left:0;right:0;top:0;height:260px;pointer-events:none;transform:scaleY(-1);
+  background-color:var(--tv-navy);background-image:var(--tv-deep);background-repeat:repeat,no-repeat,no-repeat,no-repeat;
+  background-size:240px 240px,100% var(--ctq,1300px),100% var(--ctq,1300px),100% var(--ctq,1300px);background-position:0 0,0 100%,0 100%,0 100%;
+  -webkit-mask-image:linear-gradient(0deg,#000 0,rgba(0,0,0,.72) 26%,rgba(0,0,0,0) 100%);mask-image:linear-gradient(0deg,#000 0,rgba(0,0,0,.72) 26%,rgba(0,0,0,0) 100%);}
+.ftl-body>*{position:relative;}
+.ftl-top{max-width:1180px;margin:0 auto;padding:0 clamp(24px,4vw,56px) clamp(250px,46vh,520px);text-align:center;}
+.ftl-say{margin:0;}
+.ftl-lead{display:block;font-family:var(--tv-body);font-weight:500;font-size:clamp(33px,5.1vw,82px);line-height:1.05;letter-spacing:-.028em;color:#fff;text-wrap:balance;}
+.ftl-sub{display:block;max-width:44em;margin:clamp(16px,1.7vw,26px) auto 0;font-size:clamp(15.5px,1.25vw,19px);line-height:1.55;color:rgba(255,255,255,.9);text-wrap:pretty;text-shadow:0 1px 20px rgba(6,16,31,.6);}
+.ftl-pill{display:inline-flex;align-items:center;gap:4px;margin-top:clamp(28px,3vw,46px);padding:6px 6px 6px 28px;border-radius:999px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.1);-webkit-backdrop-filter:blur(16px) saturate(1.3);backdrop-filter:blur(16px) saturate(1.3);}
+.ftl .ftl-tel{padding:10px 22px 10px 0;font-size:clamp(16px,1.25vw,19px);font-weight:500;letter-spacing:.01em;color:#fff;white-space:nowrap;}
+.ftl .ftl-go{display:inline-flex;align-items:center;gap:9px;height:52px;padding:0 24px 0 26px;border-radius:999px;background:var(--tv-gold-l);color:var(--tv-navy);font-size:15px;font-weight:600;white-space:nowrap;transition:background-color .3s ease;}
+.ftl-go svg{flex:none;width:16px;height:16px;transition:transform .45s var(--tv-ease);}
+/* the links, in the open: the film dims behind them as they come up, and is gone by the foot */
+.ftl-links{padding:clamp(180px,26vh,280px) clamp(24px,4.6vw,76px) clamp(36px,3.6vw,56px);
+  background:linear-gradient(180deg,rgba(6,16,31,0) 0,rgba(6,16,31,.6) 120px,rgba(6,16,31,.84) 250px,rgba(6,16,31,.9) 72%,#06101f 100%);}
+.ftl-in{max-width:1400px;margin:0 auto;}
+.ftl-brand{display:flex;align-items:center;gap:clamp(26px,4.4vw,72px);padding-bottom:clamp(32px,3.2vw,50px);border-bottom:1px solid rgba(255,255,255,.17);}
+.ftl .ft2-home{flex:none;margin:0;}
+.ftl img.ft2-logo{height:70px !important;}
+.ftl-reach{display:flex;flex-direction:column;gap:7px;min-width:0;margin-right:auto;}
+.ftl .ftl-mail{width:fit-content;font-size:clamp(19px,1.7vw,27px);font-weight:500;letter-spacing:-.012em;color:#fff;overflow-wrap:anywhere;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .45s var(--tv-ease);}
+.ftl-addr{font-size:15px;line-height:1.5;color:rgba(255,255,255,.74);}
+.ftl .ft2-soc{flex:none;margin:0;gap:11px;}
+.ftl .ft2-soc a{width:48px;height:48px;border-width:1px;border-color:rgba(255,255,255,.3);}
+.ftl-cols{display:grid;grid-template-columns:repeat(6,auto);justify-content:space-between;gap:clamp(24px,2.6vw,48px);padding:clamp(48px,5vw,84px) 0 clamp(58px,6vw,100px);}
+.ftl-cols>div{min-width:0;}
+.ftl .ft2-t{margin-bottom:18px;font-family:var(--tv-body);font-weight:600;font-size:12.5px;line-height:1.3;letter-spacing:.18em;text-transform:uppercase;color:var(--tv-gold-l);white-space:normal;}
+.ftl .ftl-cols a{display:block;width:fit-content;padding:7px 0;font-size:clamp(15px,1.12vw,16.5px);line-height:1.4;color:rgba(255,255,255,.84);background:linear-gradient(currentColor,currentColor) 0 calc(100% - 4px)/0 1px no-repeat;transition:color .25s ease,background-size .45s var(--tv-ease);}
+.ftl .ft2-base{padding:24px 0 0;border-top:1px solid rgba(255,255,255,.17);font-size:13.5px;color:rgba(255,255,255,.66);}
+.ftl-word{position:relative;z-index:1;overflow:hidden;margin-top:-1px;}
+.ftl:not(.ftl-on) .ftl-word{background:#06101f;}
+.ftl .ft-big{margin-top:0;}
+.ftl .ft-big.is-win{position:relative;letter-spacing:0;}
+.ftl .ft-big.is-win .ft-w{visibility:hidden;}
+@media(hover:hover){
+  .ftl .ftl-go:hover{background:#fff;}
+  .ftl .ftl-go:hover svg{transform:translate(3px,-3px);}
+  .ftl .ftl-mail:hover{background-size:100% 1px;}
+  .ftl .ftl-cols a:hover{color:#fff;background-size:100% 1px;}
+}
+@media(min-width:861px) and (max-width:1180px){.ftl-cols{grid-template-columns:repeat(3,auto);gap:46px 30px;}}
+@media(max-width:860px){
+  .ftl-film{height:calc(100vh + 160px);margin-bottom:calc(-100vh - 160px);}
+  .ftl-cam{height:115%;background-image:url(../uploads/scenes/pw-189-m.jpg);background-position:50% 0;}
+  .ftl-v{object-position:50% 0;}
+  .ftl-body{padding-top:108px;}
+  .ftl-top{padding:0 16px clamp(230px,40vh,360px);}
+  .ftl-lead{font-size:clamp(31px,8.8vw,40px);}
+  .ftl-sub{font-size:15px;}
+  .ftl-pill{max-width:100%;padding-left:18px;}
+  .ftl .ftl-tel{padding-right:10px;font-size:15px;}
+  .ftl .ftl-go{gap:7px;height:46px;padding:0 14px 0 16px;font-size:13.5px;}
+  .ftl-links{padding:150px 24px 34px;background:linear-gradient(180deg,rgba(6,16,31,0) 0,rgba(6,16,31,.62) 90px,rgba(6,16,31,.86) 190px,rgba(6,16,31,.92) 72%,#06101f 100%);}
+  .ftl-brand{flex-direction:column;align-items:flex-start;gap:22px;padding-bottom:34px;}
+  .ftl img.ft2-logo{height:58px !important;}
+  .ftl .ftl-mail{font-size:19px;}
+  .ftl .ft2-soc a{width:48px;height:48px;}
+  .ftl-cols{grid-template-columns:1fr 1fr;justify-content:normal;gap:44px 20px;padding:42px 0 50px;}
+  .ftl .ft2-t{margin-bottom:14px;}
+  .ftl .ftl-cols a{padding:8px 0;font-size:15.5px;}
+}
+@media(max-width:860px){@supports(height:100lvh){.ftl-film{height:calc(100lvh + 160px);margin-bottom:calc(-100lvh - 160px);}}}
+@media(max-width:349px){
+  .ftl-pill{flex-direction:column;gap:2px;padding:8px 8px 8px;border-radius:30px;}
+  .ftl .ftl-tel{padding:8px 14px;}
+  .ftl .ftl-go{width:100%;justify-content:center;}
+}
+/* arriving: the line rises out of its own edge; the links come up in turn (ft-go is never set with reduced motion) */
+html.ft-go .ftl-lead{transition:clip-path 1.25s var(--tv-ease) .05s,transform 1.25s var(--tv-ease) .05s;clip-path:inset(-8% -2% -12% -2%);}
+html.ft-go .ftl [data-rg]:not(.is-in) .ftl-lead{clip-path:inset(-8% -2% 100% -2%);transform:translateY(34%);}
+html.ft-go .ftl-brand{transition:border-color 1.2s ease .2s;}
+html.ft-go .ftl-links:not(.is-in) .ftl-brand{border-bottom-color:rgba(255,255,255,0);}
+/* what lies above the footer decides how it begins. Home: the form's navy, mirrored (above). Inner pages that end on the
+   centred navy call: that section's last colour carries on and thins out over the film (mirroring it would crease, as it is
+   a short, steep gradient). After a light section the footer simply begins. */
+.ftl-c .ftl-body::before{transform:none;background-color:#081528;background-image:var(--tv-grain);background-repeat:repeat;background-size:240px 240px;background-position:0 0;
+  -webkit-mask-image:linear-gradient(180deg,#000 0,rgba(0,0,0,.72) 26%,rgba(0,0,0,0) 100%);mask-image:linear-gradient(180deg,#000 0,rgba(0,0,0,.72) 26%,rgba(0,0,0,0) 100%);}
+.ftl-e .ftl-body::before{display:none;}

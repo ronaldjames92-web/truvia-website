@@ -189,8 +189,11 @@
   /* ── footer: the giant word rises from the bottom edge (scenes.js does this where it is loaded) ── */
   function foot() {
     var b = $('.ft-big'); if (!b || T.footDone) return; T.footDone = true;
-    try { if (T.film) T.film(b); } catch (e) { if (window.console) console.error(e); }
+    var L = null;
+    try { L = T.ftl ? T.ftl(b) : null; if (!L && T.film) T.film(b); } catch (e) { if (window.console) console.error(e); }
     if (!on) return;
+    /* new footer: the camera settles back onto the harbour as the footer comes up */
+    if (L && L.cam) g.fromTo(L.cam, { scale: 1.18 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: L.ft, start: 'top bottom', end: 'top top', scrub: .5 } });
     g.fromTo(b, { yPercent: 58 }, { yPercent: 0, ease: 'none', scrollTrigger: { trigger: d.body, scrub: .4, invalidateOnRefresh: true,
       start: function () { return ST.maxScroll(window) - b.offsetHeight * 1.15; }, end: 'max' } });
   }

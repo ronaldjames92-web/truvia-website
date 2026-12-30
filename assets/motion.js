@@ -123,6 +123,62 @@
     document.addEventListener('visibilitychange', function () { if (!document.hidden && seen && loaded) play(); });
   };
 
+  /* footer, new frame (.ftl): one film stays on the screen behind the whole footer while its parts scroll over it. The
+     giant word is not a box with its own film: it is a dark sheet with the letters cut out of it, so the same film
+     shows through the letters, and the sheet reaches far enough above the word to cover its rise. It needs no GSAP.
+     It hands back the footer and the film's holder, so the page's own script can add the moves tied to the scroll. */
+  T.ftl = function (b) {
+    var ft = b && b.closest && b.closest('.ftl'); if (!ft) return null;
+    var cam = ft.querySelector('.ftl-cam'), out = { ft: ft, cam: cam };
+    if (b._film) return out; b._film = true;
+    /* the head of the footer repeats the foot of the navy section above it, mirrored, so the two meet without an edge: it needs that section's height */
+    var ctS = document.getElementById('contact');
+    if (!ctS || !/(^|\s)(ct|pcta)(\s|$)/.test(ctS.className)) { var ps = document.querySelectorAll('section.pcta'); ctS = ps[ps.length - 1] || null; }
+    var ctq = function () { if (ctS) ft.style.setProperty('--ctq', (parseFloat(getComputedStyle(ctS).height) || ctS.offsetHeight) + 'px'); };
+    ctq(); if (ctS && window.ResizeObserver) new ResizeObserver(ctq).observe(ctS);
+    var cv = document.createElement('canvas'), cx = cv.getContext && cv.getContext('2d');
+    var word = (b.textContent || '').replace(/\s+/g, ' ').trim();
+    if (cx && word) {
+      var w = document.createElement('span'); w.className = 'ft-w'; w.textContent = word; cv.className = 'ft-cv';
+      b.textContent = ''; b.appendChild(w); b.appendChild(cv); b.classList.add('is-win'); ft.classList.add('ftl-on');
+      var draw = function () {
+        var W = b.offsetWidth + 2, H = b.offsetHeight, EX = Math.round(H * .9), d = Math.min(2, window.devicePixelRatio || 1); if (W < 4 || H < 4) return;
+        cv.style.top = -EX + 'px'; cv.style.height = (H + EX + 1) + 'px';
+        cv.width = Math.round(W * d); cv.height = Math.round((H + EX + 1) * d);
+        var cs = getComputedStyle(w), px = parseFloat(cs.fontSize);
+        cx.setTransform(d, 0, 0, d, 0, 0);
+        cx.globalCompositeOperation = 'source-over'; cx.fillStyle = '#06101f'; cx.fillRect(0, 0, W, H + EX + 1);
+        cx.font = '400 ' + px + 'px ' + cs.fontFamily; cx.textBaseline = 'alphabetic'; cx.textAlign = 'left';
+        var m = cx.measureText(word), asc = m.fontBoundingBoxAscent || px * .92;
+        cx.globalCompositeOperation = 'destination-out'; cx.fillStyle = '#000';
+        cx.fillText(word, w.offsetLeft + 1, EX + w.offsetTop + asc);
+        cx.globalCompositeOperation = 'source-over';
+      };
+      draw();
+      var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(draw, 120); });
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
+      window.addEventListener('load', draw);
+    }
+    if (cam && !T.reduce && !conn.saveData && 'IntersectionObserver' in window) {
+      var slow = /(^|-)[23]g$/.test(conn.effectiveType || '') || (conn.downlink > 0 && conn.downlink < 4), tall = mq('(max-width: 860px)');
+      var v = document.createElement('video'); v.className = 'ftl-v';
+      v.muted = true; v.loop = true; v.playsInline = true; v.preload = 'none'; v.tabIndex = -1;
+      v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('aria-hidden', 'true'); v.setAttribute('disablepictureinpicture', '');
+      cam.appendChild(v);
+      v.addEventListener('playing', function () { v.classList.add('is-live'); });
+      /* the still behind the film is its own first frame: the film fades to it at the loop point */
+      v.addEventListener('timeupdate', function () { if (v.duration) v.classList.toggle('is-fade', v.duration - v.currentTime < .8 || v.currentTime < .1); });
+      var loaded = false, seen = false, play = function () { var q = v.play(); if (q && q.catch) q.catch(function () {}); };
+      new IntersectionObserver(function (es) {
+        seen = es[0].isIntersecting;
+        if (seen && !loaded) { loaded = true; v.preload = 'auto'; v.src = 'uploads/video/pw-189-' + (tall ? 'm' : slow ? 'lo' : 'hi') + '.mp4'; v.load(); }
+        if (seen) play(); else if (loaded) v.pause();
+      }, { rootMargin: '500px 0px 200px 0px' }).observe(ft);
+      document.addEventListener('visibilitychange', function () { if (!document.hidden && seen && loaded) play(); });
+    }
+    return out;
+  };
+
   /* ── joins between sections (styles and the idea: truvia.css) ──
      Each section marked data-join is put in a holder and holds on its last screen while the next one slides over.
      This runs before the page's own scenes are set up, so they measure the page as it will be. */

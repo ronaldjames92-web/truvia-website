@@ -2080,61 +2080,11 @@
   /* ── 12 · footer: the giant word rises from the bottom edge; the film inside its letters is set up in motion.js ── */
   function foot() {
     var b = $('.ft-big'); if (!b || T.footDone) return; T.footDone = true;
-    var ft = b.closest && b.closest('.ftl'), cam = ft && $('.ftl-cam', ft);
-    if (!ft) { if (!on) return; try { if (T.film) T.film(b); } catch (e) { if (window.console) console.error(e); } }
-    /* sample footer: one film stays on the screen behind the whole footer while its parts scroll over it. The giant
-       word is no longer a box with its own film: it is a dark sheet with the letters cut out of it, so the same film
-       shows through the letters, and the sheet reaches far enough above the word to cover its rise */
-    if (ft) {
-      b._film = true;
-      /* the head of the footer repeats the foot of the form's section, mirrored, so the two meet without an edge: it needs that section's height */
-      var ctS = $('#contact'), ctq = function () { if (ctS) ft.style.setProperty('--ctq', (parseFloat(getComputedStyle(ctS).height) || ctS.offsetHeight) + 'px'); };
-      ctq(); if (ctS && window.ResizeObserver) new ResizeObserver(ctq).observe(ctS);
-      var cv = document.createElement('canvas'), cx = cv.getContext && cv.getContext('2d');
-      var word = (b.textContent || '').replace(/\s+/g, ' ').trim();
-      if (cx && word) {
-        var w = document.createElement('span'); w.className = 'ft-w'; w.textContent = word; cv.className = 'ft-cv';
-        b.textContent = ''; b.appendChild(w); b.appendChild(cv); b.classList.add('is-win'); ft.classList.add('ftl-on');
-        var draw = function () {
-          var W = b.offsetWidth + 2, H = b.offsetHeight, EX = Math.round(H * .9), d = Math.min(2, window.devicePixelRatio || 1); if (W < 4 || H < 4) return;
-          cv.style.top = -EX + 'px'; cv.style.height = (H + EX + 1) + 'px';
-          cv.width = Math.round(W * d); cv.height = Math.round((H + EX + 1) * d);
-          var cs = getComputedStyle(w), px = parseFloat(cs.fontSize);
-          cx.setTransform(d, 0, 0, d, 0, 0);
-          cx.globalCompositeOperation = 'source-over'; cx.fillStyle = '#06101f'; cx.fillRect(0, 0, W, H + EX + 1);
-          cx.font = '400 ' + px + 'px ' + cs.fontFamily; cx.textBaseline = 'alphabetic'; cx.textAlign = 'left';
-          var m = cx.measureText(word), asc = m.fontBoundingBoxAscent || px * .92;
-          cx.globalCompositeOperation = 'destination-out'; cx.fillStyle = '#000';
-          cx.fillText(word, w.offsetLeft + 1, EX + w.offsetTop + asc);
-          cx.globalCompositeOperation = 'source-over';
-        };
-        draw();
-        var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(draw, 120); });
-        if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
-        window.addEventListener('load', draw);
-      }
-      var conn = navigator.connection || {};
-      if (cam && !T.reduce && !conn.saveData && 'IntersectionObserver' in window) {
-        var slow = /(^|-)[23]g$/.test(conn.effectiveType || '') || (conn.downlink > 0 && conn.downlink < 4), tall = mq('(max-width: 860px)');
-        var v = document.createElement('video'); v.className = 'ftl-v';
-        v.muted = true; v.loop = true; v.playsInline = true; v.preload = 'none'; v.tabIndex = -1;
-        v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('aria-hidden', 'true'); v.setAttribute('disablepictureinpicture', '');
-        cam.appendChild(v);
-        v.addEventListener('playing', function () { v.classList.add('is-live'); });
-        /* the still behind the film is its own first frame: the film fades to it at the loop point */
-        v.addEventListener('timeupdate', function () { if (v.duration) v.classList.toggle('is-fade', v.duration - v.currentTime < .8 || v.currentTime < .1); });
-        var loaded = false, seen = false, play = function () { var q = v.play(); if (q && q.catch) q.catch(function () {}); };
-        new IntersectionObserver(function (es) {
-          seen = es[0].isIntersecting;
-          if (seen && !loaded) { loaded = true; v.preload = 'auto'; v.src = 'uploads/video/pw-189-' + (tall ? 'm' : slow ? 'lo' : 'hi') + '.mp4'; v.load(); }
-          if (seen) play(); else if (loaded) v.pause();
-        }, { rootMargin: '500px 0px 200px 0px' }).observe(ft);
-        document.addEventListener('visibilitychange', function () { if (!document.hidden && seen && loaded) play(); });
-      }
-    }
+    var L = null;
+    try { L = T.ftl ? T.ftl(b) : null; if (!L && on && T.film) T.film(b); } catch (e) { if (window.console) console.error(e); }
     if (!on) return;
-    /* the camera settles back onto the harbour as the footer comes up out of the navy of the form's section */
-    if (cam) g.fromTo(cam, { scale: 1.18 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: ft, start: 'top bottom', end: 'top top', scrub: .5 } });
+    /* new footer: the camera settles back onto the harbour as the footer comes up */
+    if (L && L.cam) g.fromTo(L.cam, { scale: 1.18 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: L.ft, start: 'top bottom', end: 'top top', scrub: .5 } });
     g.fromTo(b, { yPercent: 58 }, { yPercent: 0, ease: 'none', scrollTrigger: { trigger: document.body, scrub: .4, invalidateOnRefresh: true,
       start: function () { return ST.maxScroll(window) - b.offsetHeight * 1.15; }, end: 'max' } });
   }
