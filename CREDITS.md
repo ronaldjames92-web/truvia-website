@@ -151,3 +151,13 @@ The two heading options that are not chosen are to be deleted from `assets/fonts
 |---|---|---|
 | GSAP with ScrollTrigger, SplitText, Draggable, InertiaPlugin | 3.15.1 | GSAP Standard Licence (free, including commercial use) — https://gsap.com/community/standard-license/ |
 | Lenis | 1.3.32 | MIT |
+
+## Option B, "home-cinematic" (test link only, 30 Dec 2026)
+
+No new picture or film was downloaded and nothing is generated. The three stills on `stills.html` use material already listed above.
+
+| Still | File(s) | Made from |
+|---|---|---|
+| Dusk (free eligibility assessment) | `uploads/hero/nz-bg-2400.webp`, `uploads/hero/nz-fg-2400.webp` | The Milford Sound photo (Pexels 38127741), a daylight photograph darkened to dusk in the page's own styles |
+| Night (questions) | `uploads/cine/night-1920.jpg`, `night-m.jpg` | One frame of the Sydney Harbour Bridge film (Pixabay 214087), thrown out of focus and with the festival colours taken down |
+| Dawn (form) | `uploads/cine/dawn-2400.jpg`, `dawn-m.jpg` | One frame of the Sydney skyline film already used in "Why choose Truvia", cropped away from the sun and cooled. The film was shot at sunset |
