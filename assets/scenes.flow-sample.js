@@ -1937,10 +1937,153 @@
     g.fromTo(b, { yPercent: 58 }, { yPercent: 0, ease: 'none', scrollTrigger: { trigger: document.body, scrub: .4, invalidateOnRefresh: true,
       start: function () { return ST.maxScroll(window) - b.offsetHeight * 1.15; }, end: 'max' } });
   }
+  /* ── 9b · sample: from the question into the answers. The answers no longer slide up over the question as a
+     separate sheet. The question stays where it rests for one more screen of scroll: its words and its plane
+     fall back, the camera turns to the Australia window and goes through it. The window grows, its picture
+     pales into the paper of the page, and that paper passes every edge of the screen. The answers, already in
+     place, come up out of it. Both sections are otherwise unchanged: the window that grows is a copy laid over
+     the real one, so the question's own swing and drift are left alone ── */
+  function faqJoin() {
+    var ak = $('#ask'), fq = $('#faq'); if (!ak || !fq || !on) return;
+    var hold = ak.parentNode, abox = hold.parentNode ? hold.parentNode.parentNode : null;
+    if (!hold.classList.contains('jn') || !abox || !abox.classList || !abox.classList.contains('akj') || abox.nextElementSibling !== fq) return;
+    var w1 = $('.qw-w1', ak), sp = w1 && $('span', w1), im = sp && $('img', sp); if (!sp || !im) return;
+    var stage = $('.qw-stage', ak), sub = $('.qw-sub', ak), btn = $('.sc-btn', ak), near = $('.qw-near', ak);
+    var fades = $$('.qw-w2, .qw-w3', ak); if (near) fades.push(near);
+    var B = 5;   // the copy of the window is drawn five times its size and shown smaller, so its edge stays clean as it grows
+    var mk = function (tag, cls) { var e = document.createElement(tag); if (cls) e.className = cls; e.setAttribute('aria-hidden', 'true'); return e; };
+    var box = document.createElement('div'); box.className = 'fqj'; box.style.zIndex = fq.style.zIndex || '';
+    var win = document.createElement('div'); win.className = 'fqj-i';
+    var fl = mk('i', 'fqj-f'), back = mk('i', 'fqj-v'), sh = mk('i', 'fqj-sh'), pill = mk('span', 'fqj-p'), pic = mk('img', ''), wash = mk('i', '');
+    pic.alt = ''; pic.decoding = 'async'; pic.src = im.getAttribute('src') || im.src;
+    pill.appendChild(pic); pill.appendChild(wash); fl.appendChild(back); fl.appendChild(sh); fl.appendChild(pill);
+    fq.parentNode.insertBefore(box, fq); box.appendChild(fl); box.appendChild(win); win.appendChild(fq);
+    abox.classList.add('fqj-out'); hold.classList.add('fqj-out');
+    var lead = 0, range = [0, 0], geo = null, S = 8, pw = 0, ph = 0;
+    var up = function () {
+      var n = parseFloat(abox.style.getPropertyValue('--anav')), jc = parseFloat(abox.style.getPropertyValue('--ajc'));
+      box.style.setProperty('--fup', ((isFinite(jc) ? jc : 0) + (isFinite(n) ? n : NAV) + (parseFloat(getComputedStyle(ak).height) || ak.offsetHeight) + lead) + 'px');   // how far above its own place the answers are put, to be there when the wait begins
+    };
+    var vars = function () {
+      var n = parseFloat(abox.style.getPropertyValue('--anav')), l6 = parseFloat(abox.style.getPropertyValue('--lead6'));
+      lead = isFinite(l6) && l6 > 0 ? l6 : Math.max(1, window.innerHeight - (isFinite(n) ? n : NAV));
+      abox.style.setProperty('--lead7', lead + 'px'); box.style.setProperty('--lead7', lead + 'px');   // the screen of scroll the question waits
+      up(); geo = null; fq.style.scale = ''; zs = 1;
+    };
+    var zs = 1;
+    vars(); ST.addEventListener('refreshInit', vars);
+    if (window.ResizeObserver) new ResizeObserver(up).observe(ak);
+    var c01 = function (v) { return v < 0 ? 0 : v > 1 ? 1 : v; }, sm = function (k) { return k * k * (3 - 2 * k); };
+    /* the window as it lies at this moment (it leans with the plane and drifts with the scroll), and how large it
+       must grow, once upright in the middle of the screen, to pass every corner */
+    var read = function () {
+      var w = sp.offsetWidth, h = sp.offsetHeight; if (!w || !h) { geo = null; return; }
+      var r = sp.getBoundingClientRect(), m = /rotate\((-?[\d.]+)deg\)/.exec(w1.style.transform || '');
+      var W = document.documentElement.clientWidth, H = window.innerHeight;
+      geo = { w: w, h: h, x: r.left + r.width / 2, y: r.top + r.height / 2, tx: W / 2, ty: H / 2,
+        a: (m ? parseFloat(m[1]) : 0) + (parseFloat(g.getProperty(sp, 'rotation')) || 0) };
+      if (w !== pw || h !== ph) {
+        pw = w; ph = h;
+        pill.style.width = w * B + 'px'; pill.style.height = h * B + 'px'; sh.style.width = w + 'px'; sh.style.height = h + 'px';
+      }
+      var a = w / 2, b = Math.max(0, h / 2 - a), X = W / 2 + 8, Y = H / 2 + 130, lo = 1, hi = 60;
+      for (var i = 0; i < 30; i++) { var s = (lo + hi) / 2, dy = Math.max(0, Y - b * s); if (X * X + dy * dy <= a * a * s * s) hi = s; else lo = s; }
+      S = hi * 1.05;
+    };
+    var plain = [stage, sub].filter(Boolean), clean = true, st = -1, thru = false, shown = false, wo = -1, so = -1, bo = 0;
+    g.set(win, { autoAlpha: 0 });
+    var draw = function () {
+      var p = tl.progress();
+      if (p < .005) {
+        if (!clean) {   // back on the question: everything this move set is taken off again
+          clean = true; geo = null; zs = 1;
+          ak.classList.remove('fqj-push', 'fqj-thru');
+          g.set(plain, { clearProps: 'opacity,transform' });
+          if (btn) g.set(btn, { clearProps: 'opacity,visibility' });
+          if (fades.length) g.set(fades, { clearProps: 'opacity' });
+          fq.style.scale = '';
+        }
+      } else {
+        if (clean || !geo || p < .06) read();   // the copy follows the real window until it has begun to grow
+        if (clean) { clean = false; ak.classList.add('fqj-push'); if (geo) ak.classList.add('fqj-thru'); }
+        if (geo) {
+          /* the window comes at an even pace: each stretch of scroll multiplies its size by the same amount */
+          var t = c01((p - .03) / .55), q = Math.pow(t, 1.3), v = Math.pow(S, q), off = Math.max(0, range[0] - window.pageYOffset);
+          var x = geo.x + (geo.tx - geo.x) * q, y = geo.y + (geo.ty - geo.y) * q - off, a = geo.a * (1 - sm(c01((v - 1) / 1.5)));
+          pill.style.transform = 'translate3d(' + (x - geo.w * B / 2).toFixed(2) + 'px,' + (y - geo.h * B / 2).toFixed(2) + 'px,0) rotate(' + a.toFixed(3) + 'deg) scale(' + (v / B).toFixed(5) + ')';
+          sh.style.transform = 'translate3d(' + (x - geo.w / 2).toFixed(2) + 'px,' + (y - geo.h / 2).toFixed(2) + 'px,0) rotate(' + a.toFixed(3) + 'deg) scale(' + v.toFixed(4) + ')';
+          var k = Math.round(sm(c01((v - 1.3) / 1.8)) * 100) / 100; if (k !== wo) { wo = k; wash.style.opacity = k; }   // its picture pales into the paper of the page
+          var d = Math.round((1 - c01((v - 1) / .6)) * 50) / 50; if (d !== so) { so = d; sh.style.opacity = d; }
+        }
+        var e = c01((p - .6) / .4), z = Math.round((1 + .06 * Math.pow(1 - e, 3)) * 10000) / 10000;   // the answers settle back as they arrive: the end of the same move
+        if (z !== zs) { zs = z; fq.style.scale = z === 1 ? '' : z; }
+      }
+      var th = p >= .005 && p < .64 && !!geo; if (th !== thru) { thru = th; box.classList.toggle('is-thru', th); }
+      var f = p < .005 ? 0 : Math.round(sm(c01((p - .5) / .08)) * 50) / 50; if (f !== bo) { bo = f; back.style.opacity = f; }   // the paper is whole by the time the window has passed the corners
+      var o = p >= .6 ? true : p < .5 ? false : shown; if (o !== shown) { shown = o; box.classList.toggle('fqj-on', o); }   // the photograph of the answers opens as they arrive, not before
+      var s = p > .97 ? 2 : 0;
+      if (s !== st) { st = s; abox.classList.toggle('fqj-gone', s > 1); }   // the paper covers everything: the question under it is put away
+    };
+    var tl = g.timeline({ defaults: { ease: 'none' }, onUpdate: draw, scrollTrigger: {
+      trigger: box, start: 'top top', end: function () { return '+=' + Math.max(1, lead); },
+      scrub: .35, invalidateOnRefresh: true, onRefresh: function (self) { range = [self.start, self.end]; }
+    } });
+    ST.addEventListener('refresh', function () { geo = null; draw(); });   // measured again once the page lies as it really does
+    var jt = function (el, from, to, at, dur, ease) { if (!el) return; to.duration = dur; to.ease = ease || 'none'; to.immediateRender = false; tl.fromTo(el, from, to, at); };
+    jt(stage, { opacity: 1, scale: 1 }, { opacity: 0, scale: 1.07 }, .02, .16, 'power2.in');   // the words and the plane fall back past the camera
+    jt(sub, { opacity: 1, y: 0 }, { opacity: 0, y: -16 }, .02, .14, 'power2.in');
+    jt(btn, { autoAlpha: 1 }, { autoAlpha: 0 }, .02, .12);
+    fades.forEach(function (el) { jt(el, { opacity: el === near ? .92 : 1 }, { opacity: 0 }, .03, .15); });
+    jt(win, { autoAlpha: 0 }, { autoAlpha: 1 }, .6, .3, 'power1.inOut');     // the answers come only once the paper has filled the screen
+    tl.to({}, { duration: 1 }, 0);
+    range = [tl.scrollTrigger.start, tl.scrollTrigger.end];
+    /* a link to the answers: go to where their own scroll begins, past the move */
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[href*="#faq"]'); if (!a || e.defaultPrevented) return;
+      var id = (a.getAttribute('href') || '').split('#')[1]; if (id !== 'faq' || (a.pathname && a.pathname !== location.pathname)) return;
+      e.preventDefault(); e.stopPropagation();
+      var y = Math.round(range[1]) + 2;
+      if (T.lenis) T.lenis.scrollTo(y, { duration: 1.1 }); else window.scrollTo({ top: y, behavior: 'smooth' });
+    }, true);
+    if (location.hash === '#faq') {
+      var landed = function () {
+        setTimeout(function () {
+          if (Math.abs(window.pageYOffset - range[0]) > window.innerHeight * .6) return;
+          var y = Math.round(range[1]) + 2;
+          if (T.lenis) T.lenis.scrollTo(y, { immediate: true, force: true }); else window.scrollTo(0, y);
+        }, 350);
+      };
+      if (document.readyState === 'complete') landed(); else window.addEventListener('load', landed);
+    }
+    /* a scroll that stops inside the move carries on to the end the hand was heading for, as between the visa screens */
+    var dir = 1, lastY = window.pageYOffset, touching = false, tWheel = 0, tScroll = 0;
+    var settle = function () {
+      if (touching) return;
+      var a = range[0], b = range[1]; if (!(b > a)) return;
+      var L = T.lenis, y = L && typeof L.targetScroll === 'number' ? L.targetScroll : window.pageYOffset;
+      if (y <= a + 2 || y >= b - 2) return;
+      var f = (y - a) / (b - a), to = Math.round(dir > 0 ? (f > .035 ? b : a) : (f < .965 ? a : b));
+      if (L) L.scrollTo(to, { duration: .95, easing: function (t) { return 1 - Math.pow(1 - t, 3); } });
+      else window.scrollTo({ top: to, behavior: 'smooth' });
+    };
+    window.addEventListener('wheel', function (e) {
+      if (e.ctrlKey || !e.deltaY) return; dir = e.deltaY > 0 ? 1 : -1;
+      clearTimeout(tWheel); tWheel = setTimeout(settle, 130);
+    }, { passive: true });
+    window.addEventListener('scroll', function () {
+      var y = window.pageYOffset; if (y !== lastY) { if (!T.lenis) dir = y > lastY ? 1 : -1; lastY = y; }
+      clearTimeout(tScroll); tScroll = setTimeout(settle, 170);
+    }, { passive: true });
+    window.addEventListener('touchstart', function () { touching = true; clearTimeout(tScroll); }, { passive: true });
+    ['touchend', 'touchcancel'].forEach(function (ev) {
+      window.addEventListener(ev, function (e) { touching = e.touches && e.touches.length > 0; if (!touching) { clearTimeout(tScroll); tScroll = setTimeout(settle, 170); } }, { passive: true });
+    });
+  }
+
   /* ── 10 · questions: the photograph and its leaf (motion.js) ── */
   function faq() { if (T.faq) T.faq(); }
 
-  var run = [proof, pathways, pathwaysMore, railJoin, howJoin, how, revJoin, reviews, lifeJoin, life, whyJoin, why, askJoin, ask, faq, contact, foot];
+  var run = [proof, pathways, pathwaysMore, railJoin, howJoin, how, revJoin, reviews, lifeJoin, life, whyJoin, why, askJoin, ask, faqJoin, faq, contact, foot];
   run.forEach(function (f) { try { f(); } catch (e) { if (window.console) console.error(e); } });
   if (on) window.addEventListener('load', function () { ST.sort(); ST.refresh(); });
 })();

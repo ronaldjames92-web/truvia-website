@@ -286,6 +286,41 @@ html.jn-measure .akj{padding-top:var(--lead6,100vh);}
 html.jn-measure .akj::after{height:0;}
 html.jn-measure .akj>.akj-i{position:relative;top:auto;}
 
+/* ── 1i · the join into the answers: the camera goes through the question's Australia window, not a sheet sliding up
+   (the script wraps the answers in .fqj > .fqj-i). The question waits one more screen where it rests while a copy
+   of that window, laid exactly over it, grows from the middle of the screen: its picture pales into the paper of
+   the page and the paper passes every edge. The answers lie in place at the top of the screen, unseen, and come
+   up out of that paper; from there they scroll as they always did ── */
+.akj.fqj-out::after{height:calc(var(--lead6,100vh) + var(--lead7,100vh));}   /* the question holds for this move too */
+html.jn-measure .akj.fqj-out::after{height:var(--lead7,100vh);}
+.jn.fqj-out>.jn-s>.jn-dim{opacity:0 !important;}            /* nothing slides over the question now, so it is not darkened */
+.akj.fqj-gone{visibility:hidden;}
+.akj .qw.fqj-push,.akj .qw.fqj-push *{pointer-events:none;}
+.qw.fqj-thru .qw-w1{visibility:hidden;}                     /* the copy stands in for the real window while it grows */
+.fqj{position:relative;pointer-events:none;margin-top:calc(-1*var(--fup,300vh));}
+.fqj .fq{pointer-events:auto;}
+.fqj::after{content:"";display:block;height:var(--lead7,100vh);pointer-events:none;}
+/* the answers, held at the top of the screen; they settle back a touch as they arrive, and that must not widen the page */
+.fqj>.fqj-i{position:sticky;top:0;overflow:clip;}
+.fqj>.fqj-i>.fq{transform-origin:50% 45vh;}
+/* the screen the window grows on: it clips the window to the screen, and its paper stays under the answers */
+.fqj>.fqj-f{display:block;position:sticky;top:0;height:calc(100vh + 160px);margin-bottom:calc(-100vh - 160px);overflow:hidden;pointer-events:none;}
+@supports(height:100lvh){.fqj>.fqj-f{height:calc(100lvh + 160px);margin-bottom:calc(-100lvh - 160px);}}
+.fqj-v{position:absolute;inset:0;display:block;background:var(--tv-paper);opacity:0;}
+.fqj-p,.fqj-sh{position:absolute;left:0;top:0;display:block;visibility:hidden;transform-origin:50% 50%;will-change:transform;}
+.fqj-p{border-radius:999px;overflow:hidden;background:#243a5b;box-shadow:0 0 0 5px rgba(255,255,255,.2);}
+.fqj-p>img{display:block;width:100% !important;height:100% !important;max-width:none !important;object-fit:cover;}
+.fqj-p>i{position:absolute;inset:0;display:block;background:var(--tv-paper);opacity:0;}
+.fqj-sh{border-radius:999px;box-shadow:0 44px 64px -30px rgba(5,12,24,.8);}
+.fqj.is-thru .fqj-p,.fqj.is-thru .fqj-sh{visibility:visible;}
+/* the photograph of the answers waits for them: it opens as they come up, not while they lie unseen */
+.fqj:not(.fqj-on) .fq2.is-js .fq-ph{clip-path:inset(100% 0 0 0) !important;}
+.fqj:not(.fqj-on) .fq2.is-js .fq-pi{transform:scale(1.22) !important;}
+.fqj:not(.fqj-on) .fq2.is-js .fq-near{opacity:0 !important;}
+html.jn-measure .fqj{padding-top:var(--lead7,100vh);}
+html.jn-measure .fqj::after{height:0;}
+html.jn-measure .fqj>.fqj-i{position:relative;top:auto;}
+
 /* ── 2 · the opening screen ── */
 /* the buttons of the professions view: full pills, a fine ring on the second one */
 .dh .dh-btn{border-radius:999px;}
