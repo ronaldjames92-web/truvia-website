@@ -75,9 +75,6 @@
    while this section holds on its last screen; the script then brings it up through the film ── */
 .jn.pf4-jn{margin-bottom:calc(-2*var(--jc));}
 .pf4-jn>.pf4>.jn-dim{display:none;}
-/* on a screen with room for it the services strip lies on the foot of the last screen, so the stage does not shift up
-   to make room. On phones and short screens it would cover the numbers, so there it follows the stage as before */
-@media(min-width:861px) and (min-height:820px){.pf4-jn .pf3-foot{position:absolute;left:0;right:0;bottom:0;z-index:5;margin-left:0;margin-right:0;}}
 .pf4-far{position:absolute;inset:0;z-index:0;pointer-events:none;transform-origin:33% 50%;will-change:transform,opacity;}
 @media(min-width:861px){html.tn-js .pf4.is-js .pf4-far{transform-origin:33% calc(50% - var(--tnh)/2);}}
 .pw.pwj{background:transparent;}
@@ -418,6 +415,11 @@ html.jn-measure .ctj>.ctj-i{position:relative;top:auto;}
    0 to 1 as the visa arrives, and each line reads its own share of it (--s is where the line starts). Only transform
    and opacity change ── */
 .pw.pw-cont .pw-stage{background:rgb(10,26,48);}
+/* where the Precision scene zooms into the visa screens, the stage rises over that scene's last screen before the zoom
+   begins. Its ground must not be there yet, or it covers the city film as a dark sheet: the ground is a layer of its
+   own, switched on by the script (--jg) once the first visa's film fills the stage */
+.pw.pwj.pw-cont .pw-stage{background:transparent;}
+.pw.pwj.pw-cont .pw-stage::before{content:"";position:absolute;inset:0;z-index:0;background:rgb(10,26,48);opacity:var(--jg,0);pointer-events:none;}
 .pw.pw-cont .pw-p{background:transparent;}
 .pw.pw-cont .pw-in{will-change:auto;}
 .pw.pw-cont .pw-vid{will-change:transform,opacity;}

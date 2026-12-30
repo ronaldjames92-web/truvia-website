@@ -226,6 +226,8 @@
   var links = nav.querySelector('.tn-links'); if (!links) return;
   var esc = function (s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); };
   var label = function (a) { return (a.getAttribute('data-m') || a.textContent || '').replace(/\s+/g, ' ').trim(); };
+  /* where the header's button is on the shared button system (assets/buttons.css), the menu's two buttons are too */
+  var tbc = function (s) { return cta && cta.classList.contains('tb') ? s : ''; };
   var html = '', n = 0;
   Array.prototype.forEach.call(links.children, function (el) {
     var top = el.matches('a') ? el : el.querySelector('.nav-link'); if (!top) return;
@@ -253,8 +255,8 @@
     '<div class="tnm-head"><img src="' + esc(logo ? logo.getAttribute('src') : 'uploads/truvia-logo.png') + '" alt="Truvia Consultants" width="480" height="312"><button type="button" class="tnm-x" aria-label="Close menu"></button></div>' +
     '<nav class="tnm-list" aria-label="Main">' + html + '</nav>' +
     '<div class="tnm-foot">' +
-      (tel ? '<a class="call" href="' + esc(tel.getAttribute('href')) + '">Call ' + esc(label(tel)) + '</a>' : '') +
-      (cta ? '<a class="book" href="' + esc(cta.getAttribute('href')) + '">' + esc(label(cta)) + '</a>' : '') +
+      (tel ? '<a class="call' + tbc(' tb tb-2 tb-pair') + '" href="' + esc(tel.getAttribute('href')) + '">Call ' + esc(label(tel)) + '</a>' : '') +
+      (cta ? '<a class="book' + tbc(' tb tb-1 tb-pair') + '" href="' + esc(cta.getAttribute('href')) + '">' + esc(label(cta)) + tbc(' ' + ((cta.querySelector('svg') || {}).outerHTML || '')) + '</a>' : '') +
     '</div>';
 
   var btn = d.createElement('button');

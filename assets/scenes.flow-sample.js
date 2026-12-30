@@ -377,15 +377,15 @@
     if (jn) {
       /* going: the side text first, then the last word comes at the camera and the city film is pushed into, towards
          the harbour. Coming: the visa screen, its own film settling from close in. Only size and opacity change */
-      var jf = $$('.pf3-film > *', pf), far = $('.pf4-far', pf), sp = $$('.pf4-space, .pf3-bar', pf), strip = $('.pf3-foot', pf), vid0 = $('.pw-vid', ps[0]);
+      var jf = $$('.pf3-film > *', pf), far = $('.pf4-far', pf), sp = $$('.pf4-space, .pf3-bar', pf), vid0 = $('.pw-vid', ps[0]);
       var jt = function (el, from, to, at, dur, ease) { if (!el || el.length === 0) return; to.duration = dur * LEAD; to.ease = ease || 'none'; to.immediateRender = false; tl.fromTo(el, from, to, at * LEAD); };
       g.set(ps[0], { autoAlpha: 0 });
       g.set(jf, { transformOrigin: phone ? '50% 32%' : '17% 27%' });
       jt(sp, { autoAlpha: 1 }, { autoAlpha: 0 }, .02, .14);
-      jt(strip, { autoAlpha: 1 }, { autoAlpha: 0 }, .3, .22);   // the services strip goes as the visa screen comes, so no part of the screen is left bare
       jt(far, { scale: 1, autoAlpha: 1 }, { scale: 3.6, autoAlpha: 0 }, .04, .36, 'power2.in');
       jt(jf, { scale: 1 }, { scale: 2.3 }, .04, .76, 'power1.in');
       jt(ps[0], { autoAlpha: 0 }, { autoAlpha: 1 }, .3, .45, 'power1.inOut');
+      jt(stage, { '--jg': 0 }, { '--jg': 1 }, .75, .01);   // the stage's own ground, only once the first film covers it (see .pw-stage::before)
       jt(vid0, { scale: 1.32 }, { scale: 1 }, .3, .7, 'power3.out');
     }
     else rise(g.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: stack, start: 'top bottom', end: function () { return 'top top+=' + rest(); }, scrub: .35, invalidateOnRefresh: true } }), ps[0], 0, 1);
