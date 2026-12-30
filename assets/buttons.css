@@ -11,8 +11,10 @@
    .tb-pair      two buttons that share one line on a phone
    .tb-fill      B on a picture or a map, where a see-through button could not be read
 
-   The look is marked !important on purpose: the older, per-section button rules are still in the style sheets the
-   other pages share, and this file has to win over all of them in one place instead of being patched button by button.
+   Used on every page (the home page and the inner pages), loaded last.
+   The look is marked !important on purpose: the older, per-section button rules (.sc-btn, .pg-btn2, .tn-cta and others)
+   are still in the shared style sheets, and this file has to win over all of them in one place instead of being patched
+   button by button.
    Movement uses transform only; colour changes are plain colour changes. */
 
 .tb{--tb-ring:#fff;--tb-e:cubic-bezier(.16,1,.3,1);
@@ -65,6 +67,10 @@
    are faded in by the scroll itself). Like those four, it only fades: its own small move stays for the pointer */
 .pw.is-js .pw-p:not(.pw-c) .pw-copy>.tb{transform:none;transition:opacity .55s ease,var(--tb-t) !important;}
 .pw.is-js .pw-p.is-in:not(.pw-c) .pw-copy>.tb{transition:opacity .8s ease,var(--tb-t) !important;}
+/* inner pages: a button that rises into view by itself ([data-rise] in pages.css) keeps that entrance; its colours still
+   change at the button speed, and a press answers at once */
+.is-js .tb[data-rise]{transition:opacity .8s ease calc(var(--i,0)*70ms),transform 1s var(--tb-e) calc(var(--i,0)*70ms),background-color .3s var(--tb-e),color .3s var(--tb-e),border-color .3s var(--tb-e),filter .3s var(--tb-e) !important;}
+.is-js .tb[data-rise]:active{transition:var(--tb-t) !important;}
 
 /* phones: every button is 50px high (well over a 44px touch), with a little less room at the sides, as in the
    opened profession view. Two buttons that share one line use the compact size so both fit without shrinking the words */
@@ -81,7 +87,7 @@
   .tb-1.tb-pair>svg{display:none;}
 }
 
-/* text links on the home page: the same thin line arrow as the buttons, drawn, not typed */
+/* text links (.sc-link): the same thin line arrow as the buttons, drawn, not typed */
 .sc-link::after{content:"" !important;flex:0 0 auto;width:16px;height:16px;background:currentColor;
   -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8H13M8 3L13 8L8 13' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;
   mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8H13M8 3L13 8L8 13' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;}
