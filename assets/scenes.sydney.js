@@ -1305,7 +1305,7 @@
        dark and see-through, so the place itself shows dimly all over and bright inside the letters; lf=2 makes it a
        real evening sky. Without lf the sheet is the graded blue as before. */
     var LF = +((/[?&]lf=([12])(&|$)/.exec(location.search) || [])[1] || 0), sky = null;
-    if (LF === 2) (function () { var im = new Image(); im.onload = function () { sky = im; if (W && HH) redo(); }; im.src = 'uploads/scenes/lf-sky-2400.jpg'; })();
+    if (LF === 2) (function () { var im = new Image(); im.onload = function () { sky = im; if (W && HH) redo(); }; im.src = 'uploads/scenes/lf-sky-1600.jpg'; })();
     (function () {
       var u = /url\((['"]?)(.*?)\1\)/.exec(getComputedStyle(document.documentElement).getPropertyValue('--tv-grain') || '');
       if (!u) return;
@@ -1322,6 +1322,8 @@
       g = c.createLinearGradient(W / 2 - dx * len / 2, HH / 2 - dy * len / 2, W / 2 + dx * len / 2, HH / 2 + dy * len / 2);
       g.addColorStop(0, '#3D5A85'); g.addColorStop(.3, '#2F486D'); g.addColorStop(.66, '#1D3152'); g.addColorStop(1, '#0F1F38');
       if (LF === 1) { g = c.createLinearGradient(0, 0, 0, HH); g.addColorStop(0, '#0A1A30'); g.addColorStop(.5, '#0C1E36'); g.addColorStop(1, '#07142A'); }
+      /* until the sky picture has arrived (it is small, but a slow connection can still hold it up) the sheet is an evening grey, never the blue */
+      if (LF === 2) { g = c.createLinearGradient(0, 0, 0, HH); g.addColorStop(0, '#1B2636'); g.addColorStop(.45, '#323D4B'); g.addColorStop(.8, '#3B424D'); g.addColorStop(1, '#172130'); }
       c.fillStyle = g; c.fillRect(0, 0, W, HH);
       if (LF === 2 && sky) {
         var ks = Math.max(W / sky.naturalWidth, HH / sky.naturalHeight), sw = sky.naturalWidth * ks, sh = sky.naturalHeight * ks;
