@@ -1,0 +1,15 @@
+/* The free assessment as a turning wall (sample: home-askwall.html, script askwall.js).
+   Everything here applies only once the script has drawn its first picture (.qk-on on the section). Without the
+   script, without 3D on the device or with reduced motion, the section stays exactly as scenes.css lays it. */
+.qk-c{display:none;}
+.sc.qw.qk-on{overflow:visible;background:none;}
+.qk-on .qk-c{display:block;position:absolute;left:0;top:calc(-1*var(--qk-t,0px));width:100%;height:calc(100% + var(--qk-t,0px) + var(--qk-b,0px));z-index:1;pointer-events:none;}
+/* the headlines are painted on the slats; their real text stays in place, unseen, for search and screen readers */
+.qk-on .qw-t{color:transparent !important;}
+/* the three photographs, the leaf and the flat plane give way to the wall and the brass plane */
+.qk-on .qw-wins,.sc.qk-on img.qw-near{display:none;}
+.qk-on .qw-th{visibility:hidden;}
+.qk-on .qw-pl{opacity:0;filter:none !important;}
+.qk-on .qw-sub{color:#fff;text-shadow:0 1px 14px rgba(6,15,31,.55);}
+/* the wall also fills the strip behind the menu, and the space under a short section on a phone */
+.akj:has(.qk-on)>.akj-i{overflow-x:clip;overflow-y:visible;}
