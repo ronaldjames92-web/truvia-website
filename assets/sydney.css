@@ -5,7 +5,7 @@
 .rvs-pic{position:sticky;top:0;height:100vh;overflow:hidden;background-color:var(--tv-navy);background-image:var(--tv-deep);background-size:240px 240px,auto,auto,auto;}
 @supports(height:100lvh){.rvs-pic{height:100lvh;}}
 .rvs-air{position:absolute;inset:0;overflow:hidden;}
-.jn.rvj.rvs .rvs-air img{position:absolute;left:0;top:0;width:100%;height:100%;max-width:none !important;max-height:none !important;object-fit:cover;object-position:50% 50%;will-change:transform;}
+.jn.rvj.rvs .rvs-air img{position:absolute;left:0;top:0;width:100%;height:100%;max-width:none !important;max-height:none !important;object-fit:cover;object-position:50% 0;will-change:transform;}
 .rvs-air::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,26,48,.78) 0%,rgba(10,26,48,.5) 30%,rgba(10,26,48,.36) 46%,rgba(10,26,48,.5) 60%,rgba(10,26,48,.9) 72%,rgba(10,26,48,.95) 100%);}
 .jn.rvj.rvs .rv{background:transparent;color:#fff;}
 .jn.rvj.rvs .rv-bg{visibility:hidden;}
@@ -24,3 +24,8 @@
 .rvs-b2{position:absolute;inset:0;overflow:hidden;opacity:0;will-change:opacity;}
 .jn.rvj.rvs .rvs-b2 img{position:absolute;left:-40px;top:0;width:calc(100% + 80px);height:100%;max-width:none !important;max-height:none !important;object-fit:cover;object-position:50% 50%;will-change:transform;}
 .rvs-b2::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,26,48,.6) 0%,rgba(10,26,48,.26) 32%,rgba(10,26,48,.16) 56%,rgba(10,26,48,.5) 78%,rgba(10,26,48,.88) 100%);}
+/* The Migration Pathway (2 Jan 2027, the owner's pick): a dark, sharp photograph of the Opera House and the towers
+   under heavy cloud takes the place of the day aerial. It is kept to its top edge, and a soft navy shade lies
+   behind the heading and the intro line only, so the words stay easy to read while the rest stays crisp. */
+.sc.hw .hw-air img{object-position:50% 0;}
+.sc.hw .hw-air::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(78% 62% at 12% 26%,rgba(10,26,48,.82) 0,rgba(10,26,48,.62) 38%,rgba(10,26,48,0) 100%);}
