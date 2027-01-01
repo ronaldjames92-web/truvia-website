@@ -1,0 +1,65 @@
+/* Sample (home-next.html): the two reworked scenes and their joins. Loaded after flow-sample.css and faq3d.css.
+   Everything here hangs on classes the sample's script (scenes.next.js) adds, so without the script, or under
+   reduced motion, the sections keep the look and layout they have on the home page. */
+
+/* ── "Free eligibility assessment": above the clouds ──
+   The layer that used to turn the sky into the page's blue now carries a real film of cloud (.sk). It comes
+   down over the city, feathered at its foot by a mirrored copy of its own first picture (.sk-k), while the
+   scroll plays the film from inside the cloud to above it. The question and the plane lie over it. */
+.akj.skj>.akj-f{background:none;opacity:1;visibility:hidden;}
+.akj.skj>.akj-f::before{display:none;}
+/* under the film, for the moment the held layer is carried up a little at the end of its hold: the cloud's own colour, not the page */
+.akj.skj>.akj-f::after{display:block;top:calc(100vh - 1px);height:170px;transform:none;background:var(--sk-foot,#232c36);}
+@supports(height:100lvh){.akj.skj>.akj-f::after{top:calc(100lvh - 1px);}}
+.akj.skj>.akj-u{background:#0A1A30;}
+.sk{position:absolute;left:0;right:0;top:0;height:100vh;transform:translate3d(0,-192%,0);will-change:transform;}
+@supports(height:100lvh){.sk{height:100lvh;}}
+.sk-c{position:absolute;inset:0;overflow:hidden;background:#74676b;}
+.sk-c img,.sk-c video{position:absolute;left:0;top:0;width:100% !important;height:100% !important;max-width:none !important;object-fit:cover;object-position:50% var(--sk-y,50%);display:block;}
+.sk-c video{opacity:0;transition:opacity .5s ease;}
+.sk-c video.is-ready{opacity:1;}
+/* the cloud has no edge: a band of its own colour lies over its foot and thins away over a whole screen below it */
+.sk-k{position:absolute;left:0;right:0;top:70%;height:130%;display:block;pointer-events:none;will-change:opacity;
+  background:linear-gradient(180deg,rgba(88,76,78,0) 0%,rgba(88,76,78,.34) 8%,rgba(88,76,78,.8) 17%,rgb(88,76,78) 23%,rgba(88,76,78,.93) 31%,rgba(88,76,78,.74) 41%,rgba(88,76,78,.46) 55%,rgba(88,76,78,.2) 70%,rgba(88,76,78,.06) 84%,rgba(88,76,78,0) 95%);}
+.sk-sh{position:absolute;left:0;right:0;top:0;height:200%;pointer-events:none;will-change:opacity;   /* it carries on over the feathered foot, thinning as that does */
+  background:linear-gradient(180deg,rgba(10,26,48,.4) 0%,rgba(10,26,48,.2) 19%,rgba(10,26,48,.22) 50%,rgba(10,26,48,.16) 61%,rgba(10,26,48,.1) 70%,rgba(10,26,48,.04) 80%,rgba(10,26,48,0) 96%);}
+.sk-gr{position:absolute;inset:0;pointer-events:none;background-image:var(--tv-grain);background-size:240px 240px;opacity:.55;}
+
+html .sc.qw.sky{background:none !important;background-color:transparent !important;}
+.qw.sky .qw-wins,.sc .qw.sky img.qw-near,.sc.qw.sky img.qw-near{display:none !important;}
+.qw.sky .qw-t{text-shadow:0 2px 30px rgba(10,26,48,.16);}
+.qw.sky .qw-a{color:#fff;}
+.qw.sky .qw-b{color:#E6CC8A;}
+.qw.sky .qw-sub{color:#fff;font-weight:500;text-shadow:0 1px 2px rgba(10,26,48,.5),0 0 18px rgba(10,26,48,.62),0 0 44px rgba(10,26,48,.4);}
+.qw.sky .qw-th{background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.8));}
+.qw.sky:not(.is-open) .qw-pend{visibility:hidden;}   /* the plane waits out of sight until the sky opens */
+.qw.sky .qw-pl{color:#E6CC8A;filter:drop-shadow(0 18px 20px rgba(6,14,28,.45));}
+
+/* night comes down the sky before the answers: a soft-footed sheet of the answers' own navy, drawn from the top */
+.fqj-n{position:absolute;left:0;top:0;width:100%;height:200%;display:block;transform:translate3d(0,-100%,0);will-change:transform;pointer-events:none;
+  background:linear-gradient(180deg,#0A1A30 0%,#0A1A30 50%,rgba(10,26,48,.92) 58%,rgba(10,26,48,.72) 68%,rgba(10,26,48,.44) 79%,rgba(10,26,48,.18) 90%,rgba(10,26,48,0) 100%);}
+
+/* ── "Why choose Truvia": the figures in one line into the distance ── */
+.wy.wyl .wyf-fg{display:none !important;}
+.wyl-l{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden;}
+.wyl-f{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform,opacity,filter;opacity:0;white-space:nowrap;
+  font-family:var(--tv-display);font-weight:400;font-size:min(21vw,38vh);line-height:.9;letter-spacing:0;text-transform:uppercase;color:#fff;padding:.07em .05em;}
+.wyl-f>span{display:block;}
+.wyl-s{text-shadow:0 .03em .16em rgba(8,20,38,.28);}
+@media(min-width:861px){
+  .wy.wyl .wyf-b{justify-content:flex-end;padding-bottom:clamp(86px,12.5vh,124px);}
+  .wy.wyl .wyf-t{font-size:clamp(26px,min(2.9vw,5.6vh),46px);letter-spacing:-.025em;}
+  .wy.wyl .wyf-p{margin-top:clamp(12px,1.3vw,20px) !important;}
+}
+@media(max-width:860px){
+  .wyl-f{font-size:min(34vw,24vh);}
+}
+
+/* ── sample joins with their own camera moves ── */
+/* reviews -> Sydney: a sideways pan. The next scene's sheet has an edge, so it casts a little shade on the wall it passes */
+.lfj.lfp{overflow-x:clip;}
+.lfj.lfp>.lfj-i{box-shadow:-30px 0 70px rgba(6,14,28,.28);will-change:transform;}
+.lfj.lfp>.lfj-f{display:none;}
+/* questions -> form: the scene tips back. What it uncovers is the same navy it sinks into */
+.ctj-o.ctt .fqj>.fqj-i{background:#0A1A30;}
+.ctj-o.ctt #faq{will-change:transform;backface-visibility:hidden;}
