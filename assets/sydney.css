@@ -24,4 +24,3 @@
 .rvs-b2{position:absolute;inset:0;overflow:hidden;opacity:0;will-change:opacity;}
 .jn.rvj.rvs .rvs-b2 img{position:absolute;left:-40px;top:0;width:calc(100% + 80px);height:100%;max-width:none !important;max-height:none !important;object-fit:cover;object-position:50% 50%;will-change:transform;}
 .rvs-b2::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,26,48,.6) 0%,rgba(10,26,48,.26) 32%,rgba(10,26,48,.16) 56%,rgba(10,26,48,.5) 78%,rgba(10,26,48,.88) 100%);}
-@media(max-width:860px){.jn.rvj.rvs .rvs-b2 img{object-position:12% 50%;}}

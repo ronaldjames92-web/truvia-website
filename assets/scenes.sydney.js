@@ -980,7 +980,7 @@
          picture, Sydney at dusk, comes through the day picture while the words change places */
       if (!/[?&]bg=1(&|$)/.test(location.search)) {   // version A (the day picture stays) is kept for comparison under bg=1
         b2 = document.createElement('div'); b2.className = 'rvs-b2';
-        b2i = document.createElement('img'); b2i.alt = ''; b2i.decoding = 'async'; b2i.src = 'uploads/scenes/rv-city-1600.webp';
+        b2i = document.createElement('img'); b2i.alt = ''; b2i.decoding = 'async'; b2i.src = mq('(max-width: 860px)') ? 'uploads/scenes/rv-dusk-p1100.jpg' : 'uploads/scenes/rv-dusk-2400.jpg';   // the same photograph as the band behind the cards, from its full-size original
         b2.appendChild(b2i); pic.appendChild(b2); rvBox.classList.add('rvs2');
       }
     } else one = false;
