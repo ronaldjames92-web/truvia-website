@@ -20,3 +20,8 @@
 .jn.rvj.rvs .rv-nav .tb-o.tb-l{color:#fff !important;border-color:rgba(255,255,255,.42) !important;}
 .jn.rvj.rvs .rv-cta{color:#fff;}
 @media(hover:hover) and (pointer:fine){.jn.rvj.rvs .rv-nav .tb-o.tb-l:hover{background-color:#fff !important;color:#0A1A30 !important;border-color:#fff !important;}}
+/* version B (address ends in bg=2): the reviews' own picture, Sydney at dusk, over the day picture */
+.rvs-b2{position:absolute;inset:0;overflow:hidden;opacity:0;will-change:opacity;}
+.jn.rvj.rvs .rvs-b2 img{position:absolute;left:-40px;top:0;width:calc(100% + 80px);height:100%;max-width:none !important;max-height:none !important;object-fit:cover;object-position:50% 50%;will-change:transform;}
+.rvs-b2::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,26,48,.6) 0%,rgba(10,26,48,.26) 32%,rgba(10,26,48,.16) 56%,rgba(10,26,48,.5) 78%,rgba(10,26,48,.88) 100%);}
+@media(max-width:860px){.jn.rvj.rvs .rvs-b2 img{object-position:12% 50%;}}

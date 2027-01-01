@@ -967,7 +967,7 @@
     /* sample "one Sydney": the reviews stand on the same picture as the scene before them, so the background never
        changes between the two. The picture is laid exactly where the scene's own picture is, measured while the
        join plays; after it, the picture stays put and only the reviews move over it */
-    var one = true, LK = .62, src = $('.hw-air img', hw), stg = $('.rv-stage', rv), bk = null, bair = null, bimg = null, spare = 0, dv = -1,
+    var one = true, LK = .62, src = $('.hw-air img', hw), stg = $('.rv-stage', rv), bk = null, bair = null, bimg = null, b2 = null, b2i = null, spare = 0, dv = -1,
         c01 = function (v) { return v < 0 ? 0 : v > 1 ? 1 : v; };
     if (one && air && src && stg) {
       rvBox.classList.add('rvs');
@@ -976,6 +976,13 @@
       bair = document.createElement('div'); bair.className = 'rvs-air';
       bimg = document.createElement('img'); bimg.alt = ''; bimg.decoding = 'async';
       bair.appendChild(bimg); pic.appendChild(bair); bk.appendChild(pic); rin.insertBefore(bk, rin.firstChild);
+      /* version B (address ends in bg=2): the same hand-over, but the picture behind changes too. The reviews' own
+         picture, Sydney at dusk, comes through the day picture while the words change places */
+      if (/[?&]bg=2(&|$)/.test(location.search)) {
+        b2 = document.createElement('div'); b2.className = 'rvs-b2';
+        b2i = document.createElement('img'); b2i.alt = ''; b2i.decoding = 'async'; b2i.src = 'uploads/scenes/rv-city-1600.webp';
+        b2.appendChild(b2i); pic.appendChild(b2); rvBox.classList.add('rvs2');
+      }
     } else one = false;
     var same = function () {
       var u = src.currentSrc || src.src;
@@ -1056,6 +1063,10 @@
       jt(rin, { autoAlpha: 0 }, { autoAlpha: 1 }, .17, .3, 'power1.inOut');
       jt(head, { y: 80 }, { y: 0 }, .17, .6, 'power3.out');
       jt(stg, { y: 150 }, { y: 0 }, .19, .7, 'power3.out');
+      if (b2) {
+        jt(b2, { opacity: 0 }, { opacity: 1 }, .08, .5, 'power1.inOut');
+        jt(b2i, { scale: 1.08 }, { scale: 1 }, .08, .9, 'power2.out');   // it settles back as it comes, so it arrives rather than appears
+      }
     } else {
     jt(grid, { autoAlpha: 1 }, { autoAlpha: 0 }, .01, .1);                  // the words leave first, so the number never lies over them
     jt(near, { autoAlpha: .95 }, { autoAlpha: 0 }, .01, .08);
@@ -1069,7 +1080,7 @@
     range = [tl.scrollTrigger.start, tl.scrollTrigger.end];
     if (one) ST.create({ trigger: rvBox, start: 'top top', end: 'bottom top', onUpdate: function (self) {
       var e = tl.scrollTrigger.end, d = Math.round(c01((self.scroll() - e) / Math.max(1, self.end - e)) * spare * 10) / 10;
-      if (d !== dv) { dv = d; bimg.style.transform = d ? 'translate3d(' + (-d) + 'px,0,0)' : ''; }
+      if (d !== dv) { dv = d; bimg.style.transform = d ? 'translate3d(' + (-d) + 'px,0,0)' : ''; if (b2i) b2i.style.translate = d ? (-Math.min(d, 36)) + 'px 0' : ''; }
     } });
   }
 
