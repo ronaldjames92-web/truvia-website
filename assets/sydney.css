@@ -1,0 +1,22 @@
+/* sample "one Sydney" (branch preview-one-sydney): the reviews on the same picture as "how it works".
+   Every rule hangs on .rvs, which the script adds; without the script the reviews are as they were */
+.jn.rvj.rvs>.rvj-i{background:var(--tv-navy);}
+.rvs-bk{position:absolute;inset:0;z-index:0;pointer-events:none;}
+.rvs-pic{position:sticky;top:0;height:100vh;overflow:hidden;background-color:var(--tv-navy);background-image:var(--tv-deep);background-size:240px 240px,auto,auto,auto;}
+@supports(height:100lvh){.rvs-pic{height:100lvh;}}
+.rvs-air{position:absolute;inset:0;overflow:hidden;}
+.jn.rvj.rvs .rvs-air img{position:absolute;left:0;top:0;width:100%;height:100%;max-width:none !important;max-height:none !important;object-fit:cover;object-position:50% 50%;will-change:transform;}
+.rvs-air::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,26,48,.78) 0%,rgba(10,26,48,.5) 30%,rgba(10,26,48,.36) 46%,rgba(10,26,48,.5) 60%,rgba(10,26,48,.9) 72%,rgba(10,26,48,.95) 100%);}
+.jn.rvj.rvs .rv{background:transparent;color:#fff;}
+.jn.rvj.rvs .rv-bg{visibility:hidden;}
+.jn.rvj.rvs .rv-head .sc-k{color:var(--tv-gold-l,#D8BE7C) !important;}
+.jn.rvj.rvs .rv-head .sc-h{color:#fff;}
+.jn.rvj.rvs .rv-rate b{color:#fff;}
+.jn.rvj.rvs .rv-rate b small{color:rgba(255,255,255,.62);}
+.jn.rvj.rvs .rv-stars{color:var(--tv-gold-l,#D8BE7C);}
+.jn.rvj.rvs .rv-rate a{color:#fff;}
+.jn.rvj.rvs .rv-line{-webkit-text-stroke-color:rgba(255,255,255,.16);}
+.jn.rvj.rvs .rv-nav span{color:rgba(255,255,255,.78);}
+.jn.rvj.rvs .rv-nav .tb-o.tb-l{color:#fff !important;border-color:rgba(255,255,255,.42) !important;}
+.jn.rvj.rvs .rv-cta{color:#fff;}
+@media(hover:hover) and (pointer:fine){.jn.rvj.rvs .rv-nav .tb-o.tb-l:hover{background-color:#fff !important;color:#0A1A30 !important;border-color:#fff !important;}}
