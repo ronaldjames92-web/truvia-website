@@ -976,9 +976,9 @@
       bair = document.createElement('div'); bair.className = 'rvs-air';
       bimg = document.createElement('img'); bimg.alt = ''; bimg.decoding = 'async';
       bair.appendChild(bimg); pic.appendChild(bair); bk.appendChild(pic); rin.insertBefore(bk, rin.firstChild);
-      /* version B (address ends in bg=2): the same hand-over, but the picture behind changes too. The reviews' own
+      /* version B, the one the owner chose (2 Jan 2027): the same hand-over, but the picture behind changes too. The reviews' own
          picture, Sydney at dusk, comes through the day picture while the words change places */
-      if (/[?&]bg=2(&|$)/.test(location.search)) {
+      if (!/[?&]bg=1(&|$)/.test(location.search)) {   // version A (the day picture stays) is kept for comparison under bg=1
         b2 = document.createElement('div'); b2.className = 'rvs-b2';
         b2i = document.createElement('img'); b2i.alt = ''; b2i.decoding = 'async'; b2i.src = 'uploads/scenes/rv-city-1600.webp';
         b2.appendChild(b2i); pic.appendChild(b2); rvBox.classList.add('rvs2');
