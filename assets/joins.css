@@ -1,0 +1,20 @@
+/* sample: two more joins with their own camera moves (home-joins.html only) */
+
+/* ── the join into the reviews: the camera comes down and lands on them (the script sets .rvl on the reviews holder).
+   The sheet of the reviews is tipped back like ground seen from the air and swings up to face the camera ── */
+.jn.rvj.rvl>.rvj-i{will-change:transform;backface-visibility:hidden;}
+/* the ground is wider than the screen: it is cut at the screen's edges, so the page never scrolls sideways */
+.jn.rvj.rvl{overflow-x:clip;}
+/* the ground runs on past both edges of the screen while it is tipped back, the dark band of the cards with it */
+.jn.rvj.rvl>.rvj-i::before{content:"";position:absolute;top:0;bottom:0;left:-34vw;right:-34vw;z-index:-1;pointer-events:none;
+  background:linear-gradient(180deg,var(--tv-paper) 0,var(--tv-paper) var(--bt,0px),#0d1a2c var(--bt,0px),#0d1a2c var(--bb,0px),var(--tv-paper) var(--bb,0px));}
+/* far ground is darker: it meets the dusk of the picture it lies under, and clears as it comes up */
+.rvl-sh{position:absolute;top:0;left:-34vw;right:-34vw;height:100vh;z-index:6;pointer-events:none;opacity:0;
+  background:linear-gradient(180deg,rgba(10,26,48,.86) 0%,rgba(10,26,48,.6) 30%,rgba(10,26,48,.3) 64%,rgba(10,26,48,.08) 100%);}
+@supports(height:100lvh){.rvl-sh{height:100lvh;}}
+
+/* the join into "why Truvia": the day turns to evening (the script sets .wyd on the join's box). The layer that
+   was plain gold is now low evening light: warm where the sun of the next film stands, dusk everywhere else */
+.wyj.wyd>.wyj-f{background-color:transparent;
+  background-image:radial-gradient(120% 78% at 0% 40%,rgba(255,184,104,.78) 0%,rgba(236,140,78,.5) 26%,rgba(170,96,78,.24) 52%,rgba(47,72,109,0) 78%),
+    linear-gradient(180deg,rgba(10,26,48,.5) 0%,rgba(10,26,48,.22) 46%,rgba(10,26,48,.56) 100%);}
