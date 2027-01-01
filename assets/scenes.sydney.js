@@ -1301,6 +1301,11 @@
        and the site's own grain), drawn once per size and reused every frame. It is thinner behind the name, so
        the place glows faintly through. Keep it in step with --tv-mid if that ever changes. */
     var bgc = null, gThin = null, glow = { x: 0, y: 0, rx: 1, ry: 1 }, grain = null;
+    /* trial (2 Jan 2027, the owner finds the flat blue behind the names too blue): lf=1 in the address makes the sheet
+       dark and see-through, so the place itself shows dimly all over and bright inside the letters; lf=2 makes it a
+       real evening sky. Without lf the sheet is the graded blue as before. */
+    var LF = +((/[?&]lf=([12])(&|$)/.exec(location.search) || [])[1] || 0), sky = null;
+    if (LF === 2) (function () { var im = new Image(); im.onload = function () { sky = im; if (W && HH) redo(); }; im.src = 'uploads/scenes/lf-sky-2400.jpg'; })();
     (function () {
       var u = /url\((['"]?)(.*?)\1\)/.exec(getComputedStyle(document.documentElement).getPropertyValue('--tv-grain') || '');
       if (!u) return;
@@ -1316,13 +1321,22 @@
       var an = 158 * Math.PI / 180, dx = Math.sin(an), dy = -Math.cos(an), len = Math.abs(W * dx) + Math.abs(HH * dy);
       g = c.createLinearGradient(W / 2 - dx * len / 2, HH / 2 - dy * len / 2, W / 2 + dx * len / 2, HH / 2 + dy * len / 2);
       g.addColorStop(0, '#3D5A85'); g.addColorStop(.3, '#2F486D'); g.addColorStop(.66, '#1D3152'); g.addColorStop(1, '#0F1F38');
+      if (LF === 1) { g = c.createLinearGradient(0, 0, 0, HH); g.addColorStop(0, '#0A1A30'); g.addColorStop(.5, '#0C1E36'); g.addColorStop(1, '#07142A'); }
       c.fillStyle = g; c.fillRect(0, 0, W, HH);
+      if (LF === 2 && sky) {
+        var ks = Math.max(W / sky.naturalWidth, HH / sky.naturalHeight), sw = sky.naturalWidth * ks, sh = sky.naturalHeight * ks;
+        c.drawImage(sky, (W - sw) / 2, HH - sh, sw, sh);
+        g = c.createLinearGradient(0, 0, 0, HH); g.addColorStop(0, 'rgba(10,26,48,.5)'); g.addColorStop(.4, 'rgba(10,26,48,.2)'); g.addColorStop(.75, 'rgba(10,26,48,.3)'); g.addColorStop(1, 'rgba(10,26,48,.72)');
+        c.fillStyle = g; c.fillRect(0, 0, W, HH);
+      }
       /* radial-gradient(ellipse min(1080px,150vw) 700px at 16% 4%, ...) */
       var rx = Math.min(1080, W * 1.5), ry = 700;
+      if (!LF) {
       c.save(); c.translate(W * .16, HH * .04); c.scale(rx, ry);
       g = c.createRadialGradient(0, 0, 0, 0, 0, 1);
       g.addColorStop(0, 'rgba(132,158,198,.46)'); g.addColorStop(.4, 'rgba(92,122,166,.22)'); g.addColorStop(.72, 'rgba(47,72,109,0)'); g.addColorStop(1, 'rgba(47,72,109,0)');
       c.fillStyle = g; c.fillRect(-W / rx, -HH / ry, 2 * W / rx + 1, 2 * HH / ry + 1); c.restore();
+      }
       /* the colours along the top edge, for the strip that carries the backdrop up behind the header */
       try {
         var px = function (f) { var q = c.getImageData(Math.min(b.width - 1, Math.round(f * (b.width - 1))), 0, 1, 1).data; return 'rgb(' + q[0] + ',' + q[1] + ',' + q[2] + ')'; };
@@ -1408,10 +1422,11 @@
       var small = W <= 860, i, l;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.save(); ctx.beginPath(); ctx.rect(0, y0, W, HH - y0 + 1); ctx.clip();
-      ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = small ? .94 : .98;
+      ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = LF === 1 ? .8 : small ? .94 : .98;
       if (bgc) ctx.drawImage(bgc, 0, 0, W, HH); else { ctx.fillStyle = navy; ctx.fillRect(0, 0, W, HH); }
       ctx.globalAlpha = 1;
-      if (gThin) { ctx.globalCompositeOperation = 'destination-out'; ctx.translate(glow.x, glow.y + dy); ctx.scale(glow.rx, glow.ry); ctx.fillStyle = gThin; ctx.fillRect(-1, -1, 2, 2); }
+      if (LF === 1) { var tg = ctx.createLinearGradient(0, 0, 0, HH * .3); tg.addColorStop(0, 'rgba(10,26,48,1)'); tg.addColorStop(1, 'rgba(10,26,48,0)'); ctx.fillStyle = tg; ctx.fillRect(0, 0, W, HH * .3); }
+      if (gThin && LF !== 1) { ctx.globalCompositeOperation = 'destination-out'; ctx.translate(glow.x, glow.y + dy); ctx.scale(glow.rx, glow.ry); ctx.fillStyle = gThin; ctx.fillRect(-1, -1, 2, 2); }
       ctx.restore(); ctx.globalCompositeOperation = 'source-over';
       ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic'; ctx.lineJoin = 'round';
       ctx.translate(L.ox, L.oy + dy); ctx.scale(s, s); ctx.translate(-L.ox, -L.oy);
