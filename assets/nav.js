@@ -44,8 +44,8 @@
   var hero = d.getElementById('dhero'), sheet = hero && hero.querySelector('.dh-side');
   function overHero() {
     if (!hero || !phone() || !hero.classList.contains('is-held')) return false;
-    /* the pathway list that opens over the picture is on the same dark blue ground: the bar stays clear over it too */
-    return hero.getBoundingClientRect().bottom > nav.offsetHeight + 8;
+    /* once the next section has opened over the scene (hero.js sets is-thru), the scene is no longer what shows */
+    return !hero.classList.contains('is-thru') && hero.getBoundingClientRect().bottom > nav.offsetHeight + 8;
   }
   function hide(v) { if (v !== hidden) { hidden = v; nav.classList.toggle('tn-hide', v); } }
   function update() {

@@ -26,6 +26,9 @@
   // phones and small tablets held upright. Decided by shape, not height: the height changes whenever the
   // address bar slides away, and the scene must not be rebuilt in the middle of a scroll
   var HELD = '(max-width: 860px) and (orientation: portrait)';
+  // phones: the share of the hold after which the opening spreads. The next section is in its place just before that
+  // (LEAD), so it stands still while it is uncovered and nothing of the scene shows above it
+  var OPEN = 0.58, LEAD = 1 - OPEN + 0.02;
   var tabs = all('.dh-tab');
   var scenes = {};
   ORDER.forEach(function (d) {
@@ -84,9 +87,9 @@
   }
   function aimThrough() {
     if (!through) return;
-    // phones, scene held: the opening is the pathway list's own sheet, laid over the scene
-    var sheet = held() && side ? side : through;
-    var p = point(scenes[ORDER[idx]]), r = root.getBoundingClientRect(), b = sheet.getBoundingClientRect();
+    // phones, scene held: that sheet is switched off (the next section is shown instead), so its box is the scene's own
+    var sheet = through;
+    var p = point(scenes[ORDER[idx]]), r = root.getBoundingClientRect(), b = held() ? r : sheet.getBoundingClientRect();
     var x = p.x + r.left - b.left, y = p.y + r.top - b.top;                       // inside the sheet's own box
     var fx = Math.max(x, b.width - x), fy = Math.max(y, b.height - y);
     sheet.style.setProperty('--lx', x.toFixed(1) + 'px');
@@ -265,10 +268,9 @@
     var navH = function () { return Math.max(0, (T.navH ? T.navH() : 0) - lift()); };
     var mm = gsap.matchMedia();
 
-    // computers: the hero holds still for about one screen while the camera moves in
-    mm.add('(min-width: 861px)', function () {
-      // the opening shows the real next section, which lies under the hero (see "under" below), so the camera
-      // arrives at the page itself and not at an empty sheet. Its centre is kept on the landmark while that section rises.
+    // the opening shows the real next section, which lies under the hero (see "under" below), so the camera
+    // arrives at the page itself and not at an empty sheet. Its centre is kept on the landmark while that section rises.
+    var opening = function () {
       var o = { k: 0 }, wasOpen = null;
       var cut = function () {
         var nx = under;
@@ -278,16 +280,24 @@
         else {
           var hr = root.getBoundingClientRect(), nr = nx.getBoundingClientRect();
           var cx = hr.left + (through._x || hr.width / 2), cy = hr.top + (through._y || hr.height * 0.4);
-          var fx = Math.max(cx, window.innerWidth - cx), fy = Math.max(cy, window.innerHeight - cy);
+          // a phone's screen grows when its address bar slides away: the held scene's foot is the tallest it gets
+          var fx = Math.max(cx, window.innerWidth - cx), fy = Math.max(cy, Math.max(window.innerHeight, hr.bottom) - cy);
           nx.style.clipPath = 'circle(' + (o.k * (Math.sqrt(fx * fx + fy * fy) + 8)).toFixed(1) + 'px at ' +
             (cx - nr.left).toFixed(1) + 'px ' + (cy - nr.top).toFixed(1) + 'px)';
         }
+        root.classList.toggle('is-thru', o.k >= 1);        // the header (nav.js) reads this: the scene is no longer what shows
         var open = o.k > 0.22;
         if (open !== wasOpen) {
           wasOpen = open; T.through = open;
           try { window.dispatchEvent(new CustomEvent('truvia:through', { detail: open })); } catch (e) {}
         }
       };
+      return { o: o, cut: cut };
+    };
+
+    // computers: the hero holds still for about one screen while the camera moves in
+    mm.add('(min-width: 861px)', function () {
+      var op = opening(), o = op.o, cut = op.cut;
       var t = gsap.timeline({
         defaults: { ease: 'none' }, onUpdate: cut,
         scrollTrigger: {
@@ -312,10 +322,11 @@
     });
 
     // phones: the same thing in the photo block — the page holds for most of a screen while the camera moves in,
-    // the words leave, and the opening spreads from the landmark to show the pathway list on paper
+    // the words leave, and the opening spreads from the landmark to show the next section, as on a computer
     mm.add(HELD, function () {
+      var op = opening();
       var t = gsap.timeline({
-        defaults: { ease: 'none' },
+        defaults: { ease: 'none' }, onUpdate: op.cut,
         scrollTrigger: {
           trigger: root,
           start: function () { return hold ? Math.max(0, hold.start) : 'top ' + navH() + 'px'; },
@@ -331,12 +342,8 @@
         .to(leavesB, { scale: 2.4, xPercent: -50, yPercent: -30, opacity: 0, duration: 0.46, ease: 'power1.in' }, 0)
         .to(all('.dh-head,.dh-cta,.dh-bar,.dh-place'), { opacity: 0, y: -18, duration: 0.22 }, 0.28)
         .to(words, { opacity: 0, duration: 0.26 }, 0.3)
-        .fromTo(side, { '--r': '0px' }, { '--r': function () { return (through._R || 1200) + 'px'; }, duration: 0.48, ease: 'power2.in' }, 0.46)
-        // behind the list the place settles back as the opening spreads, and the list arrives line by line
-        .fromTo(side, { '--ps': 1.16 }, { '--ps': 1, duration: 0.5, ease: 'power1.out' }, 0.46);
-      all('.dh-list').forEach(function (l) {
-        t.fromTo(l.querySelectorAll('.dh-list-t,.dh-row'), { y: 26, opacity: 0 }, { y: 0, opacity: 1, duration: 0.2, ease: 'power2.out', stagger: 0.025 }, 0.66);
-      });
+        .fromTo(op.o, { k: 0 }, { k: 1, duration: 1 - OPEN, ease: 'power2.in' }, OPEN);
+      op.cut();
     });
 
     // a phone held sideways: no room to hold the scene — a short push while it scrolls away
@@ -398,7 +405,8 @@
       }
     };
   });
-  // phones: the scene is held once all of it is on screen; the pathway list moves from under it to a sheet over it
+  // phones: the scene is held once all of it is on screen. The pathway list is not shown while it is held
+  // (hero.css): the opening leads straight into the next section, which lies under the scene as on a computer
   if (!still && ScrollTrigger && side && through) gsap.matchMedia().add(HELD, function () {
     root.classList.add('is-held');
     var cta = root.querySelector('.dh-cta');
@@ -407,6 +415,11 @@
     // which showed as a jolt where the hold begins and ends. Only the camera move is still tied to the scroll.
     var box = document.createElement('div'); box.className = 'dh-hold';
     root.parentNode.insertBefore(box, root); box.appendChild(root);
+    var nx = box.nextElementSibling;
+    if (nx) {
+      under = nx; nx.classList.add('dh-under');
+      if ((window.pageYOffset || 0) < 10) nx.style.clipPath = 'circle(0px at 50% 0px)';
+    }
     var mine = hold = { start: 0, end: 0 };
     var measure = function () {
       var nav = T.navH ? T.navH() : 0, seen = window.innerHeight;
@@ -414,18 +427,27 @@
       var need = cta ? Math.min(root.offsetHeight, cta.offsetTop + cta.offsetHeight) : root.offsetHeight;   // down to the buttons
       var at = Math.max(0, top + need - seen);
       root.style.top = (top - at) + 'px';                                                 // where the scene sticks
-      // the list is kept inside the part of the scene that shows: clear of what is above the screen and under the bar
-      side.style.setProperty('--vt', Math.max(0, at - top + nav) + 'px');
-      side.style.setProperty('--vb', Math.max(0, top - at + root.offsetHeight - seen) + 'px');
-      mine.start = at; mine.end = at + Math.max(1, box.offsetHeight - root.offsetHeight);
+      // the next section is pulled up so that its top is at the top of the screen just before the opening spreads;
+      // from there its own held screen stands still under the scene. It is given that stretch of scrolling back
+      // (--dh-lead, hero.css), so its first screen is not used up while it is still covered
+      var len = Math.max(1, box.offsetHeight - root.offsetHeight), lead = Math.round(len * LEAD);
+      if (nx) {
+        nx.style.setProperty('--dh-lead', lead + 'px');
+        nx.style.setProperty('--dh-h', (root.offsetHeight + top - at + lead) + 'px');
+      }
+      mine.start = at; mine.end = at + len;
     };
     measure(); ScrollTrigger.addEventListener('refreshInit', measure);
     return function () {
       ScrollTrigger.removeEventListener('refreshInit', measure);
       if (hold === mine) hold = null;
       if (box.parentNode) { box.parentNode.insertBefore(root, box); box.parentNode.removeChild(box); }
-      root.style.top = ''; root.classList.remove('is-held');
-      side.style.removeProperty('--r'); side.style.removeProperty('--ps'); side.style.removeProperty('--vt'); side.style.removeProperty('--vb');
+      root.style.top = ''; root.classList.remove('is-held', 'is-thru');
+      if (nx) {
+        nx.classList.remove('dh-under'); nx.style.removeProperty('--dh-h'); nx.style.removeProperty('--dh-lead'); nx.style.clipPath = '';
+        if (under === nx) under = null;
+        T.through = undefined;
+      }
     };
   });
 
