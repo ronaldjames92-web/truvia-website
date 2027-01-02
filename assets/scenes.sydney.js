@@ -1301,11 +1301,10 @@
        and the site's own grain), drawn once per size and reused every frame. It is thinner behind the name, so
        the place glows faintly through. Keep it in step with --tv-mid if that ever changes. */
     var bgc = null, gThin = null, glow = { x: 0, y: 0, rx: 1, ry: 1 }, grain = null;
-    /* trial (2 Jan 2027, the owner finds the flat blue behind the names too blue): lf=1 in the address makes the sheet
-       dark and see-through, so the place itself shows dimly all over and bright inside the letters; lf=2 makes it a
-       real evening sky. Without lf the sheet is the graded blue as before. */
-    var LF = +((/[?&]lf=([12])(&|$)/.exec(location.search) || [])[1] || 0), sky = null;
-    if (LF === 2) (function () { var im = new Image(); im.onload = function () { sky = im; if (W && HH) redo(); }; im.src = 'uploads/scenes/lf-sky-1600.jpg'; })();
+    /* 2 Jan 2027, the owner's choice (they found the flat blue behind the names too blue): the sheet is dark navy
+       and see-through, so the place itself shows dimly all over and bright inside the letters. lf=0 in the address
+       shows the graded blue it replaced, for comparing. */
+    var LF = /[?&]lf=0(&|$)/.test(location.search) ? 0 : 1;
     (function () {
       var u = /url\((['"]?)(.*?)\1\)/.exec(getComputedStyle(document.documentElement).getPropertyValue('--tv-grain') || '');
       if (!u) return;
@@ -1322,15 +1321,7 @@
       g = c.createLinearGradient(W / 2 - dx * len / 2, HH / 2 - dy * len / 2, W / 2 + dx * len / 2, HH / 2 + dy * len / 2);
       g.addColorStop(0, '#3D5A85'); g.addColorStop(.3, '#2F486D'); g.addColorStop(.66, '#1D3152'); g.addColorStop(1, '#0F1F38');
       if (LF === 1) { g = c.createLinearGradient(0, 0, 0, HH); g.addColorStop(0, '#0A1A30'); g.addColorStop(.5, '#0C1E36'); g.addColorStop(1, '#07142A'); }
-      /* until the sky picture has arrived (it is small, but a slow connection can still hold it up) the sheet is an evening grey, never the blue */
-      if (LF === 2) { g = c.createLinearGradient(0, 0, 0, HH); g.addColorStop(0, '#1B2636'); g.addColorStop(.45, '#323D4B'); g.addColorStop(.8, '#3B424D'); g.addColorStop(1, '#172130'); }
       c.fillStyle = g; c.fillRect(0, 0, W, HH);
-      if (LF === 2 && sky) {
-        var ks = Math.max(W / sky.naturalWidth, HH / sky.naturalHeight), sw = sky.naturalWidth * ks, sh = sky.naturalHeight * ks;
-        c.drawImage(sky, (W - sw) / 2, HH - sh, sw, sh);
-        g = c.createLinearGradient(0, 0, 0, HH); g.addColorStop(0, 'rgba(10,26,48,.5)'); g.addColorStop(.4, 'rgba(10,26,48,.2)'); g.addColorStop(.75, 'rgba(10,26,48,.3)'); g.addColorStop(1, 'rgba(10,26,48,.72)');
-        c.fillStyle = g; c.fillRect(0, 0, W, HH);
-      }
       /* radial-gradient(ellipse min(1080px,150vw) 700px at 16% 4%, ...) */
       var rx = Math.min(1080, W * 1.5), ry = 700;
       if (!LF) {
