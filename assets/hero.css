@@ -255,6 +255,9 @@
   .dh.is-held .dh-through{display:none;}
   .dh.is-held .dh-cta{padding-bottom:18px;}
   .dh.is-held .dh-side{display:none;}
+  /* once the next section covers the scene completely (hero.js sets is-thru) the scene is switched off: nothing of it
+     is drawn behind that section, and Safari stops colouring the strip under its address bar from it */
+  .dh.is-held.is-thru{visibility:hidden;}
   /* the hold is the browser's own: the scene sticks inside a holder that is taller than it by the length of the hold
      (hero.js sets where it sticks). A script-held scene arrives a frame late on a phone, which showed as a jolt */
   .dh-hold::after{content:"";display:block;height:70vh;height:70svh;pointer-events:none;}
