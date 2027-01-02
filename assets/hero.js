@@ -187,6 +187,15 @@
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(function (en) { pause('offscreen', !en[0].isIntersecting); }, { threshold: 0.3 }).observe(root);
   }
+  // A visitor who has a finger on the scene, or has begun to move down the page, is no longer waiting for the next
+  // destination. The slow auto-advance stops there, so the place cannot change under the finger and the list that
+  // opens is the one for the place they were looking at. Back at the very top it carries on.
+  var movedOff = function () { pause('scrolled', (window.pageYOffset || 0) > 2); };
+  window.addEventListener('scroll', movedOff, { passive: true }); movedOff();
+  root.addEventListener('touchstart', function () { pause('touch', true); }, { passive: true });
+  ['touchend', 'touchcancel'].forEach(function (ev) {
+    window.addEventListener(ev, function () { pause('touch', false); }, { passive: true });
+  });
 
   /* ── depth: every layer answers the mouse by a different amount ── */
   var nx = 0, ny = 0, dragX = 0, layers = [];
