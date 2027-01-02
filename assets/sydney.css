@@ -29,3 +29,8 @@
    behind the heading and the intro line only, so the words stay easy to read while the rest stays crisp. */
 .sc.hw .hw-air img{object-position:50% 0;}
 .sc.hw .hw-air::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(78% 62% at 12% 26%,rgba(10,26,48,.82) 0,rgba(10,26,48,.62) 38%,rgba(10,26,48,0) 100%);}
+
+/* The page's base colour is what a phone shows for a moment where it has not drawn yet: after a fast swipe, or in
+   the strip that opens when Safari's address bar slides away. With the scenes running that is dark navy, like the
+   scenes themselves, not light paper. Without the script the page keeps its paper base. */
+html.jn-on body{background-color:#0A1A30;}
